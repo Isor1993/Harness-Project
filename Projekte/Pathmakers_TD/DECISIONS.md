@@ -1596,7 +1596,9 @@ entsteht die **Kandidatenliste frisch** (Nachbar hat Kachel + nicht
 besucht + `CanReachExit` ohne die Besucht-Liste sagt Ja) — einen
 gespeicherten Kacheltyp gibt es nicht, der „Typ" liegt in den
 Nachbarn. **(3)** Das Abwechseln an Gabelungen trägt ein
-**Zähler je Gabelungszelle** (`Dictionary<Vector2Int, int>`, Schlüssel
+**Zähler je Gabelungszelle** — Hausname seit der Refactor-Runde:
+das **Gabelungs-Gedächtnis** (`_forkMemory`) —
+(`Dictionary<Vector2Int, int>`, Schlüssel
 = Zelladresse): Wahl = `zähler % kandidatenzahl`, danach +1; gefragt
 wird nur bei mehr als einem Kandidaten, und der Zähler lebt die ganze
 Partie — so verteilt sich der Monsterstrom an jeder Gabelung
@@ -2365,3 +2367,36 @@ Win/Lose-Kern darunter bestehen.
 Verworfen: Statistik erst nächstes Semester (nur Profile/Ränge
 und Diagramme bleiben dort); Live-Zahlen für vorzeitig Gegangene
 (bräuchte eine Netz-Verbindung aus der Endscreen-Szene heraus).
+
+## 2026-11-19 — GameLog: statischer Datei-Logger als benannte Ausnahme
+
+Was: Eigene statische Klasse `GameLog` (`Scripts/Diagnostic/`)
+schreibt je Spielstart eine Logdatei in `Logs/` **neben dem Spiel**
+(im Editor die Projektwurzel, gitignoriert; `Assets/` ist tabu, Unity
+würde die Datei importieren), die Vorgänger-Generation bleibt als
+`game-prev.log`; `persistentDataPath` nur als Rückfallebene für
+schreibgeschützte Installationsorte. Unitys
+`logMessageReceived`-Haken fängt app-weit Exceptions und Errors,
+Start automatisch per `RuntimeInitializeOnLoadMethod` (deckt Menü
+und Lobby ohne Szenen-Wiring ab). **Statisch als benannte Ausnahme**
+von „keine Statics": reiner Querschnitts-Abfluss ohne Spielzustand —
+Inspector-Verdrahtung durch jede Klasse wäre Boilerplate ohne Gewinn.
+Warum: Playtest-Fehler sollen als schickbare Datei beim Tester
+liegen; `Debug.Log` ist im Build verboten (Guidelines), Unitys
+`Player.log` ist ungefiltert und im Editor leer.
+Verworfen: Ablage nur in `persistentDataPath` („gut versteckt",
+Isor) · MonoBehaviour-Logger mit Szenen-Wiring (Menü- und
+Lobby-Fehler fielen durch). Entschieden von Isor.
+
+## 2026-11-21 — Build-Marke V 0.0.005 übernimmt der Abgabe-Build
+
+Was: Kein Zwischenbuild vor oder während des Refactors; die am
+17.11. verabredete Marke V 0.0.005 trägt der Abgabe-Build nach der
+Runde. Merkposten dazu: Das Versions-Feld in den Player Settings
+steht noch auf 0.0.003 und muss beim Bauen auf 0.0.005 — die
+GameLog-Kopfzeile meldet sonst den falschen Build.
+Warum: Ein Build mitten im Umbau prüft einen Stand, den es danach
+nicht mehr gibt, und das Refactor-Fenster bis ~24./25.11. ist knapp.
+Verworfen: Vorab-Build am Refactor-Start — damit ist der offene
+Punkt aus `PLAN.md` („Für die nächste Session", 18.11.) geklärt.
+Entschieden von Isor.

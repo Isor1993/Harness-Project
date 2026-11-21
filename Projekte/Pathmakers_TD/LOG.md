@@ -345,3 +345,18 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   Erstes" (ROADMAP P-R), Abriss-Werkzeug für Türme als
   Alpha-Nachtrag (DECISIONS). Build V 0.0.005 ist für den 18.11.
   verabredet. Wer was tippte: Lern-Log, Eintrag 2026-11-15–17.
+- 2026-11-19/21 — **Refactor-Runde gestartet, Block 1 · Weg-Datenkern
+  abgeschlossen** (Protokoll samt Rundenregeln: `REFACTOR_LOG.md`).
+  Renames per IDE: PathGrid → BuildGrid, PathTileView → TileView,
+  WanderRouter → RoutePlanner; PathConnectivity behält den Namen
+  (Path ist dort echt). Umbauten: GameLog neu (`Scripts/Diagnostic/`,
+  statische Ausnahme, Logs/ neben dem Spiel, vier Warning-Stellen
+  verdrahtet — DECISIONS), NEIGHBOR_DIRECTIONS zentral im BuildGrid,
+  Flut-Kern FloodFrom vereinheitlicht, BuildRoute in
+  CollectRouteCells/ConvertToSurfaceWaypoints geteilt (Isors
+  Schnitt), Clamp-Warnings an Entry/Exit. Review-Gate im Kern um
+  Punkt 6 (Log-Check) erweitert. Sichttests bestanden; Isors
+  Design-Fund dabei: Abriss-Exploit in der Kampfphase → ROADMAP P2.
+  Fragerunde: zwei von drei Fragen voll. Zeiten ~7 h (19.+21.11.,
+  Grindstone-Nachtrag offen). Wer was tippte: Lern-Log,
+  Einträge 2026-11-19/21.

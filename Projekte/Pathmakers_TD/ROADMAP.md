@@ -68,6 +68,12 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   während des Weg-Umbaus zäh an (Bau-Regel „Türme nur bei gültigem
   Weg", DECISIONS → „2026-11-15 — Turm in der Bau-Tabelle")? Und:
   Macht die kurze Reichweite den Krieger zu platzierungs-sensibel?
+  Neu aus dem Refactor-Sichttest (Isor, 2026-11-21): Abriss während
+  lebender Monster ist ein Exploit-Kandidat — Kacheln mitten in der
+  Welle verkaufen bringt die Erstattung zurück, die Monster laufen
+  ihre beim Spawn geplante Route trotzdem zu Ende. Lösungsrichtung
+  (Isors Analyse): Abriss während der Kampfphase sperren, Bauen
+  bleibt frei.
 - [ ] **A1 · Pitch-Abgabe und Präsentation** — das GDD liegt fertig;
   nötig sind die Präsentationsfassung und der PDF-Export. Termine in
   `Uni/Semester_3/STUNDENPLAN.md`.
@@ -449,6 +455,13 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   zusammenfassen (der dritte kam mit dem P-B7-Turm-Werkzeug,
   Fattening-Befund vom 2026-11-15); weitere Posten
   kommen beim Bauen dazu.
+  **Stand 2026-11-21, Block 1 durch** (`REFACTOR_LOG.md`): der
+  Methoden-Dichte-Kandidat BuildRoute ist erledigt (geteilt in
+  CollectRouteCells/ConvertToSurfaceWaypoints); die Path*-Familie
+  ist weitgehend entzerrt (PathGrid → BuildGrid, PathTileView →
+  TileView, WanderRouter → RoutePlanner; offen nur noch PathGridNet,
+  fällig in Block 2); rigId/gameId wartet auf Block 2, die
+  Werkzeug-Bools auf Block 3.
 
 ## Meilenstein-Plan (Fertig-Linien und Inhalte)
 

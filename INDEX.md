@@ -134,6 +134,7 @@ muss (`Kern/DOC_RULES.md`, Abschnitt 8).
 | `Projekte/Pathmakers_TD/DECISIONS.md` | Nur Entscheidungen zum Spielkonzept Pathmakers TD (Arbeitstitel; Weg-Bau-Tower-Defense, seit dem 2026-10-20 das Semester-Spiel des Moduls 5FSC0XD101_P) — was entschieden wurde, warum, und welche Alternativen verworfen wurden. |
 | `Projekte/Pathmakers_TD/GDD.md` | Design-Absicht des Spiels Pathmakers TD (Arbeitstitel) — was es sein soll, nicht wie es gebaut wird — und zugleich das Markdown-Manuskript, aus dem `Kern/Werkzeuge/abgabe_bauen.py` die .docx-Abgabefassung baut (Formatvorlage und Titelteil im Datenbaum, `Kern/PFADE.md` → `DATENBAUM`; den Umgang mit der .docx regelt `Uni/DOCX_RULES.md`). |
 | `Projekte/Pathmakers_TD/LOG.md` | Nur was wann passiert ist — datierte Ereignisse, älteste oben. |
+| `Projekte/Pathmakers_TD/REFACTOR_LOG.md` | Nur das Protokoll der Prototyp-Refactor-Runde (gestartet 2026-11-19) — die Rundenregeln und je Skript die Befunde, die Entscheidung dazu und was geändert wurde: das Rohmaterial für die Fragerunde am Rundenende. |
 | `Projekte/Pathmakers_TD/ROADMAP.md` | Nur was an Pathmakers TD als Nächstes designt oder gebaut wird — Aufgaben und Verweise auf offene Fragen. |
 | `Projekte/Pathmakers_TD/SYSTEME.md` | Nur die erzeugten Listen — System-Ordner unter `Assets/Scripts/` (plus `Assets/Editor/`), die oberste Assets-Ebene und die Wurzel-Objekte jeder Szene. |
 | `Projekte/Python_Lesen/DECISIONS.md` | Nur Entscheidungen zum Python-Lesekurs — was entschieden wurde, warum, und welche Alternativen verworfen wurden. |

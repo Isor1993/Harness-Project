@@ -1570,3 +1570,18 @@ ein falsch eingeschätztes Interface wandert nur einen Ordner hoch
 statt quer durch den Baum. Sein Beweisfall: Ein `IDamageable` hat
 nie ein System-Zuhause. Regel in `CODE_GUIDELINES.md` →
 „Ordnerstruktur". Entschieden von Isor.
+
+## 2026-11-19 — Review-Gate um den Log-Check erweitert (Punkt 6)
+
+Was: Das Review-Gate in `CODE_GUIDELINES.md` hat einen sechsten
+Punkt: je berührter Stelle entscheiden, ob eine GameLog-Zeile
+hingehört. Maßstab dort — Exceptions fängt der Haken von selbst;
+eigene Zeilen nur, wo das Spiel etwas leise verkraftet
+(Rückfallebene greift, Brief abgelehnt, Rollback); reine Anzeige
+und Mathematik loggen nie.
+Warum: Isors Auftrag in der Pathmakers-Refactor-Session („du musst
+jetzt konstant gucken, ob wir den GameLog reinschreiben — das muss
+auch im Harness dokumentiert werden"). Eine Daueraufgabe, die nur
+in Claudes Gedächtnis lebt, driftet; das Review-Gate ist die
+Stelle, die vor jedem Coden ohnehin gelesen wird, also trägt sie
+die Pflicht. Entschieden von Isor.

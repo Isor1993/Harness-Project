@@ -493,6 +493,14 @@ prüft mit, wenn er Code zeigt oder reviewt:
    werden nicht zwischendurch nachgezogen — dort wird die Abweichung
    nur gesammelt (`ARTIFACT_INDEX.md` → „Was ohne neue Versionsnummer
    passiert"). Betrifft heute `⚙️ System · Harness`.
+6. Log-Check *(seit 2026-11-19, Isors Ansage beim GameLog-Grundstein)*:
+   Hat das Projekt einen Datei-Logger (Pathmakers TD: `GameLog`), wird
+   an jeder angefassten Stelle mitentschieden, ob eine Log-Zeile
+   dazugehört — Claude sagt je Skript an, was er sieht. Maßstab:
+   Exceptions fängt der zentrale Haken von selbst; eigene Error-/
+   Warning-Zeilen gehören dorthin, wo das Spiel ein Problem **leise
+   verkraftet** (Rückfallebene gezogen, Brief abgelehnt, Rollback
+   ausgelöst); reine Anzeige und reine Mathe loggen nicht.
 
 ## Repo & Git
 

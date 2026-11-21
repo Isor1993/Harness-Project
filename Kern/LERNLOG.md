@@ -3318,3 +3318,116 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   Abgabewoche) und als Architektur-Übersetzer (Naht-Skizze
   Sucher/Austeiler → Basisklasse plus Strategy, Verhalten auch für
   Boss-Skills). **Fehlerbild:** keines — Design-Session ohne Code.
+
+- **2026-11-19 · Pathmakers TD: Refactor-Runde Block 1, PathGrid
+  (Development).** **Selbst:** die Klasse im Alleingang durchgelesen
+  und fast vollständig korrekt gedeutet (Datenbesitz, Locked-Zellen,
+  das Translate-Trio); eigene Befunde auf Zielhöhe — Gizmo-Dichte,
+  einzeilige Property, Namens-Befund „nicht mehr nur Path" samt
+  eigenem Vorschlag; zwei Architektur-Fragen selbst aufgeworfen
+  (Sperre als Enum-Wert, Kachel als Klasse). **Hilfe:** `ChangeCount`
+  als Zellzähler gedeutet — tatsächlich Änderungszähler/Dirty-Flag
+  für den Distanzfeld-Cache (erklärt); die Enum-Sperre über das
+  Zwei-Fragen-Argument (Inhalt vs. Abriss-Schutz) aussortiert;
+  Board-Namenskollision und die Kachel-Daten-Naht kamen von Claude.
+  **Fehlerbild:** keines — reine Lese- und Entscheidungsrunde, Code
+  schrieb Claude (Fleißarbeit laut Rundenregel).
+
+- **2026-11-19 · Pathmakers TD: GameLog-Grundstein (Development,
+  Querschnitt der Refactor-Runde).** **Selbst:** Bedarf und Zuschnitt
+  eigenständig definiert (Fehler im Hintergrund auf dem Client loggen,
+  Datei je Start neu, zum Schicken in den Playtests; „Grundstein
+  jetzt, System später") — die Anforderung war vollständig, bevor
+  Claude Fakten beisteuerte. **Hilfe:** Systemfakten von Claude
+  (Unitys Player.log samt Grenzen, Guidelines-Konflikt Debug-Logs im
+  Build, `Application.logMessageReceived` als zentraler Fänger);
+  Umsetzung komplett Claude auf Isors Zuruf — Werkzeug-Politik, dazu
+  heute bewusst keine Tipp-Übung („nicht die Kraft"); Abnahme per
+  gemeinsamem Code-Durchgang vereinbart. **Fehlerbild:** keines.
+
+- **2026-11-19 · Pathmakers TD: Refactor-Runde Block 1, PathTileView
+  (Development).** **Selbst:** Felder und Ablauf komplett selbst
+  erschlossen, die Early-Out-Logik von SetInvalidTint im lauten
+  Denken erst angezweifelt, dann eigenständig korrekt aufgelöst;
+  Dichte-Befund an PlaceTile auf Zielhöhe; die Namensfrage („noch
+  eine View?") selbst gestellt. **Hilfe:** `_invalidStrength` als
+  Alpha gedeutet — ist der Lerp-Mischfaktor (erklärt); die
+  View-Frage über das MVP-Denkmodell und das
+  Ein-Schreibweg-Argument beantwortet (Netz-Drift als Begründung).
+  **Fehlerbild:** keines.
+
+- **2026-11-21 · Pathmakers TD: Refactor-Runde Block 1,
+  PathConnectivity-Lesedurchgang (Development).** **Selbst:** die
+  ganze Klasse im Alleingang durchgearbeitet — Cache-Logik von
+  GetDistanceField korrekt erklärt, das leere _noBlockedCells beim
+  zweiten Hinsehen selbst entdeckt, den verwirrenden Doppel-Check am
+  Ende von CanReachExit im lauten Denken eigenständig aufgelöst;
+  dazu zwei berechtigte eigene Befunde: die Clamp in
+  GetEntryCell/GetExitCell verschiebt ohne Nachprüfung, und die
+  Rückgabe eines leeren Dictionaries statt null wurde hinterfragt
+  (richtige Frage, bewusste Antwort stand aus). **Hilfe:** die
+  BFS-Kernzeile `distances[cell] + 1` blockierte — gelöst über die
+  Paar-Invariante (Eintragen und Einreihen immer zusammen, Nummer
+  steht beim Abarbeiten längst fest) plus Zahlenbeispiel;
+  readonly-Referenz-Feinheit und Overlay-Felder erklärt.
+  **Fehlerbild:** das wiederverwendete Parameter-`from` als
+  Schleifenzeiger hat genau die vorhergesagte Verwirrung erzeugt —
+  Befund fürs Refactoring, kein Lesefehler.
+
+- **2026-11-21 · Pathmakers TD: Refactor-Runde Block 1,
+  PathConnectivity-Schnitt (Development).** **Selbst:** erste eigene
+  Helfer-Schnittversuche — den Nachbar-Init-Block und die
+  OnDrawGizmos-Schleife korrekt als Kandidaten erkannt, die Idee
+  „ganze While-Schleife auslagern" selbst formuliert (wurde als
+  FloodFrom genau so gebaut); bei der Flut-Kern-Frage das Klickfeld
+  bewusst verweigert und erst die Folgen verlangt — nach der
+  Abwägung (Ownership gegen frühen Abbruch) selbst entschieden.
+  **Hilfe:** die Benennung der Schnitte kam noch von Claude
+  (DrawReachableOverlay nach Hauskonvention); der Hinweis „bester
+  Schnitt ist Löschen" (Directions statt Array) war Claudes
+  Gegenvorschlag. **Fehlerbild:** keines — Übungsziel fürs nächste
+  Skript: Schnitte selbst benennen.
+
+- **2026-11-21 · Pathmakers TD: Refactor-Runde Block 1, RoutePlanner
+  (Development).** **Selbst:** erste eigene Schnitt-Benennungen
+  („CandidateList", „BuildWaypointsList Surface Position") — beide
+  Kernwörter des zweiten Namens selbst gefunden; den unverständlichen
+  Namen CARDINAL_DIRECTIONS reklamiert und damit den
+  Verteidigungs-Maßstab der Abgabe selbst angewendet; bei der
+  Zentralisierungs-Frage erneut erst die Folgen verlangt, dann
+  entschieden; Rename selbst durchgeführt und das eigene Versehen
+  („zwei RoutePlanner?") selbst gemeldet. **Hilfe:**
+  Ergebnis-statt-Zutat-Korrektur am ersten Namen (CandidateList →
+  CollectRouteCells, über die Collect-Familie); ForkMemory als
+  Kandidaten-Speicher gedeutet — als Gabelungs-Zähler mit
+  Modulo-Tabelle erklärt (die Modulo-Intuition selbst war richtig);
+  Rename-Bestandsprüfung durch Claude. **Fehlerbild:** Benennen nach
+  der Zutat statt nach dem Ergebnis — einmal korrigiert, Merksatz:
+  Der Name trägt, was herauskommt.
+
+- **2026-11-21 · Pathmakers TD: Refactor-Runde, Block-1-Abschluss
+  (Development).** **Selbst:** den Abriss-Exploit eigenständig
+  entdeckt und vollständig analysiert (Erstattung + weiterlaufende
+  Routen = Ressourcen-Vorteil, Lösungsrichtung Abriss-Sperre in der
+  Kampfphase selbst benannt) — erster selbst gefundener
+  Design-Befund aus einem Sichttest; DefaultPathBuilder allein
+  bewertet und begründet unverändert gelassen („so viel Kontrolle
+  brauchen wir nicht"). **Hilfe:** beim Versuch, das
+  MVP-Denkmodell aus dem Kopf zuzuordnen, fehlte der Begriff und
+  die Presenter-Rolle wurde mit der View vermischt (TileView als
+  „Presenter, meine Anzeige") — Zuordnung von Claude nachgeliefert.
+  **Fehlerbild:** Muster-Namen (MVP) sitzen noch nicht frei
+  abrufbar; die Struktur dahinter beschreibt er aber korrekt.
+
+- **2026-11-21 · Pathmakers TD: Refactor-Runde, Fragerunde Block 1
+  (Development).** **Selbst:** Distanzfeld-Frage im Kern richtig
+  (vom Ausgang fluten, damit der Läufer immer bergab wählen kann)
+  und das Gabelungs-Gedächtnis vollständig korrekt durchgespielt
+  (rechts/links/rechts per Zähler + Modulo) — beides ohne Hilfe aus
+  dem Gedächtnis. **Hilfe:** Grenzfrage (IsOccupied=true,
+  HasTile=false außerhalb) mit dem Rig-Vertrag der Spawn-Marker
+  vermischt — der eigentliche Mechanismus (sichere Antwort je
+  Fragesteller: Bauer darf draußen nie bauen, Läufer läuft draußen
+  nie) von Claude nachgeliefert. **Fehlerbild:** zwei benachbarte
+  Randmechanismen (Grenz-Defaults vs. Marker-Clamp) verschwimmen
+  noch zu einem; die Einzelteile kennt er beide.

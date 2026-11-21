@@ -22,20 +22,22 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-11-18 beim `/harness:ende` der Session
-„Pathmakers TD · Große Design-Runde". Die Runde ist komplett —
-13 Topics als GDD-Entwurf-Einträge, sieben DECISIONS-Einträge,
-P-B8 gestrichen, Refactor vorgezogen.)*
+*(überschrieben 2026-11-21 beim `/harness:ende` der Refactor-Session.
+Block 1 · Weg-Datenkern ist abgeschlossen; Protokoll, Rundenregeln
+und Fragerunde in `Projekte/Pathmakers_TD/REFACTOR_LOG.md`. Die
+Build-Marke ist geklärt: V 0.0.005 übernimmt der Abgabe-Build.)*
 
-**Prototyp-Refactor startet (Isors Entscheid, 18.11.):**
-1. **Klasse für Klasse gemeinsam durchgehen** (Rückerober-Runde):
-   Bestand aufs Zielbild bringen (GDD-Entwurf 2026-11-18, Posten in
-   ROADMAP → P-R), dabei die 16 Monster als Kapseln einziehen.
-2. Fenster bis **~Mo/Di 24./25.11.**, dann Abgabe-Fabrik (Playtests,
-   Erkenntnis-PDF, G2-Nachzug, Pitch-Slides, Build) — Abgabe Fr 27.11.
-3. Der Build V 0.0.005 vom 17.11. ist bewusst verschoben; beim
-   Refactor-Start klären, ob er noch vorab fällt oder der
-   Abgabe-Build die Marke übernimmt.
+**Refactor-Runde, Block 2 · Netz & Match (2 von 8):**
+1. Isors Lesedurchgang von **PathGridNet**, danach MatchSetup und
+   PlayerSpawner. Wartende Posten: Rename-Kandidat BuildGridNet,
+   rigId/gameId/„rig" vereinheitlichen (ROADMAP → P-R), Netz-Kontext
+   (Host/Client + Game-Id) als GameLog-Info-Zeile am MatchSetup.
+2. **Zeitlage beim Start entscheiden:** Blöcke 2–8 geschätzt
+   18–24 h bei ~20–22 h Budget bis Mo/Di 24./25.11. (Schätztabelle
+   im Chat vom 21.11.) — falls gekürzt wird: Kapsel-Anzahl statt
+   Schnittstelle, Blöcke 4 und 8 nur Durchsicht.
+3. Danach Abgabe-Fabrik (Playtests, Erkenntnis-PDF, G2-Nachzug,
+   Pitch-Slides, Build V 0.0.005) — Abgabe Fr 27.11.
 
 ---
 
