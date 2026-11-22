@@ -462,6 +462,23 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   TileView, WanderRouter → RoutePlanner; offen nur noch PathGridNet,
   fällig in Block 2); rigId/gameId wartet auf Block 2, die
   Werkzeug-Bools auf Block 3.
+  **Neu aus Block 2 (2026-11-21):** GameLog-Endabnahme am Rundenende —
+  die Klasse gemeinsam durchgehen, danach entscheidet Isor, ob sie
+  als verstanden gilt oder als KI-generiert deklariert wird.
+  **Stand 2026-11-21, Block 2 durch** (`REFACTOR_LOG.md`): die
+  Path*-Familie ist fertig entzerrt (PathGridNet →
+  BuildGridNetMessenger; PathConnectivity bleibt gewollt);
+  rigId/gameId ist entschieden (Wort: rigId) und in Messenger,
+  MatchSetup und PlayerSpawner abgetragen — Rest je
+  Block-Durchgang, TowerNet → TowerNetMessenger fällig in Block 6.
+  Nächster Block: 3 · Bau-Werkzeug mit den Werkzeug-Bools und den
+  vorderen Tor-Logs.
+- [ ] **P-T · Cheat-Tool für Playtests** — Editor-Tool, das den
+  Spielstand zum Testen beeinflusst (Runde setzen, Tiles und Gold
+  geben, Ähnliches). Entschieden am 2026-11-21: wird KI-geschrieben
+  (deklariert, Werkzeug-Politik); bewusst **ohne Termin** — nichts
+  für die laufende Refactor-Runde, Zuschnitt wird beim Anpacken
+  entschieden.
 
 ## Meilenstein-Plan (Fertig-Linien und Inhalte)
 

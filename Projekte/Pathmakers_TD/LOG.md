@@ -360,3 +360,18 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   Fragerunde: zwei von drei Fragen voll. Zeiten ~7 h (19.+21.11.,
   Grindstone-Nachtrag offen). Wer was tippte: Lern-Log,
   Einträge 2026-11-19/21.
+- 2026-11-21 — **Refactor-Runde, Block 2 · Netz & Match
+  abgeschlossen** (Protokoll: `REFACTOR_LOG.md`). Renames per IDE:
+  PathGridNet → BuildGridNetMessenger („NetMessenger" als
+  Rollen-Konvention, TowerNet zieht in Block 6 nach), GetGameId →
+  GetRigId (Aufrufer in 14 Skripten mitgezogen); rigId-Wort
+  entschieden, Messenger/MatchSetup/PlayerSpawner sind gameId-frei.
+  GameLog ausgebaut: Absender-Stempel per CallerFilePath,
+  Verkehrs- und Ablehnungszeilen im Messenger, Netz-Kontext- und
+  Lotterie-Zeile im MatchSetup, Spawn-Zeilen im PlayerSpawner;
+  drei Log-Hausregeln (Ereignis statt Takt · ein Besitzer je
+  Zeile · Stufen nach ehrlichem Weg). PlayerSpawner auf
+  MatchSetup.Instance, Wiring-Fehler jetzt auch im Build sichtbar.
+  Sichttests bestanden, Fragerunde 1 voll + 2 halb. Neue
+  ROADMAP-Posten: GameLog-Endabnahme (P-R), Cheat-Tool (P-T).
+  Zeit ~2 h. Wer was tippte: Lern-Log, Eintrag 2026-11-21 Block 2.

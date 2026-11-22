@@ -3431,3 +3431,29 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   nie) von Claude nachgeliefert. **Fehlerbild:** zwei benachbarte
   Randmechanismen (Grenz-Defaults vs. Marker-Clamp) verschwimmen
   noch zu einem; die Einzelteile kennt er beide.
+
+- **2026-11-21 · Pathmakers TD: Refactor-Runde, Block 2 · Netz &
+  Match (Development).** **Selbst:** Namensarbeit auf neuem Niveau —
+  drei Claude-Vorschläge nacheinander mit haltbaren Argumenten
+  abgelehnt (Verb-Lesart von BuildNet, künftige Chat-/Steam-Messages
+  gegen bloßes „Messenger"); der finale Name BuildGridNetMessenger
+  ist inhaltlich seiner, Claude schärfte nur die Wortreihenfolge.
+  Log-Design dreifach selbst vorangetrieben: ausführliche Log-Tiefe
+  begründet (Playtest-Lesbarkeit), Absender-Stempel eingefordert,
+  Stufen-Einwand gestellt — aus dem Einwand wurde die Hausregel
+  „ehrlicher Weg". MonoBehaviour-statt-NetworkBehaviour beim
+  PlayerSpawner allein hergeleitet; eigene FindAnyObjectByType-
+  Erklärung selbst angezweifelt; MatchSetup-Guards und GetRigId
+  flüssig gelesen; alle Renames (Klasse, Methode, Parameter) selbst
+  per IDE. **Hilfe:** Zwei-Tore-Modell brauchte drei Anläufe (dass
+  der Pleite-Klick gar keinen Request erzeugt — Request entsteht
+  erst nach dem Laufweg); `List<Vector2Int>[]` als Liste-aus-Arrays
+  gelesen; GetSendTarget-Modulo erst übers Zahlenbeispiel; in der
+  Fragerunde (1 voll, 2 halb) Torwächter-Besitzer verfehlt
+  (Queue/Board statt BuildModeController) und Send-Ring-
+  Prüfreihenfolge ausgelassen. **Fehlerbild:** Die Aufrufkette
+  rückwärts („wer ruft das auf, was ist vorher schon passiert?")
+  wird nicht automatisch geprüft — Klasse-in-sich-Lesen ist stark,
+  der Blick auf die Vorstationen fehlt; daneben Typ-Komposition
+  von hinten lesen. Gegenmittel für Block 3 verabredet: vor dem
+  BuildModeController-Lesen die Klick-Kette laut durchgehen.

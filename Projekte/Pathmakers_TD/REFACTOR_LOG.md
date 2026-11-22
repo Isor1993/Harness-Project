@@ -52,6 +52,10 @@ je Skript `### <Skriptname>` mit **Befunde**, **Entschieden**,
   Mikrofon-Nebenzeit) — PathConnectivity, RoutePlanner,
   DefaultPathBuilder, Schlussprüfung und Fragerunde. **Block 1 damit
   gesamt ≈ 7 h.**
+- 2026-11-21 (Abend): ~2 h (Isors Schätzung, bis ~22:45; mit
+  Nebenthemen eher 3) — Block 2 komplett: BuildGridNetMessenger,
+  MatchSetup, PlayerSpawner, GameLog-Stempel, Schlussprüfung und
+  Fragerunde. **Nicht in Grindstone getrackt.**
 
 ## Querschnitt — Posten außerhalb der Block-Folge
 
@@ -89,7 +93,13 @@ eigene Info-/Error-Zeilen werden je Skript beim Refactor-Durchgang
 verdrahtet (Netz-Kontext Host/Client + Game-Id als Info-Zeile, sobald
 Block 2 am MatchSetup vorbeikommt); späterer Ausbau (Log-Knopf,
 Client-Logs zum Host) erst bei Bedarf. Erster Lauf bestanden am
-2026-11-19 (Kopfzeile im Editor geprüft). Merkposten für den
+2026-11-19 (Kopfzeile im Editor geprüft).
+**Nachtrag 2026-11-21** (Block 2): Absender-Stempel eingebaut — jede
+Zeile trägt `[Klassenname]`, vom Compiler über `[CallerFilePath]`
+gefüllt, Helfer `TagSender`; kein Aufrufer geändert. Die
+Netz-Kontext-Zeile ist mit dem MatchSetup-Durchgang erledigt (siehe
+Block 2). Endabnahme der Klasse am Rundenende als ROADMAP-Posten
+notiert (P-R). Merkposten für den
 Abgabe-Build: Das Versions-Feld in den Player Settings steht noch auf
 0.0.003 und muss beim Bauen auf 0.0.005 — die Kopfzeile meldet sonst
 den falschen Build.
@@ -280,3 +290,209 @@ saßen, bei der Grenzfrage (IsOccupied/HasTile außerhalb) rutschte die
 Begründung in den Rig-Vertrag der Spawn-Marker — Unterscheidung
 „sichere Antwort je Fragesteller" nachgeschärft. Block-2-Start
 (PathGridNet, MatchSetup, PlayerSpawner) in neuer Session.
+
+## Block 2 · Netz & Match
+
+Zeitlage beim Blockstart entschieden (2026-11-21, Auftrag aus
+`PLAN.md`): weiterarbeiten und kurzfristig steuern statt jetzt kürzen.
+Fixpunkt ist die Abgabe Fr 27.11. mit GDD und Pitch-Präsentation —
+Beginn dafür spätestens Mi 25.11.; der Build darf nachrutschen
+(Wochenend-Reserve 27.–29.11. als Notfall benannt).
+
+### PathGridNet.cs → BuildGridNetMessenger.cs
+
+**Befunde** (Isors Durchgang, 2026-11-21): Klassenname trug doppeltes
+Alt-Erbe — „PathGrid" (seit dem BuildGrid-Rename falsch) und ein
+„Net", das die Rolle nicht sagt; Verständnis-Durchgang
+Request/Announce samt NetworkObject-Modell und Rpc-Namenszwang;
+Stolperstelle `List<Vector2Int>[]` (Array **aus** Listen — Typ von
+hinten lesen) und `<=` in der Rollback-Schleife als `<` gelesen; Idee,
+die Guards in eine Prüf-Methode zu ziehen; Frage nach der Reihenfolge
+AddTiles vor Announce; Leerzeilen Prüfen/Ausführen selbst gesetzt;
+nach dem ersten Sichttest die Log-Zeilen als zu kryptisch befunden.
+
+**Entschieden** (2026-11-21):
+- **Umbenennung → `BuildGridNetMessenger`** (Isor per Unity + IDE).
+  „NetMessenger" benennt die Rolle Netz-Bote; das „Net" bleibt
+  bewusst drin, weil es gegen künftige Message-Sorten abgrenzt
+  (Ingame-Chat, Steam) und den späteren Transport-Tausch zu Steam
+  überlebt. Verworfen: `BuildGridNet` (Rolle zu dünn), `BuildNet`/
+  `BuildMessenger` (Isors Lese-Stolperer bzw. Chat-Kollision),
+  `GridBuildNetMessenger` (Familienname `BuildGrid` muss am Stück
+  suchbar bleiben). **Folgeposten Block 6: `TowerNet` →
+  `TowerNetMessenger`**, eine Konvention statt zwei.
+- **Guard-Extraktion verworfen** („overengineert"): Guard Clauses
+  bleiben inline, `TryPayTiles` ist Buchung, kein Check. Reihenfolge
+  Kasse-vor-Ansage bleibt — funktional egal (gleiche Server-Methode),
+  Symmetrie Place/Remove.
+- **ID-Wort ist `rigId`** (konkret, kollidiert weder mit clientId
+  noch mit dem Match als „Game"): `GetGameId` → `GetRigId` (Isor per
+  IDE, Aufrufer mitgezogen). Restliche gameId-Vorkommen (142 in 13
+  Dateien gezählt) wandern je Block-Durchgang; MatchSetup (25) und
+  PlayerSpawner als Nächste.
+- **GameLog ausführlich** (Isors Maßstab: das Log soll Playtests
+  lesbar erklären, nicht nur Katastrophen zeigen). Zwei Regeln für
+  den Rest der Runde: **Ereignis ja, Takt nein** (nie
+  Frame-/Takt-Logs) und **eine Zeile hat einen Besitzer** (der Bote
+  loggt Verkehr, die Boards loggen ihre Buchung — kommt je
+  Block-Durchgang). Zeilen-Muster einheitlich:
+  `Ereignis: rig N, cell (x, y) - Grund`.
+
+**Geändert** (Claude, 2026-11-21): Header (Dateiname, Beschreibung
+„Net messenger of the build grid", zwei History-Zeilen); GameLog
+verdrahtet — vier Warnings an Darf-nie-Stellen (Territory-Verletzung,
+fehlendes Grid, je Place/Remove), Info je Ablehnung mit Grund, Info
+je Announce (läuft auf jeder Maschine, Host-/Client-Log
+vergleichbar), Rollback-Summenzeile mit zwei Zählern in RestorePath;
+Tooltips/Kommentare game id → rig id. Sichttest bestanden am
+2026-11-21 (Log-Datei im Editor geprüft; Format danach auf das
+Muster nachgeschärft). Die Szenen tragen noch
+`m_EditorClassIdentifier: PathGridNet` — harmlos, nur Unitys
+Erinnerungsnotiz, wird beim nächsten Szenen-Speichern umgeschrieben.
+**Offen:** Ablageort — die Datei liegt in `Scripts/Building/`, nicht
+in `Networking/`; ob sie umzieht, ist nicht entschieden.
+
+### Querschnitt-Nachträge zwischen den Skripten (2026-11-21)
+
+Aus Isors zweitem Log-Test (Pleite-Klicks erzeugten keine Zeilen) und
+der Diskussion dazu:
+
+- **Zwei-Tore-Erkenntnis:** Der Client lehnt vorn ab
+  (BuildModeController rechnet `freeTiles` vor dem Senden — ein
+  Pleite-Klick erzeugt **keinen** Request), der Server-Guard ist nur
+  die Rückfalllinie für Überholmanöver (Vorrat ändert sich zwischen
+  Klick und Ankunft, etwa durch den Wellenstart-Rollback). Die
+  Log-Zeilen des vorderen Tors gehören BuildModeController/
+  BuildOrderQueue (Block 3) und SendBuilding (Block 8).
+- **Stufen-Hausregel** (aus Isors Einwand, Ablehnungen müssten WARN
+  sein): INFO = legitimer Ausgang, auch wenn selten · WARN = es gibt
+  **keinen ehrlichen Weg** zu dieser Zeile · ERROR = kaputt
+  (Exception, Datenverlust). Die Alarmstufe seltener INFO-Zeilen
+  steckt in ihrer Häufigkeit, nicht im Level.
+- **Absender-Stempel im GameLog** (Isors Wunsch „aus welcher
+  Klasse?"): jede Zeile trägt `[Klassenname]`, vom Compiler per
+  `[CallerFilePath]` gefüllt — kein Aufrufer geändert, Nachtrag am
+  GameLog-Eintrag im Querschnitt oben.
+- **Methoden-Reihenfolge ist Standard je Durchgang** (Isor): jedes
+  Skript wird am Ende seines Durchgangs auf die Hausreihenfolge
+  gezogen (Events oben, Publics, Privates unten) — ohne je Datei zu
+  fragen.
+- Zwei neue ROADMAP-Posten notiert: GameLog-Endabnahme am Rundenende
+  (verstanden oder KI-deklariert — Isors Entscheid dann) unter P-R,
+  Cheat-Tool für Playtests als P-T (ohne Termin).
+
+### MatchSetup.cs
+
+**Befunde** (Isors Durchgang, 2026-11-21): SeatState-Inhalt nicht
+mehr präsent (Enum Empty/Active/Eliminated; liegt als int in der
+NetworkList, weil Netcode schlichte Werttypen synct); Instance als
+Singleton-Frage — Muster ja, Erzwingung nein: die Szene garantiert
+die Einzigkeit, der Code ist nur Zeiger (gesetzt bei Spawn, null bei
+Despawn); „OnNetworkSpawn läuft beim ersten Initialisieren" zu
+„läuft auf **jeder Maschine** einmal" präzisiert (daher das
+`IsServer`-Tor); die GetSendTarget-Modulo-Mathematik über ein
+Zahlenbeispiel geklärt (Ring-Lauf, Sender als letzter Kandidat —
+solo for free); Wunsch nach Spawn-Logs samt Dopplungs-Frage zu den
+Awake-Guards. Code-Befunde am Bestand: keine — Claudes Funde waren
+die gameId-Texte, die editor-gezäunten Guards und die
+Methoden-Reihenfolge.
+
+**Entschieden** (2026-11-21):
+- **rigId-Zug komplett:** Parameter `rigId`/`senderRigId` (Isor per
+  IDE), alle Texte nachgezogen (Claude) — die Datei ist gameId-frei,
+  25 Stellen vom P-R-Posten abgetragen.
+- **Awake-Guards auf `GameLog.Error`, `#if UNITY_EDITOR`-Zaun weg:**
+  Kaputtes Wiring soll gerade im Tester-Build beweisbar sein; Timing
+  sicher, weil GameLog.Init per RuntimeInitializeOnLoadMethod vor
+  jedem Szenen-Awake läuft. Keine Dopplung mit der Spawn-Zeile —
+  Guards melden Wiring (Error), Spawn meldet Normalbetrieb (Info).
+- **Netz-Kontext-Zeilen** (wartender Posten aus Block 1 erledigt):
+  Rollen-Zeile auf jeder Maschine in OnNetworkSpawn
+  (role=host/client + clientId), Lotterie-Zeile nur beim Host
+  (ganzes Brett in einer Zeile). Eigene Rig-Nummer beim Client-Spawn
+  bewusst nicht geloggt: Die NetworkList kann dort noch leer sein,
+  GetRigId gäbe fälschlich 0 — die eigene Rig steht ohnehin in jeder
+  Verkehrszeile.
+
+**Geändert** (Claude, 2026-11-21): Texte game id → rig id (Header,
+zwei Tooltips, Summaries); Guards auf GameLog.Error; Rollen-Zeile +
+Helfer `LogLotteryResult`; Methoden-Reihenfolge auf die Hausregel
+(Events · Publics · Privates in Aufruf-Reihenfolge); zwei
+History-Zeilen. **Sichttest bestanden am 2026-11-21** (Host-Lauf:
+Spawn- und Lotterie-Zeile stehen am Log-Anfang, Absender-Stempel auf
+jeder Zeile).
+
+### PlayerSpawner.cs
+
+**Befunde** (Isors Durchgang, 2026-11-21): MonoBehaviour statt
+NetworkBehaviour selbst erkannt und richtig begründet (Fabrik, die
+Netz-Funktionen nur benutzt — kein eigener Netz-Zustand, keine
+RPCs); `FindAnyObjectByType`-Herkunft hinterfragt, die eigene
+Erklärung („existiert davor noch nicht") hielt nicht — das
+MatchSetup ist Szenenobjekt; `SpawnWithOwnership` als fertige
+NGO-Methode eingeordnet (spawnt überall und setzt den Besitzer);
+sonst keine Code-Befunde. Claudes Funde: gameId-Reste,
+Error-Zäune wie im MatchSetup, nie beschriebenes
+`_floorSearchRadius`, möglicher Index-Crash bei zu kurzem
+Spawn-Punkt-Array.
+
+**Entschieden** (2026-11-21, alle vier mit Isors Go):
+- **Brett über `MatchSetup.Instance`** statt Szenensuche — der
+  Zeiger ist genau dafür gebaut („new code reaches the board here");
+  der Null-Guard bleibt und fängt Offline-Gym und Wiring-Fehler.
+- **Drei Error-Stellen auf `GameLog.Error`** ohne Editor-Zaun
+  (NavMesh-Fehlschlag ist im Tester-Build die Erklärung für „mein
+  Spieler fehlt"); dazu nach der Stufen-Regel eine **Info je
+  gelungenem Spawn** — der Match-Start steht damit als Dreiklang im
+  Log: Rolle → Lotterie → Spawns.
+- **rigId-Zug:** lokale Variable und Tooltips; die lokale Variable
+  diesmal von Claude mit der Fleißarbeit (keine Abhängigkeiten),
+  datierte History-Zeilen bleiben als Chronik unangetastet.
+- **Kleinkram:** `_floorSearchRadius` → Konstante
+  `FLOOR_SEARCH_RADIUS` (dem Sinn nach const, Muster
+  NEIGHBOR_DIRECTIONS); Längen-Guard vor dem Spawn-Punkt-Zugriff
+  (Error statt Index-Crash); Header-Projektname vereinheitlicht.
+
+**Geändert** (Claude, 2026-11-21): alle vier Punkte umgesetzt;
+`SpawnFor` nimmt jetzt `rigId` statt des Transforms und holt den
+Punkt selbst, damit die Erfolgszeile den Rig kennt; History-Zeile.
+**Sichttest bestanden am 2026-11-21** (Host-Lauf: Dreiklang
+MatchSetup-Rolle → Lottery → Player spawned im Log, alle Stempel
+korrekt).
+
+**Schlussprüfung Block 2 (2026-11-21):** Claude hat alle drei
+Dateien gegengelesen. Im Messenger Kosmetik bereinigt: lokale
+`pathTileView` → `tileView` (drei Stellen, TileView-Rename-Rest),
+Parameter `senderClientID` → `senderClientId` (Hausschreibweise),
+Leerzeilen-Struktur der Announce-Körper und nach den
+Territory-Guards vereinheitlicht, Methoden-Reihenfolge auf die
+Hausregel gezogen (Publics Request/Request/Enforce oben, Privates
+Announce/Announce/Restore/Tint unten — der Preis: die
+Request/Announce-Paare stehen nicht mehr nebeneinander, die Regel
+schlägt die Paar-Optik). Im MatchSetup `var` → `ulong` (explizite
+Typen wie überall). PlayerSpawner ohne Befund. Dazu geprüft und
+für sicher befunden: `RestorePath` ignoriert das
+`TryPayTiles`-Ergebnis — trägt trotzdem, weil der Tile-Vorrat nur
+über Place/Remove/Rollback fließt und jede wiederherzustellende
+Kachel ihre Erstattung beim Abriss bereits eingezahlt hat.
+
+**Fragerunde Block 2 (2026-11-21, 3 Fragen):** Stufen-Regel saß
+komplett (occupied/foreign rig/no grid richtig einsortiert, inkl.
+„soll nicht passieren"-Begründung — als Prüfsatz nachgeschärft:
+*gibt es einen ehrlichen Weg zu dieser Zeile?*). Zwei-Tore-Mechanik
+saß, der Besitzer des vorderen Tors nicht (durch BuildOrderQueue und
+ResourceBoard gewandert statt BuildModeController) — Merkhilfe
+nachgereicht: Board = Kasse (Daten), Queue = Laufbursche
+(Transport), Controller = Torwächter (Entscheidung). Send-Ring:
+Ziel und Uhrzeigersinn richtig, die Prüfreihenfolge (Kandidat 3
+übersprungen, bei 4 Schluss, Rest nie geprüft) fehlte.
+
+**Damit ist Block 2 · Netz & Match abgeschlossen (2026-11-21):**
+BuildGridNetMessenger umbenannt und GameLog-verdrahtet, MatchSetup
+rigId-frei mit Netz-Kontext-Zeilen, PlayerSpawner auf Instance und
+GameLog gezogen — alle drei sichtgeprüft. Querschnitt-Gewinne:
+Absender-Stempel im GameLog, Stufen-Hausregel, Log-Besitzregel,
+Reihenfolge-Standard je Durchgang. Als Nächstes Block 3 ·
+Bau-Werkzeug (BuildModeController, BuildOrderQueue, TileGhost);
+dort warten die vorderen Tor-Logs, die Werkzeug-Bools und die
+restlichen gameId-/PathGridNet-Erwähnungen.

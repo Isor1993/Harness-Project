@@ -22,22 +22,24 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-11-21 beim `/harness:ende` der Refactor-Session.
-Block 1 · Weg-Datenkern ist abgeschlossen; Protokoll, Rundenregeln
-und Fragerunde in `Projekte/Pathmakers_TD/REFACTOR_LOG.md`. Die
-Build-Marke ist geklärt: V 0.0.005 übernimmt der Abgabe-Build.)*
+*(überschrieben 2026-11-22 beim `/harness:ende` der
+Block-2-Session. Block 2 · Netz & Match ist abgeschlossen —
+Protokoll in `Projekte/Pathmakers_TD/REFACTOR_LOG.md`. Zeitlage
+entschieden: weiterarbeiten und kurzfristig steuern; Fixpunkt
+Abgabe Fr 27.11. mit GDD + Präsentation, Beginn dafür spätestens
+Mi 25.11., der Build darf nachrutschen.)*
 
-**Refactor-Runde, Block 2 · Netz & Match (2 von 8):**
-1. Isors Lesedurchgang von **PathGridNet**, danach MatchSetup und
-   PlayerSpawner. Wartende Posten: Rename-Kandidat BuildGridNet,
-   rigId/gameId/„rig" vereinheitlichen (ROADMAP → P-R), Netz-Kontext
-   (Host/Client + Game-Id) als GameLog-Info-Zeile am MatchSetup.
-2. **Zeitlage beim Start entscheiden:** Blöcke 2–8 geschätzt
-   18–24 h bei ~20–22 h Budget bis Mo/Di 24./25.11. (Schätztabelle
-   im Chat vom 21.11.) — falls gekürzt wird: Kapsel-Anzahl statt
-   Schnittstelle, Blöcke 4 und 8 nur Durchsicht.
-3. Danach Abgabe-Fabrik (Playtests, Erkenntnis-PDF, G2-Nachzug,
-   Pitch-Slides, Build V 0.0.005) — Abgabe Fr 27.11.
+**Refactor-Runde, Block 3 · Bau-Werkzeug (3 von 8):**
+1. **Vor dem Lesen:** die Klick-Kette einmal laut durchgehen
+   (Eingabe → Werkzeug → Ghost → Queue → Brief) — Gegenmittel zum
+   Fehlerbild „Aufrufketten" (Lern-Log, 2026-11-21).
+2. Isors Lesedurchgang: BuildModeController, BuildOrderQueue,
+   TileGhost. Wartende Posten: vordere Tor-Logs (Build click
+   rejected), drei Werkzeug-Bools → ein Werkzeug-Zustand,
+   gameId-/PathGridNet-Erwähnungen (ROADMAP → P-R).
+3. Danach Blöcke 4–8; spätestens Mi 25.11. auf die Abgabe-Fabrik
+   schwenken (GDD, Pitch-Slides; Playtests + Build V 0.0.005
+   dürfen ins Wochenende 27.–29.11. rutschen).
 
 ---
 
