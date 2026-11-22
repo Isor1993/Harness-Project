@@ -2400,3 +2400,45 @@ nicht mehr gibt, und das Refactor-Fenster bis ~24./25.11. ist knapp.
 Verworfen: Vorab-Build am Refactor-Start — damit ist der offene
 Punkt aus `PLAN.md` („Für die nächste Session", 18.11.) geklärt.
 Entschieden von Isor.
+
+## 2026-11-22 — Netz-Dienste über Instance-Zeiger, als Abmachung
+
+Was: Die Einmal-Dienste der Gameszene (BuildGridNetMessenger,
+TowerNetMessenger, MonsterSpawner) bieten sich wie MatchSetup über
+einen Instance-Zeiger an — gesetzt in OnNetworkSpawn, geräumt in
+OnNetworkDespawn, privater Setter. Die Szenensuchen samt ihrer
+Error+Disable-Pfade sind raus; null heißt überall „zu früh, weiter
+fragen". Namensrichtung lang: TowerNet → TowerNetMessenger (Rolle im
+Namen), nicht Kürzung des BuildGridNetMessenger. Bewusst **keine**
+Singleton-Erzwingung — der Zeiger ist eine Abmachung; die
+handgebaute Szene macht den Doppel-Fehler praktisch unmöglich,
+Erzwingung ist nachrüstbar, falls Szenen mal generiert werden.
+Warum: Eine Auflöse-Logik überall gleich, und null bekommt eine
+klare Bedeutung. Grenze benannt: Mehrfach-Dinge (vier Spielfiguren)
+werden weiter gesucht — „welche ist meine" kann kein Zeiger
+beantworten. Dazu die Auflöser-Regel: Das Feld, auf das der
+Update-Wächter schlüsselt, wird **zuletzt** gesetzt, sonst winkt der
+Wächter bei halb aufgelöstem Zustand für immer durch.
+Verworfen: FindAnyObjectByType behalten (Ungleichheit zu MatchSetup
+bliebe); Kurzname BuildGridNet (die Messenger-Metapher wäre aus den
+Klassennamen verschwunden). Entschieden von Isor (Viererpaket).
+
+## 2026-11-22 — Monster-Platzhalter: Einheitstempo, Werte per Formel
+
+Was: Die 16 Typen sind angelegt (SO_Monster_01–12, SO_Boss_01–04 in
+`Assets/SO_Settings/Monster/`), Werte nach Formel statt Handtabelle:
+Preis × 1,35 je Stufe ab Grunt (25), Income 20 % und Kopfgeld 80 %
+vom Preis, Leben folgt dem Preis; Bosse an den Ankerstufen 3/6/9/12
+mit Preis × 4, Leben × 6, Income 25 %, Kopfgeld 100 %, Lebensabzug 5
+(Endboss 10). **Tempo überall 2,0** (Isors Überlapp-Sorge) — damit
+sterben die geplanten Rollen flink/zäh: Bei Einheitstempo wäre mehr
+Leben zum gleichen Preis strikt besser, eine Rolle braucht eine
+zweite Achse. Das ist ein **Platzhalter-Entscheid, keine
+Design-Entscheidung** — die Rollen-Frage entscheidet die Alpha
+(Ideen-Posten in ROADMAP → P-R). Sichtbarkeit zweifarbig: Grau
+normal, Gold Boss, über ein neues BodyColor-Feld; die
+Verhaltens-Schnittstelle nur als Naht (abstrakte MonsterSkill-
+Basisklasse, leeres Feld = kein Skill).
+Warum: Der Beschluss vom 18.11. verlangt Kapsel-Platzhalter mit
+Grob-Balancing per Formel-Kurve — kalibriert wird in den Messrunden,
+nicht heute. Entschieden von Isor (Design-Gespräch, 5 Punkte).

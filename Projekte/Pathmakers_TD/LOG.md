@@ -375,3 +375,21 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   Sichttests bestanden, Fragerunde 1 voll + 2 halb. Neue
   ROADMAP-Posten: GameLog-Endabnahme (P-R), Cheat-Tool (P-T).
   Zeit ~2 h. Wer was tippte: Lern-Log, Eintrag 2026-11-21 Block 2.
+- 2026-11-22 — **Refactor-Runde, Blöcke 3–5 abgeschlossen**
+  (Protokoll: `REFACTOR_LOG.md`). Block 3 · Bau-Werkzeug:
+  BuildTool-Enum statt drei Bools, Update als Verteiler, zwei
+  Ray-Helfer, vordere Tor-Logs mit Grund, NO_CELL-Sentinel gegen
+  Demolish-RPC-Spam; nach gemeldetem Verständnisverlust gemeinsamer
+  Stationen-Durchgang — neues Hausmuster nach Fließband-Schüben.
+  Netz-Dienste vereinheitlicht: Instance-Zeiger für
+  BuildGridNetMessenger, TowerNetMessenger (Rename aus Block 6
+  vorgezogen) und MonsterSpawner; Auflöser-Regel „Schlüssel zuletzt"
+  (DECISIONS). Block 4 · Player: Kamera-Update in sechs benannte
+  Schritte, ClickMarker-Material-Leak gefixt, MARKER_LIFT-Konstante,
+  Territorial-Check als vertagter Posten entlarvt (P-R). Block 5 ·
+  Monster: 16 Typen als Kapsel-Platzhalter nach Formel-Tabelle
+  (DECISIONS), Grau/Gold netzweit über NetworkVariable + Katalog,
+  MonsterSkill-Naht, GameLog an Send-Tor, Release und Monster-Enden.
+  Alle Sichttests bestanden, Fragerunde je Block. Zeiten 2:44 +
+  1:11 + ~1 h. Blöcke 6–8 offen (PLAN). Wer was tippte: Lern-Log,
+  fünf Einträge 2026-11-22.

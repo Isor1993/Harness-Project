@@ -3457,3 +3457,99 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   der Blick auf die Vorstationen fehlt; daneben Typ-Komposition
   von hinten lesen. Gegenmittel für Block 3 verabredet: vor dem
   BuildModeController-Lesen die Klick-Kette laut durchgehen.
+
+- **2026-11-22 · Pathmakers TD: Refactor-Runde, Block 3 ·
+  Klick-Ketten-Abfrage (Development).** Das verabredete Gegenmittel
+  gelaufen: Kette aus dem Kopf erzählt, vor dem Lesen. **Selbst:**
+  Stationenfolge komplett richtig (Werkzeug → Ghost → Queue →
+  Brief → Server prüft → Announce baut → TileView), BuildGrid als
+  eigenes Rig verortet, Server-Prüfung vor dem Bau benannt.
+  **Hilfe:** Eingabe beim PlayerMotor verortet — die
+  InputActionReferences wohnen im BuildModeController, der Motor
+  ist nur die Beine; und „beim Klick wird gleichzeitig der Request
+  gesendet" — der Brief geht erst bei Ankunft. **Fehlerbild:**
+  Letzteres ist die Wiederholung der Zwei-Tore-Lücke aus Block 2
+  (Request entsteht erst nach dem Laufweg) — diesmal nur einen
+  Schritt daneben statt drei; das vordere Tor (freeTiles-
+  Vorrechnung) kam in der Erzählung nicht vor.
+
+- **2026-11-22 · Pathmakers TD: Refactor-Runde, Block 3 ·
+  Stationen-Durchgang BuildModeController (Development).** Nach dem
+  Umbau meldete Isor selbst Verständnisverlust („ich verstehe durch
+  die Klasse nicht mehr alles") — gemeinsamer Durchgang in drei
+  Stationen (Slot-Druck, Wischzug, Loslassen) als Gegenmittel.
+  **Selbst:** Laufzeit-Felder eigenständig per IDE nachsortiert;
+  Ungleichheit gefunden (MatchSetup hat Instance, BuildGridNet-
+  Messenger wird weiter per FindAnyObjectByType gesucht — Frage für
+  den Queue-Durchgang vorgemerkt); Auflöser-Guard, Hotkey-Methode,
+  Verteiler-Switch und ToggleTool flüssig verfolgt; in Station 2
+  alle Tore in richtiger Reihenfolge erzählt; HandleSweepRelease
+  Zeile für Zeile mechanisch korrekt gelesen. **Hilfe:**
+  Ghost-Modell falsch im Kopf (glaubte, Demolish habe keinen Ghost
+  — es ist eine wiederverwendete Puppe, Demolish zeigt sie rot);
+  Sinn des Hide im default-Zweig (Aufräumen beim Werkzeug-Weglegen
+  mitten im Hovern); freeTiles-Abzug der laufenden Aufträge beim
+  Erzählen übersprungen; NO_CELL und HandleSweepRelease als neue
+  Konstrukte erklärt bekommen; Shift-Bedingung beim Vorlesen
+  invertiert (Shift hält das Werkzeug, nicht umgekehrt);
+  BuildOrderKind stolperte über Englisch kind = Art (Kollision mit
+  deutschem „Kind"). **Fehlerbild:** Verständnisverlust nach
+  Fließband-Schub — ein von Claude am Stück umgebauter Baustein
+  fühlt sich fremd an, obwohl jede Einzelentscheidung gemeinsam
+  fiel; der Stationen-Durchgang direkt danach holt das auf und
+  bleibt Hausmuster. Dazu die ehrliche Selbstauskunft „ich kann
+  mir das nicht merken" — eingeordnet als Normalzustand:
+  sprechende Namen sind zum Herleiten da, nicht zum Auswendigkönnen.
+
+- **2026-11-22 · Pathmakers TD: Refactor-Runde, Block 3 ·
+  Fragerunde (Development).** Drei Fragen aus dem Blockstoff.
+  **Selbst:** Queue-Lesedurchgang davor stark (alle Tore in
+  Reihenfolge, eigene Renames live per IDE, Scale-Helfer und
+  Instance-Frage als eigene Befunde); in der Fragerunde den
+  UI-Button-Mechanismus abgerufen (feuern beim Loslassen); TileGhost
+  sauber als „kein Befund" gelesen; Singleton-Grenzfrage („verhindert
+  der Zeiger eine zweite Instanz?") selbst gestellt. **Hilfe:**
+  Schadensbild zum verschluckten Release-Frame (Werkzeug klebt)
+  nicht hergeleitet; Vorrechnung 5 statt 4 — Auftrag in Arbeit „noch
+  in der Queue" verortet, tatsächlich Dequeue beim Losgehen plus
+  Ternary-Zählung (dritter Kontakt); Auflöser-Schlüssel („Grid
+  zuletzt") einen Tag nach der Erklärung nicht abgerufen.
+  **Fehlerbild:** Zustandsübergänge werden an den falschen Moment
+  geheftet — „Brief bei Klick" (Klick-Kette), „Dequeue bei Ankunft"
+  (Fragerunde) sind derselbe Fehler in zwei Kleidern: Wann-Fragen
+  („in welchem Frame passiert X?") brauchen eigenes Training,
+  Was-Fragen sitzen deutlich besser.
+
+- **2026-11-22 · Pathmakers TD: Refactor-Runde, Block 4 ·
+  Bewegungs-Ketten-Abfrage (Development).** Abfrage vor dem Lesen,
+  erstmals mit ausdrücklichem Wann-Fokus (Gegenmittel zum
+  Fragerunden-Fehlerbild vom selben Tag). **Selbst:** bester Abruf
+  der Runde — Eingabe-Besitzer in der Antwort selbst korrigiert
+  (setzte bei PlayerMotor an, schwenkte allein auf das
+  Eingabe-Skript um; in Block 3 war genau das noch der Fehler);
+  beide Wann-Fragen richtig (CancelAllOrders sofort beim Klick,
+  Bewegung im selben Frame, Begründung „weil es im Update ist").
+  **Hilfe:** ClickMarker-Mechanik halb — vermutet, die Zielposition
+  werde ihm „übermittelt"; tatsächlich wird er per Instantiate am
+  Treffpunkt geboren und weiß selbst nichts. **Fehlerbild:** Das
+  Wann-Training greift beim ersten Versuch; Kopf laut eigener
+  Aussage „ausgebrannt", Tagesziel trotzdem Rundenabschluss —
+  Tempo- und Umfangsentscheidung je Block vereinbart.
+
+- **2026-11-22 · Pathmakers TD: Refactor-Runde, Block 4 ·
+  Durchgänge + Fragerunde (Development).** **Selbst:** Vier Skripte
+  gelesen, davon zwei als „kein Befund" sauber erkannt (PlayerMotor
+  mit richtig hergeleitetem HasArrived/HasFullPath-Paar); Kamera-
+  Update-Zerlegung selbst vorgeschlagen, Feld-Unordnung erspürt
+  (Laufzeit-Bool im Inspector-Block); Input-Actions im Asset
+  nachgeschlagen statt geraten; Territorial-Stub mit eigenem
+  NavMesh-Argument hinterfragt; Fragerunde: Zeiger-oder-Suche voll,
+  Feindgebiets-Kette fast voll (inkl. Wann des Queue-Clears).
+  **Hilfe:** Material-Leak nicht selbst gefunden, Warum-der-Kopie
+  fehlte (geteiltes Asset), „Variable erstellt den Container"
+  korrigiert (Zeiger vs. Objekt — Wiederkehrer der Typ-Themen);
+  „Enable = zuhören" erneut korrigiert (Polling, Block-3-Thema);
+  Richtung des Markers verdreht (schrumpft). **Fehlerbild:**
+  Wann-Fragen diesmal weitgehend getroffen — der Trainingsfokus
+  wandert zu Referenz-Mechanik (wer erzeugt ein Objekt, wer zeigt
+  nur drauf).

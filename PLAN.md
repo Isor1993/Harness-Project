@@ -22,24 +22,26 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-11-22 beim `/harness:ende` der
-Block-2-Session. Block 2 · Netz & Match ist abgeschlossen —
-Protokoll in `Projekte/Pathmakers_TD/REFACTOR_LOG.md`. Zeitlage
-entschieden: weiterarbeiten und kurzfristig steuern; Fixpunkt
-Abgabe Fr 27.11. mit GDD + Präsentation, Beginn dafür spätestens
-Mi 25.11., der Build darf nachrutschen.)*
+*(überschrieben 2026-11-22 beim `/harness:ende` der Session
+„Blöcke 3–5". Die Blöcke 3 · Bau-Werkzeug, 4 · Player und 5 ·
+Monster sind abgeschlossen — Protokoll in
+`Projekte/Pathmakers_TD/REFACTOR_LOG.md`. Fixpunkt bleibt: Abgabe
+Fr 27.11. mit GDD + Präsentation, Beginn dafür spätestens
+Mi 25.11.; Mo/Di nur minimal Zeit.)*
 
-**Refactor-Runde, Block 3 · Bau-Werkzeug (3 von 8):**
-1. **Vor dem Lesen:** die Klick-Kette einmal laut durchgehen
-   (Eingabe → Werkzeug → Ghost → Queue → Brief) — Gegenmittel zum
-   Fehlerbild „Aufrufketten" (Lern-Log, 2026-11-21).
-2. Isors Lesedurchgang: BuildModeController, BuildOrderQueue,
-   TileGhost. Wartende Posten: vordere Tor-Logs (Build click
-   rejected), drei Werkzeug-Bools → ein Werkzeug-Zustand,
-   gameId-/PathGridNet-Erwähnungen (ROADMAP → P-R).
-3. Danach Blöcke 4–8; spätestens Mi 25.11. auf die Abgabe-Fabrik
-   schwenken (GDD, Pitch-Slides; Playtests + Build V 0.0.005
-   dürfen ins Wochenende 27.–29.11. rutschen).
+**Refactor-Runde, Block 6 · Türme (6 von 8):**
+1. **Vor dem Lesen:** Abfrage aus dem Kopf (Hausmuster, Wann-Fokus)
+   — diesmal die Turm-Kette: Klick → Queue → Brief → Announce →
+   Archer.
+2. Isors Lesedurchgang: VillageArcher, TowerNetMessenger,
+   TowerDefinition. Wartende Posten: **Turm-Abriss übers
+   Demolish-Werkzeug** (Remove-Brief existiert, Turm-Layer im
+   Demolish-Frame fehlt — ROADMAP P-R, „Neu aus Block 3"), GameLog
+   im TowerNetMessenger (alle Abweisungen stumm), Sucher-Basisklasse
+   nur als Frage stellen (Naht wie MonsterSkill oder vertagen).
+3. Danach Blöcke 7–8; spätestens Mi 25.11. auf die Abgabe-Fabrik
+   schwenken (GDD, Pitch-Slides; Playtests + Build V 0.0.005 dürfen
+   ins Wochenende 27.–29.11. rutschen).
 
 ---
 

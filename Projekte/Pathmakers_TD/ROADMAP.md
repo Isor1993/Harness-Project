@@ -473,6 +473,33 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   Block-Durchgang, TowerNet → TowerNetMessenger fällig in Block 6.
   Nächster Block: 3 · Bau-Werkzeug mit den Werkzeug-Bools und den
   vorderen Tor-Logs.
+  **Neu aus Block 3 (2026-11-22):** Demolish entfernt auch Türme —
+  Remove-Brief im TowerNetMessenger plus Turm-Layer im
+  Demolish-Frame des BuildModeController; fällig in Block 6
+  (Isors wiederholter Wunsch, als Feature bewusst aus dem
+  Block-3-Refactor herausgehalten). Der Rename TowerNet →
+  TowerNetMessenger ist vorgezogen und durch (2026-11-22, mit dem
+  Instance-Entscheid); dafür neu für Block 6: der TowerNetMessenger
+  hat noch keine einzige GameLog-Zeile — alle Abweisungen stumm,
+  Stufen-Hausregel dort nachziehen.
+  **Neu aus Block 4 (2026-11-22):** Der Territorial-Check im
+  ClickCommandInput (IsValidDestination-Stub) ist mit P-B3 nie
+  entstanden — der Code-Kommentar zeigte auf den längst erledigten
+  Baustein. Entscheidung vertagt (Feature-Stopp 20.11.): Isors
+  NavMesh-Argument — der Fluss trennt die Gebiete im NavMesh, Rüber-
+  laufen geht ohnehin nicht — entschärft den Fall; offen bleibt nur,
+  dass ein Fehlklick auf Feindgebiet die eigene Bau-Queue cancelt
+  und die Figur ans Ufer schickt. Design-Frage für die Alpha.
+  Dazu Kamera-Feintuning: Bounds am 22.11. grob eingestellt (für
+  den Sichttest), Winkel und Grenzwerte später sauber einstellen.
+  **Neu aus Block 5 (2026-11-22):** Die Rollen-Frage der Monster ist
+  offen (Einheitstempo ist Platzhalter, DECISIONS 2026-11-22) —
+  Isors Ideen für die zweite Achse: Fähigkeiten evtl. für alle
+  Typen, unsichtbare Monster, fliegende Monster samt Idee
+  „upgradebare Spezialkachel als Flugroute" (selbst als unsicher
+  markiert); Referenzen WMW und Legion TD; Monster-Route bewusst
+  nicht. Design-Frage für die Alpha. Dazu offen: konkrete
+  MonsterSkill-Verhalten, echte Monster-Namen, Send-UI für 16 Typen.
 - [ ] **P-T · Cheat-Tool für Playtests** — Editor-Tool, das den
   Spielstand zum Testen beeinflusst (Runde setzen, Tiles und Gold
   geben, Ähnliches). Entschieden am 2026-11-21: wird KI-geschrieben
