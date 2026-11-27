@@ -1135,6 +1135,11 @@ bei Bedarf später über ein kuratiertes Showcase-Repo mit nur eigenen
 Skripten. Ein öffentliches Arbeits-Repo ist dafür weder nötig noch
 wegen der Asset-Store-Lizenzen möglich; ein Bereinigungs-Umbau
 entfällt damit ersatzlos.
+**Fortgeführt am 2026-11-26:** Die Harness-Sichtbarkeit ist neu
+entschieden — das Repo wird privat, gezeigt wird über ein
+Schaufenster-Repo. Geltende Fassung: „Sichtbarkeits-Ordnung der
+Repos" (unten). Token-Handgriffe und die dauerhafte Privatstellung
+des Unity-Repos gelten unverändert.
 
 ## 2026-08-26 — Repo-Grenze zur Asset-Library
 Was: Ins Projekt-Repo gehört alles, was Unity zum Öffnen und Bauen
@@ -1585,3 +1590,71 @@ auch im Harness dokumentiert werden"). Eine Daueraufgabe, die nur
 in Claudes Gedächtnis lebt, driftet; das Review-Gate ist die
 Stelle, die vor jedem Coden ohnehin gelesen wird, also trägt sie
 die Pflicht. Entschieden von Isor.
+
+## 2026-11-26 — Harness-Ausbau: Pakete im festen Takt
+
+Was: Der Harness-Ausbau läuft als benannte Pakete, geführt in
+`Kern/ROADMAP.md` → „Harness-Ausbau — die Pakete". Je Paket gilt der
+Takt: Paket wählen → Design-Runde (dort auch Fertig-Kriterien und
+Testfälle, bei Werkzeugen samt Sabotage-Fall) → Bau durch Claude →
+gemeinsamer Test → Zwischenversion samt Auslieferung und Doku-Pflicht.
+Immer nur ein Paket im Bau; bereits entschiedene Regel-Nachzüge laufen
+statt einer neuen Design-Runde in Viererpaketen. Ein
+Hauptversions-Sprung steht erst bei einer Strukturänderung an, nicht
+je Paket.
+Warum: Mehrere Pakete fassen dieselben Dateien an, und Isor ist der
+Tester — parallele Baustellen beißen sich und sind nicht abnehmbar.
+Der Takt ist das Baustein-Prinzip aus `Kern/WORKFLOW.md`, angewandt
+auf den Harness selbst. Entschieden von Isor.
+Verworfen: alles in einem Durchgang bauen · je bereits entschiedenem
+Nachzug eine eigene Design-Runde (entschieden ist entschieden, geprüft
+wird nur noch der Wortlaut).
+
+## 2026-11-26 — Kontrollzentrum als erzeugte Seite statt Desktop-App
+
+Was: Die Harness-Visualisierung (Paket „Kontrollzentrum") wird eine
+erzeugte lokale HTML-Seite: Ein Werkzeug liest den Bestand und
+schreibt die Seite, ein Starter erzeugt beim Öffnen frisch, die Seite
+trägt ihren Erzeugt-Stempel sichtbar und hat keinen Schreibweg zurück
+ins Repo. Bibliotheken nur für Diagramme, lokal beigelegt und offline
+lauffähig; die Auswahl per frischer Recherche in der Design-Runde, der
+Look wird dort als Stil-Vorgabe festgeschrieben.
+Warum: „Erzeugen statt pflegen" (`Kern/DOC_RULES.md`, Abschnitt 5) —
+die handgepflegten Übersichts-Seiten sind beim Nachziehen belegt
+gerissen. Eine installierte App wäre ein zweites Softwareprodukt mit
+Build-, Update- und Pflegekosten ohne Mehrwert gegenüber der Seite.
+Entschieden von Isor.
+Verworfen: Desktop-App (Electron/Tauri) — der Weg bleibt offen, weil
+sich dieselbe Seite später einhüllen ließe · eingebautes
+Claude-Textfenster (eigener API-Schlüssel, Abrechnung je Frage, und
+Claude Code mit geöffnetem Harness ist dasselbe Fenster in besser; als
+optionale Ausbaustufe notiert) · lokaler Live-Server als Start (erst,
+wenn der Starter-Klick im Betrieb nicht reicht).
+
+## 2026-11-26 — Sichtbarkeits-Ordnung der Repos
+
+**Löst in einem Punkt ab:** „Sichtbarkeit und Zugang der Repos"
+(2026-08-26) — nur die Harness-Sichtbarkeit; Token-Handgriffe und die
+dauerhafte Privatstellung des Unity-Repos gelten unverändert.
+Was: Standard ist privat. Öffentlich bleiben nur Uni-relevante
+Abgabe-Repos und abgeleitete Fassungen ohne Privates; wer etwas zeigen
+will, leitet eine öffentliche Variante ab, statt öffentlich zu
+arbeiten. Für den Harness heißt das: Das Arbeits-Repo
+(Isor1993/Harness-Project) wird privat, daneben entsteht ein
+öffentliches Schaufenster-Repo aus der Auslieferung samt erfundener
+Beispiel-Projektschicht und Veröffentlichungs-Check. Öffentliche
+READMEs erscheinen deutsch und englisch (Ergänzung der Sprachtabelle,
+`Kern/DOC_RULES.md`, Abschnitt 9, beim Umbau); die Harness-Dokumente
+selbst bleiben deutsch. Umsetzung im Paket „Portfolio-Schiene"
+(`Kern/ROADMAP.md`).
+Warum: Nach dem Diplom verlinken Bewerbungen die Repos, und dann lesen
+Arbeitgeber gezielt — Lern-Log, Zeugnisse und Störungs-Chronik
+beschreiben Isors Person und Fehlerbilder und gehören nicht in diesen
+Blick. Die Packliste erzeugt die neutrale Fassung bereits; der
+Begründungs-Zweck des öffentlichen Repos geht auf das Schaufenster
+über (der Satz dazu in `Kern/VERSIONIERUNG.md` wird beim Umbau
+nachgezogen). Entschieden von Isor.
+Verworfen: den Harness öffentlich lassen (der Grund von damals — die
+Begründungen bleiben auffindbar — trägt übers Schaufenster weiter) ·
+Vollübersetzung der Doku auf Englisch (viel Aufwand für den deutschen
+Arbeitsmarkt; bei internationaler Bewerbung neu prüfen).

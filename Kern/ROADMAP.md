@@ -188,7 +188,12 @@ nicht und wurden zum 2026-08-25 nachgetragen (`Kern/LOG.md`, Vermerk
   Lane_Defender, Model_Viewer, Pathmakers, Uni. Offen aus der
   10-16-Liste bleiben CODE_GUIDELINES, `Kern/PFADE.md`,
   Isor-Tower-ROADMAP und STOERUNGEN; deren Hinweise sind durch den
-  neuen Zeitstempel weiter verdeckt.)*
+  neuen Zeitstempel weiter verdeckt.)* *(Erneut verdeckt am 2026-11-27
+  durch die Einträge Paket, Kontrollzentrum und Schaufenster-Repo; der
+  Lauf davor nannte 10 Hinweise mit 47 Kurzformen — zusätzlich zu den
+  Listen oben: Isor-Tower-ROADMAP (Fab), Its-DOT-DECISIONS, -GDD und
+  -ROADMAP, Lane-Defender- und Model-Viewer-DECISIONS,
+  Pathmakers-DECISIONS und -GDD, Uni-DECISIONS.)*
 
 - [ ] **Park-Regel um das Wortlaut-Gebot ergänzen** — In
   `Kern/WORKFLOW.md` (Typ Development) heißt es, Architektur-Fragen
@@ -299,6 +304,84 @@ Doku-Pflicht in `Kern/WORKFLOW.md` nach beidem im selben Zug.
 *Für dieses Projekt:* Der Harness ist gebaut. Seit dem 2026-08-27 wird
 er benutzt statt gebaut — die Testphase läuft (`PLAN.md`).
 <!-- /nicht ausliefern -->
+
+## Harness-Ausbau — die Pakete
+
+Beschlossen am 2026-11-26 (`Kern/DECISIONS.md` → „2026-11-26 —
+Harness-Ausbau: Pakete im festen Takt"). Je Paket gilt der Takt
+wählen → Design-Runde → Bau → Test → Zwischenversion samt
+Auslieferung; **immer nur ein Paket im Bau**, Fertig-Kriterien und
+Testfälle werden in der Design-Runde festgelegt. Die Reihenfolge unten
+ist die Empfehlung; der Buchstabe D ist beim Planen in E und G
+aufgegangen und bleibt unbesetzt.
+
+- [ ] **Paket B · pruefen.py erweitern** — bündelt „Pflege-Fälligkeiten
+  als Hinweis in `pruefen.py`" und „Glossar-Wächter: Besitzer pfadgenau
+  prüfen" (beide unter „Als Nächstes") und ergänzt: Die Hook-Ausgabe
+  nennt die Start-Handgriffe (Typ und Modus fragen, Session-Titel
+  stehen lassen), und die Befundlisten-Prüfung meldet liegengebliebene
+  COMMIT-Dateien in Repo-Wurzeln mit.
+- [ ] **Paket A · Regel-Nachzüge** — die bereits entschiedenen Punkte
+  dieser Datei (erkennbar am vermerkten Ja samt Datum) in Viererpaketen
+  ausformulieren und in ihre Regeldateien schreiben; im selben Durchgang
+  die Stand-Zeilen der Störungs-Chronik nachführen, wo ein Gegenmittel
+  längst verankert ist. Je Runde entscheidet Isor den Wortlaut.
+- [ ] **Paket E · Pflegetag mit Termin-Automatik** — `/harness:sonntag`
+  bekommt einen automatischen Anstoß über eine geplante Desktop-Aufgabe
+  der Claude-App, nur lesend: Sie bereitet die Vorschlagsliste vor,
+  entschieden wird von Isor. Der Rhythmus bleibt einstellbar, der
+  Fälligkeits-Hinweis aus Paket B bleibt das Netz darunter.
+- [ ] **Paket F · README-Werkzeug** — erzeugt Gerüst samt Ordnerbaum aus
+  dem echten Abgabe- oder Repo-Ordner, in zwei Fassungen aus einer
+  Quelle (deutsch und englisch); der README-Stil (knappe Stichpunkte,
+  Kriterien-Kürzel) wird dabei als Regel festgeschrieben statt nur
+  erinnert. Besitzfrage der Stil-Regel in der Design-Runde klären.
+- [ ] **Paket C1 · Glossar-Quittung statt Zeitstempel** — die
+  Glossar-Prüfung merkt sich je Besitzerdatei, bis zu welchem Stand
+  gegengelesen wurde, statt am Datei-Datum des Glossars zu hängen; damit
+  kann ein neuer Glossar-Eintrag offene Hinweise nicht mehr verdecken
+  (mehrfach belegt, siehe „Glossar gegen die jüngeren Besitzerdateien
+  gegenlesen").
+- [ ] **Paket C2 · Befehle aufs Skill-Format** — die Auslöser von
+  `Kern/Befehle/` auf das aktuelle Skill-Format umstellen (nur manuell
+  auslösbar), vorher die Schema-Doku frisch gegenprüfen; der
+  Befehls-Abgleich in `pruefen.py`, `/harness:einrichten` und die
+  Auslieferung ziehen im selben Zug mit.
+- [ ] **Paket C3 · Versionsliste je Projekt** — den Zuschnitt des
+  bestehenden Punkts „Regel gegen ungeprüfte Angaben über Fremdsoftware"
+  entscheiden und umsetzen: je Projekt-Schicht eine kleine Liste
+  (Engine, zentrale Pakete), die beim Session-Start gegen Claudes
+  Wissensstand gehalten wird.
+- [ ] **Paket C4 · Gedächtnis-Abgleich** — Claudes projektübergreifendes
+  Gedächtnis einmal gegen die Regeldateien halten: Regeln besitzen die
+  Dateien, das Gedächtnis zeigt nur dorthin. Gegen die belegte Drift von
+  Regeln, die nur im Gedächtnis lebten.
+- [ ] **Paket H · Kontrollzentrum** — die erzeugte Harness-Karte als
+  lokale Seite im Browser (`Kern/DECISIONS.md` → „2026-11-26 —
+  Kontrollzentrum als erzeugte Seite statt Desktop-App"); die
+  Design-Runde beginnt mit frischer Bibliotheks-Recherche und einer
+  festgeschriebenen Stil-Vorgabe, die optionalen Ausbaustufen
+  (Live-Server, Claude-Fenster) stehen im Eintrag.
+- [ ] **Paket I · Code-Karte je Projekt** — klickbarer Graph aus
+  Systemen, Klassen und Verweisen, aufbauend auf den Systeme-Skripten
+  der Projekte; der Verweis-Scan gilt als Hinweis, nicht als Beweis, und
+  die Bedeutungs-Ebene bleibt beim handgebauten Code-Lageplan.
+- [ ] **Paket J · Portfolio-Schiene** — fällig, wenn die Portfolio-Phase
+  beginnt: die Sichtbarkeits-Ordnung umsetzen (`Kern/DECISIONS.md` →
+  „2026-11-26 — Sichtbarkeits-Ordnung der Repos" — Original-Harness
+  privat, öffentliches Schaufenster-Repo aus der Auslieferung samt
+  Beispiel-Projektschicht und Veröffentlichungs-Check, zweisprachige
+  READMEs samt Sprachtabellen-Ergänzung, Packlisten-Satz nachziehen),
+  dazu „Artifact-Seite für die Weitergabe" (unten) und ein
+  Basiswissen-Durchgang für Isor über Hook, Prüfskript und
+  Befehls-Kette. Die Portfolio-Webseite selbst ist ein eigenes Projekt
+  außerhalb des Harness.
+- [ ] **Paket G · Update-Werkzeug für Auslieferungen** — bringt ein
+  eingerichtetes Projekt auf einen neuen Kern-Stand: Der Trockenlauf
+  zeigt den Unterschied je Datei nach den Packlisten-Kategorien,
+  Chroniken und eigene Inhalte werden nie angefasst. Design-Runde
+  jederzeit; gebaut erst, sobald es den zweiten Einsatzort gibt (etwa
+  die Stream-Schicht).
 
 ## Später, nur bei Bedarf
 

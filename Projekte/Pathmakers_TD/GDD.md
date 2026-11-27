@@ -20,250 +20,394 @@ bleibt beim Bauen draußen. Dieser Kommentar wird beim Bauen verworfen.
 # Pitch
 
 Pathmakers TD ist ein Tower-Defense-Spiel für bis zu vier Spieler, die
-gegeneinander antreten und den Weg der Monster selbst bauen: Wegkacheln
-sind die wichtigste Ressource, und das eigene Weg-Layout ist die halbe
-Verteidigung. Jeder Spieler verteidigt sein eigenes Gebiet derselben
-Karte gegen die Monster, die ihm seine Gegner schicken, und greift
-mit dem eigenen Einkommen zurück an: Automatische Wellen gibt es
-nicht, jede Welle besteht aus den Sends der Spieler. Gebaut wird mit einer Figur in dritter
-Person, die über das Feld läuft, Wege verlegt und Türme aufrüstet; wer
-allein spielt, übt dieselbe Partie als Sandbox und schickt seine
-gesendeten Monster ins eigene Gebiet.
+gegeneinander antreten und den Weg der Monster selbst bauen. Das eigene
+Weg-Layout ist die halbe Verteidigung. Jeder Spieler verteidigt sein
+eigenes Gebiet derselben Karte gegen die Monster, die ihm seine Gegner
+schicken, und greift mit dem eigenen Einkommen zurück an. Automatische
+Wellen gibt es nicht, jede Welle besteht aus den Sends der Spieler. Die
+Wirtschaft nutzt zwei Währungen mit klaren Rollen. Gold bezahlt den
+Kampf, vom Turm bis zum gesendeten Monster. Diamanten bezahlen den
+Ausbau, allen voran die Wegkacheln. Gebaut wird mit einer Figur in
+dritter Person, die über das Feld läuft, Wege verlegt und Türme
+aufrüstet. Wer allein spielt, spielt dieselbe Partie solo und misst
+sich an der erreichten Runde.
 
 # Kern-Schleife
 
 ## Die Schleife
 
-Eine Partie läuft in Runden. Jede Runde beginnt mit einer Bauphase:
-Ein Timer von etwa einer Minute zählt herunter; wer früher fertig
-ist, meldet sich bereit, und sind alle bereit, startet die Welle
-sofort. Mit dem Wellenstart laufen bei jedem Spieler alle
-Monster los, die ihm per Send in die Warteschlange gelegt wurden.
-Automatische Wellen gibt es nicht: Die Sends der Spieler sind die
-Welle, und hat niemand geschickt, ist die Karte sofort leer und die
-nächste Bauphase beginnt direkt. Die Kampfphase endet, wenn die
-ganze Karte leer ist; erst dann beginnt der nächste Timer. So hat jeder Spieler vor jeder Welle
-garantiert dieselbe Bauzeit.
+Eine Partie läuft in Runden aus zwei Phasen, der Bauphase und der
+Wellenphase. Die Bauphase gilt je Spieler. Wer sein Gebiet leer
+gekämpft hat, betritt sie sofort und darf Wegkacheln legen und
+abreißen, während andere noch kämpfen. Wer früher fertig ist, gewinnt
+dadurch zusätzliche Bauzeit ohne Uhr. Erst wenn alle Spieler in der
+Bauphase sind, erscheint der gemeinsame Timer und zählt herunter, als
+Richtwert 10 Sekunden. Läuft er ab, startet die nächste Welle.
 
-Wegkacheln dürfen verlegt oder geändert werden, solange im eigenen
-Gebiet keine Monster unterwegs sind, also in der Bauphase und nach
-dem eigenen Rundenende, während andere noch kämpfen: Wer sein Gebiet
-früh leerkämpft, erspielt sich zusätzliche Bauzeit. Alles andere geht
-jederzeit: Türme bauen und aufrüsten, Arbeiter kaufen und Monster in
-die Sende-Warteschlange legen sind auch mitten im Kampf erlaubt.
+Mit dem Wellenstart laufen bei jedem Spieler die Monster los, die ihm
+bis dahin in den Sende-Pool gelegt wurden. Was später eingezahlt wird,
+läuft erst in der folgenden Welle. Automatische Wellen gibt es nicht.
+Die Sends der Spieler sind die Welle, und hat niemand geschickt, ist
+die Karte sofort leer und die nächste Bauphase beginnt direkt.
+
+Wegkacheln werden nur in der eigenen Bauphase gelegt und abgerissen.
+Alles andere geht jederzeit. Türme bauen und aufrüsten, Arbeiter
+kaufen und Monster in den Sende-Pool legen sind auch mitten im Kampf
+erlaubt.
 
 Jeder Spieler beginnt mit einem Vorrat an Leben, als Richtwert 20.
 Ein Monster, das sein Ziel erreicht, verschwindet und kostet ein
-Leben, der Boss etwa fünf. Bei null Leben scheidet der Spieler aus;
-der letzte Überlebende gewinnt die Partie. Wer allein spielt, kann
-nicht gewinnen: Die Solo-Partie läuft endlos, bis die Leben
-aufgebraucht sind, und gemessen wird die erreichte Runde. Eine feste
-Partielänge gibt es nicht: Weil jeder Send das Einkommen dauerhaft
-erhöht, schaukeln sich die Wellen im Wettrüsten von selbst hoch, bis
-eine Verteidigung bricht; gezielt wird auf etwa 15 bis 25 Minuten.
+Leben, vorerst auch die Bosse. Die genauen Werte stellt der Spieltest
+ein. Bei null Leben scheidet der Spieler aus, kann aber zuschauen
+oder die Partie verlassen. Der letzte Überlebende gewinnt. Wer allein
+spielt, kann nicht gewinnen. Die Solo-Partie läuft endlos, bis die
+Leben aufgebraucht sind, und gemessen wird die erreichte Runde.
+
+Eine feste Partielänge gibt es nicht. Weil jeder Send das Einkommen
+dauerhaft erhöht, schaukeln sich die Wellen im Wettrüsten von selbst
+hoch, bis eine Verteidigung bricht. Gezielt wird auf eine
+durchschnittliche Partie von etwa einer halben Stunde, je nach
+Spielern auch kürzer oder länger.
 
 ## Wirtschaft und Senden
 
-Es gibt drei Ressourcen, jede mit genau einer Quelle. Gold gibt es
-für getötete Monster; es bezahlt Türme und ihre Stufen. Diamanten
-kommen als Einkommen mit jedem Wellenstart, in dem Moment, in dem der
-Timer auf null geht; das Grundeinkommen ist null und wächst nur durch
-das Senden. Alle Spieler starten mit demselben Diamanten- und
-Gold-Vorrat, damit die ersten Türme schon vor dem ersten Send stehen
-können; die Startwerte stellt der Spieltest ein. Wegkacheln liefern die Arbeiter, die
-mit Diamanten gekauft werden.
+Es gibt zwei Währungen mit klaren Rollen. Gold bezahlt den Kampf. Es
+kauft Türme und ihre Stufen und bezahlt jedes gesendete Monster.
+Diamanten bezahlen den Ausbau. Sie kaufen Wegkacheln und Arbeiter und
+sind die Währung für Upgrades. Einzige Diamanten-Quelle ist die Mine.
+Weil alles Kämpfen am Gold hängt, steht hinter jedem Goldstück
+dieselbe Entscheidung zwischen Angriff, Verteidigung und Sparen. Wer
+nie angreift, baut kein Einkommen auf und fällt im Wettrüsten zurück.
 
-Wer Monster schickt, bezahlt sie mit Diamanten und erhöht damit
-dauerhaft sein eigenes Einkommen: Jeder Monstertyp trägt neben dem
-Preis einen festen Einkommens-Wert, der sich beim Senden aufaddiert.
-Angriff ist zugleich eine Investition, ein früh gesendetes Monster
-verdient seinen Preis über die folgenden Runden zurück. Zugleich werfen gesendete Monster beim Verteidiger Gold
-ab, wer viel schickt, füttert also auch die Türme des Gegners. Hinter
-jedem Diamanten steht damit dieselbe Entscheidung: angreifen, den
-eigenen Weg ausbauen oder sparen. Wer nie angreift, baut kein
-Einkommen auf und fällt im Wettrüsten zurück; Passivität bestraft
-sich selbst.
+Das Einkommen hat eine eigene Uhr. Alle 30 Sekunden zahlt sie Gold
+aus, auch mitten im Kampf. Das Grundeinkommen ist null und wächst nur
+durch das Senden. Jeder Monstertyp trägt neben dem Preis einen festen
+Einkommens-Wert, der sich beim Senden dauerhaft aufaddiert, als
+Richtwert ein Fünftel bis ein Viertel des Sende-Preises. Angriff ist
+damit zugleich eine Investition. Ein früh gesendetes Monster verdient
+seinen Preis über die folgenden Runden zurück. Zugleich werfen
+gesendete Monster beim Verteidiger ein Kopfgeld ab, als Richtwert
+rund ein Fünftel ihres Sende-Preises. Wer viel schickt, füttert also
+auch die Kasse des Gegners.
 
-Das Senden kennt keine Zielwahl: Die Spieler stehen in einer festen
+Diamanten entstehen sichtbar auf dem Feld. Arbeiter pendeln zwischen
+der Mine und dem Sendegebäude, und mit jeder Ankunft am Sendegebäude
+wird ein Diamant gutgeschrieben. Das Fördertempo ergibt sich aus der
+Strecke und der Zahl der Arbeiter, nicht aus einer versteckten
+Formel. Zusätzliche Arbeiter kosten Diamanten, ihre Obergrenze stellt
+der Spieltest ein.
+
+Das Senden hat eine eingebaute Bremse. Jeder Monstertyp hat einen
+eigenen Vorrat, als Richtwert 10 Stück, der sich alle 5 Sekunden um
+eins auffüllt. Gesendet wird aus diesem Vorrat. Wer ihn leert, muss
+warten, auch wenn das Gold noch reicht. Ohne diese Bremse könnte ein
+Spieler sein gesamtes Gold in einem Schlag ausgeben und eine
+Verteidigung überrennen, bevor sie je gefordert war. Mit der Bremse
+bleibt der große Angriff möglich, aber er muss über mehrere Wellen
+angespart werden und kündigt sich an.
+
+Das Senden kennt keine Zielwahl. Die Spieler stehen in einer festen
 Reihenfolge, die der Anordnung der Gebiete im Uhrzeigersinn folgt,
-und jeder schickt immer an den Nächsten in der Liste. Scheidet ein
-Spieler aus, rückt dessen Nachfolger als Ziel nach. Wer allein
-spielt, schickt an sich selbst: Die gesendeten Monster kommen ins
-eigene Gebiet, und Senden bleibt auch solo eine echte Entscheidung
-zwischen Einkommen und Risiko.
+und jeder schickt immer an den Nächsten. Scheidet ein Spieler aus,
+rückt dessen Nachfolger als Ziel nach. So hat jeder Spieler genau
+einen Angreifer und genau ein Ziel. Das hält das Balancing
+überschaubar und verhindert, dass sich mehrere Spieler auf einen
+stürzen. Wer allein spielt, schickt an sich selbst. Die gesendeten
+Monster kommen ins eigene Gebiet, und Senden bleibt auch solo eine
+echte Entscheidung zwischen Einkommen und Risiko.
+
+Alle Spieler starten mit denselben Werten. Diamanten beginnen bei
+null, der Ausbau beginnt also bei der Mine. Das Start-Gold ist so
+bemessen, dass es für zwei Sends und einen Turm oder zwei Türme und
+einen Send reicht. Dazu kommt ein Vorrat von rund zehn Wegkacheln,
+damit der Standardweg sofort umgebaut werden kann. Die teuerste
+Sende-Stufe kostet grob das Achtfache der günstigsten. Alle genannten
+Zahlen sind Richtwerte für den Prototyp und werden in den Spieltests
+und beim Balancing eingestellt.
 
 ## Weg-Bau
 
-Wegkacheln kommen aus der Mine: Arbeiter bauen sie laufend ab, und
-Arbeiter werden mit Diamanten gekauft. Zu Partiebeginn liegt in jedem
-Gebiet ein vorgegebener Standardweg vom Start- zum Endpunkt; dazu
-startet jeder Spieler mit einem kleinen Kachel-Vorrat und einem
-Arbeiter, die genauen Startwerte werden im Spieltest eingestellt.
-Auch die Kacheln des Standardwegs dürfen abgebaut und versetzt
-werden: Der vorgegebene Weg ist nur die erste Fassung, aus der jeder
-Spieler sein eigenes Layout formt. Wann der Weg geändert werden darf,
+Wegkacheln werden im Minengebäude gegen Diamanten gekauft und landen
+in einem Kachel-Vorrat. Legen kostet eine Kachel aus dem Vorrat,
+Abreißen gibt sie zurück. Wann gelegt und abgerissen werden darf,
 steht unter „Die Schleife".
 
-Als Weg zählt, was zusammenhängend am Startpunkt beginnt; Kacheln
-ohne Verbindung dorthin sind Vorrat auf dem Feld, kein Weg. Endet der
-Weg vor dem Ziel, etwa mitten in einem Umbau, laufen die Monster vom
-Wegende in gerader Linie zum Endpunkt weiter. Der Weg darf sich
-gabeln; wie sich Monster an einer Gabelung verhalten, steht unter
-„Wellen und Gegner".
+Der eigene Weg ist die halbe Verteidigung. Monster laufen nur auf
+Wegkacheln, und die Türme stehen auf der freien Fläche daneben. Wer
+seinen Weg in Schleifen und Kehren an den Türmen vorbeiführt, hält
+Monster länger in deren Reichweite und holt aus denselben Türmen mehr
+Schaden heraus. Aus dieser einen Regel entstehen die Strategien des
+Spiels, vom engen Knäuel um einen starken Turm bis zum langen Marsch
+quer durchs Gebiet.
+
+Zu Partiebeginn liegt in jedem Gebiet ein Standardweg, eine gerade
+Linie vom Start- zum Endpunkt. Er ist nur die erste Fassung. Auch
+seine Kacheln dürfen abgerissen und versetzt werden, aus ihm formt
+jeder Spieler sein eigenes Layout.
+
+Ein Weg zählt, wenn er Start- und Endpunkt lückenlos verbindet. Bei
+jedem Wellenstart prüft das Spiel den Weg jedes Spielers. Ein
+funktionierender Weg wird als Sicherung gespeichert. Ist der Weg
+kaputt, etwa weil ein Umbau nicht fertig wurde, legt das Spiel die
+letzte Sicherung zurück aufs Feld. Kacheln, die nicht zur Sicherung
+gehören, werden dabei abgeräumt und wandern in den Vorrat zurück,
+fehlende Kacheln werden aus dem Vorrat wieder gelegt. So steht kein
+Spieler einer Welle ohne Weg gegenüber, und ein abgebrochener Umbau
+kostet kein Material.
+
+Der Weg darf sich gabeln. Wie sich Monster an einer Gabelung
+verhalten, steht unter „Wellen und Gegner".
 
 ## Türme und Upgrades
 
-Vier Türme, jeder mit genau einer Rolle: Der Pfeilturm schießt
-schnell auf Einzelziele und ist günstig. Der Kanonenturm trifft
-Gruppen mit Flächenschaden bei langsamem Takt. Der Frostturm
-verlangsamt alle Monster in seinem Umkreis und macht selbst kaum
-Schaden. Der Scharfschütze schießt selten, dafür sehr hart und über
-große Reichweite. Die Rollen greifen ineinander: Frost vor dem
-Scharfschützen verlängert dessen Wirkung, die Kanone beantwortet
-Massen-Sends. Türme stehen nie auf Wegkacheln, sondern auf der freien
-Fläche neben dem Weg.
+Türme sind keine Gebäude, sondern Figuren. Gebaut wird immer zuerst
+der Villager, ein Bürger ohne Beruf, der als einfacher Turm bereits
+mitkämpft. Sein Upgrade ist eine Ausbildung. Der Villager entscheidet
+sich für eine von vier Klassen, und erst die Klasse bestimmt die
+Rolle im Kampf.
 
-Jeder Turm hat drei Stufen. Eine höhere Stufe macht denselben Turm
-besser: mehr Schaden, etwas mehr Reichweite, beim Frostturm stärkeres
-Verlangsamen. Verzweigte Ausbauten sind eine mögliche Erweiterung
-späterer Versionen, ebenso Ausbauten für die Spielfigur selbst.
+Der Archer schießt schnell auf Einzelziele und ist der günstige
+Allrounder. Der Magier trifft Gruppen mit Flächenschaden bei
+langsamem Takt. Der Paladin verlangsamt und schwächt Monster in
+seinem Umkreis und macht selbst kaum Schaden. Der Krieger schlägt
+selten, aber sehr hart, und ist der Spezialist gegen zähe
+Einzelziele. Die Rollen greifen ineinander. Ein Paladin vor dem
+Krieger verlängert dessen Wirkung, der Magier beantwortet
+Massen-Sends.
+
+Jede Klasse levelt in Stufen, als Richtwert bis Stufe 5. Eine höhere
+Stufe macht dieselbe Figur besser, mehr Schaden, etwas mehr
+Reichweite, beim Paladin stärkeres Verlangsamen. Bau, Ausbildung und
+Stufen kosten Gold, die Preise werden in den Spieltests eingestellt.
+
+Türme stehen nie auf Wegkacheln, sondern auf der freien Fläche neben
+dem Weg. Gebaut, ausgebildet und hochgestuft wird jederzeit, auch
+mitten im Kampf. Ein Turm kann abgerissen werden und erstattet dann
+einen Teil seines Preises, als Richtwert 70 Prozent.
+
+Weitere Klassen wie Mönch oder Assassine und ein Skill-System, das
+die Stufen ersetzt, sind für die Zeit nach dem Release angedacht und
+stehen unter „Ziel und Umfang".
 
 ## Wellen und Gegner
 
-Vier Gegnertypen tragen das Spiel, und alle vier sind das
-Sende-Sortiment mit Preisen in Diamanten: Normal ist der günstige
-Allrounder. Schnell hat wenig Leben und hohes Tempo. Der Tank hat
-viel Leben und ist langsam. Der Boss ist sehr zäh, der teuerste von
-allen und trägt eine Aura, die die Monster um ihn herum beeinflusst;
-ob die Aura sie zäher oder schneller macht, entscheidet der
-Spieltest. Fliegende Gegner gibt es bewusst nicht: Der Weg ist die
+Das Sende-Sortiment umfasst 16 Monstertypen, zwölf normale und vier
+Bosse, mit aufsteigenden Sende-Preisen. Jeder Typ bringt eine eigene
+Besonderheit mit, etwa mehr Leben, höheres Tempo oder eine
+Fähigkeit. Die einzelnen Monster werden während der Entwicklung
+entworfen und in den Spieltests eingestellt, das GDD legt nur die
+Struktur fest.
+
+Die vier Bosse sind deutlich stärker und deutlich teurer als die
+normalen Typen. Sie sollen schwer zu erkaufen sein, und wer sie
+senden kann, soll den Verteidiger ernsthaft fordern. Gedacht sind
+sie als Druckmittel, das gut kombiniert mit normalen Sends dafür
+sorgt, dass Monster durchkommen. **Offen:** ob der teuerste Boss als
+eine Art unsichtbares Ende dient, so knapp besiegbar, dass der erste
+Spieler, der ihn senden kann, sich einen spürbaren Vorsprung
+verschafft.
+
+Fliegende Gegner gibt es bewusst nicht. Der Weg ist die
 Verteidigung, und ein Gegner, der ihn ignoriert, würde den Kern des
 Spiels aushebeln.
 
-Die Monster haben feste Werte und werden nicht von selbst stärker:
+Die Monster haben feste Werte und werden nicht von selbst stärker.
 Dass die Wellen wachsen, liegt allein am steigenden Einkommen der
-Spieler, die mehr und teurere Monster schicken. Stärkere Varianten
-der vier Typen sind eine mögliche Erweiterung späterer Versionen.
+Spieler, die mehr und teurere Monster schicken.
 
-Alle Monster laufen vom Startpunkt ihres Gebiets zum Ziel und bleiben
-dabei auf den Wegkacheln. An einer Gabelung teilen sie sich strikt
-abwechselnd auf, eines links, eines rechts; so bleibt jedes Layout
-berechenbar. Eine Zufallsvariante wird später geprüft.
+Alle Monster laufen vom Startpunkt ihres Gebiets zum Ziel und
+bleiben dabei auf den Wegkacheln. Sie nehmen immer den kürzesten
+Weg. Gabelt sich der Weg in zwei gleich lange Äste, teilen sich die
+Monster strikt abwechselnd auf, eines links, eines rechts. Ein
+längerer Ast wird dagegen nie belaufen, eine Gabelung lohnt sich
+also nur, wenn beide Äste gleich weit zum Ziel führen.
 
 # Welt-Struktur
 
-Gespielt wird auf einer zusammenhängenden Welt, die in vier Gebiete
-geteilt ist. Die Gebiete sind immer gleich groß und funktional
-identisch: gleiche Kachelfläche, gleiche Lage von Start- und
-Endpunkt. Nur im Aussehen unterscheiden sie sich leicht, damit man
-sich auf der Karte zurechtfindet. Jeder Spieler baut und bewegt sich
-ausschließlich in seinem eigenen Gebiet, sieht aber die Nachbarn
-spielen: Wer eine Welle schickt, kann zusehen, wie sie drüben
-ankommt.
+Gespielt wird auf einer zusammenhängenden Welt, die ein Fluss in
+vier Gebiete teilt. Die Gebiete sind gleich groß und funktional
+identisch, gleiche Baufläche, gleiche Lage von Start- und Endpunkt.
+Die Baufläche ist eine offene Graslandschaft und dadurch auf einen
+Blick als bebaubar erkennbar. Um sie herum rahmt eine Umgebung aus
+Wald und Wiesen das Gebiet ein, bei jedem Spieler gleich.
 
-Jedes Gebiet hat einen festen Startpunkt, an dem die Monster
-erscheinen, und einen festen Endpunkt, den sie erreichen wollen;
-dazwischen liegt die freie Kachelfläche für Weg und Türme, dazu ein
-Wirtschaftsbereich mit Mine und Sende-Gebäude. Bei
-weniger als vier Spielern bleiben die übrigen Gebiete leer; die
-Karte ändert ihre Größe nicht, und am Balancing ändert sich dadurch
-nichts. Die genaue Gebietsgröße in Kachelplätzen wird im Prototyp
-eingestellt.
+Jedes Gebiet hat ein Portal, aus dem die gesendeten Monster
+erscheinen, und am anderen Ende ein Zielobjekt, das es zu beschützen
+gilt, angedacht ist ein großer Kristall. Erreicht ein Monster das
+Zielobjekt, verschwindet es mit einem sichtbaren Effekt und kostet
+ein Leben. Dazwischen liegt die freie Kachelfläche für Weg und
+Türme, dazu ein Wirtschaftsbereich mit Mine und Sende-Gebäude.
+
+Gebaut und gelaufen wird nur im eigenen Gebiet, der Blick ist davon
+nicht betroffen. Jeder Spieler kann die Kamera frei über die ganze
+Karte schwenken und den Nachbarn zusehen, denn der Blick hinüber
+gehört zum Spiel. Wer sieht, wie weit der Gegner ist, passt die
+eigene Strategie an. Eine eigene Markierung brauchen die Gebiete
+nicht, die Kamera startet auf dem eigenen Gebiet, und anklicken
+lässt sich nur das Eigene.
+
+Die Welt ist bewusst größer als der Ausschnitt, den die Kamera
+erreicht. Der Rand ist Kulisse, damit bei anderen
+Bildschirm-Auflösungen nie Leere zu sehen ist und Platz für spätere
+Erweiterungen bleibt.
+
+Gespielt wird im Mehrspieler mit zwei bis vier Spielern, allein
+läuft dieselbe Partie im eigenen Solo-Modus. Bei weniger als vier
+Spielern bleiben die übrigen Gebiete leer. Die Karte ändert ihre
+Größe nicht, und am Balancing ändert sich dadurch nichts. Die genaue
+Gebietsgröße in Kachelplätzen wurde im Prototyp eingestellt.
 
 # Spieler
 
 ## Perspektive und Kamera
 
-Die Spielfigur wird in dritter Person gespielt; die Kamera blickt
-schräg von oben auf das Geschehen. Es gibt zwei Kamera-Zustände:
-Beim Laufen hängt die Kamera an der Figur, daneben lässt sich der
-Blick mit der Maus frei über das eigene Gebiet bewegen, um das
-Layout zu planen. Das genaue Verhalten und die Übergänge zwischen
-beiden Zuständen werden im Prototyp eingestellt.
+Gespielt wird mit einer eigenen Figur auf dem Feld, gesehen aus der
+Feldherren-Sicht. Die Kamera blickt mit festem Winkel schräg von
+oben, schwenkt frei über die ganze Karte und zoomt mit dem Mausrad
+die Höhe. Die Leertaste springt zur eigenen Figur, gehalten bleibt
+die Kamera an ihr dran. So liegen das Planen im eigenen Gebiet und
+das Zusehen beim Nachbarn in derselben Kamera, und die Figur ist
+immer einen Tastendruck entfernt.
 
 ## Steuerung
 
-Gespielt wird mit Tastatur und Maus: Die Figur läuft direkt per
-Tastatur, gebaut wird mit der Maus. Beim Platzieren von Kacheln und
-Türmen hängt ein halbtransparentes Vorschaubild an der Mausposition;
-der Linksklick bestätigt, und die Figur läuft selbst zur Baustelle
-und beginnt dort zu bauen. Laufwege bleiben dadurch Teil des Spiels:
-Was weit weg ist, dauert länger. Wie Aufrüsten und Senden bedient
-werden, beschreibt das Kapitel zur Benutzeroberfläche; die genaue
-Tastenbelegung legt der Prototyp fest.
+Gespielt wird mit Tastatur und Maus. Der Rechtsklick schickt die
+Figur los, gehalten läuft sie dem Zeiger hinterher. WASD bewegt die
+Kamera. Die Zifferntasten wählen die Baumodi als Quick-Slots, etwa
+Kacheln legen, Türme bauen oder Abreißen. Mit gehaltener Shift-Taste
+lassen sich mehrere Bauaufträge nacheinander setzen. Escape bricht
+die laufende Aktion ab und öffnet sonst das Ingame-Menü.
+
+Beim Platzieren von Kacheln und Türmen hängt ein halbtransparentes
+Vorschaubild an der Mausposition. Der Linksklick bestätigt, und die
+Figur läuft selbst zur Baustelle und beginnt dort zu bauen. Laufwege
+bleiben dadurch Teil des Spiels, was weit weg ist, dauert länger.
+Ein neuer Laufbefehl bricht wartende Bauaufträge ab.
+
+Eine Übersichts-Statistik, die auf gehaltener Taste eingeblendet
+wird, ist angedacht. Weitere Tastenkürzel kommen während der
+Entwicklung dazu, die Grundbelegung hat der Prototyp festgelegt. Wie
+Aufrüsten und Senden bedient werden, beschreibt das Kapitel zur
+Benutzeroberfläche.
 
 # Persistenz
 
 Jede Partie steht für sich. Zwischen den Partien bleiben nur die
-Einstellungen erhalten; es gibt keine Freischaltungen, keinen
-Spielerfortschritt, kein Inventar und keine Charakterwerte. Laufende
-Partien werden nicht gespeichert: Eine Partie wird zu Ende gespielt
-oder verlassen. Freischaltbare Inhalte wie neue Türme oder
-Statistiken sind eine mögliche Erweiterung späterer Versionen.
+Einstellungen erhalten, es gibt keine Freischaltungen, keinen
+Spielerfortschritt, kein Inventar und keine Charakterwerte. Auch
+eine gespeicherte Bestmarke gibt es zum Release bewusst nicht.
+Laufende Partien werden nicht gespeichert, eine Partie wird zu Ende
+gespielt oder verlassen. Spielerprofil, Speicherstände und weitere
+Ausbauten dieser Art stehen im Abschnitt „Nach dem Release" unter
+„Ziel und Umfang".
 
 # Benutzeroberfläche
 
-Das HUD zeigt die Ressourcen (Gold, Diamanten, Kacheln, Leben) samt
-dem Diamanten-Einkommen pro Runde, dazu die Rundennummer, den Timer
-der Bauphase mit dem Bereit-Knopf und die Lebensstände aller
-Spieler. Ein angeklickter Turm zeigt ein kleines Feld mit Stufe,
-Aufrüst-Knopf und Preis.
+Das HUD im Match ist in vier Zonen geteilt. Oben links sitzt das
+Spielerprofil, zum Release nur der eigene Name. Oben mittig zeigt
+ein Phasen-Feld, ob gerade Bauphase oder Wellenphase ist, dazu den
+Timer und die Rundennummer. Oben rechts stehen die Ressourcen, Gold,
+Diamanten, Kachel-Vorrat und Leben, dazu das Einkommen mit seiner
+30-Sekunden-Uhr. Unten mittig liegt die Quick-Slot-Leiste mit den
+Baumodi, Kacheln legen, Türme bauen, Abreißen und Senden, bedient
+per Klick oder Zifferntaste. Ob der Laufbefehl einen eigenen Slot
+bekommt, ist offen. Die gehaltene Tab-Taste blendet die
+Spiel-Statistik ein, dort stehen die Daten aller Spieler, allen
+voran ihre Leben.
 
-Die Spielfigur trägt unten eine Aktionsleiste mit ihren Handlungen,
-allen voran dem Bauen. Ob die Leiste als sichtbare Quick-Slots, als
-Befehlsfeld oder als Radialmenü bedient wird, entscheidet der
-Prototyp; die Quick-Slots sind der Favorit.
+Panels folgen einem festen Muster. Jedes hat einen Titel, ein
+Schließen-Kreuz, einen Bild-Slot und eine Infobox, und Karten im
+Panel aktualisieren beim Anwählen Bild und Infotext. Das Turm-Panel
+zeigt die Figur mit ihren Werten und trägt die Knöpfe für
+Ausbildung, Stufe und Abriss, beim Anwählen einer Ausbildung erklärt
+die Infobox die Klasse. Das Sende-Panel trägt eine Kurzerklärung und
+die Monster-Karten mit Bild und Preis, die Infobox zeigt zum
+angewählten Monster Werte, Fähigkeit, Einkommen und Kosten. Das
+Minen-Panel verkauft Kacheln und Arbeiter nach demselben Muster.
+Mine und Sende-Gebäude werden jederzeit direkt mit der Maus bedient,
+ohne dass die Figur hinlaufen muss.
 
-Jedes Gebiet hat einen Wirtschaftsbereich: Dort stehen die Mine mit
-den Arbeitern und das Sende-Gebäude. Beides wird jederzeit direkt
-mit der Maus bedient, ohne dass die Figur hinlaufen muss. Am
-Sende-Gebäude wählt der Spieler aus den vier Monstern mit ihren
-Diamanten-Preisen, an der Mine kauft er Arbeiter; die Figur selbst
-ist allein fürs Bauen von Wegen und Türmen zuständig. Welche Monster
-ein Gegner einem geschickt hat, zeigt das Spiel bewusst nicht an;
-was mit dem Wellenstart ankommt, bleibt bis dahin eine Überraschung.
+Welche Monster ein Gegner einem geschickt hat, zeigt das Spiel
+bewusst nicht an. Was mit dem Wellenstart ankommt, bleibt bis dahin
+eine Überraschung. Die einzige Ausnahme ist der Boss: Ein eigener
+Klang und Effekt beim Wellenstart kündigen an, dass etwas Großes
+kommt, ohne zu verraten, was noch dabei ist.
 
-Die Menüfolge ist kurz: Hauptmenü (Spielen, Einstellungen, Beenden),
+Die Menüfolge ist kurz. Hauptmenü (Spielen, Einstellungen, Beenden),
 eine Lobby mit Join-Code (der Host erstellt die Partie, Mitspieler
-treten per Code bei; wer allein spielt, startet die Partie direkt
-aus der Lobby) und ein Endbildschirm mit der Platzierung, nach einer
-Solo-Partie mit der erreichten Runde.
+treten per Code bei, wer allein spielt, startet direkt), die Partie
+mit ihrem Ingame-Menü (Weiterspielen, Einstellungen, zurück ins
+Hauptmenü) und am Ende der Endbildschirm mit der Platzierung und
+einer Statistik-Tabelle der Partie, nach einer Solo-Partie mit der
+erreichten Runde. Vom Endbildschirm geht es zurück ins Hauptmenü.
 
-Barrierefreiheit: Bedeutung wird nie allein über Rot und Grün
-getragen. Die Spielerfarben sind ein farbfehlsichtig-taugliches Set,
-und wichtige Zustände tragen zusätzlich Form oder Text.
+Wer allein spielt, bekommt zusätzliche Hilfen, mehr Tooltips,
+Tutorial-Hinweise und zusätzliche Anzeigen, etwa welche Kacheln die
+Monster belaufen werden.
+
+Barrierefreiheit ist ein erklärtes Ziel. Wichtige Zustände sollen
+nie allein an der Farbe hängen, sondern ein zweites Merkmal tragen,
+Form oder Text. Der Entwickler ist selbst farbfehlsichtig und prüft
+jede Anzeige daran.
 
 # Thema, Aussehen und Story
 
 Pathmakers TD spielt in einer freundlichen Fantasy-Welt und sieht
-stilisiert aus: einfache Cartoon-Formen, kräftige Farben und ein
-Toon-Shading über allen Assets, angelehnt an Anime-Looks wie den von
-Genshin Impact. Der einheitliche Stil entsteht dabei weniger in den
-einzelnen Modellen als im gemeinsamen Shading, das alle Assets auf
-einen Look zusammenzieht.
+stilisiert aus. Low-Poly-Modelle, einfache Cartoon-Formen, kräftige
+Farben und ein Toon-Shading über allen Assets, angelehnt an
+Anime-Looks wie den von Genshin Impact. Der einheitliche Stil
+entsteht dabei weniger in den einzelnen Modellen als im gemeinsamen
+Shading, das alle Assets auf einen Look zusammenzieht.
 
-Der Ton ist entspannt und beruhigend. Die Monster sind nichts zum
-Fürchten, sondern putzige Fantasy-Wesen, die in Grüppchen über die
-Wege ziehen, und auch eine Niederlage bleibt freundlich: Der
-Wettstreit ist das Thema, nicht der Untergang.
+Die Stimmung ist entspannt, warmherzig und verspielt. Die Monster
+sind nichts zum Fürchten, sondern putzige Fantasy-Wesen aus dem
+Abenteuer-Baukasten, Goblins, Zyklopen und Verwandtes, die in
+Grüppchen über die Wege ziehen. Auch eine Niederlage bleibt
+freundlich, der Wettstreit ist das Thema, nicht der Untergang. Wie
+die 16 Monster genau aussehen, entscheidet sich während der
+Entwicklung, festgelegt ist die Richtung je Typ.
 
-Die Türme sind Spielfiguren, keine Bauwerke: Wächter, die neben dem
-Weg Stellung beziehen und die vier Turmrollen sichtbar verkörpern.
-Welche Wesen die Wächter und die Monster genau sind, entscheidet die
-Asset-Auswahl im Prototyp; Kandidaten stehen im „Entwurf".
+Die Türme sind Spielfiguren, keine Bauwerke, zusammen die Wächter
+des Gebiets. Ein Bürger wird ausgebildet und bezieht als Krieger,
+Magier, Archer oder Paladin neben dem Weg Stellung, und die Klassen
+verkörpern ihre Kampfrollen sichtbar.
+
+Die eigene Spielfigur ist ein Baumeister. Über der Figur schwebt der
+Spielername, so ist beim Blick ins Nachbargebiet sofort klar, wer
+wer ist.
 
 Eine Geschichte erzählt Pathmakers TD bewusst nicht. Der Rahmen ist
-der Wettstreit der Spieler selbst, und mehr braucht eine Partie
-nicht; das Genre trägt ohne Hintergrundgeschichte.
+das anime-typische Abenteuer-Universum, in dem Bürger zu Klassen
+ausgebildet werden und den Kristall ihres Gebiets verteidigen, und
+der eigentliche Inhalt ist der Wettstreit der Spieler. Eine kleine
+Hintergrundgeschichte bleibt denkbar, geplant ist sie nicht.
 
 # Audio und Musik
 
-Die Musik bleibt ruhig und freundlich im Hintergrund und wechselt
-zwischen Bau- und Kampfphase nur leicht, damit der entspannte Ton
-trägt. Klar hörbar sind dafür die Ereignisse: Wellenstart,
-Bereit-Meldung, Kachel legen, Turmschuss und der Lebensverlust am
-Endpunkt. Die Klänge kommen aus freien Audio-Bibliotheken;
-ausgewählt wird im Prototyp.
+Die Musik bleibt ruhig und freundlich. Es gibt ein Stück für das
+Hauptmenü und eine Hintergrund-Musik für die Partie. Ob die
+Wellenphase eine schnellere, dramatischere Variante bekommt, wird im
+Spieltest entschieden. Deutlich hörbar sind dafür die Ereignisse,
+jede wichtige Aktion hat ihren Klang. Die Klänge kommen aus freien
+Audio-Bibliotheken und werden während der Entwicklung ausgewählt.
+
+Die folgende Übersicht zeigt, wofür Klänge gebraucht werden, zum
+Release sind das rund 30 Einzelklänge:
+
+| Bereich | Klänge |
+|---|---|
+| Musik | Menü-Titel, Spiel-Hintergrund, Wellenphasen-Variante (offen) |
+| Oberfläche | Button-Klick, Panel öffnen und schließen, Ladebildschirm |
+| Runde | Bauphasen-Start, Wellenstart, Boss-Ankündigung beim Wellenstart, Timer-Countdown, Sieg, Niederlage, Spieler ausgeschieden |
+| Senden | Monster in den Pool legen |
+| Monster | Idle-Laute, Sterben, Treffer am Kristall |
+| Bauen | Kachel setzen und abreißen, Turm setzen und abreißen, Ausbildung, Stufenaufstieg |
+| Kampf | Schuss je Klasse, Fähigkeiten-Effekte |
+| Wirtschaft | Einkommens-Auszahlung, Gold-Gutschrift beim Kopfgeld, Arbeiter in der Mine, Abgabe am Sendegebäude, Kauf abgelehnt |
+| Figuren | Klick-Feedback und Idle-Laute von Baumeister, Arbeitern und Gebäuden |
+| Welt | Wasser am Fluss, Wind in den Bäumen |
+
+  : []{#_Ref_Tab_1 .anchor}Tabelle Klang-Übersicht
 
 # Vergleichbare Produkte und Referenzen
 
@@ -274,9 +418,10 @@ aus den Monstern, die die Spieler einander schicken. Von Legion TD
 stammt das Einkommens-Modell, in dem jeder Send das eigene Einkommen
 dauerhaft erhöht. Von beiden unterscheidet es sich an zwei Stellen:
 Der Weg wird nicht durch Turm-Mauern geformt oder vorgegeben,
-sondern aus Kacheln selbst verlegt und ist dabei die knappste
-Ressource, und gespielt wird nicht aus der Befehlssicht, sondern mit
-einer Figur in dritter Person mitten im eigenen Gebiet.
+sondern aus Kacheln frei verlegt und ist selbst Teil der
+Verteidigung, bezahlt aus einer eigenen Ausbau-Währung. Und gespielt
+wird nicht aus der Befehlssicht, sondern mit einer eigenen Figur
+mitten im Gebiet.
 
 Unter den neueren Spielen teilen drei je einen Baustein: Isle of
 Arrows legt Wege aus Kacheln, zieht sie aber zufällig wie in einem
@@ -285,92 +430,273 @@ von selbst und wird nur in der Richtung gelenkt, nicht frei verlegt.
 Thronefall spielt sich ähnlich entspannt mit einer eigenen Figur,
 die baut und verteidigt, kennt aber keinen Wettstreit unter
 Spielern. Die Kombination aus Wettstreit-Senden, eigener Spielfigur
-und dem frei verlegten Weg als knapper Ressource ist in dieser Form
-nicht besetzt.
+und dem frei verlegten Weg als halber Verteidigung ist in dieser
+Form nicht besetzt.
 
 # USP
 
 Drei Dinge machen Pathmakers TD besonders. Erstens ist der Weg die
-Verteidigung: Wegkacheln sind die knappste Ressource, und das eigene
-Layout entscheidet mehr als jeder einzelne Turm. Zweitens hat jeder
-Diamant drei Richtungen: angreifen, ausbauen oder sparen, und jeder
-Angriff ist zugleich eine Investition ins eigene Einkommen, füttert
-aber die Türme des Gegners mit Gold. Drittens wird schnelles Spielen
-belohnt: Wer sein Gebiet früh leerkämpft, baut schon weiter, während
-die anderen noch kämpfen.
+halbe Verteidigung. Das eigene Layout entscheidet mehr als jeder
+einzelne Turm, denn wer seinen Weg klug an den Türmen vorbeiführt,
+holt aus demselben Gold mehr Schaden heraus. Zweitens hängt an jedem
+Goldstück dieselbe Entscheidung zwischen Angriff, Verteidigung und
+Sparen. Jeder Angriff ist zugleich eine Investition ins eigene
+Einkommen, füttert aber über das Kopfgeld die Kasse des Gegners.
+Drittens wird schnelles Spielen belohnt. Wer sein Gebiet früh
+leerkämpft, betritt seine Bauphase sofort und baut ohne Uhr weiter,
+während die anderen noch kämpfen.
 
 # Zielpublikum
 
 Pathmakers TD richtet sich an Spieler, die Tower Defense mögen und
-im Wettstreit mit Freunden mehr sehen als im Alleinspiel: kurze
-Partien von 15 bis 25 Minuten, bis zu vier Spieler per Join-Code.
-Die zweite Gruppe sind Tüftler, die solo in der Sandbox Layouts und
-Builds ausprobieren. Der freundliche Look und die einfache Steuerung
-halten die Einstiegshürde niedrig; Vorwissen aus anderen
-Tower-Defense-Spielen hilft, ist aber nicht nötig.
+im Wettstreit mit Freunden mehr sehen als im Alleinspiel. Partien
+dauern um die halbe Stunde und laufen mit zwei bis vier Spielern per
+Join-Code. Die zweite Gruppe sind Tüftler, die im Solo-Modus Layouts
+und Strategien
+ausprobieren und ihre beste Runde jagen. Der freundliche Look und
+die einfache Steuerung halten die Einstiegshürde niedrig. Vorwissen
+aus anderen Tower-Defense-Spielen hilft, ist aber nicht nötig.
 
 # Ziel und Umfang
 
-Ziel ist eine vollständig spielbare, releasefähige erste Version:
-eine Karte mit vier Gebieten, vier Wächter mit je drei Stufen, vier
-Gegnertypen, Partien für bis zu vier Spieler per Join-Code und die
-Solo-Sandbox. Dieser Umfang ist bewusst klein geschnitten. Alles
-Weitere ist modular erweiterbar und im Dokument als mögliche
-Erweiterung markiert: verzweigte Turm-Ausbauten, Ausbauten für die
-Spielfigur, die Zufalls-Gabelung an Wegverzweigungen und
-freischaltbare Inhalte.
+Ziel ist eine vollständig spielbare, releasefähige erste Version,
+veröffentlicht als Early Access. Sie umfasst eine Karte mit vier
+Gebieten, den Villager mit vier Klassen und Stufen bis 5, dazu 16
+Monstertypen, Partien für zwei bis vier Spieler per Join-Code und
+den Solo-Modus. Dieser Umfang ist bewusst klein geschnitten, alles
+Weitere ist modular erweiterbar.
+
+## Asset-Bedarf
+
+Für den Early-Access-Umfang werden folgende Assets gebraucht. Der
+Prototyp läuft mit Platzhaltern. Die echten Assets kommen in Alpha
+und Beta: Gesucht wird in verschiedenen Stores nach frei
+lizenzierten CC0-Packs, dazu entstehen eigene Inhalte, wo Suchen
+länger dauert als Selbermachen.
+
+| Bereich | Bedarf | Quelle (geplant) |
+|---|---|---|
+| Welt | Terrain-Texturen für Gras, Stein, Wald und Fluss, dazu Bäume und Felsen | freie CC0-Packs |
+| Gebäude | Mine, Sende-Gebäude, Portal, Ziel-Kristall | freie CC0-Packs |
+| Figuren | Baumeister, Villager, Arbeiter und die vier Wächter-Klassen Krieger, Magier, Archer und Paladin | freie CC0-Packs |
+| Monster | 16 Typen, davon 12 normale und 4 Bosse | freie CC0-Packs |
+| Effekte | Treffer am Kristall, Schuss und Fähigkeit je Klasse, Bauen und Abriss | freie CC0-Packs oder selbst in Unity erstellt |
+| Oberfläche | Icons, Panel-Rahmen, Schrift | selbst erstellt |
+| Audio | rund 30 Einzelklänge laut Sound-Tabelle, Menü- und Spiel-Musik | freie Sound-Bibliotheken |
+
+  : []{#_Ref_Tab_2 .anchor}Tabelle Asset-Bedarf
+
+## Nach dem Release
+
+Pathmakers TD soll nach dem Early Access weiterwachsen. Geplant
+sind:
+
+- eine Twitch-Anbindung, bei der Zuschauer das Senden beeinflussen,
+  später weitere Stream-Funktionen
+- das Skill-System, das die Turm-Stufen ersetzt, zwei bis drei
+  wählbare Fähigkeiten je Klasse, einzeln levelbar
+- weitere Klassen wie Mönch oder Assassine
+- Kachel-Upgrades und der Verkauf von Kacheln
+- ein Spielerprofil mit ausführlichen Statistiken, das die eigene
+  Spielfigur sichtbar repräsentiert, dazu Skins
+- das Speichern von Solo-Partien, für den Mehrspieler noch offen
+- die Live-Ansicht in den Panels, eine zweite Kamera auf
+  aufgestellte Figuren statt statischer Bilder
+- ein Text-Chat in Lobby und Partie
+
+Lose Ideen ohne festen Plan sind ein Turnierformat, Achievements,
+saisonale Events mit eigenen Skins, ein kleines Level-System im
+Spielerprofil, unsichtbare Gegner mit einem Aufdecker-Turm und eine
+kleine Hintergrundgeschichte.
 
 # Zeitplan
 
-Der Zeitplan ist als Meilenstein-Folge angelegt, bewusst ohne
-Kalenderdaten; Daten bekommt er, sobald das Projekt startet.
+Der Zeitplan folgt den festen Abgabeterminen des Semesters. Jeder
+Meilenstein ist rund eine Woche vor seinem Abgabetermin fertig, die
+letzte Woche ist Reserve für Unvorhergesehenes. Gerechnet ist der
+Plan auf rund 24 Arbeitsstunden pro Woche, kurze Einheiten an
+Werktagen und lange am Wochenende. In den Ferienwochen nach
+Weihnachten steigt die Kapazität auf rund 30 Stunden pro Woche. Was
+einen Meilenstein zu sprengen droht, fällt in den Abschnitt „Nach
+dem Release", statt den Plan zu kippen.
 
-1. **Konzept:** Das Design-Dokument steht (dieser Stand).
-2. **Fundament** (etwa ein bis zwei Wochen): Die erprobte
-   Netz-Grundlage wird übernommen, die Karte mit vier Gebieten
-   entsteht als Blockout, die Figur läuft und legt Kacheln.
-3. **Weg-System** (etwa eine Woche): Standardweg, Wegfolge mit
-   Gabelung und gerader Linie, der erste Gegnertyp läuft vom Start
-   zum Ziel.
-4. **Wächter und Kampf** (etwa ein bis zwei Wochen): die vier
-   Wächter mit drei Stufen; Monster sterben, Gold fließt, Leben
-   gehen verloren.
-5. **Wirtschaft und Senden** (etwa zwei Wochen): Mine, Arbeiter,
-   Sende-Gebäude mit Warteschlange und Einkommen; der volle
-   Rundenzyklus läuft, die Partie lässt sich verlieren und gewinnen.
-6. **Messrunden** (etwa eine Woche): Startvorräte, Preise,
-   Einkommens-Werte, Aura-Wirkung und Partielänge werden gespielt
-   und gemessen.
-7. **Feinschliff und Präsentationsfassung** (etwa eine Woche): die
-   erste vorzeigbare Fassung; das Dokument wird nachgeführt, Bilder
-   und kurze Videos entstehen aus dem Spiel.
+| Meilenstein | Zeitraum | Fertig | Abgabe | Präsentation |
+|---|---|---|---|---|
+| 1 · Spieleprototyp und Game Pitch | bis 27.11.2026 | 20.11.2026 | 27.11.2026 | 03.12.2026 |
+| 2 · Projektplanung | 28.11. bis 18.12.2026 | 11.12.2026 | 18.12.2026 | entfällt |
+| 3 · Alpha | 28.11.2026 bis 08.01.2027 | 26.12.2026 | 08.01.2027 | 14.01.2027 |
+| 4 · Beta | 27.12.2026 bis 29.01.2027 | 22.01.2027 | 29.01.2027 | 04.02.2027 |
+| 5 · Goldmaster | 23.01. bis 12.02.2027 | 05.02.2027 | 12.02.2027 | 18.02.2027 |
 
-Jeder Meilenstein ist mit Reserve geplant: Was kippt, fällt in die
-Erweiterungsliste, statt den Plan zu sprengen.
+  : []{#_Ref_Tab_3 .anchor}Tabelle Meilensteine und Termine
+
+![](GDD_Gantt_Zeitplan.png){width="6.3in"}
+
+Abbildung Zeitplan der Meilensteine
+
+## Meilenstein 1: Spieleprototyp und Game Pitch
+
+Fertig 20.11.2026, Abgabe 27.11.2026, Präsentation 03.12.2026.
+Ziel: Die Kern-Schleife ist testbar, die Erkenntnisse daraus sind
+dokumentiert, die Spielidee steht als Dokument und Präsentation.
+
+- Bau-Raster und Wegbau mit Kachel-Vorrat bis 08.11.
+- Wirtschaft und Senden (Gold, Einkommen, Sende-Gebäude) bis 15.11.
+- Erster Wächter-Turm, damit ist die Kern-Schleife testbar,
+  bis 17.11.
+- Design-Runde und Überarbeitung des Prototyps, die 16 Monster-Typen
+  als Platzhalter, bis 25.11.
+- Abgabepaket: Spieltests über das Netz, Erkenntnis-Dokument,
+  spielbarer Build, aufgeräumte Projektdateien, dieses Dokument und
+  die Pitch-Folien bis 27.11.
+
+## Meilenstein 2: Projektplanung
+
+Fertig 11.12.2026, Abgabe 18.12.2026. Ziel: ein benotbarer
+Projektplan mit Umfang, Aufgaben und Terminen. Reine
+Planungs-Etappe, der Alpha-Bau läuft parallel.
+
+- Pitch-Präsentation am 03.12. halten und das Feedback sammeln.
+- Feedback in dieses Dokument einarbeiten bis 07.12.
+- Aufgabenplan mit Umfang, Aufgaben und Terminen, dazu die Schätzung
+  gegen die gemessene Zeit („Plan gegen Wirklichkeit") bis 11.12.
+
+## Meilenstein 3: Alpha
+
+Fertig 26.12.2026, Abgabe 08.01.2027, Präsentation 14.01.2027.
+Ziel: Der Kern ist vollständig und spielbar, Sieg und Niederlage
+funktionieren, erste Oberfläche, erstes Audio-Feedback und ein
+erstes Asset sind drin.
+
+- Sieg und Niederlage (Leben auf null scheidet aus, der letzte
+  Spieler gewinnt) bis 06.12.
+- Einkommens-Schleife rund, damit ist die Kern-Schleife vollständig,
+  bis 13.12.
+- Erste Oberfläche, erstes Audio-Feedback, ein erstes echtes Asset
+  als Test der Pipeline bis 20.12.
+- Feinschliff an den Systemen aus dem Prototyp, laufend neben den
+  neuen Bausteinen.
+- Härtetest mit vier Spielern über das Netz, Aufräum-Durchgang im
+  Code, Abgabepaket (Build, Ist-Soll-Präsentation, Stand dieses
+  Dokuments mit markierten Änderungen) bis 26.12.
+
+## Meilenstein 4: Beta
+
+Fertig 22.01.2027, Abgabe 29.01.2027, Präsentation 04.02.2027.
+Ziel: Feature-Complete, der Content ist vollständig, Grafik, Sound
+und Oberfläche sind eingebaut. Danach nur noch Fehlerbehebung und
+Feinschliff. Bauzeit sind die Ferien.
+
+- Design-Runde für die Oberfläche, danach die Umsetzung bis 03.01.
+- Welt und Modelle integrieren (die 16 Monster, die Wächter-Figuren,
+  die Gebäude) bis 10.01.
+- Alle vier Wächter-Klassen spielbar mit ihren Stufen, damit ist der
+  Content vollständig, bis 17.01.
+- Weitere Assets einbauen und laufender Feinschliff an Spielgefühl
+  und Darstellung.
+- Grundvertonung, Tests mit fremden Testern und das Abgabepaket
+  bis 22.01.
+
+## Meilenstein 5: Goldmaster
+
+Fertig 05.02.2027, Abgabe 12.02.2027, Präsentation 18.02.2027.
+Ziel: komplett spielbar und veröffentlichbar, der Code aufgeräumt
+und wartbar. Nichts Neues mehr.
+
+- Balancing-Messrunden (Preise, Startwerte, Einkommen, Stufen-Werte)
+  bis 30.01.
+- Feinschliff und Code-Aufräumen nach einheitlichen Konventionen
+  bis 03.02.
+- Finale Fassung dieses Dokuments und das Abgabepaket bis 05.02.
+
+## Plan gegen Wirklichkeit
+
+Jedes Arbeitspaket bekommt eine Schätzung in Arbeitsstunden. Die
+echte Zeit wird während der Arbeit mit einem Zeiterfassungs-Werkzeug
+gemessen und nachgetragen, die Abweichung kalibriert die nächsten
+Schätzungen. Geeicht sind die Werte an Meilenstein 1: Dort sind bis
+zur Abgabewoche bereits rund 85 Stunden gemessen, hochgerechnet
+landet der Meilenstein bei etwa 100 Stunden. Die Stunden je
+Meilenstein:
+
+| Meilenstein | Geplant | Reserve | Zusammen |
+|---|---|---|---|
+| 1 · Prototyp und Game Pitch | 104 h | 0 h | 104 h |
+| 2 · Projektplanung | 14 h | 24 h | 38 h |
+| 3 · Alpha | 82 h | 60 h | 142 h |
+| 4 · Beta | 112 h | 24 h | 136 h |
+| 5 · Goldmaster | 46 h | 24 h | 70 h |
+| Summe | 358 h | 132 h | 490 h |
+
+  : []{#_Ref_Tab_4 .anchor}Tabelle Stunden je Meilenstein
+
+Verplant sind damit rund 358 Stunden, das entspricht dem normalen
+Wochentakt. Dazu kommen 132 Stunden unverplante Reserve vor den
+Abgaben, der größte Teil davon in den Ferienwochen vor der
+Alpha-Abgabe. Nur bei Meilenstein 1 ist die letzte Woche bereits mit
+dem Abgabepaket verplant, dort steht deshalb keine Reserve. Der
+engste Abschnitt ist der Dezember, in dem
+Projektplanung und Alpha parallel laufen. Wird er eng, rutscht
+zuerst die Feinschliff-Arbeit in die Reservewochen, denn sie hat
+keinen festen Umfang und gefährdet keine Abgabe-Kriterien.
+
+| Arbeitspaket | Geschätzt | Gemessen |
+|---|---|---|
+| M1 · Raster und Wegbau | 22 h | wird nachgetragen |
+| M1 · Wirtschaft und Senden | 26 h | wird nachgetragen |
+| M1 · Erster Wächter-Turm | 10 h | wird nachgetragen |
+| M1 · Design-Runde und Überarbeitung | 26 h | wird nachgetragen |
+| M1 · Abgabepaket samt diesem Dokument | 20 h | wird nachgetragen |
+| M2 · Feedback einarbeiten | 5 h | offen |
+| M2 · Aufgabenplan | 9 h | offen |
+| M3 · Sieg und Niederlage | 18 h | offen |
+| M3 · Einkommens-Schleife rund | 18 h | offen |
+| M3 · Oberfläche, Audio, erstes Asset | 22 h | offen |
+| M3 · Feinschliff Prototyp-Systeme | 10 h | offen |
+| M3 · Härtetest und Abgabepaket | 14 h | offen |
+| M4 · UI-Runde und Umsetzung | 24 h | offen |
+| M4 · Welt und Modelle | 24 h | offen |
+| M4 · Vier Wächter-Klassen | 28 h | offen |
+| M4 · Weitere Assets und Feinschliff | 16 h | offen |
+| M4 · Vertonung, Tester, Abgabepaket | 20 h | offen |
+| M5 · Balancing-Messrunden | 18 h | offen |
+| M5 · Feinschliff und Code-Aufräumen | 18 h | offen |
+| M5 · Finale Fassung und Abgabepaket | 10 h | offen |
+
+  : []{#_Ref_Tab_5 .anchor}Tabelle Arbeitspakete mit Schätzung und Messung
 
 # Technische Daten
 
-Zielplattform ist der PC. Gespielt wird online: Die Verbindung läuft
-über einen Relay-Dienst mit Beitritts-Code, ein eigener Server ist
-nicht nötig; die Solo-Sandbox läuft ohne Verbindung. Die
-Hardware-Anforderungen bleiben bescheiden, der stilisierte
+Zielplattform ist der PC. Gespielt wird online mit zwei bis vier
+Spielern: Die Verbindung läuft über einen Relay-Dienst mit
+Beitritts-Code, ein eigener Server ist nicht nötig, ein Spieler ist
+zugleich der Host der Partie. Der Solo-Modus läuft ohne Verbindung.
+Die Hardware-Anforderungen bleiben bescheiden, der stilisierte
 Low-Poly-Look hält das Spiel auch auf schwächeren Rechnern
 lauffähig. Genaue Mindestanforderungen werden am Ende der
 Entwicklung gemessen statt geschätzt.
 
+Diese Angaben beschreiben den Early-Access-Stand. Nach dem Release
+kommen für Spielerprofil und Käufe eigene Online-Dienste dazu. Das
+Spiel selbst bleibt beim Client-Host-Modell, nur Profil- und
+Kaufdaten laufen dann über einen eigenen Dienst.
+
 # Entwicklungsumgebung
 
-Das Spiel entsteht in Unity (C#). Der Mehrspieler-Teil baut auf
-einer vorhandenen, erprobten Grundlage auf: Netcode for GameObjects
-mit Relay und Beitritts-Code, Lobby und netzsynchronem Laden,
-getestet über getrennte Netze. 3D-Assets, Musik und Sounds kommen
-aus fertigen, frei lizenzierten Packs; eigene Inhalte entstehen bei
-Bedarf in Blender. Die Versionsverwaltung läuft über Git.
+Das Spiel entsteht in Unity (C#). Die Wahl fiel auf Unity aus drei
+Gründen: Der Mehrspieler-Unterbau stand dort aus früheren Projekten
+bereits und ist erprobt, C# ist vertraut, und das Angebot an frei
+lizenzierten Assets ist groß. Dieser Unterbau umfasst Netcode for
+GameObjects mit Relay und Beitritts-Code, Lobby und netzsynchrones
+Laden, getestet über getrennte Netze. 3D-Assets, Musik und Sounds kommen
+aus fertigen, frei lizenzierten Packs. Eigene Inhalte entstehen bei
+Bedarf in Blender. Die Versionsverwaltung läuft über Git, die
+Arbeitszeit wird mit Grindstone je Arbeitspaket erfasst.
 
 # Vorgehensweise und Qualitätssicherung
 
 Pathmakers TD ist ein Ein-Personen-Projekt: Design und Code liegen
-in einer Hand. Gebaut wird System für System; jeder Baustein wird
+in einer Hand. Gebaut wird System für System. Jeder Baustein wird
 gebaut, in kleinen Zwischentests geprüft und dokumentiert, erst dann
 beginnt der nächste. So gibt es zu jedem Zeitpunkt einen
 funktionierenden Stand statt vieler halbfertiger Baustellen.
@@ -381,22 +707,44 @@ bleibt bewusst klein. Vier Dinge sind die Messlatte jeder Fassung:
 klarer Fokus, spürbares Gameplay-Feedback, einheitlicher Stil und
 passender Sound. Balance-Werte des Wettrüstens, von den
 Startvorräten bis zu den Einkommens-Werten, werden in Test-Plays mit
-anderen Spielern gemessen statt geschätzt; getestet wird doppelt, im
-Mehrspieler über das echte Netz und solo in der Sandbox. Bei Assets
-zählen drei Prüfungen vor dem Einsatz: die Lizenz, die Passung zum
-Stil und der Preis.
+anderen Spielern gemessen statt geschätzt. Getestet wird doppelt, im
+Mehrspieler über das echte Netz und allein im Solo-Modus. Die
+gemessenen Arbeitszeiten fließen in den Abschnitt „Plan gegen
+Wirklichkeit" im Zeitplan ein. Bei Assets zählen drei Prüfungen vor
+dem Einsatz: die Lizenz, die Passung zum Stil und der Preis.
 
 # Quellenverzeichnis
 
-Das Quellenverzeichnis wird mit der Endfassung des Dokuments
-nachgetragen.
+Stand 28.11.2026. Das Verzeichnis wächst mit dem Projekt, jede neue
+Fremdquelle wird beim Einbau eingetragen.
+
+- freestylized.com: Bodentextur „grass 05", Royalty Free.
+  Platzhalter-Textur im Prototyp.
+- ambientcg.com: Steintextur „Tiles144", CC0. Platzhalter-Textur im
+  Prototyp.
+- Unity und Netcode for GameObjects (Unity Technologies): Engine und
+  Netzwerk-Bibliothek.
+- Blender (Blender Foundation): Werkzeug für eigene 3D-Inhalte.
+
+Die weiteren Assets für Alpha und Beta kommen aus frei lizenzierten
+CC0-Packs oder entstehen selbst (Abschnitt „Asset-Bedarf"). Jede
+Quelle wird mit dem Einbau hier eingetragen. Alle Abbildungen in
+diesem Dokument sind selbst erstellt.
 
 <!-- abgabe-ende -->
 
 # Offene Design-Fragen
 
-*(derzeit keine — die bisherigen Fragen sind entschieden und stehen
-in ihren Kapiteln)*
+*(Sammelliste, jede Frage steht auch in ihrem Kapitel)*
+
+- Ob der teuerste Boss als unsichtbares Ende dient („Wellen und
+  Gegner").
+- Ob der Laufbefehl einen eigenen Quick-Slot bekommt
+  („Benutzeroberfläche").
+- Ob die Wellenphase eine eigene Musik-Variante bekommt („Audio und
+  Musik", entscheidet der Spieltest).
+- Ob Mehrspieler-Partien nach dem Release speicherbar werden („Ziel
+  und Umfang" → „Nach dem Release").
 
 # Entwurf
 

@@ -22,26 +22,17 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-11-22 beim `/harness:ende` der Session
-„Blöcke 3–5". Die Blöcke 3 · Bau-Werkzeug, 4 · Player und 5 ·
-Monster sind abgeschlossen — Protokoll in
-`Projekte/Pathmakers_TD/REFACTOR_LOG.md`. Fixpunkt bleibt: Abgabe
-Fr 27.11. mit GDD + Präsentation, Beginn dafür spätestens
-Mi 25.11.; Mo/Di nur minimal Zeit.)*
+*(überschrieben 2026-11-27 beim `/harness:ende` der Session
+„Harness-Ausbau-Design". Der Stand der Refactor-Blöcke 6–8 und der
+Abgabe-Fabrik gehört der Pathmakers-Arbeits-Session; deren Fixpunkt
+gilt weiter: Abgabe Fr 27.11. mit GDD + Präsentation, Playtests und
+Build V 0.0.005 dürfen ins Wochenende 27.–29.11. rutschen.)*
 
-**Refactor-Runde, Block 6 · Türme (6 von 8):**
-1. **Vor dem Lesen:** Abfrage aus dem Kopf (Hausmuster, Wann-Fokus)
-   — diesmal die Turm-Kette: Klick → Queue → Brief → Announce →
-   Archer.
-2. Isors Lesedurchgang: VillageArcher, TowerNetMessenger,
-   TowerDefinition. Wartende Posten: **Turm-Abriss übers
-   Demolish-Werkzeug** (Remove-Brief existiert, Turm-Layer im
-   Demolish-Frame fehlt — ROADMAP P-R, „Neu aus Block 3"), GameLog
-   im TowerNetMessenger (alle Abweisungen stumm), Sucher-Basisklasse
-   nur als Frage stellen (Naht wie MonsterSkill oder vertagen).
-3. Danach Blöcke 7–8; spätestens Mi 25.11. auf die Abgabe-Fabrik
-   schwenken (GDD, Pitch-Slides; Playtests + Build V 0.0.005 dürfen
-   ins Wochenende 27.–29.11. rutschen).
+**Danach, auf Isors Zuruf: Harness-Ausbau starten.** Erster
+Durchlauf ist Paket B (pruefen.py erweitern); alle Pakete,
+Reihenfolge und der Takt stehen in `Kern/ROADMAP.md` →
+„Harness-Ausbau — die Pakete". Erster Schritt ist die Design-Runde
+mit Fertig-Kriterien und Testfällen.
 
 ---
 
