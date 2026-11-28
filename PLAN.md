@@ -22,17 +22,18 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-11-27 beim `/harness:ende` der Session
-„Harness-Ausbau-Design". Der Stand der Refactor-Blöcke 6–8 und der
-Abgabe-Fabrik gehört der Pathmakers-Arbeits-Session; deren Fixpunkt
-gilt weiter: Abgabe Fr 27.11. mit GDD + Präsentation, Playtests und
-Build V 0.0.005 dürfen ins Wochenende 27.–29.11. rutschen.)*
+*(überschrieben 2026-11-27 beim `/harness:ende` der
+Pathmakers-Abgabe-Session — die M1-Abgabe ist eingereicht.)*
 
-**Danach, auf Isors Zuruf: Harness-Ausbau starten.** Erster
-Durchlauf ist Paket B (pruefen.py erweitern); alle Pakete,
-Reihenfolge und der Takt stehen in `Kern/ROADMAP.md` →
-„Harness-Ausbau — die Pakete". Erster Schritt ist die Design-Runde
-mit Fertig-Kriterien und Testfällen.
+**Als Nächstes die Stream-Session** (Sa 28.11., vor dem ersten
+Stream So 15 Uhr): Twitch-1x1, Creator-Dashboard, Checkliste und
+Belege-/Gewerbe-Ablage — führend ist `06_Stream\STREAMLOG.md` im
+Datenbaum (`Kern/PFADE.md` → `DATENBAUM`); dazu OBS-Desktopschutz
+und Chrome-Aufräumen. Danach Pathmakers: erst Design-Runde, dann
+`Projekte/Pathmakers_TD/ROADMAP.md` → P4 (Escape + Mini-Menü),
+optional So Neu-Abgabe (Build V0.0.006); Probe-Pitch vor Mi 03.12.
+Harness-Ausbau weiter auf Isors Zuruf (`Kern/ROADMAP.md` →
+„Harness-Ausbau — die Pakete", Paket B zuerst).
 
 ---
 

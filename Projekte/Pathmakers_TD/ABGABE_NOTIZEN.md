@@ -407,3 +407,34 @@ hält das Lernlog fest):
   Konsole trug jede Fehlersuche des Tages.
 - Isors Reihenfolge-Entscheid „erst Design-Runde, dann Refactor"
   entstand aus dem Bau heraus (ROADMAP → P-R, Termin 18.11.).
+
+## M1 · Abgabepaket (2026-11-25 bis 27)
+
+**Zeiten** (Grindstone, je ein Slice pro Text seit Isors Ritual vom
+26.11.): GDD 8:34 · Erkenntnis-Dokument 0:37 · Pitch-Folien 1:12 ·
+Packen, Build und Abgabeordner am 27.11. ~1 h **ungetrackt**
+(Untergrenzen-Regel wie gehabt). Grindstone-Gesamtstand nach dem
+Pitch-Slice: **88:40:56**. Fürs „Plan gegen Wirklichkeit"-Kapitel:
+Das M1-Paket „Abgabepaket samt diesem Dokument" (geschätzt 20 h)
+schließt mit **10:23 getrackt + ~1 h ungetrackt**.
+
+**Gebautes:** GDD-Abgabefassung (5033 Wörter, Zeitplan mit
+Stunden-Modell und Gantt, fünf Tabellen verfeldert, Zeilenabstand
+1,2); `ERKENNTNIS.md` als neues Manuskript (892 Wörter) samt
+`Erkenntnis Titelteil.docx`; Pitch-Deck mit 15 Folien (Artifact,
+zweiter Design-Durchgang dunkel/Visual-first); Build V0.0.005;
+`Eric_Rosenberg_3_Spieleprototyp.zip` (Build ohne
+DoNotShip-Ordner, Projektdateien aus `git archive`, Erkenntnis-PDF);
+Portfolio-Ordner 3 und 4 nach Model-Viewer-Schema gefüllt samt
+READ_MEs. Abgabe eingereicht am 27.11.
+
+**Erkenntnisse:**
+- Beim Docx-Bau mit Titelteil gewinnen die Styles des **Titelteils**
+  über die Formatvorlage — Layoutänderungen müssen in beide Dateien.
+- Die Folien-Erstfassung scheiterte am Anspruch („Firma 2005"):
+  Visual-first mit eigenen Grafiken brauchte einen zweiten vollen
+  Durchgang — fürs nächste Deck direkt dunkel und bildgetrieben
+  starten.
+- Abgabetest fand die fehlende Beenden-Option erst am Schluss — ein
+  „Kann man das Spiel verlassen?"-Check gehört künftig in jede
+  Build-Abnahme.

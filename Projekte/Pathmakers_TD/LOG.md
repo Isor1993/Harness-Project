@@ -393,3 +393,20 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   Alle Sichttests bestanden, Fragerunde je Block. Zeiten 2:44 +
   1:11 + ~1 h. Blöcke 6–8 offen (PLAN). Wer was tippte: Lern-Log,
   fünf Einträge 2026-11-22.
+- 2026-11-26/27 — **M1-Abgabepaket gebaut und abgegeben.** GDD
+  fertiggestellt (Zeitplan-Kapitel mit Stunden-Modell und
+  Gantt-Abbildung, Asset-Bedarf, Quellenverzeichnis,
+  Gesamtdurchgang mit Korrekturen) und als Docx/PDF gebaut, dabei
+  Zeilenabstand 1,2 und Tabellen-Beschriftungen nachgerüstet.
+  Befund dabei: Beim Titelteil-Bau gewinnen die Styles des
+  Titelteils über die Formatvorlage — beide Dateien gepatcht.
+  Erkenntnis-Dokument neu als Manuskript `ERKENNTNIS.md`
+  (892 Wörter) samt eigenem Titelteil. Pitch als Folien-Artifact in
+  zwei Design-Durchgängen (15 Folien, dunkel, Visual-first, eigene
+  Grafiken plus Prototyp-Screenshots, Stil-Referenz Idle Hero TD).
+  Solo- und Netztest (Senden über Regionen), Build V0.0.005, Zip
+  `Eric_Rosenberg_3_Spieleprototyp.zip` und Portfolio-Ordner 3 und 4
+  samt READ_MEs gefüllt; Abgabe am 27.11. eingereicht. Bekannte
+  Kanten notiert (ROADMAP → P4). Zeiten: GDD 8:34 · Erkenntnis
+  0:37 · Pitch 1:12 · Packen/Build ~1 h ungetrackt;
+  Grindstone-Gesamt 88:40:56.

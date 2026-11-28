@@ -3553,3 +3553,14 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   Wann-Fragen diesmal weitgehend getroffen — der Trainingsfokus
   wandert zu Referenz-Mechanik (wer erzeugt ein Objekt, wer zeigt
   nur drauf).
+
+- **2026-11-27 · Pathmakers TD: Abgabetag (Development).**
+  **Selbst:** das Host-Authority-Modell aus dem eigenen Bau korrekt
+  beschrieben (Clients senden Anfragen, der Host validiert) und
+  aktiv nach dem Fachbegriff dafür gefragt; den Abgabetest selbst
+  getrieben und Blocker sauber von bekannten Kanten getrennt
+  (Freeze, fehlende Beenden-Option, Warnungen). **Hilfe:** UDP/TCP
+  als Transportprotokolle von der Authority-Ebene getrennt bekommen
+  (Verwechslung aus dem Unterricht); Antwortsatz für die
+  Pitch-Nachfrage vorbereitet. **Fehlerbild:** keines — eine
+  Einordnungsfrage, kein Arbeitsfehler.

@@ -214,3 +214,10 @@ damals, nicht den von heute.
   in Unity/C#, Unreal und C++ sind nur noch Unterrichts-Lernschiene.
   Die Belege stehen an den Einzelpunkten (`Uni/ROADMAP.md`,
   `Uni/DECISIONS.md`, Einträge 2026-09-07 bis 2026-10-09).
+- 2026-11-27 — M1-Abgabe eingereicht: Game Pitch (GDD-PDF plus
+  Pitch-PDF) und Spieleprototyp (Zip mit Build V0.0.005,
+  Projektdateien, Erkenntnis-PDF). Die Dozentin hatte vorab die
+  Verschiebung auf Samstag abgesegnet, hochgeladen wurde schon am
+  Freitag. Portfolio-Ordner 3 und 4 nach dem Model-Viewer-Schema
+  gefüllt, je mit READ_ME. Details und Zeiten im LOG der
+  Projekt-Schicht (`Projekte/Pathmakers_TD/LOG.md`, 2026-11-26/27).

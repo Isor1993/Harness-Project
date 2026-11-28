@@ -2442,3 +2442,68 @@ Basisklasse, leeres Feld = kein Skill).
 Warum: Der Beschluss vom 18.11. verlangt Kapsel-Platzhalter mit
 Grob-Balancing per Formel-Kurve — kalibriert wird in den Messrunden,
 nicht heute. Entschieden von Isor (Design-Gespräch, 5 Punkte).
+
+## 2026-11-26 — Zeitplan: Stunden-Modell mit Reserve, geeicht an der Messung
+
+Was: Je Meilenstein geplante Stunden plus unverplante Reserve
+(104/0 · 14/24 · 82/60 · 112/24 · 46/24, Summe 358 + 132 = 490 h),
+gerechnet auf 24 h/Woche und ~30 h in den Ferienwochen; Fertig-Linie
+eine Woche vor jeder Abgabe. Geeicht an den gemessenen ~88 h für M1,
+Schätzungen rund 10 % höher als das Bauchgefühl. M1 hat 0 h Reserve
+(die letzte Woche ist das Abgabepaket); engster Abschnitt ist der
+Dezember (M2 und M3 parallel), benanntes Ventil: Feinschliff-Arbeit
+rutscht zuerst in die Reservewochen, denn sie hat keinen festen
+Umfang und gefährdet keine Abgabe-Kriterien.
+Warum: „Ich plane lieber zu viel ein als zu wenig" (Isor); die
+Bewertung verlangt realistische Zeitabläufe mit Pufferzeiten, und
+nur gemessene Zahlen machen die Schätzung verteidigbar.
+Verworfen: die knapperen Erst-Schätzungen ohne Aufschlag — von der
+Grindstone-Messung widerlegt. Entschieden von Isor.
+
+## 2026-11-26 — GDD-Schlussentscheide der Abgabefassung
+
+Was: Die KI-Werkzeug-Deklaration gehört ins TDD, nicht ins GDD. Der
+Asset-Bedarf nennt keine Store- oder Paketnamen, nur „freie
+CC0-Packs" plus Eigenbau (Oberfläche selbst erstellt); das
+Quellenverzeichnis ist gefüllt statt Platzhalter, die
+Prototyp-Texturen ehrlich als Platzhalter markiert. Die
+Boss-Ankündigung ist die einzige Ausnahme der Überraschungsregel:
+eigener Klang und Effekt beim Wellenstart, ohne zu verraten, was
+noch dabei ist. Die Farbfehlsichtigkeit steht als Entwickler-Satz
+im GDD (statt des falschen „Testkandidat im Team" — es ist ein
+Ein-Personen-Projekt).
+Warum: Quellenverzeichnis und offene Punkte sind
+Bewertungskriterien; konkrete Pack-Namen vor dem Einbau wären
+Behauptungen. Entschieden von Isor.
+
+## 2026-11-27 — Pitch: dunkles Visual-Deck mit genau einer Stil-Referenz
+
+Was: Die Präsentation ist ein Folien-Artifact mit 15 Folien,
+durchgehend dunkel und Visual-first: eigene Vektor-Grafiken
+(Karten-Schema, Kreislauf, Wirtschafts-Fluss, Monster-Raster,
+Klassen-Baum, Positionierungs-Matrix statt Referenz-Tabelle), dazu
+Prototyp-Screenshots. Genau ein fremdes Bild: ein Screenshot aus
+Idle Hero TD als Stil-Referenz für den Early Access, auf der Folie
+gekennzeichnet. Die Quellen-Folie ist gestrichen (das
+Quellenverzeichnis trägt das GDD), dafür zwei Schluss-Folien
+(Prototyp → Alpha, Early Access → fertige Version); Seitenzahlen
+als „n / 15".
+Warum: First-Grade-Anspruch — „auf die Spielidee angepasstes
+Design" ist Bewertungskriterium, und die Matrix macht die
+Marktlücke sichtbar und löst zugleich das Rechteproblem fremder
+Spiel-Screenshots. Verworfen: die helle Erstfassung (las sich als
+Dokument, nicht als Pitch); mehrere fremde Referenzbilder.
+Entschieden von Isor.
+
+## 2026-11-27 — Weiterarbeit: Escape-Treppe zuerst, Neu-Abgabe optional
+
+Was: Erster Code-Schritt nach der Abgabe ist ein minimales
+Ingame-Menü (nur Resume und Exit) samt Escape-Treppe: Escape
+schließt erst offene Panels, bricht dann die laufende Aktion ab und
+öffnet sonst das Menü. Das volle Ingame-Menü folgt erst zum Ende.
+Davor eine Design-Runde für den Überblick. Steht das bis Sonntag,
+folgen Build V0.0.006 und eine Neu-Abgabe des Prototyps; sonst
+bleibt die eingereichte Fassung.
+Warum: Der abgegebene Build hat keine Beenden-Option (nur Alt+F4) —
+aufgefallen erst beim Abgabetest, und Escape-schließt-Panels fehlte
+ohnehin. Entschieden von Isor.

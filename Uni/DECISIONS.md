@@ -637,3 +637,18 @@ Semesterprojekt, und ein leerer Account wird älter, nicht größer); gar
 nicht sammeln und das Material später nachproduzieren (bei Erstläufen
 unmöglich); je Clip eine Notizdatei (Aufwand, den die Gewohnheit nicht
 überlebt).
+
+## 2026-11-26 — Grindstone-Ritual je Uni-Arbeitsblock
+
+Was: Zu jeder Uni-Aufgabe läuft ein Grindstone-Slice je
+Arbeitsblock. Claude erinnert am Blockbeginn an den Timer und
+liefert ungefragt eine Slice-Notiz zum Einfügen; am Blockende nennt
+Isor die gemessene Zeit, und Claude trägt sie ins Log der Schicht
+und in die „wird nachgetragen"-Felder des GDD-Abschnitts „Plan gegen
+Wirklichkeit" ein. Tabellen werden früh als Felder angelegt und erst
+mit Messwerten gefüllt; ungetrackte Strecken werden als Untergrenze
+vermerkt, nie geschätzt eingetragen.
+Warum: Die Schätz-Kalibrierung des Zeitplans lebt von echten Zahlen,
+und ohne Erinnerung fällt der Timer aus — belegt am GDD-Slice, der
+erst nachträglich mit einer Grobschätzung angelegt wurde.
+Entschieden von Isor (Ansage beim GDD-Bau, 2026-11-26).

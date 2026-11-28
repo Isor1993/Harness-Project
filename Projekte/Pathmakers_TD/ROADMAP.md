@@ -46,7 +46,7 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   **Stand 2026-10-20:** Die Brainstorm-Runde ist gelaufen — Netz von
   Anfang an, Reihenfolge und Schnitt stehen; der Blockout selbst ist
   jetzt Teil der Bausteine P-B1 und P-B3 unten.
-- [ ] **P2 · Playtests und Erkenntnis-PDF** — Testrunden über das
+- [x] **P2 · Playtests und Erkenntnis-PDF** — Testrunden über das
   echte Netz und das Abgabe-PDF des Prototyps (mind. 500 Wörter:
   ursprüngliche Idee, was ändern, was übernehmen —
   `Uni/Semester_3/VORJAHR_AUFGABEN.md` → „3 · Spieleprototyp").
@@ -74,9 +74,15 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   ihre beim Spawn geplante Route trotzdem zu Ende. Lösungsrichtung
   (Isors Analyse): Abriss während der Kampfphase sperren, Bauen
   bleibt frei.
-- [ ] **A1 · Pitch-Abgabe und Präsentation** — das GDD liegt fertig;
+  **Stand 2026-11-27:** erledigt — Netztests gelaufen (Solo,
+  Kachellegung DE–PH ~250 ms, Senden über Regionen) und
+  Erkenntnis-PDF abgegeben. Die Prüf-Merkposten oben bleiben gültig
+  und wandern in die Alpha-Messrunden.
+- [x] **A1 · Pitch-Abgabe und Präsentation** — das GDD liegt fertig;
   nötig sind die Präsentationsfassung und der PDF-Export. Termine in
   `Uni/Semester_3/STUNDENPLAN.md`.
+  **Stand 2026-11-27:** Folien gebaut und als PDF exportiert, Abgabe
+  eingereicht; offen nur noch der Vortrag am 03.12.
 - [ ] **G2 · GDD-Nachzug nach der Präsentation** — die
   Aufgabenstellung verlangt das GDD mit eingearbeitetem Feedback
   (`Uni/Semester_3/ASSIGNMENT_GAME_PITCH.md`). Einzuarbeiten sind die
@@ -87,6 +93,18 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   Vergleichs-Halbsatz („nicht aus der Befehlssicht") auf das
   Befehlsklick-Modell bringen (DECISIONS → „2026-10-21 — Steuerung:
   Befehlsklick statt Direktsteuerung").
+- [ ] **P4 · Escape-Treppe und Mini-Ingame-Menü** — erster
+  Code-Schritt nach der Abgabe (DECISIONS → „2026-11-27 —
+  Weiterarbeit"): Escape schließt erst offene Panels, bricht dann
+  die laufende Aktion ab und öffnet sonst ein minimales Ingame-Menü
+  (nur Resume und Exit; das volle Menü kommt zum Goldmaster). Davor
+  eine Design-Runde für den Überblick. Dazu die bekannten Kanten aus
+  dem Abgabetest vom 27.11.: NetworkVariable-vor-Spawn-Warnung im
+  Sende-Weg · Join-Namen bei gleichzeitigem Beitritt · GameLog
+  braucht Zeitstempel · Editor-Freeze im Multiplayer-Play beobachten
+  (im Build gegentesten) · Compiler-Warnungen CS0168/CS0414 zur
+  Goldmaster-Aufräumrunde. Optional bis So 30.11.: Build V0.0.006
+  und Neu-Abgabe des Prototyps.
 
 ## Prototyp — Bausteine
 
@@ -532,6 +550,8 @@ lebt oben auf der Status-Tafel.
   Erkenntnis-PDF (≥500 Wörter), G2-GDD-Nachzug samt Zeitplan-Kapitel,
   Pitch-Slides (Teil der Abgabe), spielbarer Build, aufgeräumte
   Projektdateien; Probe-Pitch vor dem 03.12.
+  **Stand 2026-11-27:** Abgabe eingereicht (Zip, GDD-PDF,
+  Pitch-PDF); offen nur noch Probe-Pitch und Vortrag am 03.12.
 - [ ] **M2 · Projektplanung (benotet)** — fertig **Fr 11.12.**, Abgabe
   Fr 18.12. Reine Doku-Etappe (parallel läuft der Alpha-Bau): das GDD
   wird als PDF benotet („sinnvollen Projektplan erstellen");
