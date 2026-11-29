@@ -22,18 +22,17 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-11-27 beim `/harness:ende` der
-Pathmakers-Abgabe-Session — die M1-Abgabe ist eingereicht.)*
+*(überschrieben 2026-11-28 beim `/harness:ende` der Stream-Session —
+der Kanal ist komplett aufgebaut und getestet.)*
 
-**Als Nächstes die Stream-Session** (Sa 28.11., vor dem ersten
-Stream So 15 Uhr): Twitch-1x1, Creator-Dashboard, Checkliste und
-Belege-/Gewerbe-Ablage — führend ist `06_Stream\STREAMLOG.md` im
-Datenbaum (`Kern/PFADE.md` → `DATENBAUM`); dazu OBS-Desktopschutz
-und Chrome-Aufräumen. Danach Pathmakers: erst Design-Runde, dann
-`Projekte/Pathmakers_TD/ROADMAP.md` → P4 (Escape + Mini-Menü),
-optional So Neu-Abgabe (Build V0.0.006); Probe-Pitch vor Mi 03.12.
-Harness-Ausbau weiter auf Isors Zuruf (`Kern/ROADMAP.md` →
-„Harness-Ausbau — die Pakete", Paket B zuerst).
+**Stream 1 ist So 29.11., 15 Uhr** — dafür braucht
+es keine Session: Bandbreitentest-Haken raus, Kategorie setzen, live
+(Checkliste und alle Merkposten in `06_Stream\STREAMLOG.md` im
+Datenbaum). **Als Nächstes Pathmakers:** erst Design-Runde, dann
+`Projekte/Pathmakers_TD/ROADMAP.md` → P4 (Escape + Mini-Menü);
+Probe-Pitch vor Mi 03.12. Liegen geblieben: Glossar-Gegenlesen
+(10 Hook-Funde). Harness-Ausbau weiter auf Isors Zuruf
+(`Kern/ROADMAP.md` → „Harness-Ausbau — die Pakete", Paket B zuerst).
 
 ---
 

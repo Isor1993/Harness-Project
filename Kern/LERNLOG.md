@@ -3564,3 +3564,15 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   (Verwechslung aus dem Unterricht); Antwortsatz für die
   Pitch-Nachfrage vorbereitet. **Fehlerbild:** keines — eine
   Einordnungsfrage, kein Arbeitsfehler.
+
+- **2026-11-28 · Stream-Session: Kanal-Komplettaufbau (Development).**
+  **Selbst:** OBS-Quellen und Szenen eigenständig umgebaut (Alert-Quelle
+  skaliert/positioniert, Rahmen-Trick mit Überstand verstanden); die
+  entscheidende Architektur-Idee kam von Isor — alle Alerts über die
+  Twitch-Box statt StreamElements, SE nur noch Bot + späteres Tipping;
+  ebenso die Eine-Währung-Entscheidung (Kanalpunkte = „Rosi Coins").
+  Probestream selbst durchgeführt und abgenommen. **Hilfe:** Hotkey-
+  Kollision (F11 = OBS-Vollbild) und verlorenes Audio-Gerät (Kraken
+  neu nummeriert) von Claude diagnostiziert; Monitor-Grauschleier als
+  IPS-Panel-Grenze eingeordnet statt weiter an Reglern zu drehen.
+  **Fehlerbild:** keines — Technik-Aufbau, keine Code-Arbeit.
