@@ -388,7 +388,11 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   das Isor's-Tower-Logo aus der Übernahme-Kette); Wand-Klick-Filter
   (der Klick-Strahl ignoriert Wände und trifft den Boden dahinter);
   Tick-Rate und Interpolation messen (Latenz,
-  `Knowledge/Unity/netzwerk-latenz-anatomie.md`); Settings-Anbindung
+  `Knowledge/Unity/netzwerk-latenz-anatomie.md`; benannte Ausbaustufe,
+  falls die Messung rot wird: deterministische Läufer per
+  Route-Playback statt Dauer-Positionssync — Route und Tempo beim
+  Spawn, Korrektur nur bei Umbau-Ereignissen; Türme-Unterricht
+  2026-12-01); Settings-Anbindung
   der Schalter (Edge-Pan, Freiflug-Grenze, Kamera-Dauerfolgen als
   Option); Spieler-Optik für lose Vorratskacheln (V1 lässt verbunden
   und lose bewusst gleich aussehen — DECISIONS → „2026-10-23 —
@@ -524,6 +528,18 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   (deklariert, Werkzeug-Politik); bewusst **ohne Termin** — nichts
   für die laufende Refactor-Runde, Zuschnitt wird beim Anpacken
   entschieden.
+- [ ] **P-D1 · Buchungszeitpunkt und Schuss-Deko** — Design-Merkposten
+  aus dem Türme-Unterricht (2026-12-01), fällig mit den
+  Schuss-Animationen, spätestens in der Alpha: **eine** Buchungsregel
+  für alle Türme — Sofort-Buchung (heutiger Stand, kein Overkill)
+  gegen Einschlag-Buchung mit Flugzeit als Steckbrief-Wert (Buchung
+  und Optik fallen zusammen, an die Animationsdauer koppelbar; Preis:
+  Overkill plus Flugzeit-Timer je Schuss). Isor tendiert zum
+  Einschlag; Entscheid erst mit echten Animationen im Playtest. Dazu
+  die Bau-Regeln der Deko, wenn sie kommt: Geschosse sind lokales
+  Theater je Rechner (kein NetworkObject je Schuss), aus einem
+  Objekt-Pool statt Dauer-Instantiate; host-seitig
+  `OverlapSphereNonAlloc`, sobald die Turmzahl wächst.
 
 ## Meilenstein-Plan (Fertig-Linien und Inhalte)
 

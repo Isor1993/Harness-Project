@@ -1004,6 +1004,28 @@ verbot es, und für den Zwischenfall gab es keinen Weg.
 
 ---
 
+## ⚙️ System  — Schicht: Stream (Datenbaum)
+
+### ⚙️ System · Discord RosiDev
+```
+URL      https://claude.ai/artifact/EMow8xUF2Bjg7Fr8MivbWz
+Stand    2026-11-29 — neu, gebaut am Ende der Discord-Bau-Session
+         (Isors Wunsch nach einer Überblicksseite): Kanalbaum mit
+         Sichtbarkeiten (Tafel 1), Rollen-Tabelle, Neulings-Weg
+         (Tafel 2), Automatik-Karten (carl-bot, Streamcord,
+         Twitch-Sync → Rosi Club, AutoMod, Impressum-Webhook),
+         Betriebs-Handgriffe und die offenen Punkte der Session.
+Quelle   06_Stream\STREAMLOG.md im Datenbaum (Kern/PFADE.md →
+         DATENBAUM), Abschnitt „Discord-Server — Design" samt
+         Bau-Stand 2026-11-29
+Skripte  keine — die Seite beschreibt den Discord-Server, nicht Code;
+         sie veraltet, wenn Struktur, Rollen oder Bots sich ändern
+Seite →  keine
+Seite ←  keine
+```
+
+---
+
 ## 🎨 Muster  — Schicht: Kern
 
 Keine eigene Gattung, sondern eine Seite, die zufällig als Beleg dient:

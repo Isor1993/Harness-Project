@@ -3576,3 +3576,20 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   neu nummeriert) von Claude diagnostiziert; Monitor-Grauschleier als
   IPS-Panel-Grenze eingeordnet statt weiter an Reglern zu drehen.
   **Fehlerbild:** keines — Technik-Aufbau, keine Code-Arbeit.
+
+- **2026-12-01 · Pathmakers TD: Türme-Unterricht (Brainstorm/Design).**
+  **Selbst:** Server-Authority zu Ende gedacht und die eigene Lücke
+  präzise benannt („wie kommt der Server an die Collider?");
+  Queue-Targeting über TriggerEnter/Exit als Alternativmodell
+  entworfen; die AOE-Einsicht allein gefunden (Fläche ist erst am
+  Einschlag buchbar); Batching-Instinkt richtig (sammeln statt
+  dauersenden = Netz-Takt); Prüffrage zur Gast-Kopie korrekt
+  beantwortet (nur Anzeige, Skript könnte aus). **Hilfe:** das
+  Weltmodell fehlte — jede Maschine trägt eine volle Weltkopie, der
+  Host hat die Collider selbst; den Knoten „unsichtbares Projektil als
+  Datenerfassung" aufgelöst (Treffer ist Buchung, kein
+  Physik-Ereignis); Einordnung der Endgame-Kosten (Engpässe sind
+  Bandbreite und Deko, nicht die Host-Buchhaltung). **Fehlerbild:**
+  kein Code-Fehler — Verständnis-Session; Muster: Simulation und
+  Darstellung verschmelzen im Kopf, die Trennung „Buchhaltung gegen
+  Theater" saß danach.
