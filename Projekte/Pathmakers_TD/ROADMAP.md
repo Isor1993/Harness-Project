@@ -83,12 +83,20 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   `Uni/Semester_3/STUNDENPLAN.md`.
   **Stand 2026-11-27:** Folien gebaut und als PDF exportiert, Abgabe
   eingereicht; offen nur noch der Vortrag am 03.12.
+  **Stand 2026-12-03:** Vortrag gehalten — A1 ist damit ganz durch;
+  das Feedback steht als Rohmaterial beim G2-Punkt unten.
 - [ ] **G2 · GDD-Nachzug nach der Präsentation** — die
   Aufgabenstellung verlangt das GDD mit eingearbeitetem Feedback
   (`Uni/Semester_3/ASSIGNMENT_GAME_PITCH.md`). Einzuarbeiten sind die
   Zweck-Kette der Mechaniken und die im Discord-Durchgang vom
   2026-10-20 gegebenen Antworten (`Uni/LOG.md`); das Rohmaterial steht
-  in `GDD.md` → „Entwurf", Eintrag vom 2026-10-20. Dazu der
+  in `GDD.md` → „Entwurf", Eintrag vom 2026-10-20. Dazu das
+  Vortrags-Feedback vom 03.12. (`GDD.md` → „Entwurf", Eintrag vom
+  2026-12-03: Welle gegen eigenen oder gegnerischen Weg,
+  Third-Person deutlicher) und das Dozentinnen-Feedback vom 04.12.
+  (`GDD.md` → „Entwurf", Eintrag vom 2026-12-04: Überblick vor
+  Tiefe, Struktur-Bündelung, überzeugte Formulierungen,
+  Referenzen mit Bildmaterial). Dazu der
   Steuerungs-Nachzug: Steuerungs- und Kamera-Kapitel sowie der
   Vergleichs-Halbsatz („nicht aus der Befehlssicht") auf das
   Befehlsklick-Modell bringen (DECISIONS → „2026-10-21 — Steuerung:

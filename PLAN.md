@@ -22,15 +22,14 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-02 beim `/harness:ende` der Türme-Design-Session —
-Unterricht Spiegelwelten/Projektile, Merkposten in der Pathmakers-ROADMAP.)*
+*(überschrieben 2026-12-04 beim `/harness:ende` der
+Pitch-Feedback-Session — Vortrag gehalten, Feedback notiert.)*
 
-**Do 03.12. Vortrag** — Feedback notieren, es ist G2-Rohmaterial.
-Danach: Fr P4-Design-Runde, Sa P4-Bau + Türme — vorher Station 3
-(Sucher + Austeil-Verhalten, `Projekte/Pathmakers_TD/ROADMAP.md` → P-R),
-So G2-Start; M2-Fertig-Linie ist Fr 11.12. Weihnachtsfenster
-23.12.–10.01. frei (mehr Alpha/Beta-Luft). Liegen geblieben:
-Glossar-Gegenlesen (11 Hook-Funde); Harness-Ausbau auf Isors Zuruf.
+**Pathmakers TD weiter:** Fr 05.12. P4-Design-Runde (Escape-Treppe,
+`Projekte/Pathmakers_TD/ROADMAP.md` → P4), Sa P4-Bau + Türme — vorher
+Station 3 (Sucher + Austeil-Verhalten, ROADMAP → P-R), So G2-Start —
+Rohmaterial komplett (`GDD.md` → „Entwurf", 2026-12-03/04);
+M2-Fertig-Linie Fr 11.12. Liegen geblieben: Glossar-Gegenlesen (13 Funde).
 
 ---
 

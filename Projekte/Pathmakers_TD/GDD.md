@@ -1148,3 +1148,25 @@ bindet nichts)*
   die Zähler laufen ab dem Refactor mit, nicht nachgerüstet.
   **Nächstes Semester** (offen): mehr Werte, Diagramme, evtl.
   Spielerprofil mit Rängen.
+- *(2026-12-03)* **Vortrags-Feedback zum Pitch** (Präsentation
+  gehalten am 03.12.; das Folien-Artifact bleibt unverändert die
+  abgegebene M1-Fassung — Entscheid in `DECISIONS.md`, 2026-12-03):
+  zwei Punkte für den G2-Nachzug. **(1)** Beim Verteidigen
+  klarstellen, dass die Welle gegen den **eigenen oder den
+  gegnerischen** Weg samt Türmen läuft — Solo und Multiplayer
+  tragen beides: Man schickt sich selbst oder den anderen.
+  **(2)** Third-Person deutlicher nennen — dass Pathmakers TD ein
+  Third-Person-Spiel ist, kommt bisher zu kurz.
+- *(2026-12-04)* **Dozentinnen-Feedback zum Vortrag** (schriftlich
+  erhalten am 04.12.; G2-Rohmaterial, gilt zugleich als Maßstab für
+  alle weiteren Präsentationen M3–M5): **(1)** Das Wichtigste simpel
+  zusammenfassen — häufig zu tief, bevor das Allgemeine geklärt ist.
+  **(2)** Struktur überarbeiten: wann was in welcher Tiefe erklärt
+  wird; logisch Zusammengehöriges bündeln und klar voneinander
+  trennen (Isors Übersetzung: allgemeine Einleitung/Überblick, dann
+  Step für Step die zusammenhängenden Systeme — z. B. Bausystem →
+  Kacheln → Türme). **(3)** Aussagen wie „vielleicht haben wir"
+  vermeiden — Offenes gern ansprechen, aber mit Überzeugung: „es
+  wird X geben, noch offen in welcher Form, möglich wären …".
+  **(4)** Referenzen mit Bildern/GIFs/Videos zeigen — nicht
+  voraussetzen, dass die Zuhörer sie kennen.

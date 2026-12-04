@@ -2507,3 +2507,17 @@ bleibt die eingereichte Fassung.
 Warum: Der abgegebene Build hat keine Beenden-Option (nur Alt+F4) —
 aufgefallen erst beim Abgabetest, und Escape-schließt-Panels fehlte
 ohnehin. Entschieden von Isor.
+
+## 2026-12-03 — Pitch gehalten: Deck bleibt, Feedback nur ins G2
+
+Was: Die Pitch-Präsentation ist am 03.12. gehalten; das
+Folien-Artifact bleibt unverändert die abgegebene M1-Fassung. Die
+zwei Punkte aus dem Durchgang (Welle läuft gegen den eigenen oder
+gegnerischen Weg samt Türmen — Solo wie Multiplayer, man schickt
+sich selbst oder den anderen; Third-Person deutlicher nennen) gehen
+als Rohmaterial in den G2-GDD-Nachzug (`GDD.md` → „Entwurf",
+Eintrag vom 2026-12-03).
+Warum: Das Deck ist Teil der eingereichten Abgabe vom 27.11. — eine
+nachträgliche Änderung wiche von der bewerteten Fassung ab.
+Verworfen: die zwei Stellen im Deck nachziehen; eine neue
+Präsentationsfassung. Entschieden von Isor.

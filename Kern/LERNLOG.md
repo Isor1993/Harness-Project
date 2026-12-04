@@ -3593,3 +3593,14 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   kein Code-Fehler — Verständnis-Session; Muster: Simulation und
   Darstellung verschmelzen im Kopf, die Trennung „Buchhaltung gegen
   Theater" saß danach.
+
+- **2026-12-03 · Pathmakers TD: Pitch-Vortrag M1.** **Selbst:**
+  Vortrag gehalten; aus dem eigenen Durchgang zwei inhaltliche
+  Nachzüge selbst erkannt (Welle gegen eigenen oder gegnerischen
+  Weg, Third-Person deutlicher) und das Struktur-Feedback korrekt in
+  eine konkrete Folienordnung übersetzt (Überblick zuerst, dann
+  zusammenhängende Systeme). **Fehlerbild:** laut schriftlichem
+  Dozentinnen-Feedback: zu früh zu tief, bevor das Allgemeine
+  geklärt war; Zusammengehöriges nicht klar gebündelt/getrennt;
+  unsichere Formulierungen („vielleicht haben"); Referenzen ohne
+  Bildmaterial als bekannt vorausgesetzt.
