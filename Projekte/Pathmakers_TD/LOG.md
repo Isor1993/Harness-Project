@@ -410,3 +410,27 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   Kanten notiert (ROADMAP → P4). Zeiten: GDD 8:34 · Erkenntnis
   0:37 · Pitch 1:12 · Packen/Build ~1 h ungetrackt;
   Grindstone-Gesamt 88:40:56.
+- 2026-12-04/05 — **P4 · Ingame-Menü, Escape-Treppe, Endszene und
+  Quit-Kette gebaut und getestet.** Tag 1 nach der Design-Runde:
+  IngameMenuPanelUI als Bühnen-Modus — Escape ruft
+  ActiveUiMode.CloseCurrent und öffnet nur auf leerer Bühne das
+  Menü (Resume · Options ausgegraut · Quit Game), Modal-Sperre über
+  IsOpen plus Vollbild-Blocker; die Menü-Hierarchie baute das
+  deklarierte Editor-Tool Tool_BuildIngameMenu ins P_HUD. Tag 2:
+  MatchSnapshot als statischer Container (Capture je aktivem Sitz
+  **vor** dem Shutdown, Werte kopiert), Szene EndScene samt
+  EndSceneController (Tafel aus dem Schnappschuss, eigener Sitz als
+  „(you)", Main-Menu-Button), EndScene in SceneId-Enum,
+  SceneLoader-Asset und Build Settings eingetragen, OnQuitClicked
+  auf die Kette Schnappschuss → GameLog → Shutdown → Endszene.
+  End-to-End-Test bestanden (Tafel zeigt echte Brett-Werte, Rückweg
+  ins Hauptmenü). Beim Wiederspiel-Test (Isors Fund nach dem
+  Session-Ende-Ablauf): Quit verließ die Bühne nicht — die
+  statischen Merker IsOpen und ActiveUiMode überlebten den
+  Szenenwechsel, die nächste Partie war eingangsgesperrt bzw. warf
+  beim Bühnen-Claim eine MissingReferenceException aufs zerstörte
+  Menü; Fix am selben Tag: ExitMode() als erste Zeile von
+  OnQuitClicked. Bekannte Kante bleibt (DECISIONS 2026-12-04):
+  Host-Quit beendet die Partie für alle, die Host-weg-Anzeige beim
+  Client ist Alpha-Stoff. Wer was tippte: Lern-Log,
+  Einträge 2026-12-04/05.

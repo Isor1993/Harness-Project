@@ -1170,3 +1170,12 @@ bindet nichts)*
   wird X geben, noch offen in welcher Form, möglich wären …".
   **(4)** Referenzen mit Bildern/GIFs/Videos zeigen — nicht
   voraussetzen, dass die Zuhörer sie kennen.
+- *(2026-12-04)* **P4-Design-Runde: Ingame-Menü und Quit-Weg** —
+  bestätigt und präzisiert das Menü- und das Endscreen-Zielbild
+  (Topics 1 und 13): Das Mini-Menü trägt Resume, Options
+  (ausgegraut bis zur Settings-Runde) und Quit Game; Quit führt
+  über die Endszene ins Hauptmenü, auch beim freiwilligen Gehen
+  mitten in der Partie. Die Endszene zeigt im ersten Ausbau die
+  Brett-Werte je Spieler, die Statistik-Tabelle wächst mit der
+  Sammelstelle nach. Begründungen in `DECISIONS.md`, Eintrag vom
+  2026-12-04.

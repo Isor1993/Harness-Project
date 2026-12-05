@@ -101,7 +101,9 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   Vergleichs-Halbsatz („nicht aus der Befehlssicht") auf das
   Befehlsklick-Modell bringen (DECISIONS → „2026-10-21 — Steuerung:
   Befehlsklick statt Direktsteuerung").
-- [ ] **P4 · Escape-Treppe und Mini-Ingame-Menü** — erster
+- [x] **P4 · Escape-Treppe und Mini-Ingame-Menü** — **erledigt am
+  2026-12-05** (Beleg: LOG-Eintrag 2026-12-04/05; End-to-End-Test
+  bestanden). Ursprünglicher Zuschnitt: erster
   Code-Schritt nach der Abgabe (DECISIONS → „2026-11-27 —
   Weiterarbeit"): Escape schließt erst offene Panels, bricht dann
   die laufende Aktion ab und öffnet sonst ein minimales Ingame-Menü
@@ -113,6 +115,21 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   (im Build gegentesten) · Compiler-Warnungen CS0168/CS0414 zur
   Goldmaster-Aufräumrunde. Optional bis So 30.11.: Build V0.0.006
   und Neu-Abgabe des Prototyps.
+  **Stand 2026-12-04:** Die Design-Runde ist gelaufen (DECISIONS →
+  „2026-12-04 — P4-Design-Runde"): Treppe bestätigt, Menü mit
+  Resume · Options (ausgegraut) · Quit Game; Quit läuft über
+  Schnappschuss → Netz trennen → Endszene → Hauptmenü. Die Endszene
+  wird in P4 mitgebaut (aus dem Alpha-Zuschnitt vorgezogen, zeigt
+  vorerst die Brett-Werte je Spieler). Bau-Reihenfolge: Menü-Panel →
+  Escape-Treppe → Modal-Sperre → Endszene samt
+  Schnappschuss-Container → Quit-Routine.
+  **Stand 2026-12-05: erledigt** — alle fünf Bauteile gebaut und
+  getestet (LOG-Eintrag 2026-12-04/05), der Alpha-Vorzug Endszene
+  ist damit eingelöst. Nicht Teil des Baus und weiter offen: die
+  gebündelten Abgabetest-Kanten vom 27.11. — umgezogen in die
+  P3-Merkliste (Eintrag „Aus P4 übernommen"); der optionale Build
+  V0.0.006 samt Neu-Abgabe ist mit dem Fenster (30.11.) verfallen,
+  die eingereichte Fassung bleibt.
 
 ## Prototyp — Bausteine
 
@@ -451,7 +468,13 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   Name-Tags über Figur oder Gebiet; Minimap (Isors Wunsch,
   Zeitfrage); Richtungspfeile als Solo-Lernhilfe (nur Solo, wie
   die Tutorial-Tooltips); Wellen-Zähler im HUD (Monster
-  gesamt/übrig aus dem Wellenstart-Schnappschuss).
+  gesamt/übrig aus dem Wellenstart-Schnappschuss). **Aus P4
+  übernommen (2026-12-05) — die Abgabetest-Kanten vom 27.11.:**
+  NetworkVariable-vor-Spawn-Warnung im Sende-Weg · Join-Namen bei
+  gleichzeitigem Beitritt · GameLog braucht Zeitstempel ·
+  Editor-Freeze im Multiplayer-Play beobachten (im Build
+  gegentesten); die Compiler-Warnungen CS0168/CS0414 bleiben bei
+  der Goldmaster-Aufräumrunde (M5).
 - [ ] **P-R · Refactor-Merkliste** — angelegt am 2026-11-15
   (DECISIONS → „2026-11-15 — Fertig bauen vor Refactoring").
   Die Vorstufe ist **erledigt am 2026-11-18**: Die große

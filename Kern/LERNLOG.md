@@ -3604,3 +3604,43 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   geklärt war; Zusammengehöriges nicht klar gebündelt/getrennt;
   unsichere Formulierungen („vielleicht haben"); Referenzen ohne
   Bildmaterial als bekannt vorausgesetzt.
+
+- **2026-12-04 · Pathmakers TD: P4-Design-Runde (Brainstorm/Design).**
+  **Selbst:** die Host-Disconnect-Falle eigenständig erkannt und
+  gegen Claudes Empfehlung gehalten (ein End-Panel in der GameWorld
+  wäre beim Host-Quit kaputt, weil die Netz-Welt auf den Clients
+  despawnt) — daraus die Endszenen-Entscheidung abgeleitet; den
+  Maßstab „Richtung Alpha bauen" selbst gesetzt (Endszene gleich
+  mitbauen statt mehrfach anfassen); die Escape-Treppe nach
+  Gegenüberstellung bewusst bestätigt. **Hilfe:** das
+  Schnappschuss-Muster (lokal kopieren vor dem Trennen, statischer
+  Container überlebt den Szenenwechsel) und die Einordnung, dass die
+  Bühne die Modal-Mechanik schon trägt. **Fehlerbild:** keines —
+  Design-Runde ohne Code.
+
+- **2026-12-05 · Pathmakers TD: P4-Bau Teil 2 — Endszene und
+  Quit-Kette (Development).** **Selbst:** die Bühne in der Revue
+  korrekt erklärt (Release nur durch den Besetzer selbst,
+  CloseCurrent als Befehl von außen — eigene Worte, sauber
+  getrennt); den Capture-Kern selbst getippt und die Extraktion in
+  eine Hilfsmethode selbst eingefordert; CaptureSnapshot (Bretter
+  zur Laufzeit holen, Wächter, Capture-Aufruf) beim ersten Anlauf
+  logisch fehlerfrei; eigener Namens-Fund — livesboards/
+  resourceBoards als falsche Mehrzahl erkannt und begründet; den
+  Wiederspiel-Bug der Quit-Kette selbst aufgespürt (Kette
+  durchgespielt, beide Symptome präzise gemeldet — Eingabe tot,
+  Fehler am Send-Slot).
+  **Hilfe:** zwei Capture-Fehler erklärt bekommen (RemoveAt statt
+  Clear; RigId/OwnRigId in der Schleife vertauscht — das
+  Zahlenbeispiel „beide heißen Player 2" löste es); BuildBoardText
+  überforderte als Ganzes, das Fremdbeispiel Einkaufszettel für den
+  String-Aufbau half, danach den Code in benannte Einzelschritte
+  umschreiben lassen („zu verwirrend geschrieben" → verständlich);
+  die Diagnose des Wiederspiel-Bugs kam von Claude — statische
+  Merker überleben den Szenenwechsel, Quit trat nie von der Bühne
+  ab (die Kehrseite desselben Static-Musters, das den Schnappschuss
+  trägt).
+  **Fehlerbild:** invertierter Wächter (`Count > 0` statt `== 0`) —
+  der Sonderfall hätte den Normalfall verschluckt; dazu Isors
+  Arbeits-Feedback: vor jedem Baustein erst Was und Warum erklären,
+  dann bauen — als fester Takt übernommen.

@@ -2521,3 +2521,42 @@ Warum: Das Deck ist Teil der eingereichten Abgabe vom 27.11. — eine
 nachträgliche Änderung wiche von der bewerteten Fassung ab.
 Verworfen: die zwei Stellen im Deck nachziehen; eine neue
 Präsentationsfassung. Entschieden von Isor.
+
+## 2026-12-04 — P4-Design-Runde: Ingame-Menü, Quit über die Endszene
+
+Was: Die Escape-Treppe vom 27.11. bleibt wie beschlossen. Das
+Mini-Menü ist zentriert, trägt den Titel „Menü" und ist modal
+(Vollbild-Raycast-Blocker, dazu Sperre für Laufklick, Kamera und
+Hotkeys); Inhalt: Resume, Options (ausgegraut, Platzhalter bis zur
+Settings-Runde) und Quit Game. Quit zieht lokal einen Schnappschuss
+der Brett-Werte in einen statischen Container, trennt dann das Netz
+und lädt die Endszene; von dort geht es ins Hauptmenü. Die Endszene
+(Zielbild Topic 13) wird in P4 mitgebaut und zeigt vorerst nur, was
+heute gemessen wird (je Spieler Leben, Gold, Diamanten, Kacheln);
+die Statistik-Spalten wachsen mit der Sammelstelle aus Block 7 nach.
+Warum: Richtung Alpha bauen, statt Menü und Quit-Weg mehrfach
+anzufassen (Isors Maßstab); der Schnappschuss vor der Trennung
+braucht kein Netz und trägt auch den Fall, dass der Host geht.
+Verworfen: das End-Panel in der GameWorld (Isors Fund: geht der
+Host, despawnt die Netz-Welt auf den Clients — das Panel wäre genau
+im Endfall kaputt); die Endszene erst mit der Alpha zu bauen (eine
+leere Szene war der einzige Gewinn des Aufschubs, seit die
+Brett-Werte sie füllen). Bekannte Kante, in V1 akzeptiert: Quit des
+Hosts beendet die Partie für alle, NGO hat keine Host-Migration —
+die Clients erleben einen Verbindungsverlust. Entschieden von Isor.
+
+## 2026-12-05 — Endszenen-Tafel V1: ein Textfeld, Naht fürs Zeilen-Prefab
+
+Was: Die Tafel der Endszene ist in V1 **ein** TMP-Textfeld, das der
+EndSceneController zeilenweise aus dem MatchSnapshot füllt — je
+aktiver Sitz „Player N" plus die vier Brett-Werte, der eigene Sitz
+mit „(you)" markiert; Spielernamen gibt es auf den Brettern noch
+nicht. Benannte Naht: Kommen Namen, Icons oder Hervorhebungen
+(Statistik-Endscreen, Beschluss vom 2026-11-18), wird die Tafel auf
+ein Zeilen-Prefab umgestellt — zu tauschen ist nur das Innere des
+EndSceneController; Schnappschuss und Szene bleiben.
+Warum: Der Schnappschuss trägt heute vier Zahlen je Sitz, ein
+Textfeld zeigt sie vollständig — ein Prefab-System wäre Ausbau ohne
+heutigen Nutzen, und die Statistik-Spalten wachsen ohnehin erst mit
+der Sammelstelle nach.
+Verworfen: das Zeilen-Prefab schon jetzt bauen. Entschieden von Isor.

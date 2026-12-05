@@ -22,14 +22,17 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-04 beim `/harness:ende` der
-Pitch-Feedback-Session — Vortrag gehalten, Feedback notiert.)*
+*(überschrieben 2026-12-05 beim `/harness:ende` der P4-Bau-Session —
+P4 ist komplett gebaut, getestet und abgehakt.)*
 
-**Pathmakers TD weiter:** Fr 05.12. P4-Design-Runde (Escape-Treppe,
-`Projekte/Pathmakers_TD/ROADMAP.md` → P4), Sa P4-Bau + Türme — vorher
-Station 3 (Sucher + Austeil-Verhalten, ROADMAP → P-R), So G2-Start —
-Rohmaterial komplett (`GDD.md` → „Entwurf", 2026-12-03/04);
-M2-Fertig-Linie Fr 11.12. Liegen geblieben: Glossar-Gegenlesen (13 Funde).
+**Pathmakers TD weiter:** zuerst Refactor-Block 6 — Wächter auf
+Sucher-Basisklasse + Austeil-Strategy, dazu TowerNetMessenger-GameLog-
+Zeilen und „Demolish entfernt Türme" (`Projekte/Pathmakers_TD/ROADMAP.md`
+→ P-R). Ab Mo 08.12. der G2-GDD-Nachzug (ROADMAP → G2; M2-Fertig-Linie
+Fr 11.12.). Liegen geblieben: Glossar-Gegenlesen (Prüfung 5 nennt die
+Liste, danach `--glossar-ok`) ·
+Code-Lageplan-Artifact nachziehen (MatchSnapshot, EndSceneController,
+IngameMenuPanelUI).
 
 ---
 
