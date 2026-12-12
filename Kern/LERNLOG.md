@@ -3644,3 +3644,93 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   der Sonderfall hätte den Normalfall verschluckt; dazu Isors
   Arbeits-Feedback: vor jedem Baustein erst Was und Warum erklären,
   dann bauen — als fester Takt übernommen.
+
+- **2026-12-07 · Pathmakers TD: Block-6-Vorlauf — Selbsteinschätzung
+  und Static-Wiederholung (Development).** **Selbst:** den eigenen
+  Lernstand präzise benannt (Wunsch nach höherer Messlatte, Solo-Modus
+  für Block 6 selbst vorgeschlagen) und die Static-Lücke von sich aus
+  gemeldet statt überspielt. **Hilfe:** Wiederholung static —
+  Fehlvorstellung „static = nur einmal initialisierbar, im Normalfall
+  public" korrigiert auf „gehört der Klasse statt dem Objekt;
+  Sichtbarkeit ist ein zweiter, unabhängiger Schalter"; eingeordnet an
+  den eigenen Beispielen (GameLog, Instance-Zeiger,
+  NEIGHBOR_DIRECTIONS). **Fehlerbild:** Begriffsvermischung
+  static/Sichtbarkeit — zwei unabhängige Schalter als einer gedacht.
+  Nachtrag: Transfer selbst versucht (GameLog und ein künftiges
+  Speichersystem als static?) — GameLog richtig erkannt, beim
+  Speichersystem die Trennung Dienst gegen Zustand nachgereicht
+  bekommen (Dienst darf static sein, Zustand überlebt auf der Platte,
+  nicht im static-Feld).
+
+- **2026-12-12 · Pathmakers TD: Block-6-Start — Architektur-Entwurf
+  Türme (Development, Solo-Modus).** **Selbst:** das Zielmodell vor
+  dem ersten Code eigenständig hergeleitet und in eigenen Worten
+  erklärt: TowerBase als Controller mit zwei Steckplätzen
+  (TowerDefinition liefert Werte, TowerAttackStrategy das Verhalten),
+  die Attacke selbst in „wer wird getroffen" und „wie wird
+  ausgeteilt" zerlegt; TowerAttackStrategy von sich aus als
+  ScriptableObject angelegt, damit Verhalten Assets werden; vor dem
+  Lostippen erst die Richtung abgesichert statt drauflosgebaut.
+  **Hilfe** (Stütz-Anteil, alles Stufe Systemfakt/Hinweis, kein
+  Code): Vererbungs-Achse sortiert (Türme erben nicht, die Verhalten
+  schon — Composition over Inheritance); Unity-Fakten nachgereicht:
+  SO-Klassen können Methoden tragen, Interface-Felder serialisiert
+  der Inspector nicht (darum abstrakte SO-Basisklasse statt
+  Interface), ein SO-Asset wird von allen Türmen geteilt → Verhalten
+  zustandslos, Zustand in die TowerBase. **Fehlerbild:**
+  Fehlvorstellung „ScriptableObjects können keine Methoden haben";
+  anfangs Vererbung je Turm-Typ und Steckbrief als Ort des
+  Verhaltens-Codes vermischt (Steckbrief nennt das Verhalten, der
+  Code lebt im Verhalten selbst).
+  Nachtrag (gleiche Session): beim Weiterdenken Klassen- und
+  Asset-Ebene der ScriptableObjects vermischt — Ausweichmodell „eine
+  Strategie-Klasse, Muster per Inspector-Häkchen" gebaut und die
+  Sackgasse halb selbst bemerkt („dann hätte ich wieder nur ein
+  Pattern"); nachgereicht: SO-Klassen lassen sich normal beerben und
+  überschreiben, Assets entstehen je Erben-Klasse — das
+  Häkchen-Modell wäre Fattening (eine Riesenklasse voller
+  Fallunterscheidungen).
+  TowerBase-Bau, erster Schub (gemeinsame Phase, Isor tippt):
+  **Selbst:** Host-Tor, Cooldown-Countdown und
+  Initialize-Signatur passend zum Messenger-Aufrufer ohne Vorlage
+  getippt; LayerMask-Feld aus der Vorlage übernommen; _damage
+  konsequent entfernt (Weg 1); SerializeField-weg-Instinkt bei der
+  Strategie-Referenz war richtig (Steckbrief nennt das Verhalten).
+  **Fehlerbild:** Wächter erneut invertiert (`< 0` returnt statt
+  `> 0` — Wiederholung des P4-Musters, Lese-Trick „wann will ich
+  NICHT weitermachen" mitgegeben); FireInterval in die laufende Uhr
+  statt in die Intervall-Kopie geschrieben (hätte Dauerfeuer nach dem
+  ersten Schuss gegeben) — beide per Zahlen-Trace gezeigt, Isor fixt
+  selbst.
+  Muster-Phase zu Ende gebaut (Regler „Muster gemeinsam,
+  Wiederholungen solo", DECISIONS 2026-12-12): **Selbst:** Weiche,
+  Behalten-Prüfung und die komplette First-Regel-Schleife nach
+  Satz-Schritten getippt (Schleife im ersten Anlauf fehlerfrei,
+  eigener Methodenname SelectNextTarget); beim Sichttest den
+  Messenger-GetComponent-Umbau selbst diagnostiziert und die
+  Prefab-Ursache des NullRef mitten im Monolog selbst benannt
+  (dann wieder verworfen — Claude bestätigte die eigene Diagnose);
+  Stop-NullRef selbst als Teardown-Problem eingeordnet; die
+  NetworkVariable-Warnung eigenständig fast korrekt erklärt
+  (Schreiben vor Spawn); Upgrade-Modell korrekt formuliert
+  (Steckbrief-Tausch statt Klassenwechsel). **Hilfe:** Obertyp und
+  erster Erbe als erklärte Code-Blöcke (erste abstrakte Klasse —
+  Gerüst-Stufe auf Ansage), Getter/this-Verdrahtung als Haps mit
+  Erklärung, Editor-Checkliste fürs Umstöpseln, Teardown-Guard als
+  Zeile. **Fehlerbild:** Interface-gegen-abstrakt als „darf gegen
+  muss" einsortiert (beide erzwingen nach Beitritt — Unterschied
+  ist Mitgift/Mehrfachbeitritt/Serialisierbarkeit); Klasse und
+  Asset erneut kurz verschmolzen (MageAttackStrategy „als Asset");
+  alter Wächter blieb beim Guard-Einbau doppelt stehen.
+  Schuss-Ketten-Abfrage (VillageArcher laut lesen): zu ~4/5 selbst —
+  Initialize-Aufrufer im AnnouncePlaceTower selbst gefunden,
+  Server-Rolle selbst korrigiert, Cooldown/Takt, Ziel-halten und
+  Schleifen-Mechanik der Zielwahl richtig erzählt. Gestolpert an
+  NextWaypointIndex (First-Regel-Mechanik Wegpunkt-Nummer +
+  Abstands-Tiebreak unbekannt — per Zahlenbeispiel nachgereicht) und
+  an „Script läuft nur auf dem Server" (läuft überall, die Logik ist
+  per frühem Return host-exklusiv); Null-als-tot-Erkennung im
+  Validitäts-Check nachgereicht. Danach Regler-Entscheid „Muster
+  gemeinsam, Wiederholungen solo" (DECISIONS 2026-12-12) und
+  TODO-Gerüst in TowerBase; Build-Breaker in beiden neuen Dateien
+  (IDE-eingeschlepptes `using NUnit.Framework;`) von Claude entfernt.

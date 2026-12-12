@@ -955,6 +955,26 @@ Seite →  💡 Marken statt Zeiger und
 Seite ←  Grafik/shader-pipeline-und-fehlertexte.md
 ```
 
+### 💡 Lernstück · Datenbanken-Grundlagen
+```
+URL      https://claude.ai/artifact/G3sXWTg2XCiQ7pgEKUBmvM
+Stand    2026-12-08 — neu, gebaut direkt nach der Privatstunde zur
+         SAE-Einheit 1 („Datenbanken für Games I"): sieben Tafeln
+         (SQLite gegen Server, Tabelle beschriftet, SELECT-Satzbau,
+         Transaktion mit Absturz, Dungeon-Loot-Schema, Chen-Legende,
+         Übungs-ER-Diagramm gelöst), dazu Constraint-, ACID- und
+         ON-DELETE-Tabellen und die DB-Browser-Anleitung
+Quelle   SAE-Folien „Datenbanken für Games I", Einheit 1 + Live-Session
+         vom 2026-12-08 — eine Knowledge-Notiz gibt es noch nicht
+         (Knowledge-Frage kommt beim Sichern dieser Session)
+Beispiel dungeon_loot.db unter
+         C:\IsorBackup\01_Uni\Semester_3\Unterricht\Datenbanken\ —
+         Endstand der Stunde (items 3/4/5 mit Lücken 1+2, Brakus
+         600 Gold gildenlos, Gilde „Order By Chaos", zwei Slots)
+Seite →  keine
+Seite ←  keine
+```
+
 ---
 
 ## ⚙️ System  — Schicht: Kern (der Harness selbst)

@@ -22,17 +22,20 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-05 beim `/harness:ende` der P4-Bau-Session —
-P4 ist komplett gebaut, getestet und abgehakt.)*
+*(überschrieben 2026-12-12 beim `/harness:ende` der Block-6-Session —
+Muster-Phase durch, Sichttest grün.)*
 
-**Pathmakers TD weiter:** zuerst Refactor-Block 6 — Wächter auf
-Sucher-Basisklasse + Austeil-Strategy, dazu TowerNetMessenger-GameLog-
-Zeilen und „Demolish entfernt Türme" (`Projekte/Pathmakers_TD/ROADMAP.md`
-→ P-R). Ab Mo 08.12. der G2-GDD-Nachzug (ROADMAP → G2; M2-Fertig-Linie
-Fr 11.12.). Liegen geblieben: Glossar-Gegenlesen (Prüfung 5 nennt die
-Liste, danach `--glossar-ok`) ·
-Code-Lageplan-Artifact nachziehen (MatchSnapshot, EndSceneController,
-IngameMenuPanelUI).
+**Block 6 Solo-Messstrecke** (REFACTOR_LOG → Block 6, „Offen"):
+Area/MultiShot/Slow-Strategien (Slow braucht die Tempo-Naht am
+Monster), GameLog-Zeilen im TowerNetMessenger, Demolish entfernt
+Türme, zum Schluss die Fragerunde; Checkpoint: dauert eine
+Wiederholung länger als einen Abend, neu bewerten (DECISIONS
+2026-12-12). **Dazwischen G2-GDD-Nachzug, sobald Isor Feedback
+meldet** (Abgabe Fr 18.12., benotet). Liegen geblieben:
+Glossar-Gegenlesen (Prüfung 5, danach `--glossar-ok`) ·
+Code-Lageplan-Artifact (MatchSnapshot, EndSceneController,
+IngameMenuPanelUI) · Pfad-Fund `ARTIFACT_INDEX.md:971` samt der
+uncommitteten Änderung dort sichten.
 
 ---
 

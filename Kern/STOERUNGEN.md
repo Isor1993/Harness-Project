@@ -1366,3 +1366,19 @@ nachgeholt, Entscheidungen in den Projekt-DECISIONS); als
 Sofort-Gegenmittel eine Gedächtnis-Regel bei Claude. Gegenmittel
 verankert als Punkt in `Kern/ROADMAP.md`: Design-Runde-Satz in
 `Kern/WORKFLOW.md` → „Development" (Isors Ja vom 2026-11-07).
+
+### 2026-12-11 — SessionStart-Hook lief nicht, Rückfallebene griff
+**Was:** Beim Start der Block-6-Session fehlte die Zeile
+`[SessionStart-Hook]` im Kontext; `pruefen.py` wurde nach der
+Rückfallebene aus `CLAUDE.md` von Hand gestartet (12 bekannte Funde,
+gemeldet).
+**Ursache:** Offen. Der Hook-Eintrag selbst stimmt — Prüfung 6 verglich
+ihn in derselben Session gegen die Vorlage, ohne Fund. Bleiben zwei
+Kandidaten: Die Desktop-App hat den Hook nicht ausgeführt, oder seine
+Ausgabe hat den Kontext nicht erreicht.
+**Regel:** Vorhanden und ausreichend — die Rückfallebene in `CLAUDE.md`
+(Leseordnung, Punkt 5) ist genau für diesen Fall da und hat gegriffen;
+das Skript lief, bevor gearbeitet wurde.
+**Stand:** offen — bei den nächsten Session-Starts beobachten, ob die
+Hook-Zeile wieder erscheint; häuft sich der Ausfall, liegt die Ursache
+in der App und nicht im Harness.

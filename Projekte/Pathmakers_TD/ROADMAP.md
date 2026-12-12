@@ -553,6 +553,17 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   markiert); Referenzen WMW und Legion TD; Monster-Route bewusst
   nicht. Design-Frage für die Alpha. Dazu offen: konkrete
   MonsterSkill-Verhalten, echte Monster-Namen, Send-UI für 16 Typen.
+  **Stand 2026-12-10:** Block 6 (Türme) noch nicht gestartet; er
+  läuft als Solo-Experiment — Isor baut, Claude plant visuell und
+  hilft gestuft auf Zuruf (DECISIONS → „2026-12-07 — Block 6 im
+  Solo-Modus").
+  **Stand 2026-12-12, Block 6 Muster-Phase durch** (`REFACTOR_LOG.md`
+  → Block 6): TowerBase, Obertyp TowerAttackStrategy und der
+  SingleTarget-Erbe gebaut, VillageArcher ersetzt und gelöscht,
+  Sichttest grün. Arbeitsmodell nachjustiert: Muster gemeinsam,
+  Wiederholungen solo (DECISIONS → „2026-12-12"). Offen als
+  Solo-Messstrecke: Area/MultiShot/Slow, GameLog-Zeilen im
+  TowerNetMessenger, Demolish-Türme, Fragerunde.
 - [ ] **P-T · Cheat-Tool für Playtests** — Editor-Tool, das den
   Spielstand zum Testen beeinflusst (Runde setzen, Tiles und Gold
   geben, Ähnliches). Entschieden am 2026-11-21: wird KI-geschrieben
@@ -635,7 +646,11 @@ lebt oben auf der Status-Tafel.
   Naht-Skizze Sucher/Austeiler vom 2026-11-15 hat sich bestätigt).
   Sound-Grundvertonung aus freien
   Bibliotheken — der Game-Audio-Unterricht (ab 18.01.) liefert den
-  Feinschliff. Fremde Tester. Paket wie M3.
+  Feinschliff. Fremde Tester — **konkretisiert am 2026-12-10:**
+  Anfang Januar geht ein Build an alle Tester samt Fragebogen, die
+  Fragen aus den P2-Prüf-Merkposten; die Antworten steuern die
+  Feel-Justierung (DECISIONS → „2026-12-10 — Ferien-Pensum").
+  Paket wie M3.
 - [ ] **M5 · Goldmaster** — fertig **Do 05.02.**, Abgabe Fr 12.02.,
   Präsentation Do 18.02. Nichts Neues mehr: Balancing-Messrunden
   (zwölf Stufen-Wertesätze, Preise, Startvorräte, Einkommen; dazu die

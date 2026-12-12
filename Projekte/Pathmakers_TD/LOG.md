@@ -434,3 +434,31 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   Host-Quit beendet die Partie für alle, die Host-weg-Anzeige beim
   Client ist Alpha-Stoff. Wer was tippte: Lern-Log,
   Einträge 2026-12-04/05.
+
+- 2026-12-07/10 — **Block-6-Vorlauf: Solo-Modus beschlossen,
+  Static-Lernrunde, Ferienplan.** Kein Code gebaut. Block 6 (Türme)
+  gesichtet — alle drei Skripte gelesen, die drei Posten benannt
+  (Sucher/Strategy-Umbau, GameLog im TowerNetMessenger, Demolish
+  entfernt Türme). Auf Isors Anstoß das Solo-Arbeitsmodell für den
+  Block entschieden (DECISIONS 2026-12-07). Static-Wiederholung mit
+  Transfer-Prüfung (Speichersystem; Kontrollfrage Instance gegen
+  Suche — Lern-Log 2026-12-07); Knowledge-Seite „static: Dienst
+  gegen Zustand" angelegt, Zwei-Achsen-Seite verlinkt.
+  Planungs-Gespräch Ferien gegen den Meilenstein-Plan gehalten:
+  Pensum-Beschluss und Testwelle (DECISIONS 2026-12-10). Session
+  lief über drei Anläufe (App-Schluss zweimal mitten im
+  Ende-Ablauf); Block 6 selbst nicht gestartet.
+
+- 2026-12-11/12 — **Block 6 gestartet: Muster-Phase Türme durch.**
+  Einstieg mit Bauplan-Tafel und Schuss-Ketten-Abfrage; nach Isors
+  Checkpoint-Ruf das Arbeitsmodell nachjustiert auf „Muster
+  gemeinsam, Wiederholungen solo" (DECISIONS 2026-12-12). Gemeinsam
+  gebaut (Isor tippt, Claude führt je Häppchen): TowerBase (Takt,
+  First-Regel-Suche, Host-Gate), abstrakter Obertyp
+  TowerAttackStrategy mit Vertrag Attack(focusTarget, tower),
+  erster Erbe SingleTargetAttackStrategy; TowerDefinition um das
+  Strategie-Feld, Messenger und Prefab umgestöpselt, Asset
+  Attack_SingleTarget gesteckt, VillageArcher gelöscht. Sichttest
+  grün — Kills samt Kopfgeld laufen über den Vertrag; dazu der
+  Teardown-Guard gegen die Stop-NullRef. Zeiten und Einzelheiten:
+  REFACTOR_LOG → Block 6; wer was tippte: Lern-Log 2026-12-12.

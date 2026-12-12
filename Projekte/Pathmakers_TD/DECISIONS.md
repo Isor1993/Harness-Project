@@ -2560,3 +2560,67 @@ Textfeld zeigt sie vollständig — ein Prefab-System wäre Ausbau ohne
 heutigen Nutzen, und die Statistik-Spalten wachsen ohnehin erst mit
 der Sammelstelle nach.
 Verworfen: das Zeilen-Prefab schon jetzt bauen. Entschieden von Isor.
+
+## 2026-12-07 — Block 6 im Solo-Modus: Isor baut, Claude plant visuell
+
+Was: Der Refactor-Block 6 (Türme) läuft als Solo-Experiment — Isor
+schreibt allen Code selbst von der leeren Datei; Claude liefert vorab
+einen visuellen Bauplan (Klassen, Zuständigkeiten, Aufruf-Wege),
+danach Hilfe nur auf Zuruf in Stufen (Systemfakt → Hinweis →
+Pseudocode → Gerüst als letzte Stufe, auf Ansage), Review erst, wenn
+Isor eine Station fertig meldet; Kommentare und Header trägt Claude
+beim Review nach. Das Lern-Log trennt Eigen- und Stütz-Anteil — der
+Block ist zugleich Solo-Messstrecke. Zwei Regler sind als Empfehlung
+vorbelegt und werden beim Blockstart bestätigt: Bauplan nur als
+Kästen + Aufgaben (ohne Methodennamen), Review je Klasse.
+Warum: Isors eigener Befund — TODO-Gerüste üben das Ausfüllen, nicht
+das Anfangen vor der leeren Datei; er will die Messlatte heben.
+Block 6 eignet sich dafür: Das Design ist entschieden
+(„2026-11-18 — Wächter-Architektur"), der heutige VillageArcher ist
+die Vorlage zum Dagegenlesen, die drei weiteren Austeil-Strategien
+sind Wiederholungen desselben Musters, und der Sichttest urteilt
+sofort.
+Verworfen: weiter mit TODO-Gerüsten in der Datei (der bekannte Weg;
+auf Isors Zuruf jederzeit zurückholbar). Entschieden von Isor.
+
+## 2026-12-10 — Ferien-Pensum: 5–6 Stunden geplant, Crunch bleibt Bonus
+
+Was: Für das Urlaubsfenster (23.12.–10.01.) werden 5–6 konzentrierte
+Projekt-Stunden am Tag geplant; 8–10-Stunden-Tage bleiben Bonus an
+guten Tagen, ein freier Tag pro Woche, die Weihnachtstage bleiben
+unverplant; abends Stream wie geplant. Dazu die Testwelle: Anfang
+Januar geht ein Build an alle Tester, mit Fragebogen — die Fragen
+speisen sich aus den P2-Prüf-Merkposten (ROADMAP → P2); die
+Antworten steuern die Feel-Justierung im Januar/Februar (M4/M5).
+Warum: Isors erster Ansatz war „mindestens 8, optimal 10 Stunden
+plus Stream" — das wäre Crunch als Planungsgrundlage und widerspricht
+der Hausregel, dass Mehrarbeit Reserve ist und nie verplant wird.
+5–6 Stunden über rund 19 freie Tage sind ~100 Stunden, fast das
+Doppelte des gesamten Prototyps (P-B1–P-B7 grob 50–60 h getrackt) —
+der Meilenstein-Plan trägt also ohne Minimum-Crunch, und der
+erhoffte Skill-Sprung kommt aus dem Solo-Modus, nicht aus der
+Stundenzahl.
+Verworfen: 8 Stunden als tägliches Minimum festzuschreiben.
+Entschieden von Isor.
+
+## 2026-12-12 — Block 6 nachjustiert: Muster gemeinsam, Wiederholungen solo
+
+Was: Der Solo-Modus für Block 6 wird nachjustiert. TowerBase, der
+Strategie-Obertyp und die erste Austeil-Strategie (Einzelschaden)
+entstehen gemeinsam nach dem bekannten Modell (Entwurf vor Gerüst,
+TODO-Gerüste in der Arbeitsdatei, Isor tippt, Claude kommentiert).
+Die Strategien zwei bis vier und die Messenger-Posten (GameLog-Zeilen,
+Turm-Abriss im Demolish-Frame) baut Isor solo — sie sind laut
+Solo-Beschluss Wiederholungen desselben Musters und bleiben die
+Messstrecke. Checkpoint: Hängt eine Wiederholung länger als einen
+Abend, wird der Regler erneut geprüft.
+Warum: Der reine Solo-Einstieg lief auf eine Unity-Wissenslücke
+(Klassen- gegen Asset-Ebene der ScriptableObjects, Lern-Log
+2026-12-12) und auf Isors Zeit-Sorge Richtung Goldmaster; das
+Architektur-Modell selbst hatte er eigenständig richtig hergeleitet.
+Das Muster einmal geführt legen und die Wiederholungen messen hält
+beides: Tempo und Messlatte.
+Verworfen: ganz zurück zu TODO-Gerüsten für den ganzen Block (gäbe
+die Messstrecke ohne Not auf); solo durchbeißen mit schnelleren
+Hilfe-Stufen (Zeit-Risiko und Frust ohne Mehrwert gegenüber der
+Wiederholungs-Messung). Entschieden von Isor.

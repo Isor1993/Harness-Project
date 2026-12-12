@@ -41,6 +41,12 @@ je Skript `### <Skriptname>` mit **Befunde**, **Entschieden**,
   `PLAN.md` → „Für die nächste Session").
 - **Abschluss:** eine Fragerunde (Quiz) aus diesem Protokoll als
   Verständnis-Test.
+- **Block 6 im Solo-Modus** *(ergänzt 2026-12-07)*: Abweichend von
+  der Arbeitsteilung oben baut Isor in Block 6 allen Code selbst von
+  der leeren Datei; Claude liefert vorab den visuellen Bauplan und
+  danach Hilfe nur auf Zuruf in Stufen, Review je fertig gemeldeter
+  Station. Zuschnitt und Begründung: DECISIONS → „2026-12-07 —
+  Block 6 im Solo-Modus".
 
 ## Zeiten (Schätzungen, bis Grindstone nachgeprüft ist)
 
@@ -67,6 +73,12 @@ je Skript `### <Skriptname>` mit **Befunde**, **Entschieden**,
   16 Platzhalter-Assets, Grau/Gold netzweit, Naht, Sichttest und
   Fragerunde. Schneller, weil die Schreibarbeit planmäßig bei Claude
   lag.
+- 2026-12-11: 0 h 50 (Grindstone) — Block-6-Einstieg: Bauplan-Tafel,
+  Regler bestätigt, Architektur-Gespräch, erste Klassen-Hüllen.
+- 2026-12-12: 3 h 00 (Grindstone) — Block 6 Muster-Phase komplett:
+  TowerBase, Obertyp, SingleTarget-Erbe, Umstöpseln samt Sichttest,
+  Review-Pass. **Block 6 bisher ≈ 3 h 50**; die Solo-Posten kommen
+  noch dazu.
 
 ## Querschnitt — Posten außerhalb der Block-Folge
 
@@ -892,3 +904,44 @@ reist nicht"-Lektion, Rolle-braucht-zweite-Achse, Snapshot-Muster
 benannt, OnDestroy-Override bei NetworkBehaviour (Isors
 CS0114-Fang). Offen für später: konkrete Skills, echte Namen,
 Send-UI für 16 Typen (Block 8/Abgabe), Kalibrierung in Messrunden.
+
+## Block 6 · Türme (begonnen 2026-12-12)
+
+Arbeitsmodell abweichend: Solo-Start, nach Isors Checkpoint-Ruf
+nachjustiert auf „Muster gemeinsam, Wiederholungen solo"
+(DECISIONS 2026-12-12). Die Muster-Phase lief in Häppchen: Isor
+tippt, Claude gibt je Schritt Zuschnitt und nimmt ab;
+Eigen-/Stütz-Anteile im Lern-Log (Einträge 2026-12-12).
+
+### TowerBase.cs (neu) · TowerAttackStrategy.cs (neu) · SingleTargetAttackStrategy.cs (neu)
+
+**Befunde** (am alten VillageArcher): Monolith — Suche und
+Austeilen in einer Klasse, je Turm-Typ wäre eine Kopie der
+Such-Logik fällig geworden.
+
+**Entschieden** (2026-12-12, auf Basis „Wächter-Architektur"
+2026-11-18): Trennlinie „Suchen gegen Austeilen" — TowerBase als
+das eine Turm-Script aller Typen (Takt, First-Regel-Suche, Ziel
+halten, Host-Gate), Austeilen als abstraktes ScriptableObject
+`TowerAttackStrategy` mit Vertrag `Attack(focusTarget, tower)`;
+der Turm reist selbst mit (statt Einzelparameter), Strategien
+bleiben zustandslos (ein Asset wird geteilt); der Steckbrief
+nennt das Verhalten (neues Feld + Getter in TowerDefinition);
+Erben-Klassen nach Effekt benannt (SingleTarget/Area/MultiShot/
+Slow), nicht nach Figur.
+
+**Geändert**: die drei neuen Dateien; VillageArcher.cs gelöscht
+(Vorlage hatte ausgedient); TowerDefinition um Strategie-Feld und
+Getter; TowerNetMessenger-Announce initialisiert TowerBase;
+Prefab auf TowerBase umgestöpselt, Assets Attack_SingleTarget
+angelegt und gesteckt; Teardown-Guard im Update (Singleton-null
+beim Stop — latente Kante schon der Vorlage). **Sichttest
+bestanden (2026-12-12):** Bauen, Schuss-Takt, Kill samt Kopfgeld
+über den Vertrag; Console bis auf die bekannte
+NetworkVariable-vor-Spawn-Kante (P3-Merkliste) sauber.
+
+**Offen in Block 6 (Solo-Messstrecke):** die drei weiteren
+Strategien (Area/MultiShot/Slow — Monster-Tempo-Naht für Slow
+fehlt noch); GameLog-Zeilen im TowerNetMessenger (alle
+Abweisungen stumm); Demolish entfernt auch Türme (Remove-Brief +
+Turm-Layer im Demolish-Frame); Fragerunde am Blockende.
