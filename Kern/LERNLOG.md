@@ -3797,3 +3797,56 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   beide Punkte als Wiedervorlage für die Block-6-Fragerunde.
   Selbsteinschätzung ehrlich („am Ende abgekürzt" — deckt sich mit
   dem deklarierten Claude-Fertigbau der Chain).
+
+- **2026-12-13 · Pathmakers TD: Block 6, Slow-Vorbau — Design-Runde
+  Status-Effekte und Station 1 (Development, Solo-Messstrecke,
+  Regler nachjustiert: Hülle + TODOs von Claude, Code von Isor).**
+  **Selbst:** Status-Effekt-Architektur eigenständig vorgeschlagen
+  (Effekt als eigenes Objekt statt Logik im Monster — gegen Claudes
+  einfacheren Erstvorschlag gehalten und gewonnen); die
+  Vermischungs-Frage an der Strategie selbst erkannt (Effekt-Werte
+  gehören nicht ins Angriffsverhalten → eigener Effekt-Steckbrief);
+  Stack-Regel als Effekt-Eigenschaft selbst verortet; Basisklasse
+  als reines C# selbst vermutet (richtig); Konstruktor nach
+  Zwei-Minuten-Auffrischer (fremdes Beispiel) selbst gebaut; Tick
+  und Abgelaufen-Property selbst; Skalierungsfrage des
+  Hook-Musters selbst gestellt („braucht dann jede Wirkung einen
+  Basis-Eintrag?" — die richtige Architektur-Frage, kein
+  Verständnis-Mangel).
+  **Fehlerbild:** Setz-und-Rücksetz-Reflex zum dritten Mal (leeres
+  Finished()/Init() trotz entschiedenem abgeleiteten Wert — das
+  Modell „verstellen und zurückstellen" sitzt tief); invertierte
+  Bool-Grenze (IsEffectOver mit > statt <=); protected/public an
+  der Rufer-Frage (Tick protected, obwohl das Monster ruft);
+  Einfachvererbung nicht präsent (Erbe als MonoBehaviour
+  vermutet, obwohl Basis reines C#); Stapelbar-Flag trotz
+  frischer Sortier-Tabelle in die Instanz-Basis gelegt.
+  **Stütze:** Erklärstufen bis Zahlen-Dialog nötig beim virtuellen
+  Basis-Hook (GetSpeedFactor — zwei Anläufe, erst das
+  Monster-fragt-Liste-Beispiel mit Gift/Slow trug); Frust-Moment
+  („bin ich dumm?") an derselben Stelle — aufgelöst über „eine
+  Frage je Wirkungs-Art, nicht je Effekt".
+  Nachmittag (nach dem Überlast-Gespräch im geführten
+  Einzel-Handgriff-Format): **Selbst:** `: base`-Kette nach fremdem
+  Beispiel korrekt gebaut und die Durchreich-Logik fehlerfrei
+  zurückerzählt (Kontrollfrage 0,5-gegen-1 voll, samt „wer `new`
+  ruft, bestimmt die Werte"); die `BuildEffect`-Fabrik-Zeile ohne
+  Vorlage exakt richtig; Wort `speedMultiplier` samt
+  Buff-Erweiterung (>1) selbst hergeleitet; den
+  `_duration`-Doppelgänger als Problem selbst bemerkt (Frage richtig
+  gestellt, Lösung — geerbtes Feld einfach benutzen — nachgereicht);
+  Asset-Ordner `SO_Settings/Effects/` selbst angelegt.
+  **Fehlerbild:** zweite Erb-Säule nicht präsent („niemand erbt von
+  StatusEffectDefinition", trotz UML-Tafel vom Vormittag); geerbtes
+  Feld neu deklariert statt benutzt (Verdeckung); Überlast-Kipppunkt
+  nach drei neuen Konzepten an einem Vormittag — Zusammenhang
+  verloren gemeldet, Format daraufhin umgestellt.
+  **Stütze:** Steckdosen-Analogie am eigenen TowerDefinition-Slot
+  brachte den Basis-Zweck (erst der dritte Anlauf trug);
+  Claude-Anteil an der Last benannt: Doppel-Nummerierung
+  Ablauf-Schritte gegen Bau-Stationen, zu lange Erklärtexte.
+  Meta-Gespräch Selbstzweifel (Junior-Reife, Stundenbilanz
+  99 h 37 Projekt): Ergebnis die vier Lern-Griffe samt
+  Überlast-Format (DECISIONS Pathmakers → „2026-12-13 —
+  Lern-Griffe im Vollpensum"); AI-freie Übungs-Schiene klar
+  abgelehnt. Zeit heute 3 h 07 (Grindstone).

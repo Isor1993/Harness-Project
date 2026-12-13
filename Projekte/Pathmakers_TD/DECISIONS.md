@@ -2667,3 +2667,93 @@ kein `is`-Kaskaden-Code im Turm.
 Verworfen: Gizmo-Code je Effekt in der TowerBase (fremder Besitz,
 wächst je Typ). Bedarf erkannt von Isor, Zuschnitt empfohlen von
 Claude, entschieden von Isor.
+
+## 2026-12-13 — Status-Effekt-System: Erb-Säulen auf Asset- und Laufzeit-Ebene
+
+Was: Monster-Debuffs/-Buffs laufen als eigenes Status-Effekt-System
+mit je einer Erb-Säule pro Ebene. Laufzeit: abstrakte reine
+C#-Basisklasse `MonsterStatusEffect` (Restdauer, Tick mit gereichter
+Delta-Zeit, Abgelaufen-Frage, virtuelle Tempo-Antwort Standard 1) mit
+Erben wie `SlowEffect`; eine Instanz je Treffer, besessen und getickt
+vom Monster. Asset: abstrakte Steckbrief-Basis
+`StatusEffectDefinition` (ScriptableObject: Dauer, Stapelbar-Flag,
+abstrakte Fabrik-Methode `BuildEffect`) mit Erben wie
+`SlowEffectDefinition` (Multiplikator-Regler, `CreateAssetMenu`).
+Die Werte fließen als Kopien durch den Konstruktor; die Instanz kennt
+den Steckbrief nicht (Merkregel: Referenz nur, wenn man sich
+wiedersehen muss — das Monster behält seine Definition, der
+Kurzzeit-Effekt nicht). Türme verteilen Effekte über den Basistyp.
+Ablage: `Scripts/Monsters/StatusEffect/`, Assets unter
+`SO_Settings/Effects/`.
+Warum: Zielbild Final Release mit mehreren Effekten; Isors
+Vermischungs-Einwand — Effekt-Werte gehören nicht ins
+Angriffsverhalten, die Strategie ist nur Verteiler; die Basis ist der
+Steckdosen-Typ für den künftigen Inspector-Slot (dasselbe Muster wie
+das Strategie-Feld der TowerDefinition).
+Verworfen: Slow-Logik inline in der Monster-Klasse (Fattening beim
+zweiten Effekt); Effekt-Werte als Regler in der Angriffs-Strategie
+(Vermischung); Konstruktor nimmt die Definition entgegen (koppelte
+die reine C#-Ebene an UnityEngine). Entschieden von Isor.
+
+## 2026-12-13 — Abgeleiteter Wert: Tempo wird gerechnet, nie gesetzt
+
+Was: Das Monster-Tempo wird nie verstellt und zurückgestellt. Das
+Grundtempo aus dem Steckbrief bleibt unangetastet; das effektive
+Tempo entsteht jeden Frame neu aus Grundwert × Antwort der aktiven
+Effekte (`GetSpeedMultiplier`, Standard 1). Ein abgelaufener Effekt
+fliegt aus der Liste — es gibt kein Zurücksetzen und damit keinen
+Zurücksetz-Bug bei mehreren Quellen. Wortwahl `speedMultiplier`
+(Isors Herleitung): 1 normal, unter 1 langsamer, über 1 schneller —
+die Naht trägt später auch Buffs (Haste als weiterer Erbe).
+Warum: Das Setz-und-Rücksetz-Modell kippt, sobald zwei Türme dasselbe
+Monster treffen (wer stellt wann zurück?); der abgeleitete Wert löst
+Stapeln und Aufräumen strukturell.
+Verworfen: Methodenpaar „Tempo runter / Tempo rauf" am Monster.
+Entschieden von Isor.
+
+## 2026-12-13 — Stack-Regel: Flag am Steckbrief, Slow nicht stapelbar
+
+Was: Ob ein Effekt stapelbar ist, erklärt sein Steckbrief
+(`Stackable`); durchgesetzt wird es vom Monster an der Annahme-Stelle.
+Nicht stapelbar heißt: nie zwei Einträge gleichen Typs in der Liste —
+ein neuer Treffer frischt den Timer auf, statt zu doppeln oder zu
+addieren. Der Slow ist nicht stapelbar; Testwerte Multiplikator 0,5
+und Dauer 2 s als Asset-Regler.
+Warum: Stapelbarkeit ist Definition, kein Laufzeit-Zustand — Effekt
+erklärt, Monster vollstreckt (zwei Besitzer, zwei Aufgaben);
+Auffrischen statt Ignorieren, damit Dauerbeschuss nicht schwächer
+wirkt als ein Einzelschuss.
+Verworfen: Stapelbar-Flag an der Instanz (totes Flag je Kopie);
+Faktoren addieren. Entschieden von Isor.
+
+## 2026-12-13 — On-Hit-Naht am Turm-Steckbrief benannt
+
+Was: Benannte Erweiterung, nicht gebaut: Später trägt die
+TowerDefinition ein Feld „On-Hit-Effekt" vom Basistyp
+`StatusEffectDefinition` (Muster wie `SpecialSkill` am
+Monster-Steckbrief) — dann kann jeder Turmtyp jeden Effekt verteilen,
+ohne dass Strategien angefasst werden. Bis dahin referenziert die
+jeweilige Strategie ihren Effekt-Steckbrief direkt.
+Warum: Isors Upgrade-Gedanke aus der Design-Runde; die Naht kostet
+heute nichts und hält die Strategien als reine Verteiler.
+Verworfen: das Feld schon jetzt einbauen (kein zweiter Nutzer, kein
+Sichttest dafür). Entschieden von Isor.
+
+## 2026-12-13 — Lern-Griffe im Vollpensum statt Extra-Schiene
+
+Was: Das Coding-Training findet innerhalb der laufenden
+Projektstunden statt, über vier feste Griffe: Isor entscheidet zuerst
+(Entwurf vor Gerüst, Design-Einwände) · Vorhersage-Satz vor jedem
+Handgriff · Drei-Minuten-Abruf des letzten Stands am Session-Start,
+vor jedem Lesen · Fragerunde am Blockende. Bei Überlast schaltet das
+Format auf geführte Einzel-Handgriffe (eine Aufgabe pro Nachricht,
+Isor tippt), ohne die Griffe aufzugeben.
+Warum: Das Pensum ist voll, der Stream der einzige Ausgleich —
+zusätzliche Übungsposten sind nicht unterbringbar; der Auftrag an die
+AI lautet „trägt das Pensum, trainiert dabei", und die Lernwirkung
+steckt im Abrufen und Entscheiden, nicht im Zuhören. Anlass war der
+Überlast- und Selbstzweifel-Moment in der Slow-Session (Lern-Log
+2026-12-13).
+Verworfen: eine AI-freie Übungs-Schiene neben dem Projekt (keine
+Zeit; von Isor klar abgelehnt — AI bleibt Stützrad und Träger
+zugleich). Entschieden von Isor.

@@ -84,6 +84,11 @@ je Skript `### <Skriptname>` mit **Befunde**, **Entschieden**,
   MultiShot→Chain, Raycast-Versuch und Debugging solo, Fertigbau
   Claude), Startgold-Handgriff, Unity-Neustart-Falle.
   **Block 6 bisher ≈ 5 h 17.**
+- 2026-12-13: 3 h 07 (Grindstone) — Slow-Vorbau: Design-Runde
+  Status-Effekte, Stationen 1–4 (Instanz-Basis, SlowEffect,
+  Steckbrief-Basis, Slow-Steckbrief samt Asset), nach dem
+  Überlast-Gespräch im geführten Einzel-Handgriff-Format.
+  **Block 6 bisher ≈ 8 h 24.**
 
 ## Querschnitt — Posten außerhalb der Block-Folge
 
@@ -967,8 +972,49 @@ Station: nur die Gizmo-Verdrahtung (Callback-Signatur,
 Null-Wächter); Attack-Logik komplett solo. Kommentare und Header
 von Claude nachgetragen (deklariert).
 
-**Offen in Block 6 (Solo-Messstrecke):** die zwei weiteren
-Strategien (MultiShot/Slow — Monster-Tempo-Naht für Slow
-fehlt noch); GameLog-Zeilen im TowerNetMessenger (alle
-Abweisungen stumm); Demolish entfernt auch Türme (Remove-Brief +
-Turm-Layer im Demolish-Frame); Fragerunde am Blockende.
+### ChainAttackStrategy.cs (Solo-Station 2026-12-12, Nachtrag 2026-12-13)
+
+**Gebaut:** dritter Erbe des Strategie-Vertrags; Design-Umentscheid
+MultiShot → Chain in der Station (DECISIONS → „2026-12-12 — Chain
+statt MultiShot"). Raycast-Sprungsuche solo entworfen, gebaut und
+selbst debuggt (Isolations-Test, Gizmo); der Sichtbefund kippte die
+Suche auf OverlapSphere plus Distanzvergleich, Schadens-Sequenz als
+Coroutine auf der TowerBase. Fertigbau nach Energie-Ende Claude
+(deklariert, auf Isors Ansage im Header). Sichttest bestanden
+(2026-12-12). *(Abschnitt nachgetragen am 2026-12-13 — der Eintrag
+fehlte nach Session-Ende; Einzelheiten standen nur in den Zeiten und
+im Lern-Log.)*
+
+### Status-Effekt-Unterbau für Slow — Stationen 1–4 (2026-12-13)
+
+**Entschieden:** fünf DECISIONS-Einträge vom 2026-12-13 (Erb-Säulen
+auf Asset- und Laufzeit-Ebene · abgeleiteter Wert · Stack-Regel ·
+On-Hit-Naht · Lern-Griffe im Vollpensum).
+
+**Gebaut** (Isor tippt, geführte Einzel-Handgriffe; Kommentare und
+Header Claude): `MonsterStatusEffect` (abstrakt, reines C#:
+Restdauer, Tick mit gereichter Zeit, `IsEffectOver`, virtuelles
+`GetSpeedMultiplier` Standard 1) · `SlowEffect` (Multiplikator,
+Konstruktor-Kette über `: base`) · `StatusEffectDefinition`
+(abstraktes ScriptableObject: `_duration`, `_stackable`, `Stackable`,
+abstraktes `BuildEffect`) · `SlowEffectDefinition` (Regler,
+`CreateAssetMenu`, Fabrik-Zeile) — alle in
+`Scripts/Monsters/StatusEffect/`; Asset in `SO_Settings/Effects/`.
+
+**Review-Befunde** (je Station behoben): invertierte
+Abgelaufen-Grenze (`>` statt `<=`); Setz-und-Rücksetz-Reflex
+(leeres `Finished()`/`Init()` — gelöscht, abgeleiteter Wert braucht
+kein Aufräumen); `Tick` protected statt public (Rufer ist das
+Monster); Stapelbar-Flag zunächst in der Instanz-Basis statt im
+Steckbrief; geerbtes `_duration` im Erben neu deklariert
+(Verdeckung) statt benutzt; Plauderton-Summaries und
+Interna-History von Claude (Störung, `Kern/STOERUNGEN.md`
+2026-12-13). Kein Sichttest — der kommt mit Station 7.
+
+**Offen in Block 6 (Solo-Messstrecke):** Slow-Stationen 5–7 —
+Monster-Anbau (Effekt-Liste, Annahme mit Stack-Regel,
+Tempo-Rechnung), `SlowAttackStrategy`, Sichttest (Asset-Dauer vorher
+auf 2 s); GameLog-Zeilen im TowerNetMessenger (alle Abweisungen
+stumm); Demolish entfernt auch Türme (Remove-Brief + Turm-Layer im
+Demolish-Frame); Fragerunde am Blockende (Wiedervorlage:
+Position-gegen-Richtung, Wächter-Kette).

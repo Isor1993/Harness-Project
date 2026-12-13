@@ -1396,3 +1396,33 @@ nach dem Lauf.
 2026-12-11 („häuft sich der Ausfall") erreicht. Gegenmittel-Kandidat:
 der Ausführung in der Desktop-App nachgehen, statt weiter nur zu
 beobachten.
+
+### 2026-12-13 — SessionStart-Hook dritter Ausfall in Folge
+**Was:** Dritter Session-Start nacheinander ohne
+`[SessionStart-Hook]`-Zeile; die Rückfallebene griff erneut
+(`pruefen.py` von Hand gestartet, über den `py`-Launcher, weil
+`python` auf diesem Rechner nicht im PATH liegt; 10 Funde gemeldet —
+9 bekannte Glossar-Hinweise plus der bekannte Pfad-Fund).
+**Ursache:** Offen, wie an den beiden Vortagen; der Hook-Eintrag ist
+weiter deckungsgleich mit der Vorlage (Prüfung 6: 0 Funde). Die
+Häufung spricht für die App-Seite, nicht für den Harness.
+**Regel:** Rückfallebene vorhanden und greift — gearbeitet wurde erst
+nach dem Lauf.
+**Stand:** offen — das Gegenmittel vom 2026-12-12 (der Ausführung in
+der Desktop-App nachgehen) ist jetzt fällig statt nur Kandidat.
+
+### 2026-12-13 — Kommentar-Regeln beim Nachtragen nicht angewandt
+**Was:** Claude trug in die neuen Block-6-Dateien Summaries im
+Erklärton („I am done, sort me out") und History-Zeilen mit
+Arbeitsmodus und Projekt-Interna ein („Created solo in refactor
+block 6"); Isor fing beides im selben Abschnitt, in zwei Anläufen.
+**Ursache:** Das Review-Gate wurde übersprungen — die Guidelines
+wurden vor dem Nachtragen nicht erneut gelesen, geschrieben wurde aus
+dem Gedächtnis. Wiederholungsfall zum Muster vom 2026-09-13.
+**Regel:** Vorhanden (`Kern/CODE_GUIDELINES.md`, „Kommentare &
+Datei-Header": kein Nacherzählen, AI-Geruch), aber nicht angewandt;
+für History-Zeilen war sie zudem zu grob und ist im selben Zug
+geschärft worden (rein sachlich, keine Projekt-Interna,
+KI-Deklaration nur auf Ansage, Bestand beim Anfassen bereinigen).
+**Stand:** behoben — fünf Header korrigiert, Regel verankert
+(`Kern/DECISIONS.md`, 2026-12-13); kein eigener ROADMAP-Punkt nötig.

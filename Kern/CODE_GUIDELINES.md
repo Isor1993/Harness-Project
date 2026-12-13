@@ -180,6 +180,15 @@ Jede Code-Datei beginnt mit diesem Block — `.cs` in Unity-Projekten,
 
 History: pro nennenswerter Änderung eine neue Zeile `<Datum> ER <Was>`.
 
+**Die History bleibt sachlich: nur wer, wann, was am Code.** Nie den
+Arbeitsmodus (kein „solo", kein Regler-Stand) und keine
+Projekt-Interna — Baustein-Kürzel, Block-Nummern, Beschluss-Verweise
+gehören in LOG, Lern-Log und ABGABE_NOTIZEN, nicht in den Code. Eine
+KI-Deklaration (Kürzel CL oder „declared Claude build") kommt **nur
+auf Isors Ansage** in die Zeile, nie von selbst. Bestand mit alten
+Interna-Zeilen wird beim nächsten Anfassen der Datei bereinigt.
+*(Isors Regel vom 2026-12-13.)*
+
 ### Summaries
 - XML-`<summary>` über jeder Klasse, jedem Enum, jeder Methode und
   jedem public Property/Event.

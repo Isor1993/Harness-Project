@@ -22,19 +22,22 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-12 beim `/harness:ende` der zweiten
-Block-6-Session — Area und Chain fertig, MultiShot wurde Chain.)*
+*(überschrieben 2026-12-13 beim `/harness:ende` der Slow-Unterbau-
+Session — Status-Effekt-System designt, Stationen 1–4 gebaut.)*
 
-**Block 6 Rest** (ROADMAP Pathmakers → Stand 2026-12-12 abends):
-Slow-Strategie (vorher Tempo-Naht am Monster), GameLog-Zeilen im
-TowerNetMessenger, Demolish entfernt Türme, Block-Fragerunde
-(Wiedervorlage: Position-gegen-Richtung, Wächter-Kette). **Dazwischen
-G2-GDD-Nachzug, sobald Isor Feedback meldet** (Abgabe Fr 18.12.,
-benotet). Liegen geblieben: Glossar-Gegenlesen (danach `--glossar-ok`;
-mtime-Hinweise seit dem Chain-Eintrag stumm) · Code-Lageplan-Artifact
-(MatchSnapshot, EndSceneController, IngameMenuPanelUI) · Pfad-Fund
-`ARTIFACT_INDEX.md:971` sichten · Hook-Störung beobachten/nachgehen
-(zweiter Fall in Folge, STOERUNGEN 2026-12-12).
+**Slow fertigbauen, Stationen 5–7** (ROADMAP Pathmakers → P-R, Stand
+2026-12-13; Session-Start mit Drei-Minuten-Abruf — DECISIONS →
+„Lern-Griffe im Vollpensum"): Monster-Anbau (Effekt-Liste, Annahme
+mit Stack-Regel, Tempo-Rechnung) · `SlowAttackStrategy` · Sichttest
+(Asset-Dauer vorher auf 2 s). Danach GameLog-Zeilen im
+TowerNetMessenger, Demolish-Türme, Block-Fragerunde. **G2-Final:
+Mi 16.12. abends** — GDD + Präsentations-PDF überarbeiten und
+abgeben (Feedback erbeten; ROADMAP → G2). Liegen geblieben:
+Glossar-Gegenlesen (danach `--glossar-ok`) · Code-Lageplan-Artifact
+(MatchSnapshot, EndSceneController, IngameMenuPanelUI; dazu der
+StatusEffect-Unterbau) · Pfad-Fund `ARTIFACT_INDEX.md:971` sichten ·
+Hook-Störung: **dritter Fall in Folge** (STOERUNGEN 2026-12-13), der
+App-Ausführung nachgehen ist fällig.
 
 ---
 

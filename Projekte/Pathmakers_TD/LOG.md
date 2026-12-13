@@ -476,3 +476,19 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   (GameWorld-Szene); Cheat-Tool-Bedarf bestätigt (ROADMAP → P-T).
   Zeiten 0 h 43 + 0 h 44, Block 6 ≈ 5 h 17 (REFACTOR_LOG);
   Reflektierrunde im Lern-Log 2026-12-12.
+
+- 2026-12-13 — **Block 6 Solo-Messstrecke Teil 2: Status-Effekt-
+  Unterbau für Slow (Stationen 1–4).** Design-Runde Status-Effekte
+  entschieden (fünf DECISIONS-Einträge vom 2026-12-13: Erb-Säulen,
+  abgeleiteter Wert, Stack-Regel, On-Hit-Naht, Lern-Griffe). Gebaut:
+  `MonsterStatusEffect` + `SlowEffect` (reines C#), `StatusEffect-
+  Definition` + `SlowEffectDefinition` (ScriptableObjects) unter
+  `Scripts/Monsters/StatusEffect/`, dazu das Asset unter
+  `SO_Settings/Effects/` (Multiplikator 0,5; Dauer am Asset noch auf
+  2 s zu stellen). Arbeitsformat nach Überlast-Gespräch nachjustiert
+  (geführte Einzel-Handgriffe; Lern-Log). Zwei Störungen in
+  `Kern/STOERUNGEN.md` (Hook-Ausfall Nr. 3, Kommentar-Regel-
+  Aussetzer); Datei-History-Regel geschärft (`Kern/CODE_GUIDELINES`).
+  G2-Plan: Final-Fassung Mi 16.12. abends, Feedback erbeten.
+  Offen: Stationen 5–7 (Monster-Anbau, Strategie, Sichttest).
+  Zeit heute 3 h 07 (Grindstone), Projekt gesamt 99 h 37.

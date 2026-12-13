@@ -1658,3 +1658,21 @@ Verworfen: den Harness öffentlich lassen (der Grund von damals — die
 Begründungen bleiben auffindbar — trägt übers Schaufenster weiter) ·
 Vollübersetzung der Doku auf Englisch (viel Aufwand für den deutschen
 Arbeitsmarkt; bei internationaler Bewerbung neu prüfen).
+
+## 2026-12-13 — Datei-History bleibt sachlich: wer, wann, was am Code
+
+Was: History-Zeilen in Code-Headern nennen nie den Arbeitsmodus
+(kein „solo", kein Regler-Stand) und keine Projekt-Interna
+(Baustein-Kürzel, Block-Nummern, Beschluss-Verweise); eine
+KI-Deklaration (Kürzel CL, „declared Claude build") kommt nur auf
+Isors Ansage in die Zeile. Summaries und Kommentare bleiben
+sachlich-fachlich, kein Chat-Erklärton. Bestand mit alten
+Interna-Zeilen wird beim nächsten Anfassen der Datei bereinigt.
+Verankert in `Kern/CODE_GUIDELINES.md` → „Datei-Header".
+Warum: Der Code-Leser (Dozent, späterer Mitentwickler) kennt die
+Harness-Interna nicht — für ihn zählt, was die Klasse tut und wer sie
+verantwortet; Prozess-Informationen besitzen Lern-Log und
+ABGABE_NOTIZEN. Eine KI-Deklaration ist dagegen Urheber-Angabe und
+gehört auf Ansage in den Code (Werkzeug-Politik).
+Verworfen: Modus-Vermerke als zusätzliche Ehrlichkeit im Header (die
+Kürzel ER/CL decken die Urheberschaft bereits). Entschieden von Isor.

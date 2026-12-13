@@ -101,6 +101,11 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   Vergleichs-Halbsatz („nicht aus der Befehlssicht") auf das
   Befehlsklick-Modell bringen (DECISIONS → „2026-10-21 — Steuerung:
   Befehlsklick statt Direktsteuerung").
+  **Termin-Plan (Isor, 2026-12-13):** Final-Fassung von GDD und
+  Präsentations-PDF am Mi 18.12.-Vorläufer **Mi 16.12. abends**
+  überarbeiten und abgeben; Feedback bis dahin bei der Dozentin
+  erbeten. Liegt es nicht vor, trägt das Rohmaterial vom
+  03./04.12. die Abgabe.
 - [x] **P4 · Escape-Treppe und Mini-Ingame-Menü** — **erledigt am
   2026-12-05** (Beleg: LOG-Eintrag 2026-12-04/05; End-to-End-Test
   bestanden). Ursprünglicher Zuschnitt: erster
@@ -569,6 +574,14 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   MultiShot"). Offen: Slow (vorher Tempo-Naht am Monster),
   GameLog-Zeilen im TowerNetMessenger, Demolish-Türme, Fragerunde
   (Wiedervorlage dort: Position-gegen-Richtung, Wächter-Kette).
+  **Stand 2026-12-13:** Der Status-Effekt-Unterbau für Slow steht —
+  Erb-Säulen auf beiden Ebenen (`MonsterStatusEffect`/`SlowEffect`,
+  `StatusEffectDefinition`/`SlowEffectDefinition` samt Asset;
+  DECISIONS 2026-12-13, Protokoll im `REFACTOR_LOG.md`). Offen:
+  Monster-Anbau (Effekt-Liste, Annahme mit Stack-Regel,
+  Tempo-Rechnung), `SlowAttackStrategy`, Sichttest (Asset-Dauer
+  vorher auf 2 s) — danach GameLog-Zeilen im TowerNetMessenger,
+  Demolish-Türme, Fragerunde.
 - [ ] **P-T · Cheat-Tool für Playtests** — Editor-Tool, das den
   Spielstand zum Testen beeinflusst (Runde setzen, Tiles und Gold
   geben, Ähnliches). Entschieden am 2026-11-21: wird KI-geschrieben
