@@ -564,6 +564,11 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   Wiederholungen solo (DECISIONS → „2026-12-12"). Offen als
   Solo-Messstrecke: Area/MultiShot/Slow, GameLog-Zeilen im
   TowerNetMessenger, Demolish-Türme, Fragerunde.
+  **Stand 2026-12-12 abends:** Area und Chain fertig — MultiShot
+  wurde dabei zu Chain (DECISIONS → „2026-12-12 — Chain statt
+  MultiShot"). Offen: Slow (vorher Tempo-Naht am Monster),
+  GameLog-Zeilen im TowerNetMessenger, Demolish-Türme, Fragerunde
+  (Wiedervorlage dort: Position-gegen-Richtung, Wächter-Kette).
 - [ ] **P-T · Cheat-Tool für Playtests** — Editor-Tool, das den
   Spielstand zum Testen beeinflusst (Runde setzen, Tiles und Gold
   geben, Ähnliches). Entschieden am 2026-11-21: wird KI-geschrieben

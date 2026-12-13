@@ -1382,3 +1382,17 @@ das Skript lief, bevor gearbeitet wurde.
 **Stand:** offen — bei den nächsten Session-Starts beobachten, ob die
 Hook-Zeile wieder erscheint; häuft sich der Ausfall, liegt die Ursache
 in der App und nicht im Harness.
+
+### 2026-12-12 — SessionStart-Hook erneut nicht gelaufen (Wiederholungsfall)
+**Was:** Zweiter Session-Start in Folge ohne `[SessionStart-Hook]`-Zeile;
+die Rückfallebene griff erneut (Skript von Hand gestartet, 13 Funde
+gemeldet — die 12 bekannten Glossar-Hinweise plus der bekannte
+Pfad-Fund).
+**Ursache:** Offen, wie am 2026-12-11. Der Hook-Eintrag ist weiterhin
+deckungsgleich mit der Vorlage (Prüfung 6 derselben Session: 0 Funde).
+**Regel:** Rückfallebene vorhanden und greift — gearbeitet wurde erst
+nach dem Lauf.
+**Stand:** offen — damit ist die Schwelle aus dem Eintrag vom
+2026-12-11 („häuft sich der Ausfall") erreicht. Gegenmittel-Kandidat:
+der Ausführung in der Desktop-App nachgehen, statt weiter nur zu
+beobachten.

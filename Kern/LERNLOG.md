@@ -3734,3 +3734,66 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   gemeinsam, Wiederholungen solo" (DECISIONS 2026-12-12) und
   TODO-Gerüst in TowerBase; Build-Breaker in beiden neuen Dateien
   (IDE-eingeschlepptes `using NUnit.Framework;`) von Claude entfernt.
+
+- **2026-12-12 · Pathmakers TD: Block 6 Solo-Messstrecke —
+  Area-Station (Development, Solo).** **Selbst:** AreaTargetAttackStrategy
+  solo von der leeren Datei begonnen (OverlapBox-Ansatz, Treffer-Schleife
+  mit Null-Weiche nach dem Muster); Debug-Sicht selbst als Bedürfnis
+  erkannt und den Gizmo-Hook eigenständig verdrahtet (virtuelles
+  DrawGizmo im Obertyp, Overrides in beiden Erben, Aufruf aus
+  TowerBase); eigene Zwischenidee (Return im leeren Hook) selbst
+  verworfen. **Hilfe** (auf Zuruf, Stufe Richtung/Zuschnitt): wer
+  zeichnen darf (Gizmo-Callbacks nur auf MonoBehaviour, die
+  Gizmos-API von überall innerhalb des Callbacks) und
+  Hook-Zuschnitt nach Besitzfrage. **Fehlerbild:** Unity-Callback
+  mit Parameter angelegt (`OnDrawGizmos(TowerBase tower)` — Unity
+  ruft nur die parameterlose Form, Callback lief nie) und in der
+  Durchreiche this/Parameter vermischt; Null-Wächter hinter dem
+  Null-Glied angesetzt (`FocusedTarget.transform.position == null`
+  — der Wächter dereferenziert selbst, was er prüfen soll, und
+  Vector3 als Werttyp kann nie null sein; Kette-reißt-am-ersten-
+  Glied per Stacktrace-Zeile gezeigt).
+  Station fertig gemeldet: Attack-Logik (OverlapBox um das gehaltene
+  Ziel, Treffer-Schleife, Schaden aus dem Steckbrief) komplett solo
+  und im ersten Sichttest funktional; Testmethode selbst gewählt
+  (Strategie-Asset im VillageArcher-Steckbrief getauscht statt
+  neuer Turm); Halbkanten-mal-zwei im Gizmo selbst richtig
+  umgesetzt. Review-Befund Claude: _monsterLayer doppelt
+  (Strategie-Asset gegen TowerBase — Besitzfrage), Namenshinweis
+  _aoeRange trägt Halbkanten.
+  Chain-Station (vorher MultiShot — Begriff selbst hinterfragt,
+  Chain/Bounce als richtigen Namen erfragt, Design selbst
+  entschieden: 3 Sprünge, kein Zurückspringen, MultiShot als
+  späteres Upgrade geparkt): Raycast-Kette solo entworfen und
+  gebaut (eigener Ansatz statt Vorgabe), Fehlersuche selbst
+  getrieben (Intervall 20 s + Schaden hoch als Isolations-Test,
+  Richtung als Verdacht selbst benannt). **Fehlerbild:** Position
+  minus Richtungsvektor als „Richtung" verwendet (Position-gegen-
+  Richtung-Verwechslung, Haupt-Bug); Off-by-one im Schleifenkopf
+  (`<=` statt `<` — ein Sprung zu viel); Treffer-Liste als Feld im
+  geteilten SO-Asset (Zustand im Asset — kollidiert mit der
+  Zustandslos-Regel und bricht beim geplanten Coroutine-Umbau);
+  Coroutine-Idee richtig, aber Ort falsch gedacht (SO kann kein
+  yield — Verzögerung wäre Sache des Turms).
+  Chain-Abschluss (Claude-Bau nach Energie-Ende, deklariert; Isor
+  las den fremden Code laut): **Selbst:** OverlapSphere-Suche,
+  Contains-Sperre und Distanz-Vergleich korrekt erzählt;
+  Performance-Frage selbst gestellt (Neuberechnung je Sprung).
+  **Fehlerbild/Lücken:** Szene-Wert gegen Code-Default nicht
+  präsent (suchte die 1000 im C#-Feld statt im serialisierten
+  Szenen-Wert — Verwandter der Klasse/Asset-Verwechslung); geerbte
+  Methode nicht gefunden (StartCoroutine in TowerBase gesucht
+  statt in MonoBehaviour); Rezept-gegen-Herd bei Coroutinen
+  (IEnumerator darf im SO stehen, nur der Runner muss ein
+  MonoBehaviour sein) nachgereicht. Unity-Neustart-Falle erlebt:
+  offene Szene und Assemblies laden Plattenänderungen nicht von
+  selbst.
+  Reflektierrunde (4 Fragen): Rezept/Herd und Szene-gegen-Code
+  sitzen (3+4 klar beantwortet); Position-gegen-Richtung noch
+  wacklig (Antwort blieb im Ungefähren, aber gute Anschlussfrage
+  nach „backward" — es gibt kein transform.backward, −forward ist
+  das Idiom); Wächter-Frage mit dem Edit-Mode-Problem verwechselt
+  (die Kette-reißt-am-ersten-Glied-Regel nicht wiedergegeben) —
+  beide Punkte als Wiedervorlage für die Block-6-Fragerunde.
+  Selbsteinschätzung ehrlich („am Ende abgekürzt" — deckt sich mit
+  dem deklarierten Claude-Fertigbau der Chain).

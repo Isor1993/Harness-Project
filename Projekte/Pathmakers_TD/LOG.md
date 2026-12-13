@@ -462,3 +462,17 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   grün — Kills samt Kopfgeld laufen über den Vertrag; dazu der
   Teardown-Guard gegen die Stop-NullRef. Zeiten und Einzelheiten:
   REFACTOR_LOG → Block 6; wer was tippte: Lern-Log 2026-12-12.
+
+- 2026-12-12 (abends) — **Block 6 Solo-Messstrecke Teil 1: Area und
+  Chain fertig.** Area-Station komplett solo gebaut und im Review
+  bestanden (ein Befund: Layer-Doppelbesitz, von Isor behoben);
+  Debug-Gizmos als Hook am Strategie-Vertrag eingezogen (DECISIONS
+  2026-12-12). MultiShot im Design-Gespräch zu Chain umentschieden
+  (3 Sprünge, kein Zurückspringen, Verzögerung + 20 % Abfall —
+  DECISIONS 2026-12-12); Chain solo begonnen (Raycast-Weg), die
+  Fehlersuche selbst getrieben (Isolations-Test, Gizmo, Log), der
+  Sichtbefund kippte die Suche auf OverlapSphere; Fertigbau
+  deklariert Claude. Sichttest grün. Startgold testweise auf 1000
+  (GameWorld-Szene); Cheat-Tool-Bedarf bestätigt (ROADMAP → P-T).
+  Zeiten 0 h 43 + 0 h 44, Block 6 ≈ 5 h 17 (REFACTOR_LOG);
+  Reflektierrunde im Lern-Log 2026-12-12.

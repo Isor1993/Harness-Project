@@ -79,6 +79,11 @@ je Skript `### <Skriptname>` mit **Befunde**, **Entschieden**,
   TowerBase, Obertyp, SingleTarget-Erbe, Umstöpseln samt Sichttest,
   Review-Pass. **Block 6 bisher ≈ 3 h 50**; die Solo-Posten kommen
   noch dazu.
+- 2026-12-12: 0 h 43 + 0 h 44 (Grindstone, zwei Slices) — Area-Station
+  solo samt Gizmo-Hook und Review; Chain-Station (Umbenennung
+  MultiShot→Chain, Raycast-Versuch und Debugging solo, Fertigbau
+  Claude), Startgold-Handgriff, Unity-Neustart-Falle.
+  **Block 6 bisher ≈ 5 h 17.**
 
 ## Querschnitt — Posten außerhalb der Block-Folge
 
@@ -940,8 +945,30 @@ bestanden (2026-12-12):** Bauen, Schuss-Takt, Kill samt Kopfgeld
 über den Vertrag; Console bis auf die bekannte
 NetworkVariable-vor-Spawn-Kante (P3-Merkliste) sauber.
 
-**Offen in Block 6 (Solo-Messstrecke):** die drei weiteren
-Strategien (Area/MultiShot/Slow — Monster-Tempo-Naht für Slow
+### AreaTargetAttackStrategy.cs (neu, Solo-Station 2026-12-12)
+
+**Gebaut** (solo): zweiter Erbe des Strategie-Vertrags —
+OverlapBox um das gehaltene Ziel (Halbkanten als Asset-Feld
+`_aoeRange`), Treffer-Schleife mit GetComponent-Weiche, Schaden
+aus dem Steckbrief; das gehaltene Ziel liegt mit in der Box,
+kein Doppelschaden. Dazu Debug-Gizmos als Hook (hook method):
+virtuelles `DrawGizmo` im Obertyp, TowerBase reicht per
+`OnDrawGizmos` durch (neuer Getter `FocusedTarget`), SingleTarget
+zeichnet die Ziel-Linie, Area die Trefferbox (Halbkanten mal
+zwei). **Sichttest bestanden (2026-12-12):** per
+Steckbrief-Tausch am VillageArcher-Steckbrief, AoE-Schaden
+bestätigt.
+
+**Review-Befunde:** `_monsterLayer` doppelt im Strategie-Asset
+(Besitz liegt beim Turm) — von Isor selbst auf
+`tower.MonsterLayer` umgestellt; Namenshinweis `_aoeRange` trägt
+Halbkanten (belassen, per Tooltip geklärt). Hilfe-Anteil der
+Station: nur die Gizmo-Verdrahtung (Callback-Signatur,
+Null-Wächter); Attack-Logik komplett solo. Kommentare und Header
+von Claude nachgetragen (deklariert).
+
+**Offen in Block 6 (Solo-Messstrecke):** die zwei weiteren
+Strategien (MultiShot/Slow — Monster-Tempo-Naht für Slow
 fehlt noch); GameLog-Zeilen im TowerNetMessenger (alle
 Abweisungen stumm); Demolish entfernt auch Türme (Remove-Brief +
 Turm-Layer im Demolish-Frame); Fragerunde am Blockende.

@@ -20,6 +20,14 @@ nicht und wurden zum 2026-08-25 nachgetragen (`Kern/LOG.md`, Vermerk
 
 ## Als Nächstes
 
+- [ ] **SessionStart-Hook-Ausfall nachgehen** — Der Hook lief am
+  2026-12-11 und 2026-12-12 zweimal in Folge nicht, obwohl sein
+  Eintrag deckungsgleich mit der Vorlage ist (Prüfung 6: 0 Funde);
+  die Rückfallebene griff beide Male (`Kern/STOERUNGEN.md`, Eintrag
+  samt Wiederholungsfall). Der Ausführung in der Desktop-App
+  nachgehen — etwa den Hook testweise eine Marker-Datei schreiben
+  lassen, damit „lief nicht" von „Ausgabe kam nicht an"
+  unterscheidbar wird. Aufgenommen auf Isors Ja vom 2026-12-13.
 - [ ] **Kommentar-Pass als fester Review-Schritt festschreiben** — In
   `Kern/CODE_GUIDELINES.md` (Abschnitt „Kommentare & Datei-Header"
   bzw. Review-Gate) ergänzen: Nach jeder Tipp-Runde und jedem

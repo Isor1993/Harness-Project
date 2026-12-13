@@ -22,20 +22,19 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-12 beim `/harness:ende` der Block-6-Session —
-Muster-Phase durch, Sichttest grün.)*
+*(überschrieben 2026-12-12 beim `/harness:ende` der zweiten
+Block-6-Session — Area und Chain fertig, MultiShot wurde Chain.)*
 
-**Block 6 Solo-Messstrecke** (REFACTOR_LOG → Block 6, „Offen"):
-Area/MultiShot/Slow-Strategien (Slow braucht die Tempo-Naht am
-Monster), GameLog-Zeilen im TowerNetMessenger, Demolish entfernt
-Türme, zum Schluss die Fragerunde; Checkpoint: dauert eine
-Wiederholung länger als einen Abend, neu bewerten (DECISIONS
-2026-12-12). **Dazwischen G2-GDD-Nachzug, sobald Isor Feedback
-meldet** (Abgabe Fr 18.12., benotet). Liegen geblieben:
-Glossar-Gegenlesen (Prüfung 5, danach `--glossar-ok`) ·
-Code-Lageplan-Artifact (MatchSnapshot, EndSceneController,
-IngameMenuPanelUI) · Pfad-Fund `ARTIFACT_INDEX.md:971` samt der
-uncommitteten Änderung dort sichten.
+**Block 6 Rest** (ROADMAP Pathmakers → Stand 2026-12-12 abends):
+Slow-Strategie (vorher Tempo-Naht am Monster), GameLog-Zeilen im
+TowerNetMessenger, Demolish entfernt Türme, Block-Fragerunde
+(Wiedervorlage: Position-gegen-Richtung, Wächter-Kette). **Dazwischen
+G2-GDD-Nachzug, sobald Isor Feedback meldet** (Abgabe Fr 18.12.,
+benotet). Liegen geblieben: Glossar-Gegenlesen (danach `--glossar-ok`;
+mtime-Hinweise seit dem Chain-Eintrag stumm) · Code-Lageplan-Artifact
+(MatchSnapshot, EndSceneController, IngameMenuPanelUI) · Pfad-Fund
+`ARTIFACT_INDEX.md:971` sichten · Hook-Störung beobachten/nachgehen
+(zweiter Fall in Folge, STOERUNGEN 2026-12-12).
 
 ---
 

@@ -2624,3 +2624,46 @@ Verworfen: ganz zurück zu TODO-Gerüsten für den ganzen Block (gäbe
 die Messstrecke ohne Not auf); solo durchbeißen mit schnelleren
 Hilfe-Stufen (Zeit-Risiko und Frust ohne Mehrwert gegenüber der
 Wiederholungs-Messung). Entschieden von Isor.
+
+## 2026-12-12 — Chain statt MultiShot: der dritte Turm-Effekt springt
+
+Was: Der dritte Austeil-Effekt heißt Chain (`ChainAttackStrategy`):
+Der Treffer springt vom Fokus-Ziel zum jeweils nächstgelegenen noch
+nicht getroffenen Monster — höchstens 3 Sprünge (`_chaincount`), kein
+Zurückspringen (die Kette merkt sich ihre Opfer), Sprungreichweite
+`_shootJumpRange` gemessen vom zuletzt Getroffenen. Je Sprung eine
+einstellbare Verzögerung (`_jumpDelay`) und 20 % Schadensabfall
+(`_jumpDamageFalloff`), beides Asset-Regler. Die Sprungsuche läuft
+per OverlapSphere plus Distanzvergleich; die Schadens-Sequenz als
+Coroutine auf der TowerBase (ein ScriptableObject kann kein yield —
+Rezept in der Strategie, Herd im MonoBehaviour).
+Warum: Isors beschriebenes Verhalten („springt auf den nächsten
+Gegner") ist fachlich ein Chain/Bounce, kein MultiShot — der träfe
+mehrere Ziele gleichzeitig. Chain und Area spielen sich messbar
+verschieden (gedeckelte Sprünge gegen Klumpen-Skalierung), also zwei
+echte Rollen statt Duplikat. Verzögerung und Abfall, damit die Kette
+im Spiel nicht wie Area-Schaden liest. Die Raycast-Suche fiel am
+Sichtbefund: NavMesh-Monster laufen nebeneinander, eine dünne Linie
+nach hinten verfehlt sie.
+Verworfen: paralleler MultiShot (geparkt als möglicher späterer
+Extra-Turm oder ein Upgrade); SphereCast als dickerer Strahl (rettet
+den 90°-Nachbarn nicht). Entschieden von Isor; der Fertigbau der
+Klasse ist deklarierter Claude-Bau (Energie-Ende, `REFACTOR_LOG.md`
+→ Block 6).
+
+## 2026-12-12 — Debug-Gizmos als Hook am Strategie-Vertrag
+
+Was: `TowerAttackStrategy` trägt ein virtuelles
+`DrawGizmo(TowerBase tower)` mit leerem Rumpf (hook method).
+`TowerBase.OnDrawGizmos` ruft es mit sich selbst auf — davor ein
+Null-Wächter, weil der Callback auch im Edit-Mode läuft, wo nie
+initialisiert wurde; dafür neu der Lese-Getter `FocusedTarget`.
+Jeder Erbe zeichnet nur, was ihm gehört: SingleTarget die Ziellinie,
+Area die Trefferbox (Halbkanten mal zwei), Chain Linie plus
+Sprungkugel.
+Warum: Sichtbares Messgerät vor der Fehlersuche (zeigen statt
+vorstellen); die Besitzfrage hält TowerBase frei von Erben-Wissen —
+kein `is`-Kaskaden-Code im Turm.
+Verworfen: Gizmo-Code je Effekt in der TowerBase (fremder Besitz,
+wächst je Typ). Bedarf erkannt von Isor, Zuschnitt empfohlen von
+Claude, entschieden von Isor.
