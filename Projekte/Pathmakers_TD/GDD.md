@@ -1179,3 +1179,19 @@ bindet nichts)*
   Brett-Werte je Spieler, die Statistik-Tabelle wächst mit der
   Sammelstelle nach. Begründungen in `DECISIONS.md`, Eintrag vom
   2026-12-04.
+- *(2026-12-14)* **Peer-Feedback Alisa (Discord, erster Teil)** —
+  Rohmaterial für den G2-Nachzug. **(1)** Mehr Beispiel- und
+  Referenzbilder: Spielfeld, Steuerung, UI-Layout (grob, keine
+  Details), Phasen-Anzeige, Timer/Counter/Balken, Senden von
+  Monstern. **(2)** GDD sehr vollständig und gut verständlich; ein
+  Tippfehler „ddie" auf S. 14 — nur im .docx, das Manuskript ist
+  sauber, der nächste Neubau über `abgabe_bauen.py` räumt ihn ab.
+  **(3)** Befehls-Queueing verwirrte: Dass ein Laufbefehl wartende
+  Bauaufträge verwirft, überraschte sie; ihr Vorschlag eine
+  Sims-artige sichtbare Warteschlange mit Einzel-Entfernen. Das GDD
+  trägt bereits Shift-Queueing und den RTS-üblichen Abbruch
+  („Steuerung"); ob Text-Schärfung reicht oder eine sichtbare
+  Queue-Anzeige dazukommt, entscheidet die Steuerungs-Runde des
+  Durchgangs. Aus derselben Session: Kapitel Pitch geprüft, keine
+  Änderung; Bildstil und Kern-Schleife-Abbildung entschieden
+  (`DECISIONS.md`, zwei Einträge vom 2026-12-14).

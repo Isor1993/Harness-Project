@@ -1426,3 +1426,20 @@ geschärft worden (rein sachlich, keine Projekt-Interna,
 KI-Deklaration nur auf Ansage, Bestand beim Anfassen bereinigen).
 **Stand:** behoben — fünf Header korrigiert, Regel verankert
 (`Kern/DECISIONS.md`, 2026-12-13); kein eigener ROADMAP-Punkt nötig.
+
+### 2026-12-14 — SessionStart-Hook vierter Ausfall in Folge
+**Was:** Vierter Session-Start nacheinander ohne
+`[SessionStart-Hook]`-Zeile; die Rückfallebene griff erneut
+(`pruefen.py` von Hand über den `py`-Launcher gestartet, 7 Funde
+gemeldet — 5 bekannte Glossar-Hinweise und 2 Pfad-Funde; der zweite
+Pfad-Fund war neu, lag im Auftrags-Abschnitt von `PLAN.md` und hat
+sich mit dessen Überschreiben beim Session-Ende erledigt).
+**Ursache:** Offen, wie an den drei Vortagen; der Hook-Eintrag ist
+weiter deckungsgleich mit der Vorlage (Prüfung 6: 0 Funde). Die
+Häufung spricht weiter für die App-Seite.
+**Regel:** Rückfallebene vorhanden und greift — gearbeitet wurde erst
+nach dem Lauf.
+**Stand:** offen — das Gegenmittel trägt der ROADMAP-Punkt
+„SessionStart-Hook-Ausfall nachgehen" (`Kern/ROADMAP.md`, aufgenommen
+2026-12-13, heute um den vierten Fall ergänzt); dieser Eintrag zählt
+nur den Fall dazu.

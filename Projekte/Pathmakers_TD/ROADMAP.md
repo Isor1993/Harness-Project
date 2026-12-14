@@ -106,6 +106,15 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   überarbeiten und abgeben; Feedback bis dahin bei der Dozentin
   erbeten. Liegt es nicht vor, trägt das Rohmaterial vom
   03./04.12. die Abgabe.
+  **Stand 2026-12-14:** Peer-Feedback (Alisa, erster Teil) liegt vor
+  und steht als Rohmaterial in `GDD.md` → „Entwurf"; der
+  Kapitel-Durchgang hat begonnen (Pitch: keine Änderung nötig;
+  Kern-Schleife: Abbildung und Bildstil entschieden — `DECISIONS.md`,
+  zwei Einträge vom 2026-12-14; Render-Strecke SVG→PNG steht). Offen:
+  Bild final abnehmen und einbauen, Runden ab „Wirtschaft und
+  Senden", Bildserie im Hausstil, Queue-Frage in der
+  Steuerungs-Runde, .docx-Neubau samt Isors Word-Finish und
+  PDF-Export, danach die Präsentation im selben Stil.
 - [x] **P4 · Escape-Treppe und Mini-Ingame-Menü** — **erledigt am
   2026-12-05** (Beleg: LOG-Eintrag 2026-12-04/05; End-to-End-Test
   bestanden). Ursprünglicher Zuschnitt: erster

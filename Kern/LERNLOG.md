@@ -3850,3 +3850,55 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   Überlast-Format (DECISIONS Pathmakers → „2026-12-13 —
   Lern-Griffe im Vollpensum"); AI-freie Übungs-Schiene klar
   abgelehnt. Zeit heute 3 h 07 (Grindstone).
+
+- **2026-12-13 · Pathmakers TD: Block 6, Slow-Stationen 5–7 — zweite
+  Session (Development, Solo-Messstrecke).** Erster Einsatz des
+  Drei-Minuten-Abrufs am Session-Start. **Selbst:** Asset-Säule
+  frei abgerufen (StatusEffectDefinition als Basis,
+  SlowEffectDefinition als Erbe) samt Zweck (Inspector-Austausch,
+  Baustein-System analog Strategy); die Restarbeit richtig
+  umrissen (Monster muss Effekte besitzen, Turm muss auslösen,
+  Kette verdrahten). **Fehlerbild:** Laufzeit-Säule nicht benannt
+  (MonsterStatusEffect/SlowEffect als gestern Gebautes fehlte im
+  Abruf) — Wiederholungsmuster: zweite Session in Folge fällt
+  genau eine der beiden Erb-Säulen aus dem Bild (gestern „niemand
+  erbt von StatusEffectDefinition", heute die Laufzeit-Ebene).
+  Nachschub zum Abruf (Endbild, frei erzählt): die On-Hit-Naht
+  vom Vortag eigenständig neu hergeleitet — erst „Skills" als
+  eigene Schicht vermutet, dann im Reden selbst verworfen
+  („kein extra Skill nötig: Attack-Strategie + Effekte ergeben
+  den Skill automatisch") und die Effekt-Liste an der
+  TowerDefinition vorgeschlagen, ohne zu wissen, dass genau das
+  als Naht beschlossen ist (DECISIONS → „On-Hit-Naht"); dazu
+  Monster-Seite korrekt (eigene Werte, Effekte beeinflussen sie).
+  Station 5 (Monster-Anbau, angefangen — Fortsetzung morgen in
+  derselben Session): **Selbst:** Entwurf vor Gerüst geliefert
+  (Liste, Annahme-Methode, Durchrufen; Abgrenzung „BuildEffect
+  gehört zur Turm-Station" selbst gezogen); Annahme-Signatur an
+  der Weggabelung selbst entschieden (Weg B: Turm reicht den
+  Steckbrief, Monster liest Stackable und baut die Instanz);
+  Tick-Schleife rückwärts selbst getippt; die Doppel-Schleife
+  (Tick und Tempo über dieselbe Liste) selbst bemerkt und das
+  Zusammenlegen angestoßen. **Fehlerbild:** Off-by-one im
+  Schleifenkopf erneut (i = Count statt Count − 1 — Wiederholung
+  des Chain-Musters; als Kontrollfrage gestellt, Antwort steht
+  noch aus). **Stütze:** Sammel-Variable (accumulator) mit
+  Zahlenbeispiel fürs Produkt (Start 1 gegen Start 0); die
+  Reihenfolge im Schleifenkörper (erst Tick, dann Weiche
+  abgelaufen/sonst) nachgereicht. Schnitt auf Isors Ansage
+  (Energie-Ende); Stand als TODOs in Monster.cs festgehalten.
+
+- **2026-12-14 · Pathmakers TD: G2-Durchgang gestartet — Design-Runde
+  GDD-Bilder (Brainstorm/Design, Lernmodus).** **Selbst:** Die
+  Kern-Schleife-Definition gegen Claudes ersten Bildentwurf gehalten
+  (Spieler-Verben Bauen/Senden/Kämpfen statt Phasen-Uhr — deckt sich
+  mit `GDD_RULES.md`, der Entwurf wurde gekippt); am eigenen Bild den
+  Farb-Befund selbst benannt (Phasen-Schildchen zu nah am
+  Kämpfen-Orange — die Rot-Grün-Schwäche als Prüfinstrument genutzt);
+  die Belohnungs-Seite der Schleife (Wirtschaft als Ertrag der drei
+  Verben) selbst ergänzt. **Stütze:** keine — die Design-Urteile
+  kamen von Isor, Claude baute nur um. Abend-Reflexion am
+  Session-Ende: Überlast und Zukunftsängste offen benannt (Job,
+  Geld, Tempo-Sorge am Spiel); als Druckquelle am Spiel den eigenen
+  hohen Anspruch selbst erkannt, nicht einen Rückstand — der
+  Zeitplan liegt im Soll.

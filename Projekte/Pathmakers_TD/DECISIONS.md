@@ -2757,3 +2757,41 @@ steckt im Abrufen und Entscheiden, nicht im Zuhören. Anlass war der
 Verworfen: eine AI-freie Übungs-Schiene neben dem Projekt (keine
 Zeit; von Isor klar abgelehnt — AI bleibt Stützrad und Träger
 zugleich). Entschieden von Isor.
+
+## 2026-12-14 — GDD-Abbildungen: ein heller Hausstil aus eigenen Vektor-Grafiken
+
+Was: Die Abbildungen des GDD entstehen als eigene SVG-Grafiken in
+einem einheitlichen Stil, der auf den Spiel-Look zeigt (cozy,
+stilisiert): heller Creme-Grund, runde Formen, warme Palette mit
+Blau/Orange als Bedeutungspaar und Mint für Monster/Senden,
+Beschriftung als zweiter Träger neben der Form, Phasen-Schildchen
+dunkelbraun mit heller Schrift (Trennung über Helligkeit statt
+Farbton — Farbfehlsichtigkeit), zarter Rahmen um die Bildfläche.
+Fürs GDD bleiben die Bilder hell, weil die Druckseite weiß ist; für
+Folien entstehen später dunkle Varianten per Farbtausch am SVG
+(Muster GDD_Gantt_Zeitplan). Ablage im Datenbaum: PNGs in den
+Bildordner des Abgabe-Baus (`01_Uni\Semester_3\Arbeitsdateien`),
+SVG-Quellen daneben in `Bildquellen` — der Generator reist mit.
+Warum: Alisas Peer-Feedback verlangt Beispiel- und Referenzbilder
+quer durchs GDD; ein GDD-Bild soll die Vorstellung des Lesers in
+Richtung Endprodukt lenken (Isor), und ein Stil für alle Bilder
+trägt zugleich die Präsentationen des restlichen Semesters.
+Verworfen: stil-neutrale Wireframes (Claudes Erstvorschlag).
+Entschieden von Isor.
+
+## 2026-12-14 — Kern-Schleife-Abbildung zeigt die Spieler-Schleife
+
+Was: Die Abbildung zum Kapitel „Die Schleife" zeigt die
+Spieler-Schleife Bauen → Senden → Kämpfen als Kreis mit drei
+Knoten; die Phasen hängen als Schildchen daran („Bauphase",
+„jederzeit", „Wellenphase"), der Timer-Takt steht als Fußzeile.
+Die Belohnung steckt im Knotentext (Senden: Einkommen steigt
+dauerhaft; Kämpfen: Abschüsse bringen Gold). Endabnahme am
+überarbeiteten Bild und Einbau ins Manuskript folgen in der
+nächsten Session.
+Warum: Die Kern-Schleife ist definiert als das, was der Spieler
+immer wieder tut (`Kern/GDD_RULES.md`) — Isors Einwand gegen den
+ersten Entwurf traf genau diese Definition; der Phasen-Takt bleibt
+als Schildchen und Fußzeile im Bild und ausführlich im Text.
+Verworfen: Variante A mit der Phasen-Uhr Bauphase/Wellenphase als
+Hauptmotiv. Entschieden von Isor.
