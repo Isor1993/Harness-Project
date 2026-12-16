@@ -224,6 +224,10 @@ gesendete Monster beim Verteidiger ein Kopfgeld ab, als Richtwert
 rund ein Fünftel ihres Sende-Preises. Wer viel schickt, füttert also
 auch die Kasse des Gegners.
 
+![](GDD_Einkommen.png){width="6.3in"}
+
+Abbildung Gold-Kreislauf mit Einkommen und Kopfgeld
+
 ## Diamanten und Mine
 
 Diamanten entstehen sichtbar auf dem Feld. Arbeiter pendeln zwischen
@@ -249,12 +253,22 @@ damit der Standardweg sofort umgebaut werden kann. Alle genannten
 Zahlen sind Richtwerte für den Prototyp und werden in den Spieltests
 und beim Balancing eingestellt.
 
+![](GDD_Startwerte.png){width="6.3in"}
+
+Abbildung Partiebeginn mit Gebiet und Startvorrat
+
 # Spieler
+
+In Pathmakers TD steuert jeder Spieler eine eigene Figur in dritter
+Person, einen Baumeister mitten im eigenen Gebiet. Die Figur verlegt
+den Weg, stellt Türme auf und bedient die Gebäude. Sie kämpft nicht
+selbst, den Kampf übernehmen die Türme. Die folgenden Abschnitte
+beschreiben die Sicht auf das Spielfeld und die Steuerung der Figur.
 
 ## Perspektive und Kamera
 
-Gespielt wird mit einer eigenen Figur auf dem Feld, gesehen aus der
-Feldherren-Sicht. Die Kamera blickt mit festem Winkel schräg von
+Die eigene Figur steht in dritter Person auf dem Feld, gesehen aus
+der Feldherren-Sicht. Die Kamera blickt mit festem Winkel schräg von
 oben, schwenkt frei über die ganze Karte und zoomt mit dem Mausrad
 die Höhe. Die Leertaste springt zur eigenen Figur, gehalten bleibt
 die Kamera an ihr dran. So liegen das Planen im eigenen Gebiet und
@@ -266,23 +280,40 @@ immer einen Tastendruck entfernt.
 Gespielt wird mit Tastatur und Maus. Der Rechtsklick schickt die
 Figur los, gehalten läuft sie dem Zeiger hinterher. WASD bewegt die
 Kamera. Die Zifferntasten wählen die Baumodi als Quick-Slots, etwa
-Kacheln legen, Türme bauen oder Abreißen. Mit gehaltener Shift-Taste
-lassen sich mehrere Bauaufträge nacheinander setzen. Escape bricht
-die laufende Aktion ab und öffnet sonst das Ingame-Menü.
+Kacheln legen, Türme bauen oder Abreißen. Escape bricht die laufende
+Aktion ab und öffnet sonst das Ingame-Menü.
+
+![](GDD_Steuerung.png){width="6.3in"}
+
+Abbildung Steuerung mit Maus und Tastatur
 
 Beim Platzieren von Kacheln und Türmen hängt ein halbtransparentes
 Vorschaubild an der Mausposition. Der Linksklick bestätigt, und die
 Figur läuft selbst zur Baustelle und beginnt dort zu bauen. Laufwege
 bleiben dadurch Teil des Spiels, was weit weg ist, dauert länger.
-Ein neuer Laufbefehl bricht wartende Bauaufträge ab.
 
-Eine Übersichts-Statistik, die auf gehaltener Taste eingeblendet
-wird, ist angedacht. Weitere Tastenkürzel kommen während der
-Entwicklung dazu, die Grundbelegung hat der Prototyp festgelegt. Wie
-Aufrüsten und Senden bedient werden, beschreibt das Kapitel zur
-Benutzeroberfläche.
+Mit gehaltener Shift-Taste lassen sich mehrere Bauaufträge in eine
+Reihe legen. Die Figur arbeitet die Reihe von selbst ab, und die
+wartenden Aufträge stehen dabei als Geisterbilder sichtbar im Feld.
+Ein neuer Laufbefehl bricht die wartenden Aufträge ab. Der
+Rechtsklick ist damit zugleich das schnelle Umentscheiden, wie man
+es aus Strategiespielen kennt.
 
-# Weg-Bau
+Weitere Tastenkürzel kommen während der Entwicklung dazu, die
+Grundbelegung hat der Prototyp festgelegt. Wie Aufrüsten und Senden
+bedient werden, beschreibt das Kapitel zur Benutzeroberfläche.
+
+# Kacheln und Wegbau
+
+Die Wegkacheln sind die freie Gestaltungs-Mechanik von Pathmakers
+TD. Jeder Spieler bestimmt über sein Weg-Layout selbst, wie die
+Monster durch sein Gebiet laufen, und baut seine Strategie aus
+Wegführung und Turm-Platzierung. Die folgenden Abschnitte
+beschreiben den Kachel-Vorrat, den Weg als Verteidigung, den
+Standardweg zum Partiebeginn und die Sicherung, die bei jedem
+Wellenstart greift.
+
+## Kachel-Vorrat
 
 Wegkacheln werden im Minengebäude gegen Diamanten gekauft (siehe
 Abbildung Wirtschaftsraum und Minen-Panel) und landen in einem
@@ -294,6 +325,8 @@ steht in der Kern-Schleife unter „Bauphase".
 
 Abbildung Bauen mit Geisterbild
 
+## Der Weg als Verteidigung
+
 Der eigene Weg ist die halbe Verteidigung. Monster laufen nur auf
 Wegkacheln, und die Türme stehen auf der freien Fläche daneben. Wer
 seinen Weg in Schleifen und Kehren an den Türmen vorbeiführt, hält
@@ -301,6 +334,11 @@ Monster länger in deren Reichweite und holt aus denselben Türmen mehr
 Schaden heraus. Aus dieser einen Regel entstehen die Strategien des
 Spiels, vom engen Knäuel um einen starken Turm bis zum langen Marsch
 quer durchs Gebiet.
+
+Der Weg darf sich gabeln. Wie sich Monster an einer Gabelung
+verhalten, steht unter „Monster".
+
+## Standardweg
 
 Zu Partiebeginn liegt in jedem Gebiet ein Standardweg, eine gerade
 Linie vom Start- zum Endpunkt. Er ist nur die erste Fassung. Auch
@@ -310,6 +348,8 @@ jeder Spieler sein eigenes Layout.
 ![](GDD_Standardweg.png){width="6.3in"}
 
 Abbildung Standardweg und eigenes Layout
+
+## Weg-Sicherung
 
 Ein Weg zählt, wenn er Start- und Endpunkt lückenlos verbindet. Bei
 jedem Wellenstart prüft das Spiel den Weg jedes Spielers. Ein
@@ -325,46 +365,86 @@ kostet kein Material.
 
 Abbildung Weg-Sicherung beim Wellenstart
 
-Der Weg darf sich gabeln. Wie sich Monster an einer Gabelung
-verhalten, steht unter „Wellen und Gegner".
-
-# Türme und Upgrades
+# Türme
 
 Türme sind keine Gebäude, sondern Figuren. Gebaut wird immer zuerst
 der Villager, ein Bürger ohne Beruf, der als einfacher Turm bereits
 mitkämpft. Sein Upgrade ist eine Ausbildung. Der Villager entscheidet
 sich für eine von vier Klassen, und erst die Klasse bestimmt die
-Rolle im Kampf.
+Rolle im Kampf. Die folgenden Abschnitte beschreiben den Towerbau,
+das Klassensystem und die vier Klassen im Einzelnen.
 
-Der Krieger schlägt selten, aber sehr hart, und ist der Spezialist
-gegen zähe Einzelziele. Der Magier trifft Gruppen mit Flächenschaden
-bei langsamem Takt. Der Druide verlangsamt Monster mit seinen
-Treffern, macht aber selbst wenig Schaden. Der Archer schießt
-Kettenpfeile, deren Treffer auf nahe Monster überspringen. Die
-Rollen greifen ineinander. Ein Druide vor dem Krieger hält Monster
-länger in dessen Reichweite, und der Magier beantwortet
-Massen-Sends.
-
-![](GDD_Klassenbaum.png){width="6.3in"}
-
-Abbildung Villager und die vier Klassen
-
-Jede Klasse levelt in Stufen, als Richtwert bis Stufe 5. Eine höhere
-Stufe macht dieselbe Figur besser, mehr Schaden, etwas mehr
-Reichweite, beim Druiden stärkeres Verlangsamen. Bau, Ausbildung und
-Stufen kosten Gold, die Preise werden in den Spieltests eingestellt.
+## Towerbau
 
 Türme stehen nie auf Wegkacheln, sondern auf der freien Fläche neben
 dem Weg. Gebaut, ausgebildet und hochgestuft wird jederzeit, auch
 mitten im Kampf. Ein Turm kann abgerissen werden und erstattet dann
 einen Teil seines Preises, als Richtwert 70 Prozent.
 
+## Klassensystem
+
+Die Ausbildung passiert am stehenden Turm. Sein Panel bietet die
+vier Klassen mit ihren Preisen zur Wahl, und mit der Entscheidung
+wird aus dem Villager die gewählte Figur.
+
+![](GDD_Turmpanels.png){width="6.3in"}
+
+Abbildung Turm-Panel vor und nach der Ausbildung
+
+Jede Klasse levelt in Stufen, als Richtwert bis Stufe 5. Eine höhere
+Stufe macht dieselbe Figur besser, mehr Schaden, etwas mehr
+Reichweite, und auf höheren Stufen wächst auch die Besonderheit der
+Klasse mit. Bau, Ausbildung und Stufen kosten Gold, die Preise
+werden in den Spieltests eingestellt. Die Rollen der vier Klassen
+greifen ineinander, kein Turm trägt eine Verteidigung allein.
+
+![](GDD_Klassenbaum.png){width="6.3in"}
+
+Abbildung Villager und die vier Klassen
+
 Weitere Klassen wie Mönch, Paladin oder Assassine und ein
-Skill-System, das
-die Stufen ersetzt, sind für die Zeit nach dem Release angedacht und
-stehen unter „Ziel und Umfang".
+Skill-System, das die Stufen ersetzt, sind für die Zeit nach dem
+Release angedacht und stehen unter „Ziel und Umfang".
+
+## Krieger
+
+Der Krieger schlägt selten, aber sehr hart, und ist der Spezialist
+gegen zähe Einzelziele. Gegen Bosse und andere Monster mit viel
+Leben ist er die erste Wahl, und seine Stufen erhöhen vor allem den
+Schaden des einzelnen Schlags.
+
+## Magier
+
+Der Magier trifft Gruppen mit Flächenschaden bei langsamem Takt. Er
+ist die Antwort auf Massen-Sends, denn jeder Treffer wirkt auf alle
+Monster in seinem Wirkungsbereich. Auf höheren Stufen wächst neben
+dem Schaden auch die Fläche.
+
+## Druide
+
+Der Druide verlangsamt Monster mit seinen Treffern, macht aber
+selbst wenig Schaden. Sein Wert liegt im Zusammenspiel, ein Druide
+vor dem Krieger hält Monster länger in dessen Reichweite. Auf
+höheren Stufen verlangsamt er stärker.
+
+## Archer
+
+Der Archer schießt Kettenpfeile, deren Treffer auf nahe Monster
+überspringen. Damit trifft er mehr Ziele als der Krieger und
+schießt öfter als der Magier, und er nimmt die kleinen Grüppchen
+auseinander, für die sich der Flächenschaden noch nicht lohnt.
 
 # Senden
+
+Das Senden ist der Angriff von Pathmakers TD. Monster werden im
+Sendegebäude gegen Gold gekauft und landen im Sende-Pool des
+Gegners, mit dem nächsten Wellenstart laufen sie dort los. Wann die
+Welle startet, regelt die Kern-Schleife, und dass jeder Send das
+eigene Einkommen dauerhaft erhöht, beschreibt das Kapitel
+Wirtschaft. Die folgenden Abschnitte beschreiben die Bremse des
+Sendens und die feste Richtung, in der geschickt wird.
+
+## Sende-Bremse
 
 Das Senden hat eine eingebaute Bremse. Jeder Monstertyp hat einen
 eigenen Vorrat, als Richtwert 10 Stück, der sich alle 5 Sekunden um
@@ -375,9 +455,15 @@ Verteidigung überrennen, bevor sie je gefordert war. Mit der Bremse
 bleibt der große Angriff möglich, aber er muss über mehrere Wellen
 angespart werden und kündigt sich an.
 
+Die teuerste Sende-Stufe kostet grob das Achtfache der günstigsten,
+die genauen Preise sind Richtwerte und werden in den Spieltests
+eingestellt.
+
 ![](GDD_Sendegebaeude.png){width="6.3in"}
 
 Abbildung Sende-Panel mit Monster-Raster
+
+## Sende-Ring
 
 Das Senden kennt keine Zielwahl. Die Spieler stehen in einer festen
 Reihenfolge, die der Anordnung der Gebiete im Uhrzeigersinn folgt,
@@ -393,67 +479,85 @@ echte Entscheidung zwischen Einkommen und Risiko.
 
 Abbildung Sende-Ring und Nachrücken
 
-Die teuerste Sende-Stufe kostet grob das Achtfache der günstigsten,
-die genauen Preise sind Richtwerte und werden in den Spieltests
-eingestellt.
-
-# Wellen und Gegner
+# Monster
 
 Das Sende-Sortiment umfasst 16 Monstertypen, zwölf normale und vier
-Bosse, mit aufsteigenden Sende-Preisen. Jeder Typ bringt eine eigene
-Besonderheit mit, etwa mehr Leben, höheres Tempo oder eine
-Fähigkeit. Die einzelnen Monster werden während der Entwicklung
-entworfen und in den Spieltests eingestellt, das GDD legt nur die
-Struktur fest.
+Bosse, mit aufsteigenden Sende-Preisen. Die einzelnen Monster werden
+während der Entwicklung entworfen und in den Spieltests eingestellt,
+das GDD legt nur die Struktur fest. Alle Monster haben feste Werte
+und werden nicht von selbst stärker. Dass die Wellen wachsen, liegt
+allein am steigenden Einkommen der Spieler, die mehr und teurere
+Monster schicken.
+
+## Normale
+
+Die zwölf normalen Typen unterscheiden sich über je eine eigene
+Besonderheit, etwa mehr Leben oder höheres Tempo. Auch eine
+besondere Fähigkeit ist möglich, aber kein Muss, die meisten
+Normalen tragen schlicht andere Werte.
+
+## Bosse
 
 Die vier Bosse sind deutlich stärker und deutlich teurer als die
-normalen Typen. Sie sollen schwer zu erkaufen sein, und wer sie
-senden kann, soll den Verteidiger ernsthaft fordern. Gedacht sind
-sie als Druckmittel, das gut kombiniert mit normalen Sends dafür
-sorgt, dass Monster durchkommen. **Offen:** ob der teuerste Boss als
-eine Art unsichtbares Ende dient, so knapp besiegbar, dass der erste
-Spieler, der ihn senden kann, sich einen spürbaren Vorsprung
-verschafft.
+normalen Typen. Jeder Boss trägt zusätzlich einen eigenen
+Spezial-Skill, der über das Monster selbst hinauswirkt oder extrem
+ausschlägt, etwa eine Aura für die Monster um ihn oder extremes
+Tempo. Bosse sollen schwer zu erkaufen sein, und wer sie senden
+kann, soll den Verteidiger ernsthaft fordern. Gedacht sind sie als
+Druckmittel, das gut kombiniert mit normalen Sends dafür sorgt,
+dass Monster durchkommen. Der teuerste Boss ist der schwerste
+Gegner des Spiels.
 
-Fliegende Gegner gibt es bewusst nicht. Der Weg ist die
-Verteidigung, und ein Gegner, der ihn ignoriert, würde den Kern des
-Spiels aushebeln.
+![](GDD_Monstertypen.png){width="6.3in"}
 
-Die Monster haben feste Werte und werden nicht von selbst stärker.
-Dass die Wellen wachsen, liegt allein am steigenden Einkommen der
-Spieler, die mehr und teurere Monster schicken.
+Abbildung Normale und Bosse
 
-Alle Monster laufen vom Startpunkt ihres Gebiets zum Ziel und
+## Laufregeln
+
+Alle Monster laufen vom Portal ihres Gebiets zum Kristall und
 bleiben dabei auf den Wegkacheln. Sie nehmen immer den kürzesten
 Weg. Gabelt sich der Weg in zwei gleich lange Äste, teilen sich die
 Monster strikt abwechselnd auf, eines links, eines rechts. Ein
 längerer Ast wird dagegen nie belaufen, eine Gabelung lohnt sich
 also nur, wenn beide Äste gleich weit zum Ziel führen.
 
-# Persistenz
-
-Jede Partie steht für sich. Zwischen den Partien bleiben nur die
-Einstellungen erhalten, es gibt keine Freischaltungen, keinen
-Spielerfortschritt, kein Inventar und keine Charakterwerte. Auch
-eine gespeicherte Bestmarke gibt es zum Release bewusst nicht.
-Laufende Partien werden nicht gespeichert, eine Partie wird zu Ende
-gespielt oder verlassen. Spielerprofil, Speicherstände und weitere
-Ausbauten dieser Art stehen im Abschnitt „Nach dem Release" unter
-„Ziel und Umfang".
+Fliegende Gegner gibt es bewusst nicht. Der Weg ist die
+Verteidigung, und ein Gegner, der ihn ignoriert, würde den Kern des
+Spiels aushebeln.
 
 # Benutzeroberfläche
 
+Die Oberfläche von Pathmakers TD bleibt bewusst schlank. Im Match
+zeigt ein HUD die Lage, alles Weitere wohnt in Panels direkt an den
+Gebäuden und Türmen, und die Menüfolge davor und danach ist kurz.
+Die folgenden Abschnitte beschreiben das HUD, das Panel-Muster, die
+Menüfolge, die Hilfen im Solo-Spiel und die Barrierefreiheit.
+
+## HUD
+
 Das HUD im Match ist in vier Zonen geteilt. Oben links sitzt das
-Spielerprofil, zum Release nur der eigene Name. Oben mittig zeigt
-ein Phasen-Feld, ob gerade Bauphase oder Wellenphase ist, dazu den
-Timer und die Rundennummer. Oben rechts stehen die Ressourcen, Gold,
-Diamanten, Kachel-Vorrat und Leben, dazu das Einkommen mit seiner
-30-Sekunden-Uhr. Unten mittig liegt die Quick-Slot-Leiste mit den
-Baumodi, Kacheln legen, Türme bauen, Abreißen und Senden, bedient
-per Klick oder Zifferntaste. Ob der Laufbefehl einen eigenen Slot
-bekommt, ist offen. Die gehaltene Tab-Taste blendet die
-Spiel-Statistik ein, dort stehen die Daten aller Spieler, allen
-voran ihre Leben.
+Spielerprofil, zum Release nur der eigene Name, daneben öffnet ein
+Zahnrad-Knopf das Ingame-Menü. Oben mittig zeigt ein Phasen-Feld,
+ob gerade Bauphase oder Wellenphase ist, dazu den Timer und die
+Rundennummer. Oben rechts stehen die Ressourcen, Gold, Diamanten,
+Kachel-Vorrat und Leben, dazu das Einkommen mit seiner
+30-Sekunden-Uhr. Unten mittig liegt die Quick-Slot-Leiste mit fünf
+Slots, dem Laufbefehl und den Baumodi Kacheln legen, Türme bauen,
+Senden und Abreißen, bedient per Klick oder Zifferntaste. Die
+gehaltene Tab-Taste blendet die Spiel-Statistik ein, dort stehen
+die Daten aller Spieler, allen voran ihre Leben.
+
+![](GDD_HUD.png){width="6.3in"}
+
+Abbildung HUD mit vier Zonen und Quick-Slots
+
+Welche Monster ein Gegner einem geschickt hat, zeigt das Spiel
+bewusst nicht an. Was mit dem Wellenstart ankommt, bleibt bis dahin
+eine Überraschung. Die einzige Ausnahme ist der Boss: Ein eigener
+Klang und Effekt beim Wellenstart kündigen an, dass etwas Großes
+kommt, ohne zu verraten, was noch dabei ist.
+
+## Panels
 
 Panels folgen einem festen Muster. Jedes hat einen Titel, ein
 Schließen-Kreuz, einen Bild-Slot und eine Infobox, und Karten im
@@ -465,13 +569,10 @@ die Monster-Karten mit Bild und Preis, die Infobox zeigt zum
 angewählten Monster Werte, Fähigkeit, Einkommen und Kosten. Das
 Minen-Panel verkauft Kacheln und Arbeiter nach demselben Muster.
 Mine und Sende-Gebäude werden jederzeit direkt mit der Maus bedient,
-ohne dass die Figur hinlaufen muss.
+ohne dass die Figur hinlaufen muss. Wie die Panels aussehen, zeigen
+die Abbildungen in den Kapiteln Wirtschaft, Türme und Senden.
 
-Welche Monster ein Gegner einem geschickt hat, zeigt das Spiel
-bewusst nicht an. Was mit dem Wellenstart ankommt, bleibt bis dahin
-eine Überraschung. Die einzige Ausnahme ist der Boss: Ein eigener
-Klang und Effekt beim Wellenstart kündigen an, dass etwas Großes
-kommt, ohne zu verraten, was noch dabei ist.
+## Menüfolge
 
 Die Menüfolge ist kurz. Hauptmenü (Spielen, Einstellungen, Beenden),
 eine Lobby mit Join-Code (der Host erstellt die Partie, Mitspieler
@@ -481,14 +582,29 @@ Hauptmenü) und am Ende der Endbildschirm mit der Platzierung und
 einer Statistik-Tabelle der Partie, nach einer Solo-Partie mit der
 erreichten Runde. Vom Endbildschirm geht es zurück ins Hauptmenü.
 
+## Solo-Hilfen
+
 Wer allein spielt, bekommt zusätzliche Hilfen, mehr Tooltips,
 Tutorial-Hinweise und zusätzliche Anzeigen, etwa welche Kacheln die
 Monster belaufen werden.
 
+## Barrierefreiheit
+
 Barrierefreiheit ist ein erklärtes Ziel. Wichtige Zustände sollen
 nie allein an der Farbe hängen, sondern ein zweites Merkmal tragen,
-Form oder Text. Der Entwickler ist selbst farbfehlsichtig und prüft
+Form oder Text. Der Entwickler ist selbst farbenblind und prüft
 jede Anzeige daran.
+
+# Persistenz
+
+Jede Partie steht für sich. Zwischen den Partien bleiben nur die
+Einstellungen erhalten, es gibt keine Freischaltungen, keinen
+Spielerfortschritt, kein Inventar und keine Charakterwerte. Auch
+eine gespeicherte Bestmarke gibt es zum Release bewusst nicht.
+Laufende Partien werden nicht gespeichert, eine Partie wird zu Ende
+gespielt oder verlassen. Spielerprofil, Speicherstände und weitere
+Ausbauten dieser Art stehen im Abschnitt „Nach dem Release" unter
+„Ziel und Umfang".
 
 # Audio und Musik
 
@@ -845,10 +961,6 @@ diesem Dokument sind selbst erstellt.
 
 *(Sammelliste, jede Frage steht auch in ihrem Kapitel)*
 
-- Ob der teuerste Boss als unsichtbares Ende dient („Wellen und
-  Gegner").
-- Ob der Laufbefehl einen eigenen Quick-Slot bekommt
-  („Benutzeroberfläche").
 - Ob die Wellenphase eine eigene Musik-Variante bekommt („Audio und
   Musik", entscheidet der Spieltest).
 - Ob Mehrspieler-Partien nach dem Release speicherbar werden („Ziel

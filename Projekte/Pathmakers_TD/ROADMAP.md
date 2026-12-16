@@ -160,6 +160,17 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   Präsentation. Bild-Entwürfe vom 15.12. (Steuerung, HUD, Bosse)
   liegen in `Bildquellen\Entwurf_2026-12-15\`; zuerst die
   Wirtschafts-Kür-Bilder klären (Gold und Einkommen, Startwerte).
+  **Stand 2026-12-16 (spät):** System-Block und UI durch — Spieler
+  (Queue-Text geschärft statt sichtbarer Queue-Anzeige,
+  Steuerungs-Bild eingebaut), Kacheln und Wegbau, Türme
+  (Panels-Bild, Grundfigur einheitlich „Villager"), Senden, Monster
+  (GDD_Monstertypen, Laufregeln gegen den Bau geprüft),
+  Benutzeroberfläche (HUD-Bild mit fünf Slots und Zahnrad-Knopf);
+  Wirtschafts-Kür-Bilder GDD_Einkommen und GDD_Startwerte eingebaut;
+  Persistenz hinter die UI gezogen; zwei offene Design-Fragen
+  geschlossen (vier DECISIONS-Einträge vom 2026-12-16). Offen:
+  Referenzen-WC3-Sätze (K4) · Verweis-Durchgang als Schluss-Check ·
+  .docx-Neubau samt Word-Finish und PDF-Export · Präsentation.
 - [x] **P4 · Escape-Treppe und Mini-Ingame-Menü** — **erledigt am
   2026-12-05** (Beleg: LOG-Eintrag 2026-12-04/05; End-to-End-Test
   bestanden). Ursprünglicher Zuschnitt: erster

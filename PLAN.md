@@ -22,19 +22,16 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-16 abends — Development-Session G2-Umbau:
-Kopf-Block fertig und Struktur in Gerüst-Reihenfolge; Doku in LOG und
-DECISIONS Pathmakers, Stand in ROADMAP Pathmakers → G2:)*
+*(überschrieben 2026-12-16 spät — Development-Session G2-Umbau:
+System-Block und UI fertig; Doku in LOG und DECISIONS Pathmakers,
+Stand in ROADMAP Pathmakers → G2:)*
 
-**GDD-Umbau fortsetzen: System-Block** (Spieler → Kacheln und Wegbau →
-Türme → Senden → Monster), danach Schluss-Block, Verweis-Durchgang,
-.docx-Neubau samt Word-Finish und PDF, Präsentation — je Kapitel Runde
-→ ganzer Kapiteltext zur Abnahme → Bild-Frage (Entwürfe vom 15.12. in
-`Bildquellen\Entwurf_2026-12-15\`: Steuerung, HUD, Bosse). Zuerst die
-Wirtschafts-Kür-Bilder klären (Gold und Einkommen, Startwerte).
-Offizielle Abgabe Fr 18.12. Danach Slow fertigbauen (ROADMAP
-Pathmakers → P-R). Liegen geblieben: Glossar-Gegenlesen (danach
-`--glossar-ok`) · Code-Lageplan-Artifact · Pfad-Fund
+**GDD-Abschluss:** Referenzen-Kapitel um die WC3-Custom-Map-Sätze
+(K4) ergänzen, Verweis-Durchgang als Schluss-Check, dann .docx-Neubau
+samt Isors Word-Finish und PDF-Export, danach die Präsentation im
+selben Stil. Offizielle Abgabe Fr 18.12. Danach Slow fertigbauen
+(ROADMAP Pathmakers → P-R). Liegen geblieben: Glossar-Gegenlesen
+(danach `--glossar-ok`) · Code-Lageplan-Artifact · Pfad-Fund
 `ARTIFACT_INDEX.md:971` sichten.
 
 ---

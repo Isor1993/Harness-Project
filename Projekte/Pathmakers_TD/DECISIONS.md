@@ -2922,3 +2922,52 @@ Warum: Diamanten starten bei null — ohne den Gratis-Arbeiter käme
 die Wirtschaft nie in Gang, und das sichtbare Pendel-Prinzip wäre
 beim Partiestart unsichtbar.
 Entschieden von Isor.
+
+## 2026-12-16 — Laufbefehl-Slot: fünfter Quick-Slot statt offener Frage
+
+Was: Die Quick-Slot-Leiste trägt fünf Slots — Laufbefehl · Kacheln ·
+Türme · Senden · Abreißen. Die offene Design-Frage „bekommt der
+Laufbefehl einen eigenen Slot" ist geschlossen und aus GDD-Kapitel
+und Sammelliste gestrichen; Text und HUD-Abbildung tragen die fünf
+Slots.
+Warum: Das HUD-Zielbild vom 2026-11-18 nannte die fünf Slots
+bereits, und die fünf Werkzeug-Modi stecken seit dem Refactor als
+Werkzeug-Zustand im Spiel — die Frage war faktisch entschieden. Dazu
+das Dozentinnen-Feedback vom 04.12., Offenes mit Überzeugung zu
+formulieren.
+Entschieden von Isor.
+
+## 2026-12-16 — Monster-Besonderheiten: Fähigkeiten auch für Normale möglich
+
+Was: Normale Monstertypen unterscheiden sich über Attribute und
+dürfen zusätzlich eine besondere Fähigkeit tragen, müssen aber
+nicht; die vier Bosse tragen fest je einen Spezial-Skill. So steht
+es im neuen Monster-Kapitel des GDD.
+Warum: Mehr Freiheit beim Entwerfen der 16 Typen, und die
+Architektur trägt es ohnehin — der Skill ist ein optionales
+Verhalten am Steckbrief.
+Verworfen: die härtere Zielbild-Formulierung vom 2026-11-18
+(„Normal-Monster haben keins, Bosse eins").
+Entschieden von Isor.
+
+## 2026-12-16 — Teuerster Boss: schwerster Gegner statt unsichtbares Ende
+
+Was: Der teuerste Boss ist schlicht der schwerste Gegner des Spiels.
+Die offene Design-Frage, ob er als unsichtbares Ende dient (so knapp
+besiegbar, dass der erste Absender sich einen spürbaren Vorsprung
+verschafft), ist gestrichen — aus dem Monster-Kapitel und der
+Sammelliste.
+Warum: Der Abgabetext soll Offenes mit Überzeugung formulieren
+(Dozentinnen-Feedback vom 04.12.); wie schwer der Boss am Ende
+wiegt, stellen die Balancing-Messrunden ein, eine Design-Zusage
+braucht das GDD dafür nicht.
+Entschieden von Isor.
+
+## 2026-12-16 — Zahnrad-Knopf im HUD öffnet das Ingame-Menü
+
+Was: Neben dem Spielerprofil oben links sitzt ein Zahnrad-Knopf, der
+das Ingame-Menü öffnet — als Maus-Weg zusätzlich zu Escape. Steht im
+UI-Kapitel und in der HUD-Abbildung.
+Warum: Das Menü war bisher nur über Escape erreichbar; ein
+sichtbarer Knopf macht es mit der Maus auffindbar.
+Entschieden von Isor.

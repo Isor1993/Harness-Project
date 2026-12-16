@@ -510,3 +510,20 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   nach jedem Kapitel, GDD-Fortschrittsstand bei jedem ende.
   Offen: System-Block-Runden, Schluss-Block, Verweis-Durchgang,
   .docx-Neubau (PLAN → „Für die nächste Session").
+
+- 2026-12-16 (spät) — **G2-Umbau System-Block und UI: alle fünf
+  System-Kapitel und die Benutzeroberfläche stehen im neuen
+  Gerüst.** Wirtschafts-Kür-Bilder gebaut und eingebaut
+  (GDD_Einkommen in zwei Runden, GDD_Startwerte); „Spieler" mit
+  Einleitung, Third-Person zuerst, geschärftem Queue-Absatz und dem
+  Steuerungs-Bild samt Label-Ergänzungen (Mausrad, Leertaste);
+  „Kacheln und Wegbau" in vier Unterkapitel gegliedert; „Türme" mit
+  Towerbau, Klassensystem und je Klasse einem Unterkapitel,
+  Turm-Panels-Bild eingebaut (Panel-Titel auf Villager korrigiert);
+  „Senden" mit Einleitung, Sende-Bremse und Sende-Ring; „Monster"
+  (Normale · Bosse · Laufregeln, gegen den Bau geprüft) samt
+  GDD_Monstertypen; „Benutzeroberfläche" mit fünf Unterkapiteln und
+  HUD-Bild (fünf Slots, Zahnrad-Knopf); Persistenz hinter die UI
+  gezogen. Vier DECISIONS-Einträge, zwei offene Design-Fragen
+  geschlossen. Offen: Referenzen-WC3-Sätze, Rest-Verweis-Durchgang,
+  .docx-Neubau samt Word-Finish und PDF, Präsentation.
