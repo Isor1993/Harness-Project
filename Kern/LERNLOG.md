@@ -3902,3 +3902,19 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   Geld, Tempo-Sorge am Spiel); als Druckquelle am Spiel den eigenen
   hohen Anspruch selbst erkannt, nicht einen Rückstand — der
   Zeitplan liegt im Soll.
+
+- **2026-12-16 · Pathmakers TD: GDD-Neugliederung entschieden
+  (Brainstorm/Design, Lernmodus).** **Selbst:** Die Struktur-Schwäche
+  des eigenen GDD selbst diagnostiziert (Kapitel zu vermischt, der
+  Leser braucht eine Steigungskurve — deckt sich mit dem
+  Dozentinnen-Feedback vom 04.12.) und am Board ein eigenes
+  Gliederungsmodell vorgeschlagen: Kapitel-Muster Einleitungstext
+  plus Unterkapitel, designte Einheiten je Unterkapitel, wachsendes
+  Monster-Kapitel. Dazu den Regel-Schnitt „GDD_RULES allgemein,
+  Projekte spezialisieren" selbst gefordert und die
+  Verbrauchs-Messreihe fürs März-Update selbst angestoßen.
+  **Fehlerbild:** keines — reine Design-Session ohne Code.
+  **Stütze:** Claudes Anteil waren die Wirtschaft-Position
+  (Treppen-Argument gegen den ersten Wurf hinter den Monstern), der
+  Referenzen-Platz samt Anker-Satz im Pitch und der Zuschnitt der
+  Regeln in Kopf-, System- und Schluss-Block.

@@ -132,6 +132,18 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   Steuerungs-Runde samt Queue-Frage · UI-Kapitel (HUD-Gesamtbild,
   dort auch der Kachel-Vorrat) · .docx-Neubau samt Word-Finish und
   PDF-Export · Präsentation.
+  **Stand 2026-12-16:** Design-Runde Neugliederung gelaufen — das GDD
+  wird im G2-Zug nach dem neuen Blockmodell komplett neu gegliedert
+  (DECISIONS → „2026-12-16 — GDD-Neugliederung"; das Gerüst steht als
+  Entwurf-Eintrag vom 2026-12-16 im GDD, das Regelwerk in
+  `Kern/GDD_RULES.md` → „Aufbau"). Die offenen Kapitel-Runden und
+  Bilder von oben laufen je Kapitel im Umbau (Runde → Text Block für
+  Block → Bilder direkt danach); geschnitten wird an Kapitel-Grenzen
+  nach Füllstand. Grobplan: Kopf-Block (Pitch bis Wirtschaft) →
+  System-Block (Spieler bis Monster; Türme-Gegenlesen samt
+  Panels-Einbau dort) → Schluss-Block samt .docx-Neubau, Word-Finish,
+  PDF und Präsentation. Offizielle Abgabe Fr 18.12.; Ziel bleibt
+  Mi 16.12. abends, die zwei Tage sind Reserve.
 - [x] **P4 · Escape-Treppe und Mini-Ingame-Menü** — **erledigt am
   2026-12-05** (Beleg: LOG-Eintrag 2026-12-04/05; End-to-End-Test
   bestanden). Ursprünglicher Zuschnitt: erster
@@ -702,10 +714,9 @@ lebt oben auf der Status-Tafel.
   (zwölf Stufen-Wertesätze, Preise, Startvorräte, Einkommen; dazu die
   P2-Prüf-Merkposten), Polish nach der P3-Merkliste (Einkaufszettel,
   keine Pflicht), Code-Aufräum-Pass (Conventions — wird benotet),
-  finale GDD-Fassung — dazu der GDD-Struktur-Umbau: Themen-Reihenfolge
-  neu und deutlich feinere Gliederung (Isor, 2026-12-15; bewusst nicht
-  Teil des G2-Nachzugs, deckt sich mit dem Dozentinnen-Feedback
-  „Struktur-Bündelung" vom 04.12.). Kein Trailer (Isor, 2026-10-30: gehört nicht
+  finale GDD-Fassung — der GDD-Struktur-Umbau vom 2026-12-15 ist am
+  2026-12-16 in den G2-Nachzug vorgezogen (DECISIONS → „2026-12-16 —
+  GDD-Neugliederung"). Kein Trailer (Isor, 2026-10-30: gehört nicht
   zum Semesterprojekt). Rejoin-Stretch: Entscheidung am 05.02.-Stand,
   keinen Tag früher (DECISIONS → Verbindungsverlust).
 - [ ] **M6 · Reflexion + Portfolio** — Reflexion fertig Mo 16.02.

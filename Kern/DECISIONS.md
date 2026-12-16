@@ -1676,3 +1676,54 @@ ABGABE_NOTIZEN. Eine KI-Deklaration ist dagegen Urheber-Angabe und
 gehört auf Ansage in den Code (Werkzeug-Politik).
 Verworfen: Modus-Vermerke als zusätzliche Ehrlichkeit im Header (die
 Kürzel ER/CL decken die Urheberschaft bereits). Entschieden von Isor.
+
+## 2026-12-16 — GDD_RULES-Neuzuschnitt: Kopf und Schluss fest, System-Block je Spiel
+
+Was: Der Abschnitt „Aufbau" in `Kern/GDD_RULES.md` ist neu geschnitten.
+Statt einer festen Gesamtfolge gilt ein Drei-Block-Modell: fester Kopf
+(Pitch · Spielwelt · Kern-Schleife), dann ein System-Block mit eigenen
+Kapiteln je Spiel, geordnet nach dem Treppen-Prinzip (jedes Kapitel
+benutzt nur schon eingeführte Begriffe; die Block-Reihenfolge wird je
+Projekt einmal entschieden und bleibt dann fest), dann ein fester
+Schluss (Benutzeroberfläche bis Zeitplan samt Abgabe-Kapiteln, zuletzt
+die internen Abschnitte). Dazu neu das Kapitel-Muster: allgemeiner
+Einleitungstext plus Unterkapitel, höchstens zwei Ebenen, designte
+Einheiten je ein Unterkapitel (Undesigntes nur als Struktur, wächst
+mit dem Living Document nach), kein „kommt vielleicht" in
+Überschriften.
+Warum: Die alte feste Folge zwang die Spiel-Kapitel hinter den
+generischen Block — der Leser traf Systeme, bevor die Welt erklärt
+war, und die Pathmakers-Neugliederung (Dozentinnen-Feedback vom
+04.12.: Überblick vor Tiefe, Zusammengehöriges bündeln) war mit ihr
+unvereinbar. Das Blockmodell behält den Vergleichbarkeits-Zweck
+(Kopf und Schluss fix, Projektfolge nach Entscheid fix) und macht nur
+die Mitte spielspezifisch — GDD_RULES bleibt generisch, die
+Spezialisierung liegt beim Projekt (Isors Zuschnitt: allgemeine
+Regeln im Kern, Genre-Kapitel je Spiel).
+Verworfen: die feste Gesamtfolge behalten und Pathmakers als benannte
+Ausnahme führen (jedes weitere Spiel bräuchte die nächste Ausnahme —
+die Regel wäre tot) · völlig freie Folge ohne festen Kopf und Schluss
+(verliert die Vergleichbarkeit ganz).
+Entschieden von Isor.
+
+## 2026-12-16 — Verbrauchs-Messreihe: eine Zeile je Session in Kern/VERBRAUCH.md
+
+Was: Neu angelegt ist `Kern/VERBRAUCH.md` — je Session eine Zeile mit
+den gemessenen Verbrauchsdaten der App (Kontextstand beim
+Ende-Schritt, Fixkosten-Anteil, größte Lese-Posten als Namen).
+Geschrieben wird sie als eigener Schritt im Ablauf von `/harness:ende`
+(`Kern/WORKFLOW.md`), vor dem Commit-Vorschlag, damit die Zeile mit in
+den Commit geht. Dateigrößen werden bewusst nicht mitgeloggt.
+Warum: Das Harness-Update im März 2027 soll den Harness sparsamer
+machen, und bis dahin gilt „nur messen, keine Umbauten" — der
+Sitzungsverbrauch ist aber weg, sobald die Session zu ist, und braucht
+deshalb als Einziges ein Log. Dateigrößen stehen vollständig in der
+Git-History und lassen sich im März per Skript frisch messen; ein
+Größen-Log von Hand wäre eine Kopie („Erzeugen statt pflegen",
+`Kern/DOC_RULES.md`). Die Zeile hält die Regel „keine Zahl, die nicht
+gemessen wurde": Zahlen nur aus den App-Daten, Lese-Posten als Namen
+ohne geschätzte Token-Werte.
+Verworfen: ein Dateigrößen-Log (Git plus Skript liefern es jederzeit
+frisch) · ein ausführliches Analyse-Dokument je Session
+(wiederkehrende Kosten für Daten, die erst im März gebraucht werden).
+Entschieden von Isor, angestoßen von ihm am 2026-12-16.

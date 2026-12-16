@@ -481,9 +481,14 @@ Der Wechsel ist ein **Kontrollpunkt**, siehe „Wechsel des Abschnitts".
 2. **Baustein-Frage:** Ist der Baustein fertig — gebaut, geprüft *und*
    dokumentiert? Wenn nein: benennen, was fehlt, und in die ROADMAP der
    Schicht, damit die nächste Session nicht bei null sucht.
-3. Commit-Vorschlag nach Abschnitt „Session-Ende" — je berührtem Repo
+3. **Verbrauchszeile** in `Kern/VERBRAUCH.md` eintragen — die Zahlen
+   aus den Verbrauchsdaten der App, gemessen, nicht geschätzt; das
+   Format besitzt die Datei. Vor dem Commit-Vorschlag, damit die Zeile
+   mit in den Commit geht. *(Seit 2026-12-16 — Messreihe fürs
+   Harness-Update im März, `Kern/DECISIONS.md`.)*
+4. Commit-Vorschlag nach Abschnitt „Session-Ende" — je berührtem Repo
    einer, jedes zählt seine eigene Nummer.
-4. **Plan nachziehen** (`PLAN.md`):
+5. **Plan nachziehen** (`PLAN.md`):
    - erledigte Punkte **abhaken** — nicht löschen;
    - die **stehen gebliebenen Punkte einmal gegen den heutigen Stand
      halten**. Nicht neu schreiben — nur bestätigen oder melden, was
@@ -504,9 +509,9 @@ Der Wechsel ist ein **Kontrollpunkt**, siehe „Wechsel des Abschnitts".
      das von Isor; melden ist Pflicht. Der Schnitt selbst steht im Kopf
      von `PLAN.md`: Ereignis ins LOG, Punkte in der ROADMAP abhaken,
      Datei leeren.
-5. **Session-Titel auf `(zu)` setzen.** Letzter Moment, in dem das geht —
+6. **Session-Titel auf `(zu)` setzen.** Letzter Moment, in dem das geht —
    `/clear` ruft Claude nicht mehr auf.
-6. Danach ist die Session zu. Claude fängt nichts Neues mehr an.
+7. Danach ist die Session zu. Claude fängt nichts Neues mehr an.
 
 ## Pflegetag (`/harness:sonntag`)
 

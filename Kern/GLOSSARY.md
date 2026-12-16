@@ -25,6 +25,8 @@ Leseordnung.
 | **Archiv** | Überholte Einträge. Wird nie aufgeräumt; jeder Eintrag nennt, wodurch er abgelöst wurde. | `DOC_RULES.md`, Abschnitt 4 |
 | **Erzeugt** | Datei, die ein Skript aus einer Quelle schreibt statt von Hand gepflegt zu werden. Das Skript besitzt die Liste, der Mensch die Beschreibung. | `DOC_RULES.md`, Abschnitt 5 |
 | **Altstand** | Der Bestand einer abgeschlossenen Phase samt seiner Befunde. **Kein Auftrag** — wird aufgeschlagen, wenn über die Übernahme eines Bausteins entschieden wird. Nicht dasselbe wie ein Archiv: Archiviertes ist überholt, Altstand ist vertagt. | `Projekte/Isor_Tower/ALTSTAND.md` |
+| **Treppen-Prinzip** | Ordnungsregel des GDD-System-Blocks: Jedes Kapitel benutzt nur Begriffe, die ein früheres Kapitel eingeführt hat; brauchen sich zwei Systeme gegenseitig, löst ein einzelner Vorverweis-Satz die Schleife. | `Kern/GDD_RULES.md`, Aufbau |
+| **System-Block** | Der mittlere der drei GDD-Blöcke: die Systeme des jeweiligen Spiels als eigene Kapitel, geordnet nach dem Treppen-Prinzip. Kopf und Schluss sind bei jedem Spiel gleich; die Reihenfolge des Blocks wird je Projekt einmal entschieden und bleibt dann fest. | `Kern/GDD_RULES.md`, Aufbau |
 
 ## Über Sessions
 
@@ -128,6 +130,7 @@ Leseordnung.
 | **Schaufenster-Repo** | Öffentliche, abgeleitete Fassung eines privaten Arbeits-Repos — beim Harness aus der Auslieferung samt Beispiel-Projektschicht. Gezeigt wird die Ableitung, nie der Arbeitsstand; Privates bleibt strukturell draußen. | `Kern/DECISIONS.md`, „2026-11-26 — Sichtbarkeits-Ordnung der Repos" |
 | **Endszene** | **Zwei Bedeutungen, die auseinanderzuhalten sind.** In Pathmakers: die eigene Unity-Szene mit der Statistik-Tafel nach Partie-Ende oder Quit — befüllt aus einem lokal **vor** dem Netz-Trennen gezogenen Schnappschuss der Brett-Werte, danach geht es ins Hauptmenü. Im Lane Defender: der Endbildschirm als Zustand des Konsolen-Zustandsautomaten (siehe „Szene"). | `Projekte/Pathmakers_TD/DECISIONS.md`, „2026-12-04 — P4-Design-Runde: Ingame-Menü, Quit über die Endszene" · `Projekte/Lane_Defender/DECISIONS.md` |
 | **Schnappschuss** | Kopier-Muster in Pathmakers: Werte werden zu einem festen Zeitpunkt **kopiert** statt live gelesen — der Sende-Pool friert so den Wellenstart ein, und `MatchSnapshot` (statische C#-Klasse, überlebt NGO-Shutdown und Szenenwechsel) friert die Brett-Werte **vor** dem Netz-Trennen für die Endszene ein. Immer Werte, nie Verweise — die Quelle despawnt danach. | `Projekte/Pathmakers_TD/DECISIONS.md`, „2026-12-04 — P4-Design-Runde: Ingame-Menü, Quit über die Endszene" |
+| **Verbrauchs-Messreihe** | Je Session eine Zeile mit den gemessenen Kontext-Daten der App (Stand beim Ende-Schritt, Fixkosten, größte Lese-Posten als Namen), eingetragen bei `/harness:ende` — Rohmaterial fürs Harness-Update im März 2027. Keine Dateigrößen: die liegen in der Git-History. | `Kern/VERBRAUCH.md` |
 
 Jeder hier geführte Begriff nennt seinen Besitzer. Ob die Liste
 **vollständig** ist, kann diese Datei nicht selbst sagen — sie wird von

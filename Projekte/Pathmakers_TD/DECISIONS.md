@@ -2850,3 +2850,45 @@ Verworfen: Münze, Hammer und Preisschild als Sell-Symbol (Münze =
 kaufen, Hammer = bauen, Schild zu unklar); lose Skill-Icons ohne
 Slot-Rahmen (später mehrere Skills je Klasse).
 Entschieden von Isor.
+
+## 2026-12-16 — GDD-Neugliederung: Treppen-Aufbau, Umbau vorgezogen in G2
+
+Was: Das GDD wird nach dem neuen Blockmodell der GDD_RULES
+(`Kern/DECISIONS.md`, Eintrag vom 2026-12-16) neu gegliedert —
+vorgezogen in den G2-Nachzug statt wie am 2026-12-15 geplant erst zum
+Goldmaster. Die Kapitelfolge: Pitch (plus Anker-Satz zur
+Referenz-Tradition) → Spielwelt (Karte und Gebiete · Bauzone ·
+Wirtschaftsraum · Thema und Stil samt Story-Absatz) → Kern-Schleife
+(Rundentakt · Bauphase · Wellenphase · Leben und Sieg) → Wirtschaft
+(Zwei Währungen · Gold und Einkommen · Diamanten und Mine — bewusst
+simpel, die Panel-Tiefe wohnt im UI-Kapitel) → Spieler → Kacheln und
+Wegbau → Türme (Towerbau · Klassensystem · je Klasse ein
+Unterkapitel) → Senden → Monster (Normale · Bosse · Laufregeln;
+einzelne Typen bekommen ihr Unterkapitel erst, wenn sie designt
+sind) → Benutzeroberfläche → Persistenz → Audio → Referenzen → USP →
+Zielpublikum → Ziel und Umfang → Zeitplan → Technik-Kapitel →
+Quellenverzeichnis. Dazu: ins Referenzen-Kapitel ein bis zwei Sätze
+zur Warcraft-3-Custom-Map-Kultur (Lernziel K4) · Screenshots fremder
+Spiele kommen in die Präsentation, nicht ins GDD · keine
+„Coming soon"-Überschriften — Zukünftiges bleibt in „Ziel und Umfang
+→ Nach dem Release".
+Warum: Setzt das Dozentinnen-Feedback vom 04.12. um (Überblick vor
+Tiefe, Zusammengehöriges bündeln — und Feedback einarbeiten ist der
+G2-Auftrag, die Struktur-Note fällt bei dieser Abgabe) und Isors
+Pflege-Ziel: definierte Kapitel mit Unterkapiteln, damit neue Inhalte
+einen festen Platz haben und die Kapitel später als Folien-Plan der
+Präsentationen taugen. Wirtschaft steht vor den System-Kapiteln, weil
+Kacheln, Türme und Senden sonst vier Kapitel lang unerklärte
+Währungen benutzen; Referenzen stehen spät, weil ihr Text die
+Unterschiede in System-Begriffen erklärt und der USP direkt auf ihnen
+aufbaut.
+Verworfen: Umbau erst zum Goldmaster (jede weitere Fassung hätte die
+alte Gliederung weitergeschleppt) · Wirtschaft hinter den Monstern
+(Isors erster Wurf — vier Kapitel unerklärte Währungen) · Referenzen
+früh nach dem Pitch oder zwischen Spielwelt und Kern-Schleife
+(unterbricht die Rampe; das Frühe leistet der Anker-Satz im Pitch) ·
+eine dritte Überschriften-Ebene (Formatvorlage ungeprüft,
+Inhaltsverzeichnis lärmig — die Klassen sind Unterkapitel auf
+`##`-Ebene) · fremde Screenshots im GDD (Quellen- und Lizenzaufwand
+am Abgabetag; der Satz „alle Abbildungen selbst erstellt" fiele).
+Entschieden von Isor.

@@ -21,13 +21,32 @@ nicht und wurden zum 2026-08-25 nachgetragen (`Kern/LOG.md`, Vermerk
 ## Als Nächstes
 
 - [ ] **SessionStart-Hook-Ausfall nachgehen** — Der Hook lief vom
-  2026-12-11 bis zum 2026-12-15 fünfmal in Folge nicht,
+  2026-12-11 bis zum 2026-12-16 sechsmal in Folge nicht,
   obwohl sein Eintrag deckungsgleich mit der Vorlage ist (Prüfung 6:
   jeweils 0 Funde); die Rückfallebene griff jedes Mal
-  (`Kern/STOERUNGEN.md`, fünf Einträge). Der Ausführung in der Desktop-App
+  (`Kern/STOERUNGEN.md`, sechs Einträge). Der Ausführung in der Desktop-App
   nachgehen — etwa den Hook testweise eine Marker-Datei schreiben
   lassen, damit „lief nicht" von „Ausgabe kam nicht an"
   unterscheidbar wird. Aufgenommen auf Isors Ja vom 2026-12-13.
+- [ ] **Glossar-Gegenlesen** — 71 Kurzformen gegen ihre
+  Besitzerdateien halten, danach
+  `python Kern/Werkzeuge/pruefen.py --glossar-ok`. Die
+  Hinweis-Listen des Skripts sind seit dem Glossar-Eintrag vom
+  2026-12-16 weg (das Glossar ist dadurch jünger als die Besitzer);
+  hier der letzte Stand vom 2026-12-16: `Kern/DECISIONS.md` (Paket,
+  Kontrollzentrum, Schaufenster-Repo) · `Kern/LERNLOG.md` (Lern-Log) ·
+  Isor-Tower-ROADMAP (Fab) · Its D.O.T: DECISIONS (It's D.O.T), GDD
+  (Herzobjekt), ROADMAP (Testarea) · Lane-Defender-DECISIONS (Szene,
+  Zustandsautomat, Ein-Puffer-Rendering, Gelieferter Baustein,
+  Zeichen-Schleife, Balance-Datei) · Model-Viewer-DECISIONS (RAII,
+  Uniform, Tiefenpuffer, UV, Grundhelligkeit, Cubemap, Z-Fighting,
+  Unlit-Shader) · Pathmakers: DECISIONS (27 Kurzformen von
+  Client-Vorhersage bis Schnappschuss), GDD (Pathmakers TD, Send,
+  Wächter) · `Kern/STOERUNGEN.md` (Störung) · `Uni/DECISIONS.md`
+  (Stack-Entscheidung, Frontloading, Fertig-vor-fällig) ·
+  `Kern/WORKFLOW.md` (15 Kurzformen von Session bis Revier).
+  Geparkt am 2026-12-16, damit die Auswahl nicht verloren geht —
+  sonst müssten alle 104 Kurzformen gegengelesen werden.
 - [ ] **Kommentar-Pass als fester Review-Schritt festschreiben** — In
   `Kern/CODE_GUIDELINES.md` (Abschnitt „Kommentare & Datei-Header"
   bzw. Review-Gate) ergänzen: Nach jeder Tipp-Runde und jedem

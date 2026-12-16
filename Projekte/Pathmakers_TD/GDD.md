@@ -1242,3 +1242,20 @@ bindet nichts)*
   Rechteck-Slots mit Platz für spätere; die Münze heißt
   ausschließlich „kostet", Erstattung als Plus-Betrag, Sell mit
   Abrissbirne. Fürs UI-Kapitel und die UI-Design-Runde vor M4.
+- *(2026-12-16)* **Neugliederung entschieden — Arbeitsgrundlage für
+  den Umbau** (Begründungen in `DECISIONS.md`, Eintrag vom 2026-12-16;
+  Regelwerk in `Kern/GDD_RULES.md` → „Aufbau"): neue Kapitelfolge
+  Pitch → Spielwelt (Karte und Gebiete · Bauzone · Wirtschaftsraum ·
+  Thema und Stil samt Story) → Kern-Schleife (Rundentakt · Bauphase ·
+  Wellenphase · Leben und Sieg) → Wirtschaft (Zwei Währungen · Gold
+  und Einkommen · Diamanten und Mine) → Spieler → Kacheln und Wegbau →
+  Türme (Towerbau · Klassensystem · je Klasse) → Senden → Monster
+  (Normale · Bosse · Laufregeln) → Benutzeroberfläche → Persistenz →
+  Audio → Referenzen → USP → Zielpublikum → Ziel und Umfang →
+  Zeitplan → Technik → Quellen. Je Kapitel ein Einleitungstext, dann
+  die Unterkapitel; zwei Ebenen. Beim Umbau außerdem: Anker-Satz zur
+  Referenz-Tradition in den Pitch · WC3-Custom-Map-Kultur ins
+  Referenzen-Kapitel (K4) · den Format-Kommentar im Dateikopf auf das
+  neue Regelwerk nachziehen · die offenen Kapitel-Runden (Wellen und
+  Gegner · Welt-Struktur · Steuerung samt Queue-Frage · UI) laufen je
+  Kapitel im Umbau, die Bilder direkt danach.

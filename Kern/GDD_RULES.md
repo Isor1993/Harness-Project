@@ -23,17 +23,57 @@ falsch. Ein GDD, das nur die Absicht beschreibt, überlebt sie.
 
 ## Aufbau
 
-Feste Reihenfolge, damit zwei Fassungen vergleichbar bleiben:
+Drei Blöcke. Kopf und Schluss sind bei jedem Spiel gleich, dazwischen
+liegt der System-Block des Spiels — so bleiben zwei Fassungen
+desselben GDD vergleichbar, und die Spiel-Kapitel stehen trotzdem
+dort, wo der Leser sie braucht. *(Neuzuschnitt 2026-12-16; bis dahin
+galt eine feste Gesamtfolge — `Kern/DECISIONS.md`, Eintrag vom
+2026-12-16.)*
 
-1. **Pitch** — zwei bis drei Sätze, worum es geht
-2. **Kern-Schleife** — was der Spieler immer wieder tut
-3. **Welt-Struktur** — wie die Bereiche zueinander stehen
-4. **Spieler** — Perspektive, Fortschritt, Größenordnungen
-5. **Persistenz** — was gespeichert wird und was nicht
-6. Weitere Kapitel nach Bedarf
-7. **Offene Design-Fragen** — je Frage eine fettgedruckte Stichzeile,
-   siehe unten
-8. **Entwurf** — noch nicht Einsortiertes, siehe unten
+**Kopf, fest:**
+
+1. **Pitch** — zwei bis drei Sätze, worum es geht; ein Satz darf die
+   Referenz-Tradition ankern (Verweis aufs Referenzen-Kapitel)
+2. **Spielwelt** — die Bühne: Karte, Bereiche, Aussehen. Thema/Stil
+   und Story dürfen hier als Unterkapitel wohnen, solange sie kompakt
+   bleiben; werden sie lang, eigenes Kapitel im Schluss-Block
+3. **Kern-Schleife** — was der Spieler immer wieder tut
+
+**System-Block, je Spiel eigene Kapitel:** die Systeme des Spiels
+(bei einem Tower Defense etwa Wirtschaft, Wegbau, Türme, Senden,
+Monster). Hier gilt statt einer festen Liste das **Treppen-Prinzip**:
+Jedes Kapitel benutzt nur Begriffe, die ein früheres Kapitel
+eingeführt hat; brauchen sich zwei Systeme gegenseitig, löst ein
+einzelner Vorverweis-Satz die Schleife. **Spieler** (Perspektive,
+Steuerung, Größenordnungen) ist Pflichtkapitel jedes GDD, seine
+Position im Block ist frei. Die Reihenfolge des System-Blocks wird je
+Projekt einmal entschieden (DECISIONS der Schicht) und bleibt dann
+fest — so bleiben die Fassungen desselben Projekts vergleichbar.
+
+**Schluss, fest:**
+
+- **Benutzeroberfläche** · **Persistenz** · **Audio** ·
+  **Referenzen** · **USP** · **Zielpublikum** · **Ziel und Umfang** ·
+  **Zeitplan** — dazu Abgabe-Kapitel nach Bedarf (Technische Daten,
+  Entwicklungsumgebung, Vorgehensweise, Quellenverzeichnis)
+- **Offene Design-Fragen** — je Frage eine fettgedruckte Stichzeile,
+  siehe unten
+- **Entwurf** — noch nicht Einsortiertes, siehe unten
+
+### Kapitel-Muster
+
+- Jedes Kapitel beginnt mit einem **allgemeinen Einleitungstext**,
+  der das Ganze grob erklärt; die Tiefe tragen die **Unterkapitel**.
+- **Höchstens zwei Überschriften-Ebenen** (`#` Kapitel, `##`
+  Unterkapitel) — die Abgabe-Ebenen des .docx-Baus.
+- **Designte Einheiten bekommen je ein Unterkapitel** (jede
+  Turm-Klasse, jeder ausgearbeitete Monstertyp). Was noch nicht
+  einzeln designt ist, steht nur als Struktur (etwa „Normale" und
+  „Bosse") — die Unterkapitel wachsen mit dem Living Document nach,
+  Einheit für Einheit.
+- **Kein „kommt vielleicht" in Überschriften.** Zukünftiges wohnt
+  gebündelt in „Ziel und Umfang"; ein Kapitel darf in einem Satz
+  dorthin zeigen.
 
 ## Der `offen`-Mechanismus
 
