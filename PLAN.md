@@ -22,17 +22,15 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-16 spät — Development-Session G2-Umbau:
-System-Block und UI fertig; Doku in LOG und DECISIONS Pathmakers,
-Stand in ROADMAP Pathmakers → G2:)*
+*(überschrieben 2026-12-16 nachts — Development-Session G2-Abschluss:
+GDD und Präsentation fertig in `4_GamePitch`; Doku in LOG und
+DECISIONS Pathmakers, Stand in ROADMAP Pathmakers → G2)*
 
-**GDD-Abschluss:** Referenzen-Kapitel um die WC3-Custom-Map-Sätze
-(K4) ergänzen, Verweis-Durchgang als Schluss-Check, dann .docx-Neubau
-samt Isors Word-Finish und PDF-Export, danach die Präsentation im
-selben Stil. Offizielle Abgabe Fr 18.12. Danach Slow fertigbauen
-(ROADMAP Pathmakers → P-R). Liegen geblieben: Glossar-Gegenlesen
-(danach `--glossar-ok`) · Code-Lageplan-Artifact · Pfad-Fund
-`ARTIFACT_INDEX.md:971` sichten.
+**Nach dem Canvas-Upload (Isor, bis Fr 18.12.):** G2 abhaken, dann
+Slow fertigbauen (ROADMAP Pathmakers → P-R). Liegen geblieben:
+Python-PATH/pywin32 und Hook (`Kern/ROADMAP.md`, Hook-Punkt) ·
+Glossar-Gegenlesen (danach `--glossar-ok`) · Code-Lageplan-Artifact ·
+Pfad-Fund `ARTIFACT_INDEX.md:971` sichten.
 
 ---
 

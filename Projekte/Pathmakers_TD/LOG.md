@@ -527,3 +527,20 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   gezogen. Vier DECISIONS-Einträge, zwei offene Design-Fragen
   geschlossen. Offen: Referenzen-WC3-Sätze, Rest-Verweis-Durchgang,
   .docx-Neubau samt Word-Finish und PDF, Präsentation.
+
+- 2026-12-16 (nachts) — **G2-Abschluss: GDD und Präsentation
+  abgabefertig in `4_GamePitch`.** Referenzen-Kapitel um zwei Sätze
+  zur Warcraft-3-Kartenszene ergänzt (K4); Verweis-Durchgang ohne
+  Korrektur (Kapitel-Verweise, 17 Bilder, Sammelliste); die
+  Überschrift „Zwei Währungen" bleibt trotz Zahlwort-Fund (Isor).
+  .docx neu gebaut (Abbruch beim ersten Lauf: pywin32 fehlte, siehe
+  `Kern/STOERUNGEN.md`), Isors Word-Finish und PDF; Wort-für-Wort-
+  Abgleich PDF gegen Manuskript ohne Textabweichung, drei
+  Deckblatt-Fehler (Titel „PathmakerTD" zweimal, Datum 16.10.)
+  gefunden, in Word und im `GDD Titelteil.docx` korrigiert.
+  Abgabeordner aufgeräumt (`.vs` aus 2_ModelViewer, `Logs` aus
+  3_Spieleprototyp nach `99_Archiv\_Zu_Loeschen`), beide READ_MEs
+  nachgezogen, alte GDD- und Pitch-Fassungen nach
+  `Arbeitsdateien\Sicherung` archiviert. Präsentation neu gebaut
+  (19 Folien, DECISIONS 2026-12-16). Offen: Upload auf Canvas bis
+  Fr 18.12. (Isor).

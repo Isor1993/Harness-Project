@@ -171,6 +171,12 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   geschlossen (vier DECISIONS-Einträge vom 2026-12-16). Offen:
   Referenzen-WC3-Sätze (K4) · Verweis-Durchgang als Schluss-Check ·
   .docx-Neubau samt Word-Finish und PDF-Export · Präsentation.
+  **Stand 2026-12-16 (nachts):** alles gebaut — WC3-Sätze im
+  Referenzen-Kapitel, Verweis-Durchgang ohne Korrektur, .docx samt
+  Word-Finish und PDF (Deckblatt korrigiert, auch im Titelteil),
+  neue Präsentation mit 19 Folien samt Referenzbildern (DECISIONS
+  2026-12-16), beides in `4_GamePitch` abgelegt. Offen nur noch der
+  Upload auf Canvas bis Fr 18.12. (Isor); danach G2 abhaken.
 - [x] **P4 · Escape-Treppe und Mini-Ingame-Menü** — **erledigt am
   2026-12-05** (Beleg: LOG-Eintrag 2026-12-04/05; End-to-End-Test
   bestanden). Ursprünglicher Zuschnitt: erster

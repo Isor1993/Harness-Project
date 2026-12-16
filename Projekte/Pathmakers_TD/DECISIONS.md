@@ -2971,3 +2971,28 @@ UI-Kapitel und in der HUD-Abbildung.
 Warum: Das Menü war bisher nur über Escape erreichbar; ein
 sichtbarer Knopf macht es mit der Maus auffindbar.
 Entschieden von Isor.
+
+## 2026-12-16 — Pitch-Neufassung zur GDD-Abgabe, mit Referenzbildern
+
+Was: Zur Abgabe am 18.12. gibt es eine neue Präsentation (19 Folien)
+im Farbstil der Fassung vom 27.11., gebaut auf einer Kopie der alten
+pptx. Folgt der Kapitelreihenfolge des GDD, je Folie ein Titel und
+ein großes GDD-Bild, kaum Text; die Redepunkte stehen in den
+Sprechernotizen. Neu sind zwei Referenz-Folien mit je einem Bild pro
+Vergleichsspiel samt Quellenzeile: Wintermaul Wars (Standbild aus
+einem YouTube-Video, Overlay weggeschnitten), Legion TD (Bild aus
+Legion TD 2, als Nachfolger gekennzeichnet), Isle of Arrows, Rogue
+Tower und Thronefall (Steam-Shopseiten). Bilder in
+`Arbeitsdateien\Referenzbilder\`. Löst „genau ein fremdes Bild" aus
+dem Eintrag vom 2026-11-27 und „keine neue Präsentationsfassung" aus
+dem Eintrag vom 2026-12-03 ab; die Fassungen vom 27.11. und 30.11.
+liegen archiviert in `Arbeitsdateien\Sicherung\`.
+Warum: Das Dozentinnen-Feedback vom 04.12. verlangt Referenzen mit
+Bildmaterial, und Struktur und Ablauf sollen zum neu gegliederten
+GDD passen. Wenig Text, weil die Bilder des GDD die Systeme schon
+tragen.
+Verworfen: je Spiel eine eigene Folie (Referenz-Block wird der
+längste) · alle fünf auf einer Folie (Bilder zu klein) · ein
+Folien-Artifact statt pptx (Isor will in PowerPoint nachschieben
+können).
+Entschieden von Isor.

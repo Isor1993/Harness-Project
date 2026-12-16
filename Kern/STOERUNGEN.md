@@ -1487,3 +1487,39 @@ erst nach dem Lauf.
 nachgehen" (`Kern/ROADMAP.md`) ist um den siebten Fall und das
 py-Gegenmittel ergänzt (Isors Ja vom 2026-12-16); dieser Eintrag
 zählt nur den Fall dazu.
+
+### 2026-12-16 — SessionStart-Hook achter Ausfall in Folge (dritte Session des Tages)
+**Was:** Achter Session-Start nacheinander ohne
+`[SessionStart-Hook]`-Zeile; die Rückfallebene griff erneut. Der
+Handstart über `python` scheiterte wieder am Store-Alias, der
+`py`-Launcher lief (16 Funde gemeldet: 1 neues Zahlwort
+`GDD.md:202`, 14 bekannte Glossar-Hinweise und der bekannte
+Pfad-Fund `ARTIFACT_INDEX.md:971`).
+**Ursache:** Offen, wie an den Vortagen; der Hook-Eintrag ist weiter
+deckungsgleich mit der Vorlage (Prüfung 6: 0 Funde). Der Store-Alias
+(`python` bricht mit Exit 49 ab) bleibt der beste Kandidat.
+**Regel:** Rückfallebene vorhanden und greift — gearbeitet wurde
+erst nach dem Lauf.
+**Stand:** offen — der ROADMAP-Punkt „SessionStart-Hook-Ausfall
+nachgehen" (`Kern/ROADMAP.md`) ist um den achten Fall ergänzt;
+dieser Eintrag zählt nur den Fall dazu.
+
+### 2026-12-16 — SessionStart-Hook neunter Ausfall, dazu fehlendes pywin32
+**Was:** Vierter Session-Start des Tages ohne
+`[SessionStart-Hook]`-Zeile; die Rückfallebene griff (Handstart über
+`py`, 16 Funde wie in der Session davor). Neu: Auf dem Rechner läuft
+ein Python 3.14 (`py -0p` kennt nur diese eine Installation), das
+nicht im PATH steht, und ihm fehlte pywin32. Dadurch brach
+`abgabe_bauen.py` beim GDD-Neubau im Titelteil-Modus ab, bevor es
+etwas schrieb; nach `py -m pip install pywin32` (Isor) lief der Bau
+durch.
+**Ursache:** Wahrscheinlich eine Python-Neuinstallation ohne
+PATH-Eintrag und ohne die alten Pakete. Das erklärt den stillen
+Hook-Abbruch besser als der Store-Alias allein: Der Hook ruft
+`python` auf, und das gibt es auf diesem Rechner nur als Alias.
+**Regel:** Rückfallebene greift; für die Werkzeug-Voraussetzungen
+(pywin32 für den Titelteil-Modus) gibt es keine Prüfung vor dem
+Lauf, der Ausfall zeigte sich erst beim Bauen.
+**Stand:** offen — der ROADMAP-Punkt „SessionStart-Hook-Ausfall
+nachgehen" (`Kern/ROADMAP.md`) ist um die PATH-Ursache und die
+pywin32-Lücke ergänzt (Isors Ja vom 2026-12-16).

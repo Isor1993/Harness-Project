@@ -647,6 +647,13 @@ Verteidigung, bezahlt aus einer eigenen Ausbau-Währung. Und gespielt
 wird nicht aus der Befehlssicht, sondern mit einer eigenen Figur
 mitten im Gebiet.
 
+Beide Karten stammen nicht aus einem Studio, sondern aus der
+Spielerschaft von Warcraft 3, die mit dem mitgelieferten
+Karten-Editor eigene Spielmodi baute und über die Online-Lobbys
+verbreitete. Genres wie Tower Defense sind in dieser Szene groß
+geworden, und einzelne Karten wurden später zu eigenständigen
+Spielen, Legion TD etwa zu Legion TD 2.
+
 Unter den neueren Spielen teilen drei je einen Baustein: Isle of
 Arrows legt Wege aus Kacheln, zieht sie aber zufällig wie in einem
 Brettspiel und bleibt ein Solo-Spiel. In Rogue Tower wächst der Weg

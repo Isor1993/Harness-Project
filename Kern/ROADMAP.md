@@ -21,11 +21,11 @@ nicht und wurden zum 2026-08-25 nachgetragen (`Kern/LOG.md`, Vermerk
 ## Als Nächstes
 
 - [ ] **SessionStart-Hook-Ausfall nachgehen** — Der Hook lief vom
-  2026-12-11 bis zum 2026-12-16 siebenmal in Folge nicht (zuletzt
-  zweimal am 2026-12-16),
+  2026-12-11 bis zum 2026-12-16 neunmal in Folge nicht (zuletzt
+  viermal am 2026-12-16),
   obwohl sein Eintrag deckungsgleich mit der Vorlage ist (Prüfung 6:
   jeweils 0 Funde); die Rückfallebene griff jedes Mal
-  (`Kern/STOERUNGEN.md`, sieben Einträge). Der Ausführung in der Desktop-App
+  (`Kern/STOERUNGEN.md`, neun Einträge). Der Ausführung in der Desktop-App
   nachgehen — etwa den Hook testweise eine Marker-Datei schreiben
   lassen, damit „lief nicht" von „Ausgabe kam nicht an"
   unterscheidbar wird. Aufgenommen auf Isors Ja vom 2026-12-13.
@@ -33,6 +33,11 @@ nicht und wurden zum 2026-08-25 nachgetragen (`Kern/LOG.md`, Vermerk
   (`Kern/Vorlagen/`) testweise von `python` auf `py` umstellen — auf
   diesem Rechner ist `python` nur der Store-Alias (Exit 49), was
   einen stillen Abbruch des Hooks erklären würde.
+  Neuer Befund vom 2026-12-16 (neunter Fall): Python 3.14 steht nicht
+  im PATH und hatte kein pywin32 (Isor hat es nachinstalliert). Prüfen,
+  ob Python mit PATH-Eintrag neu eingerichtet oder der Hook auf `py`
+  umgestellt wird, und ob `abgabe_bauen.py` pywin32 vor dem Bau
+  abfragt statt mittendrin abzubrechen.
 - [ ] **Glossar-Gegenlesen** — 71 Kurzformen gegen ihre
   Besitzerdateien halten, danach
   `python Kern/Werkzeuge/pruefen.py --glossar-ok`. Die
