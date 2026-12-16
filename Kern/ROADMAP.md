@@ -21,10 +21,10 @@ nicht und wurden zum 2026-08-25 nachgetragen (`Kern/LOG.md`, Vermerk
 ## Als Nächstes
 
 - [ ] **SessionStart-Hook-Ausfall nachgehen** — Der Hook lief vom
-  2026-12-11 bis zum 2026-12-14 viermal in Folge nicht,
+  2026-12-11 bis zum 2026-12-15 fünfmal in Folge nicht,
   obwohl sein Eintrag deckungsgleich mit der Vorlage ist (Prüfung 6:
   jeweils 0 Funde); die Rückfallebene griff jedes Mal
-  (`Kern/STOERUNGEN.md`, vier Einträge). Der Ausführung in der Desktop-App
+  (`Kern/STOERUNGEN.md`, fünf Einträge). Der Ausführung in der Desktop-App
   nachgehen — etwa den Hook testweise eine Marker-Datei schreiben
   lassen, damit „lief nicht" von „Ausgabe kam nicht an"
   unterscheidbar wird. Aufgenommen auf Isors Ja vom 2026-12-13.

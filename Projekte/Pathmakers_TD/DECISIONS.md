@@ -2795,3 +2795,58 @@ ersten Entwurf traf genau diese Definition; der Phasen-Takt bleibt
 als Schildchen und Fußzeile im Bild und ausführlich im Text.
 Verworfen: Variante A mit der Phasen-Uhr Bauphase/Wellenphase als
 Hauptmotiv. Entschieden von Isor.
+
+## 2026-12-15 — Klassen-Verteilung: Druide ersetzt Paladin, Verhalten neu gemischt
+
+Was: Die vier Spezialisierungen tragen die vier gebauten
+Austeil-Verhalten neu verteilt: Krieger = harter Einzelschlag
+(Single), Magier = Flächenschaden (Area), Druide = Verlangsamung
+(Slow), Archer = Kettenpfeil (Chain). Der Druide ist neu im Set und
+ersetzt den Paladin des Abgabetexts; Mönch und Paladin stehen bei
+den Nach-Release-Kandidaten (Paladin bleibt zudem als
+Krieger-Zweitebene reserviert). Das GDD ist umgestellt: Kapitel
+„Türme und Upgrades" samt Klassenbaum-Abbildung, Thema-Kapitel,
+Asset-Tabelle, Nach-Release-Listen.
+Warum: Die Klassen sollen verteilter wirken als in der Zuordnung
+vom 2026-11-18 (Krieger=Area, Magier=Slow, Ranger=Chain): Ein
+Magier liest sich als Flächen-Zauberer, der Treffer-Slow passt zum
+Druiden-Bild, und die Zuordnung ist reine Steckbrief-Sache — die
+Strategy-Bausteine aus Block 6 bleiben unverändert.
+Verworfen: „Scharfschütze" als vierte Klasse (klingt nach Soldat,
+nicht nach Adventure); Mönch für Slow (schwächstes Bild); Paladin
+für Slow (Namenskollision mit der Krieger-Zweitebene, Aura- statt
+Treffer-Bild).
+Entschieden von Isor.
+
+## 2026-12-15 — Abriss-Erstattung: 70 Prozent nur bei Türmen
+
+Was: Kacheln kennen keinen Abriss-Rabatt — Abreißen legt die Kachel
+voll in den Vorrat zurück. Die 70-Prozent-Erstattung gilt
+ausschließlich für Türme (Sell am Klassen-Panel). Die Formulierung
+„Kachel-Panel mit sichtbarer 70-%-Erstattung" aus dem HUD-Zielbild
+vom 2026-11-18 ist damit hinfällig.
+Warum: Kacheln sind Material und pendeln zwischen Vorrat und Feld;
+Türme werden wirklich abgerissen und zu Geld (Isor). Der
+GDD-Kapiteltext sagte es bereits richtig, nur das Zielbild wich ab.
+Verworfen: 70-Prozent-Erstattung auch für Kacheln.
+Entschieden von Isor.
+
+## 2026-12-15 — Panel-Bildsprache: ein Muster für alle Gebäude- und Turm-Panels
+
+Was: Die Panel-Abbildungen des GDD folgen einem Muster aus Isors
+Skizzen: Titelzeile · Bild plus Text und Werte (Name, kleine
+Hintergrundgeschichte, darunter die Werte) · Aktionsfläche — ein
+Kauf-Raster mit Preis direkt am Feld (Mine, Sendegebäude,
+Spezialisierungs-Wahl) oder Buttons (Upgrade, Sell). Skills stecken
+in Rechteck-Slots, je Klasse zunächst einer, leere Slots zeigen den
+Platz für spätere. Symbolsprache: Die Münze heißt ausschließlich
+„kostet", Erstattungen stehen als Plus-Betrag, Sell trägt eine
+Abrissbirne. Richtungsvorgabe für die UI-Design-Runde vor M4, dort
+fällt die finale Icon-Sprache.
+Warum: Ein Muster für alle Panels trägt Wiedererkennung im Spiel
+wie im Dokument; die Münze doppelt zu besetzen (kaufen und
+verkaufen) war mehrdeutig.
+Verworfen: Münze, Hammer und Preisschild als Sell-Symbol (Münze =
+kaufen, Hammer = bauen, Schild zu unklar); lose Skill-Icons ohne
+Slot-Rahmen (später mehrere Skills je Klasse).
+Entschieden von Isor.

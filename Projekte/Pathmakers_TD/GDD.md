@@ -36,6 +36,10 @@ sich an der erreichten Runde.
 
 ## Die Schleife
 
+![](GDD_Kernschleife.png){width="6.3in"}
+
+Abbildung Kern-Schleife mit Phasen und Rundentakt
+
 Eine Partie läuft in Runden aus zwei Phasen, der Bauphase und der
 Wellenphase. Die Bauphase gilt je Spieler. Wer sein Gebiet leer
 gekämpft hat, betritt sie sofort und darf Wegkacheln legen und
@@ -79,6 +83,10 @@ Weil alles Kämpfen am Gold hängt, steht hinter jedem Goldstück
 dieselbe Entscheidung zwischen Angriff, Verteidigung und Sparen. Wer
 nie angreift, baut kein Einkommen auf und fällt im Wettrüsten zurück.
 
+![](GDD_Waehrungen.png){width="6.3in"}
+
+Abbildung Zwei Währungen und ihre Rollen
+
 Das Einkommen hat eine eigene Uhr. Alle 30 Sekunden zahlt sie Gold
 aus, auch mitten im Kampf. Das Grundeinkommen ist null und wächst nur
 durch das Senden. Jeder Monstertyp trägt neben dem Preis einen festen
@@ -97,6 +105,10 @@ Strecke und der Zahl der Arbeiter, nicht aus einer versteckten
 Formel. Zusätzliche Arbeiter kosten Diamanten, ihre Obergrenze stellt
 der Spieltest ein.
 
+![](GDD_Mine.png){width="6.3in"}
+
+Abbildung Wirtschaftsraum und Minen-Panel
+
 Das Senden hat eine eingebaute Bremse. Jeder Monstertyp hat einen
 eigenen Vorrat, als Richtwert 10 Stück, der sich alle 5 Sekunden um
 eins auffüllt. Gesendet wird aus diesem Vorrat. Wer ihn leert, muss
@@ -105,6 +117,10 @@ Spieler sein gesamtes Gold in einem Schlag ausgeben und eine
 Verteidigung überrennen, bevor sie je gefordert war. Mit der Bremse
 bleibt der große Angriff möglich, aber er muss über mehrere Wellen
 angespart werden und kündigt sich an.
+
+![](GDD_Sendegebaeude.png){width="6.3in"}
+
+Abbildung Sende-Panel mit Monster-Raster
 
 Das Senden kennt keine Zielwahl. Die Spieler stehen in einer festen
 Reihenfolge, die der Anordnung der Gebiete im Uhrzeigersinn folgt,
@@ -115,6 +131,10 @@ einen Angreifer und genau ein Ziel. Das hält das Balancing
 stürzen. Wer allein spielt, schickt an sich selbst. Die gesendeten
 Monster kommen ins eigene Gebiet, und Senden bleibt auch solo eine
 echte Entscheidung zwischen Einkommen und Risiko.
+
+![](GDD_Sendering.png){width="6.3in"}
+
+Abbildung Sende-Ring und Nachrücken
 
 Alle Spieler starten mit denselben Werten. Diamanten beginnen bei
 null, der Ausbau beginnt also bei der Mine. Das Start-Gold ist so
@@ -127,10 +147,15 @@ und beim Balancing eingestellt.
 
 ## Weg-Bau
 
-Wegkacheln werden im Minengebäude gegen Diamanten gekauft und landen
-in einem Kachel-Vorrat. Legen kostet eine Kachel aus dem Vorrat,
+Wegkacheln werden im Minengebäude gegen Diamanten gekauft (siehe
+Abbildung Wirtschaftsraum und Minen-Panel) und landen in einem
+Kachel-Vorrat. Legen kostet eine Kachel aus dem Vorrat,
 Abreißen gibt sie zurück. Wann gelegt und abgerissen werden darf,
 steht unter „Die Schleife".
+
+![](GDD_Kachelbau.png){width="6.3in"}
+
+Abbildung Bauen mit Geisterbild
 
 Der eigene Weg ist die halbe Verteidigung. Monster laufen nur auf
 Wegkacheln, und die Türme stehen auf der freien Fläche daneben. Wer
@@ -145,6 +170,10 @@ Linie vom Start- zum Endpunkt. Er ist nur die erste Fassung. Auch
 seine Kacheln dürfen abgerissen und versetzt werden, aus ihm formt
 jeder Spieler sein eigenes Layout.
 
+![](GDD_Standardweg.png){width="6.3in"}
+
+Abbildung Standardweg und eigenes Layout
+
 Ein Weg zählt, wenn er Start- und Endpunkt lückenlos verbindet. Bei
 jedem Wellenstart prüft das Spiel den Weg jedes Spielers. Ein
 funktionierender Weg wird als Sicherung gespeichert. Ist der Weg
@@ -154,6 +183,10 @@ gehören, werden dabei abgeräumt und wandern in den Vorrat zurück,
 fehlende Kacheln werden aus dem Vorrat wieder gelegt. So steht kein
 Spieler einer Welle ohne Weg gegenüber, und ein abgebrochener Umbau
 kostet kein Material.
+
+![](GDD_Rollback.png){width="6.3in"}
+
+Abbildung Weg-Sicherung beim Wellenstart
 
 Der Weg darf sich gabeln. Wie sich Monster an einer Gabelung
 verhalten, steht unter „Wellen und Gegner".
@@ -166,18 +199,22 @@ mitkämpft. Sein Upgrade ist eine Ausbildung. Der Villager entscheidet
 sich für eine von vier Klassen, und erst die Klasse bestimmt die
 Rolle im Kampf.
 
-Der Archer schießt schnell auf Einzelziele und ist der günstige
-Allrounder. Der Magier trifft Gruppen mit Flächenschaden bei
-langsamem Takt. Der Paladin verlangsamt und schwächt Monster in
-seinem Umkreis und macht selbst kaum Schaden. Der Krieger schlägt
-selten, aber sehr hart, und ist der Spezialist gegen zähe
-Einzelziele. Die Rollen greifen ineinander. Ein Paladin vor dem
-Krieger verlängert dessen Wirkung, der Magier beantwortet
+Der Krieger schlägt selten, aber sehr hart, und ist der Spezialist
+gegen zähe Einzelziele. Der Magier trifft Gruppen mit Flächenschaden
+bei langsamem Takt. Der Druide verlangsamt Monster mit seinen
+Treffern, macht aber selbst wenig Schaden. Der Archer schießt
+Kettenpfeile, deren Treffer auf nahe Monster überspringen. Die
+Rollen greifen ineinander. Ein Druide vor dem Krieger hält Monster
+länger in dessen Reichweite, und der Magier beantwortet
 Massen-Sends.
+
+![](GDD_Klassenbaum.png){width="6.3in"}
+
+Abbildung Villager und die vier Klassen
 
 Jede Klasse levelt in Stufen, als Richtwert bis Stufe 5. Eine höhere
 Stufe macht dieselbe Figur besser, mehr Schaden, etwas mehr
-Reichweite, beim Paladin stärkeres Verlangsamen. Bau, Ausbildung und
+Reichweite, beim Druiden stärkeres Verlangsamen. Bau, Ausbildung und
 Stufen kosten Gold, die Preise werden in den Spieltests eingestellt.
 
 Türme stehen nie auf Wegkacheln, sondern auf der freien Fläche neben
@@ -185,7 +222,8 @@ dem Weg. Gebaut, ausgebildet und hochgestuft wird jederzeit, auch
 mitten im Kampf. Ein Turm kann abgerissen werden und erstattet dann
 einen Teil seines Preises, als Richtwert 70 Prozent.
 
-Weitere Klassen wie Mönch oder Assassine und ein Skill-System, das
+Weitere Klassen wie Mönch, Paladin oder Assassine und ein
+Skill-System, das
 die Stufen ersetzt, sind für die Zeit nach dem Release angedacht und
 stehen unter „Ziel und Umfang".
 
@@ -369,7 +407,7 @@ Entwicklung, festgelegt ist die Richtung je Typ.
 
 Die Türme sind Spielfiguren, keine Bauwerke, zusammen die Wächter
 des Gebiets. Ein Bürger wird ausgebildet und bezieht als Krieger,
-Magier, Archer oder Paladin neben dem Weg Stellung, und die Klassen
+Magier, Archer oder Druide neben dem Weg Stellung, und die Klassen
 verkörpern ihre Kampfrollen sichtbar.
 
 Die eigene Spielfigur ist ein Baumeister. Über der Figur schwebt der
@@ -478,7 +516,7 @@ länger dauert als Selbermachen.
 |---|---|---|
 | Welt | Terrain-Texturen für Gras, Stein, Wald und Fluss, dazu Bäume und Felsen | freie CC0-Packs |
 | Gebäude | Mine, Sende-Gebäude, Portal, Ziel-Kristall | freie CC0-Packs |
-| Figuren | Baumeister, Villager, Arbeiter und die vier Wächter-Klassen Krieger, Magier, Archer und Paladin | freie CC0-Packs |
+| Figuren | Baumeister, Villager, Arbeiter und die vier Wächter-Klassen Krieger, Magier, Archer und Druide | freie CC0-Packs |
 | Monster | 16 Typen, davon 12 normale und 4 Bosse | freie CC0-Packs |
 | Effekte | Treffer am Kristall, Schuss und Fähigkeit je Klasse, Bauen und Abriss | freie CC0-Packs oder selbst in Unity erstellt |
 | Oberfläche | Icons, Panel-Rahmen, Schrift | selbst erstellt |
@@ -495,7 +533,7 @@ sind:
   später weitere Stream-Funktionen
 - das Skill-System, das die Turm-Stufen ersetzt, zwei bis drei
   wählbare Fähigkeiten je Klasse, einzeln levelbar
-- weitere Klassen wie Mönch oder Assassine
+- weitere Klassen wie Mönch, Paladin oder Assassine
 - Kachel-Upgrades und der Verkauf von Kacheln
 - ein Spielerprofil mit ausführlichen Statistiken, das die eigene
   Spielfigur sichtbar repräsentiert, dazu Skins
@@ -1195,3 +1233,12 @@ bindet nichts)*
   Durchgangs. Aus derselben Session: Kapitel Pitch geprüft, keine
   Änderung; Bildstil und Kern-Schleife-Abbildung entschieden
   (`DECISIONS.md`, zwei Einträge vom 2026-12-14).
+- *(2026-12-15)* **Panel-Muster aus dem G2-Bilddurchgang** (Isors
+  Skizzen; Begründungen in `DECISIONS.md`, drei Einträge vom
+  2026-12-15): Alle Gebäude- und Turm-Panels folgen demselben
+  Aufbau — Titelzeile · Bild plus Text und Werte (Name, kleine
+  Hintergrundgeschichte, Werte) · Aktionsfläche (Kauf-Raster mit
+  Preis am Feld oder Upgrade/Sell-Buttons). Skills als
+  Rechteck-Slots mit Platz für spätere; die Münze heißt
+  ausschließlich „kostet", Erstattung als Plus-Betrag, Sell mit
+  Abrissbirne. Fürs UI-Kapitel und die UI-Design-Runde vor M4.

@@ -22,24 +22,26 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-14 — GDD-Design-Session: Alisas Peer-Feedback
-eingetroffen, Kapitel-Durchgang gestartet, Bildstil und
-Kern-Schleife-Abbildung entschieden; Doku in ROADMAP Pathmakers → G2
-und `GDD.md` → „Entwurf". Der Slow-Auftrag bleibt dahinter gültig:)*
+*(überschrieben 2026-12-15 — GDD-Design-Session: neun Abbildungen
+gebaut und eingebaut, Türme auf Krieger/Magier/Druide/Archer
+umgestellt; Doku in ROADMAP Pathmakers → G2, drei DECISIONS-Einträge
+und `GDD.md` → „Entwurf" vom 2026-12-15:)*
 
-**G2-Final zuerst — Abgabe Mi 16.12. abends** (ROADMAP Pathmakers →
-G2, Stand 2026-12-14): Kern-Schleife-Bild final abnehmen, nach
-`Bildquellen` übernehmen und als Abbildung ins Manuskript einbauen ·
-Kapitel-Runden ab „Wirtschaft und Senden" · Bildserie im Hausstil
-(DECISIONS Pathmakers, 2026-12-14) · Queue-Frage in der
-Steuerungs-Runde · .docx-Neubau (räumt das „ddie" ab) samt Isors
-Word-Finish und PDF-Export · danach die Präsentation im selben Stil.
-**Danach Slow fertigbauen, Stationen 5–7** (ROADMAP Pathmakers →
-P-R; Drei-Minuten-Abruf am Start). Liegen geblieben:
+**G2-Final heute fertig — Abgabe Mi 16.12. abends** (ROADMAP
+Pathmakers → G2, Stand 2026-12-15): Türme-Kapitel gegenlesen (Isor),
+dann die Turm-Panels-Abbildung einbauen (abgenommen, liegt im
+Datenbaum) · vier Bild-Entwürfe beurteilen (Spielfeld, Steuerung,
+HUD, Normal-gegen-Boss — in
+`…\Arbeitsdateien\Bildquellen\Entwurf_2026-12-15\`) und die
+restlichen Kapitel-Runden fahren (Wellen und Gegner · Welt-Struktur ·
+Steuerung samt Queue-Frage · UI) · .docx-Neubau (räumt das „ddie" ab)
+samt Isors Word-Finish und PDF-Export · danach die Präsentation im
+selben Stil. **Danach Slow fertigbauen, Stationen 5–7** (ROADMAP
+Pathmakers → P-R; Drei-Minuten-Abruf am Start). Liegen geblieben:
 Glossar-Gegenlesen (danach `--glossar-ok`) · Code-Lageplan-Artifact
 (MatchSnapshot, EndSceneController, IngameMenuPanelUI; dazu der
 StatusEffect-Unterbau) · Pfad-Fund `ARTIFACT_INDEX.md:971` sichten ·
-Hook-Ausfall (jetzt **vierter** Fall) und Einlese-Kosten — beide als
+Hook-Ausfall (jetzt **fünfter** Fall) und Einlese-Kosten — beide als
 Kern-ROADMAP-Punkte verankert.
 
 ---

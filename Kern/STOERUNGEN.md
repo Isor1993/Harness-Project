@@ -1443,3 +1443,17 @@ nach dem Lauf.
 „SessionStart-Hook-Ausfall nachgehen" (`Kern/ROADMAP.md`, aufgenommen
 2026-12-13, heute um den vierten Fall ergänzt); dieser Eintrag zählt
 nur den Fall dazu.
+
+### 2026-12-15 — SessionStart-Hook fünfter Ausfall in Folge
+**Was:** Fünfter Session-Start nacheinander ohne
+`[SessionStart-Hook]`-Zeile; die Rückfallebene griff erneut. Der
+erste Handstart über `python` scheiterte am Store-Alias, der
+`py`-Launcher lief (14 Funde gemeldet: 13 bekannte Glossar-Hinweise
+und der bekannte Pfad-Fund `ARTIFACT_INDEX.md:971`).
+**Ursache:** Offen, wie an den Vortagen; der Hook-Eintrag ist weiter
+deckungsgleich mit der Vorlage (Prüfung 6: 0 Funde).
+**Regel:** Rückfallebene vorhanden und greift — gearbeitet wurde
+erst nach dem Lauf.
+**Stand:** offen — der ROADMAP-Punkt „SessionStart-Hook-Ausfall
+nachgehen" (`Kern/ROADMAP.md`) ist um den fünften Fall ergänzt;
+dieser Eintrag zählt nur den Fall dazu.

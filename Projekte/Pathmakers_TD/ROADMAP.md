@@ -115,6 +115,23 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   Senden", Bildserie im Hausstil, Queue-Frage in der
   Steuerungs-Runde, .docx-Neubau samt Isors Word-Finish und
   PDF-Export, danach die Präsentation im selben Stil.
+  **Stand 2026-12-15:** Kern-Schleife-Bild (Variante B) gebaut,
+  abgenommen und eingebaut. Runde „Wirtschaft und Senden" durch —
+  vier Abbildungen eingebaut (Währungen, Mine, Sendegebäude,
+  Sende-Ring), Texte auf Isors Entscheid unverändert, die
+  Zahlen ziehen erst mit den Meilenstein-GDD-Updates nach. Weg-Bau
+  durch — drei Abbildungen (Bauen mit Geisterbild, Standardweg samt
+  Layout-Beispiel, Weg-Sicherung) plus Minen-Querverweis im Text.
+  Türme umgestellt auf Krieger/Magier/Druide/Archer samt
+  Klassenbaum-Abbildung (DECISIONS 2026-12-15); der
+  Bau-Regel-Halbsatz bleibt bewusst draußen (Playtest-Merkposten
+  bei P2). Das Turm-Panels-Bild ist abgenommen und liegt im
+  Datenbaum, aber noch nicht eingebaut — Isor liest das Kapitel
+  erst noch einmal. Offen: Türme-Gegenlesen samt Panels-Einbau ·
+  Check „Wellen und Gegner" · Welt-Struktur (Spielfeld-Bild) ·
+  Steuerungs-Runde samt Queue-Frage · UI-Kapitel (HUD-Gesamtbild,
+  dort auch der Kachel-Vorrat) · .docx-Neubau samt Word-Finish und
+  PDF-Export · Präsentation.
 - [x] **P4 · Escape-Treppe und Mini-Ingame-Menü** — **erledigt am
   2026-12-05** (Beleg: LOG-Eintrag 2026-12-04/05; End-to-End-Test
   bestanden). Ursprünglicher Zuschnitt: erster
@@ -449,7 +466,9 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   den Modus und öffnet dessen Panel (drei Spielgefühl-Merkposten aus
   der Abbau-Runde, 2026-10-29); UI-Ausgestaltung als eigene große
   Design-Runde nach der Kernmechanik (Upgrades, Panel-Inhalte mit Bild
-  und Werten, Hover-Infos, Anordnung — Karten-Runde 2026-10-29; dabei
+  und Werten, Hover-Infos, Anordnung, Skill-Icon-Sprache samt
+  Slot-Reihen je Klasse (Panel-Muster aus dem G2-Bilddurchgang,
+  DECISIONS 2026-12-15) — Karten-Runde 2026-10-29; dabei
   eine Benennungsregel für Canvas-/HUD-Objekte festlegen und in die
   CODE_GUIDELINES geben — Lücke bemerkt beim GameClock-HUD,
   2026-11-08; Interims-Konvention: Objekt heißt wie sein
@@ -683,7 +702,10 @@ lebt oben auf der Status-Tafel.
   (zwölf Stufen-Wertesätze, Preise, Startvorräte, Einkommen; dazu die
   P2-Prüf-Merkposten), Polish nach der P3-Merkliste (Einkaufszettel,
   keine Pflicht), Code-Aufräum-Pass (Conventions — wird benotet),
-  finale GDD-Fassung. Kein Trailer (Isor, 2026-10-30: gehört nicht
+  finale GDD-Fassung — dazu der GDD-Struktur-Umbau: Themen-Reihenfolge
+  neu und deutlich feinere Gliederung (Isor, 2026-12-15; bewusst nicht
+  Teil des G2-Nachzugs, deckt sich mit dem Dozentinnen-Feedback
+  „Struktur-Bündelung" vom 04.12.). Kein Trailer (Isor, 2026-10-30: gehört nicht
   zum Semesterprojekt). Rejoin-Stretch: Entscheidung am 05.02.-Stand,
   keinen Tag früher (DECISIONS → Verbindungsverlust).
 - [ ] **M6 · Reflexion + Portfolio** — Reflexion fertig Mo 16.02.
