@@ -7,65 +7,147 @@ Markdown-Manuskript, aus dem `Kern/Werkzeuge/abgabe_bauen.py` die
 `Uni/DOCX_RULES.md`). Begründungen gehören in die DECISIONS dieser
 Schicht, Aufgaben in die ROADMAP, Technik ins spätere TDD. Aufbau und
 Pflege regelt `Kern/GDD_RULES.md`.
-Format: feste Kapitelfolge nach `Kern/GDD_RULES.md`, Kapitel als `#`
-und Unterkapitel als `##` (Abgabe-Ebenen wie beim TDD); die
+Format: Drei-Block-Aufbau nach `Kern/GDD_RULES.md` → „Aufbau" —
+fester Kopf (Pitch · Spielwelt · Kern-Schleife), dann der
+System-Block dieses Spiels in der entschiedenen Folge (`DECISIONS.md`
+→ „2026-12-16 — GDD-Neugliederung"), dann der feste Schluss; die
 Abgabe-Kapitel der Aufgabenstellung
-(`Uni/Semester_3/ASSIGNMENT_GAME_PITCH.md`) stehen als „weitere
-Kapitel nach Bedarf" dahinter; offene Punkte als `**Offen:**` im
-Kapitel und gesammelt unter „Offene Design-Fragen"; Rohes datiert im
-Abschnitt „Entwurf". Alles ab der Marke `abgabe-ende` ist intern und
+(`Uni/Semester_3/ASSIGNMENT_GAME_PITCH.md`) stehen darin nach Bedarf;
+Kapitel als `#` und Unterkapitel als `##` (Abgabe-Ebenen wie beim
+TDD); offene Punkte als `**Offen:**` im Kapitel und gesammelt unter
+„Offene Design-Fragen"; Rohes datiert im Abschnitt „Entwurf". Alles ab der Marke `abgabe-ende` ist intern und
 bleibt beim Bauen draußen. Dieser Kommentar wird beim Bauen verworfen.
 -->
 
 # Pitch
 
-Pathmakers TD ist ein Tower-Defense-Spiel für bis zu vier Spieler, die
-gegeneinander antreten und den Weg der Monster selbst bauen. Das eigene
-Weg-Layout ist die halbe Verteidigung. Jeder Spieler verteidigt sein
-eigenes Gebiet derselben Karte gegen die Monster, die ihm seine Gegner
-schicken, und greift mit dem eigenen Einkommen zurück an. Automatische
-Wellen gibt es nicht, jede Welle besteht aus den Sends der Spieler. Die
-Wirtschaft nutzt zwei Währungen mit klaren Rollen. Gold bezahlt den
-Kampf, vom Turm bis zum gesendeten Monster. Diamanten bezahlen den
-Ausbau, allen voran die Wegkacheln. Gebaut wird mit einer Figur in
-dritter Person, die über das Feld läuft, Wege verlegt und Türme
-aufrüstet. Wer allein spielt, spielt dieselbe Partie solo und misst
-sich an der erreichten Runde.
+Pathmakers TD ist ein Tower-Defense-Spiel für bis zu vier Spieler,
+die gegeneinander antreten und den Weg der Monster selbst bauen, denn
+das eigene Weg-Layout ist die halbe Verteidigung. Angegriffen wird
+nicht mit automatischen Wellen, sondern mit den Monstern, die die
+Spieler einander schicken, und jeder Angriff erhöht dauerhaft das
+eigene Einkommen. Gebaut wird mit einer eigenen Figur in dritter
+Person, die über das Feld läuft, Wege verlegt und Türme aufrüstet, im
+Mehrspieler-Wettstreit wie in der Solo-Partie. Damit steht
+Pathmakers TD in der Tradition der Warcraft-3-Karten Wintermaul Wars
+und Legion TD (siehe Vergleichbare Produkte und Referenzen).
+
+# Spielwelt
+
+Pathmakers TD spielt auf einer einzigen zusammenhängenden Karte, die
+ein Fluss in vier gleiche Gebiete teilt. Jeder Spieler verteidigt
+eines dieser Gebiete. Ein Gebiet gliedert sich in drei Zonen. In der
+Mitte liegt die Bauzone für Weg und Türme, daneben der
+Wirtschaftsraum mit Mine und Sende-Gebäude, und um beides herum
+rahmt ein Wald das Gebiet ein. Den Rahmen für alles gibt eine
+freundliche, stilisierte Fantasy-Welt.
+
+## Karte und Gebiete
+
+Der Fluss durchzieht die Karte als Kreuz und teilt sie in vier
+gleich große Gebiete von je 50 mal 70 Kachelplätzen, angeordnet in
+zwei Reihen zu zwei Gebieten. Die Gebiete sind funktional identisch.
+Jedes bietet dieselbe Baufläche, dieselbe Lage von Portal und
+Kristall und denselben Rahmen aus Wald und Wiesen, und jedes trägt
+eine sichtbare Zahl als Kennzeichnung. Niemand startet mit einem
+Vorteil, der aus der Karte käme.
+
+![](GDD_Spielfeld.png){width="6.3in"}
+
+Abbildung Spielwelt von oben mit vier Gebieten und Fluss-Kreuz
+
+Jedes Gebiet hat ein Portal, aus dem die gesendeten Monster
+erscheinen, und am anderen Ende einen großen Kristall, den es zu
+beschützen gilt. Erreicht ein Monster den Kristall, verschwindet es
+mit einem sichtbaren Effekt und kostet den Verteidiger ein Leben.
+Die Regeln dazu stehen im Kapitel Kern-Schleife.
+
+Der Wald begrenzt jedes Gebiet sichtbar, durch ihn hindurch läuft
+niemand. Die Welt dahinter ist bewusst größer als der Ausschnitt,
+den die Kamera erreicht. Der Rand ist Kulisse, damit bei keiner
+Bildschirm-Auflösung Leere zu sehen ist und Platz für spätere
+Erweiterungen bleibt.
+
+Gespielt wird mit zwei bis vier Spielern oder allein im Solo-Modus.
+Bei weniger als vier Spielern bleiben die übrigen Gebiete leer. Die
+Karte ändert ihre Größe nicht, und am Balancing ändert sich dadurch
+nichts. Gebaut und gelaufen wird nur im eigenen Gebiet, der Blick
+ist davon nicht betroffen. Der Blick über den Fluss gehört zum
+Spiel: Jeder Spieler kann seinen Nachbarn jederzeit zusehen und die
+eigene Strategie daran anpassen, die Kamera dazu beschreibt das
+Kapitel Spieler. Verlaufen kann sich dabei niemand, denn die Kamera
+startet auf dem eigenen Gebiet, und anklicken lässt sich nur das
+Eigene.
+
+## Bauzone
+
+Die Mitte jedes Gebiets ist eine offene Graslandschaft und dadurch
+auf einen Blick als bebaubar erkennbar. Zwischen Portal und Kristall
+liegt hier die freie Kachelfläche, auf der jeder Spieler seinen Weg
+verlegt und seine Türme aufstellt. Weg und Türme teilen sich diese
+eine Fläche, und aus dieser Nachbarschaft entsteht das Spiel um das
+beste Layout. Wie gebaut wird, beschreiben die Kapitel Kacheln und
+Wegbau sowie Türme.
+
+## Wirtschaftsraum
+
+Neben der Bauzone liegt der Wirtschaftsraum. Hier stehen die Mine
+und das Sende-Gebäude, und zwischen beiden pendeln sichtbar die
+Arbeiter. Die Wirtschaft des Spiels passiert damit auf dem Feld
+statt in versteckten Menüs. Wer über die Karte blickt, sieht am
+Pendelverkehr des Nachbarn, wie weit dessen Ausbau ist. Was die
+Arbeiter fördern und was der Ausbau kostet, beschreibt das Kapitel
+Wirtschaft, das Senden hat sein eigenes Kapitel.
+
+## Thema und Stil
+
+Pathmakers TD spielt in einer freundlichen Fantasy-Welt und sieht
+stilisiert aus. Low-Poly-Modelle, einfache Cartoon-Formen, kräftige
+Farben und ein Toon-Shading über allen Assets, angelehnt an
+Anime-Looks wie den von Genshin Impact. Der einheitliche Stil
+entsteht dabei weniger in den einzelnen Modellen als im gemeinsamen
+Shading, das alle Assets auf einen Look zusammenzieht.
+
+Die Stimmung ist entspannt, warmherzig und verspielt. Die Monster
+sind nichts zum Fürchten, sondern putzige Fantasy-Wesen aus dem
+Abenteuer-Baukasten, Goblins, Zyklopen und Verwandtes, die in
+Grüppchen über die Wege ziehen. Auch eine Niederlage bleibt
+freundlich, der Wettstreit ist das Thema, nicht der Untergang.
+
+Die Türme sind Spielfiguren, keine Bauwerke. Als Wächter ihres
+Gebiets beziehen sie neben dem Weg Stellung und verkörpern ihre
+Kampfrollen sichtbar. Die eigene Spielfigur ist ein Baumeister, über
+dem der Spielername schwebt. So ist beim Blick ins Nachbargebiet
+sofort klar, wer wer ist.
+
+Eine Geschichte erzählt Pathmakers TD bewusst nicht. Der Rahmen ist
+das anime-typische Abenteuer-Universum, in dem Bürger zu Wächtern
+ausgebildet werden und den Kristall ihres Gebiets verteidigen. Der
+eigentliche Inhalt ist der Wettstreit der Spieler.
 
 # Kern-Schleife
 
-## Die Schleife
+Was ein Spieler in Pathmakers TD immer wieder tut, ist bauen, senden
+und kämpfen. Er formt den Weg durch sein Gebiet und stellt Türme
+daneben, er schickt Monster zu seinem Gegner und baut damit sein
+Einkommen aus, und er verteidigt den eigenen Kristall gegen die
+Monster, die ihm geschickt werden. Diese Schleife treibt die ganze
+Partie. Ihren Takt geben zwei Phasen vor, die Bauphase und die
+Wellenphase, und die folgenden Abschnitte beschreiben beide im
+Einzelnen.
 
 ![](GDD_Kernschleife.png){width="6.3in"}
 
 Abbildung Kern-Schleife mit Phasen und Rundentakt
 
+## Rundentakt
+
 Eine Partie läuft in Runden aus zwei Phasen, der Bauphase und der
-Wellenphase. Die Bauphase gilt je Spieler. Wer sein Gebiet leer
-gekämpft hat, betritt sie sofort und darf Wegkacheln legen und
-abreißen, während andere noch kämpfen. Wer früher fertig ist, gewinnt
-dadurch zusätzliche Bauzeit ohne Uhr. Erst wenn alle Spieler in der
-Bauphase sind, erscheint der gemeinsame Timer und zählt herunter, als
-Richtwert 10 Sekunden. Läuft er ab, startet die nächste Welle.
-
-Mit dem Wellenstart laufen bei jedem Spieler die Monster los, die ihm
-bis dahin in den Sende-Pool gelegt wurden. Was später eingezahlt wird,
-läuft erst in der folgenden Welle. Automatische Wellen gibt es nicht.
-Die Sends der Spieler sind die Welle, und hat niemand geschickt, ist
-die Karte sofort leer und die nächste Bauphase beginnt direkt.
-
-Wegkacheln werden nur in der eigenen Bauphase gelegt und abgerissen.
-Alles andere geht jederzeit. Türme bauen und aufrüsten, Arbeiter
-kaufen und Monster in den Sende-Pool legen sind auch mitten im Kampf
-erlaubt.
-
-Jeder Spieler beginnt mit einem Vorrat an Leben, als Richtwert 20.
-Ein Monster, das sein Ziel erreicht, verschwindet und kostet ein
-Leben, vorerst auch die Bosse. Die genauen Werte stellt der Spieltest
-ein. Bei null Leben scheidet der Spieler aus, kann aber zuschauen
-oder die Partie verlassen. Der letzte Überlebende gewinnt. Wer allein
-spielt, kann nicht gewinnen. Die Solo-Partie läuft endlos, bis die
-Leben aufgebraucht sind, und gemessen wird die erreichte Runde.
+Wellenphase. Die Phasen wechseln nicht nach einer festen Uhr,
+sondern mit dem Spielstand. Wer sein Gebiet leer gekämpft hat, ist
+in der Bauphase, und erst wenn alle Spieler dort angekommen sind,
+erscheint der gemeinsame Timer und zählt herunter, als Richtwert
+10 Sekunden. Läuft er ab, startet die nächste Welle.
 
 Eine feste Partielänge gibt es nicht. Weil jeder Send das Einkommen
 dauerhaft erhöht, schaukeln sich die Wellen im Wettrüsten von selbst
@@ -73,19 +155,63 @@ hoch, bis eine Verteidigung bricht. Gezielt wird auf eine
 durchschnittliche Partie von etwa einer halben Stunde, je nach
 Spielern auch kürzer oder länger.
 
-## Wirtschaft und Senden
+## Bauphase
 
-Es gibt zwei Währungen mit klaren Rollen. Gold bezahlt den Kampf. Es
-kauft Türme und ihre Stufen und bezahlt jedes gesendete Monster.
-Diamanten bezahlen den Ausbau. Sie kaufen Wegkacheln und Arbeiter und
-sind die Währung für Upgrades. Einzige Diamanten-Quelle ist die Mine.
-Weil alles Kämpfen am Gold hängt, steht hinter jedem Goldstück
-dieselbe Entscheidung zwischen Angriff, Verteidigung und Sparen. Wer
-nie angreift, baut kein Einkommen auf und fällt im Wettrüsten zurück.
+Die Bauphase gilt je Spieler. Wer sein Gebiet leer gekämpft hat,
+betritt sie sofort und darf Wegkacheln legen und abreißen, während
+andere noch kämpfen. Wer früher fertig ist, gewinnt dadurch
+zusätzliche Bauzeit ohne Uhr, schnelles Spielen wird belohnt.
+
+Wegkacheln werden nur in der eigenen Bauphase gelegt und abgerissen.
+Alles andere geht jederzeit. Türme bauen und aufrüsten, Arbeiter
+kaufen und Monster in den Sende-Pool legen sind auch mitten im Kampf
+erlaubt.
+
+## Wellenphase
+
+Mit dem Wellenstart laufen bei jedem Spieler die Monster los, die
+ihm bis dahin in den Sende-Pool gelegt wurden. Sie laufen gegen
+seinen Weg und seine Türme. Im Mehrspieler verteidigt jeder sein
+Gebiet gegen die Sends seines Angreifers, und wer solo spielt,
+schickt an sich selbst und verteidigt gegen die eigenen. Was später
+eingezahlt wird, läuft erst in der folgenden Welle. Automatische
+Wellen gibt es nicht. Die Sends der Spieler sind die Welle, und hat
+niemand geschickt, ist die Karte sofort leer und die nächste
+Bauphase beginnt direkt.
+
+## Leben und Sieg
+
+Jeder Spieler beginnt mit einem Vorrat an Leben, als Richtwert 20.
+Ein Monster, das den Kristall erreicht, verschwindet und kostet ein
+Leben, vom kleinsten Monster bis zum Boss. Die genauen Werte stellt
+der Spieltest ein. Bei null Leben scheidet der Spieler aus, kann
+aber zuschauen oder die Partie verlassen. Der letzte Überlebende
+gewinnt. Wer allein spielt, kann nicht gewinnen. Die Solo-Partie
+läuft endlos, bis die Leben aufgebraucht sind, und gemessen wird die
+erreichte Runde.
+
+# Wirtschaft
+
+Hinter jedem Goldstück steht in Pathmakers TD dieselbe Entscheidung:
+Angriff, Verteidigung oder Sparen. Wer nie angreift, baut kein
+Einkommen auf und fällt im Wettrüsten zurück, und wer nur angreift,
+steht der nächsten Welle ohne Türme gegenüber. Getragen wird diese
+Entscheidung von zwei Währungen mit klaren Rollen und von einem
+Einkommen, das allein durch das Senden wächst.
+
+## Zwei Währungen
+
+Gold bezahlt den Kampf. Es kauft Türme und ihre Stufen und bezahlt
+jedes gesendete Monster. Diamanten bezahlen den Ausbau. Sie kaufen
+Wegkacheln und Arbeiter und sind die Währung für Upgrades. Einzige
+Diamanten-Quelle ist die Mine. So bleibt jede Kaufentscheidung
+lesbar. Was kämpft, kostet Gold, was bleibt, kostet Diamanten.
 
 ![](GDD_Waehrungen.png){width="6.3in"}
 
 Abbildung Zwei Währungen und ihre Rollen
+
+## Gold und Einkommen
 
 Das Einkommen hat eine eigene Uhr. Alle 30 Sekunden zahlt sie Gold
 aus, auch mitten im Kampf. Das Grundeinkommen ist null und wächst nur
@@ -98,6 +224,8 @@ gesendete Monster beim Verteidiger ein Kopfgeld ab, als Richtwert
 rund ein Fünftel ihres Sende-Preises. Wer viel schickt, füttert also
 auch die Kasse des Gegners.
 
+## Diamanten und Mine
+
 Diamanten entstehen sichtbar auf dem Feld. Arbeiter pendeln zwischen
 der Mine und dem Sendegebäude, und mit jeder Ankunft am Sendegebäude
 wird ein Diamant gutgeschrieben. Das Fördertempo ergibt sich aus der
@@ -109,49 +237,58 @@ der Spieltest ein.
 
 Abbildung Wirtschaftsraum und Minen-Panel
 
-Das Senden hat eine eingebaute Bremse. Jeder Monstertyp hat einen
-eigenen Vorrat, als Richtwert 10 Stück, der sich alle 5 Sekunden um
-eins auffüllt. Gesendet wird aus diesem Vorrat. Wer ihn leert, muss
-warten, auch wenn das Gold noch reicht. Ohne diese Bremse könnte ein
-Spieler sein gesamtes Gold in einem Schlag ausgeben und eine
-Verteidigung überrennen, bevor sie je gefordert war. Mit der Bremse
-bleibt der große Angriff möglich, aber er muss über mehrere Wellen
-angespart werden und kündigt sich an.
-
-![](GDD_Sendegebaeude.png){width="6.3in"}
-
-Abbildung Sende-Panel mit Monster-Raster
-
-Das Senden kennt keine Zielwahl. Die Spieler stehen in einer festen
-Reihenfolge, die der Anordnung der Gebiete im Uhrzeigersinn folgt,
-und jeder schickt immer an den Nächsten. Scheidet ein Spieler aus,
-rückt dessen Nachfolger als Ziel nach. So hat jeder Spieler genau
-einen Angreifer und genau ein Ziel. Das hält das Balancing
-überschaubar und verhindert, dass sich mehrere Spieler auf einen
-stürzen. Wer allein spielt, schickt an sich selbst. Die gesendeten
-Monster kommen ins eigene Gebiet, und Senden bleibt auch solo eine
-echte Entscheidung zwischen Einkommen und Risiko.
-
-![](GDD_Sendering.png){width="6.3in"}
-
-Abbildung Sende-Ring und Nachrücken
+## Startwerte
 
 Alle Spieler starten mit denselben Werten. Diamanten beginnen bei
-null, der Ausbau beginnt also bei der Mine. Das Start-Gold ist so
+null, der Ausbau beginnt also bei der Mine. Dort pendelt von
+Partiebeginn an ein einzelner Arbeiter und bringt die ersten
+Diamanten ein. Das Start-Gold ist so
 bemessen, dass es für zwei Sends und einen Turm oder zwei Türme und
 einen Send reicht. Dazu kommt ein Vorrat von rund zehn Wegkacheln,
-damit der Standardweg sofort umgebaut werden kann. Die teuerste
-Sende-Stufe kostet grob das Achtfache der günstigsten. Alle genannten
+damit der Standardweg sofort umgebaut werden kann. Alle genannten
 Zahlen sind Richtwerte für den Prototyp und werden in den Spieltests
 und beim Balancing eingestellt.
 
-## Weg-Bau
+# Spieler
+
+## Perspektive und Kamera
+
+Gespielt wird mit einer eigenen Figur auf dem Feld, gesehen aus der
+Feldherren-Sicht. Die Kamera blickt mit festem Winkel schräg von
+oben, schwenkt frei über die ganze Karte und zoomt mit dem Mausrad
+die Höhe. Die Leertaste springt zur eigenen Figur, gehalten bleibt
+die Kamera an ihr dran. So liegen das Planen im eigenen Gebiet und
+das Zusehen beim Nachbarn in derselben Kamera, und die Figur ist
+immer einen Tastendruck entfernt.
+
+## Steuerung
+
+Gespielt wird mit Tastatur und Maus. Der Rechtsklick schickt die
+Figur los, gehalten läuft sie dem Zeiger hinterher. WASD bewegt die
+Kamera. Die Zifferntasten wählen die Baumodi als Quick-Slots, etwa
+Kacheln legen, Türme bauen oder Abreißen. Mit gehaltener Shift-Taste
+lassen sich mehrere Bauaufträge nacheinander setzen. Escape bricht
+die laufende Aktion ab und öffnet sonst das Ingame-Menü.
+
+Beim Platzieren von Kacheln und Türmen hängt ein halbtransparentes
+Vorschaubild an der Mausposition. Der Linksklick bestätigt, und die
+Figur läuft selbst zur Baustelle und beginnt dort zu bauen. Laufwege
+bleiben dadurch Teil des Spiels, was weit weg ist, dauert länger.
+Ein neuer Laufbefehl bricht wartende Bauaufträge ab.
+
+Eine Übersichts-Statistik, die auf gehaltener Taste eingeblendet
+wird, ist angedacht. Weitere Tastenkürzel kommen während der
+Entwicklung dazu, die Grundbelegung hat der Prototyp festgelegt. Wie
+Aufrüsten und Senden bedient werden, beschreibt das Kapitel zur
+Benutzeroberfläche.
+
+# Weg-Bau
 
 Wegkacheln werden im Minengebäude gegen Diamanten gekauft (siehe
 Abbildung Wirtschaftsraum und Minen-Panel) und landen in einem
 Kachel-Vorrat. Legen kostet eine Kachel aus dem Vorrat,
 Abreißen gibt sie zurück. Wann gelegt und abgerissen werden darf,
-steht unter „Die Schleife".
+steht in der Kern-Schleife unter „Bauphase".
 
 ![](GDD_Kachelbau.png){width="6.3in"}
 
@@ -191,7 +328,7 @@ Abbildung Weg-Sicherung beim Wellenstart
 Der Weg darf sich gabeln. Wie sich Monster an einer Gabelung
 verhalten, steht unter „Wellen und Gegner".
 
-## Türme und Upgrades
+# Türme und Upgrades
 
 Türme sind keine Gebäude, sondern Figuren. Gebaut wird immer zuerst
 der Villager, ein Bürger ohne Beruf, der als einfacher Turm bereits
@@ -227,7 +364,40 @@ Skill-System, das
 die Stufen ersetzt, sind für die Zeit nach dem Release angedacht und
 stehen unter „Ziel und Umfang".
 
-## Wellen und Gegner
+# Senden
+
+Das Senden hat eine eingebaute Bremse. Jeder Monstertyp hat einen
+eigenen Vorrat, als Richtwert 10 Stück, der sich alle 5 Sekunden um
+eins auffüllt. Gesendet wird aus diesem Vorrat. Wer ihn leert, muss
+warten, auch wenn das Gold noch reicht. Ohne diese Bremse könnte ein
+Spieler sein gesamtes Gold in einem Schlag ausgeben und eine
+Verteidigung überrennen, bevor sie je gefordert war. Mit der Bremse
+bleibt der große Angriff möglich, aber er muss über mehrere Wellen
+angespart werden und kündigt sich an.
+
+![](GDD_Sendegebaeude.png){width="6.3in"}
+
+Abbildung Sende-Panel mit Monster-Raster
+
+Das Senden kennt keine Zielwahl. Die Spieler stehen in einer festen
+Reihenfolge, die der Anordnung der Gebiete im Uhrzeigersinn folgt,
+und jeder schickt immer an den Nächsten. Scheidet ein Spieler aus,
+rückt dessen Nachfolger als Ziel nach. So hat jeder Spieler genau
+einen Angreifer und genau ein Ziel. Das hält das Balancing
+überschaubar und verhindert, dass sich mehrere Spieler auf einen
+stürzen. Wer allein spielt, schickt an sich selbst. Die gesendeten
+Monster kommen ins eigene Gebiet, und Senden bleibt auch solo eine
+echte Entscheidung zwischen Einkommen und Risiko.
+
+![](GDD_Sendering.png){width="6.3in"}
+
+Abbildung Sende-Ring und Nachrücken
+
+Die teuerste Sende-Stufe kostet grob das Achtfache der günstigsten,
+die genauen Preise sind Richtwerte und werden in den Spieltests
+eingestellt.
+
+# Wellen und Gegner
 
 Das Sende-Sortiment umfasst 16 Monstertypen, zwölf normale und vier
 Bosse, mit aufsteigenden Sende-Preisen. Jeder Typ bringt eine eigene
@@ -259,74 +429,6 @@ Weg. Gabelt sich der Weg in zwei gleich lange Äste, teilen sich die
 Monster strikt abwechselnd auf, eines links, eines rechts. Ein
 längerer Ast wird dagegen nie belaufen, eine Gabelung lohnt sich
 also nur, wenn beide Äste gleich weit zum Ziel führen.
-
-# Welt-Struktur
-
-Gespielt wird auf einer zusammenhängenden Welt, die ein Fluss in
-vier Gebiete teilt. Die Gebiete sind gleich groß und funktional
-identisch, gleiche Baufläche, gleiche Lage von Start- und Endpunkt.
-Die Baufläche ist eine offene Graslandschaft und dadurch auf einen
-Blick als bebaubar erkennbar. Um sie herum rahmt eine Umgebung aus
-Wald und Wiesen das Gebiet ein, bei jedem Spieler gleich.
-
-Jedes Gebiet hat ein Portal, aus dem die gesendeten Monster
-erscheinen, und am anderen Ende ein Zielobjekt, das es zu beschützen
-gilt, angedacht ist ein großer Kristall. Erreicht ein Monster das
-Zielobjekt, verschwindet es mit einem sichtbaren Effekt und kostet
-ein Leben. Dazwischen liegt die freie Kachelfläche für Weg und
-Türme, dazu ein Wirtschaftsbereich mit Mine und Sende-Gebäude.
-
-Gebaut und gelaufen wird nur im eigenen Gebiet, der Blick ist davon
-nicht betroffen. Jeder Spieler kann die Kamera frei über die ganze
-Karte schwenken und den Nachbarn zusehen, denn der Blick hinüber
-gehört zum Spiel. Wer sieht, wie weit der Gegner ist, passt die
-eigene Strategie an. Eine eigene Markierung brauchen die Gebiete
-nicht, die Kamera startet auf dem eigenen Gebiet, und anklicken
-lässt sich nur das Eigene.
-
-Die Welt ist bewusst größer als der Ausschnitt, den die Kamera
-erreicht. Der Rand ist Kulisse, damit bei anderen
-Bildschirm-Auflösungen nie Leere zu sehen ist und Platz für spätere
-Erweiterungen bleibt.
-
-Gespielt wird im Mehrspieler mit zwei bis vier Spielern, allein
-läuft dieselbe Partie im eigenen Solo-Modus. Bei weniger als vier
-Spielern bleiben die übrigen Gebiete leer. Die Karte ändert ihre
-Größe nicht, und am Balancing ändert sich dadurch nichts. Die genaue
-Gebietsgröße in Kachelplätzen wurde im Prototyp eingestellt.
-
-# Spieler
-
-## Perspektive und Kamera
-
-Gespielt wird mit einer eigenen Figur auf dem Feld, gesehen aus der
-Feldherren-Sicht. Die Kamera blickt mit festem Winkel schräg von
-oben, schwenkt frei über die ganze Karte und zoomt mit dem Mausrad
-die Höhe. Die Leertaste springt zur eigenen Figur, gehalten bleibt
-die Kamera an ihr dran. So liegen das Planen im eigenen Gebiet und
-das Zusehen beim Nachbarn in derselben Kamera, und die Figur ist
-immer einen Tastendruck entfernt.
-
-## Steuerung
-
-Gespielt wird mit Tastatur und Maus. Der Rechtsklick schickt die
-Figur los, gehalten läuft sie dem Zeiger hinterher. WASD bewegt die
-Kamera. Die Zifferntasten wählen die Baumodi als Quick-Slots, etwa
-Kacheln legen, Türme bauen oder Abreißen. Mit gehaltener Shift-Taste
-lassen sich mehrere Bauaufträge nacheinander setzen. Escape bricht
-die laufende Aktion ab und öffnet sonst das Ingame-Menü.
-
-Beim Platzieren von Kacheln und Türmen hängt ein halbtransparentes
-Vorschaubild an der Mausposition. Der Linksklick bestätigt, und die
-Figur läuft selbst zur Baustelle und beginnt dort zu bauen. Laufwege
-bleiben dadurch Teil des Spiels, was weit weg ist, dauert länger.
-Ein neuer Laufbefehl bricht wartende Bauaufträge ab.
-
-Eine Übersichts-Statistik, die auf gehaltener Taste eingeblendet
-wird, ist angedacht. Weitere Tastenkürzel kommen während der
-Entwicklung dazu, die Grundbelegung hat der Prototyp festgelegt. Wie
-Aufrüsten und Senden bedient werden, beschreibt das Kapitel zur
-Benutzeroberfläche.
 
 # Persistenz
 
@@ -387,38 +489,6 @@ Barrierefreiheit ist ein erklärtes Ziel. Wichtige Zustände sollen
 nie allein an der Farbe hängen, sondern ein zweites Merkmal tragen,
 Form oder Text. Der Entwickler ist selbst farbfehlsichtig und prüft
 jede Anzeige daran.
-
-# Thema, Aussehen und Story
-
-Pathmakers TD spielt in einer freundlichen Fantasy-Welt und sieht
-stilisiert aus. Low-Poly-Modelle, einfache Cartoon-Formen, kräftige
-Farben und ein Toon-Shading über allen Assets, angelehnt an
-Anime-Looks wie den von Genshin Impact. Der einheitliche Stil
-entsteht dabei weniger in den einzelnen Modellen als im gemeinsamen
-Shading, das alle Assets auf einen Look zusammenzieht.
-
-Die Stimmung ist entspannt, warmherzig und verspielt. Die Monster
-sind nichts zum Fürchten, sondern putzige Fantasy-Wesen aus dem
-Abenteuer-Baukasten, Goblins, Zyklopen und Verwandtes, die in
-Grüppchen über die Wege ziehen. Auch eine Niederlage bleibt
-freundlich, der Wettstreit ist das Thema, nicht der Untergang. Wie
-die 16 Monster genau aussehen, entscheidet sich während der
-Entwicklung, festgelegt ist die Richtung je Typ.
-
-Die Türme sind Spielfiguren, keine Bauwerke, zusammen die Wächter
-des Gebiets. Ein Bürger wird ausgebildet und bezieht als Krieger,
-Magier, Archer oder Druide neben dem Weg Stellung, und die Klassen
-verkörpern ihre Kampfrollen sichtbar.
-
-Die eigene Spielfigur ist ein Baumeister. Über der Figur schwebt der
-Spielername, so ist beim Blick ins Nachbargebiet sofort klar, wer
-wer ist.
-
-Eine Geschichte erzählt Pathmakers TD bewusst nicht. Der Rahmen ist
-das anime-typische Abenteuer-Universum, in dem Bürger zu Klassen
-ausgebildet werden und den Kristall ihres Gebiets verteidigen, und
-der eigentliche Inhalt ist der Wettstreit der Spieler. Eine kleine
-Hintergrundgeschichte bleibt denkbar, geplant ist sie nicht.
 
 # Audio und Musik
 

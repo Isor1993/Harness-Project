@@ -1471,3 +1471,19 @@ erst nach dem Lauf.
 **Stand:** offen — der ROADMAP-Punkt „SessionStart-Hook-Ausfall
 nachgehen" (`Kern/ROADMAP.md`) ist um den sechsten Fall ergänzt;
 dieser Eintrag zählt nur den Fall dazu.
+
+### 2026-12-16 — SessionStart-Hook siebter Ausfall in Folge (zweite Session des Tages)
+**Was:** Siebter Session-Start nacheinander ohne
+`[SessionStart-Hook]`-Zeile; die Rückfallebene griff erneut. Der
+Handstart über `python` scheiterte wieder am Store-Alias, der
+`py`-Launcher lief (5 Funde gemeldet: 4 bekannte Glossar-Hinweise und
+der bekannte Pfad-Fund `ARTIFACT_INDEX.md:971`).
+**Ursache:** Offen, wie an den Vortagen; der Hook-Eintrag ist weiter
+deckungsgleich mit der Vorlage (Prüfung 6: 0 Funde). Der Store-Alias
+(`python` bricht mit Exit 49 ab) bleibt der beste Kandidat.
+**Regel:** Rückfallebene vorhanden und greift — gearbeitet wurde
+erst nach dem Lauf.
+**Stand:** offen — der ROADMAP-Punkt „SessionStart-Hook-Ausfall
+nachgehen" (`Kern/ROADMAP.md`) ist um den siebten Fall und das
+py-Gegenmittel ergänzt (Isors Ja vom 2026-12-16); dieser Eintrag
+zählt nur den Fall dazu.

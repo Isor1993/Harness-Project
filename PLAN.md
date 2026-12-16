@@ -22,19 +22,19 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-16 — Design-Session GDD-Neugliederung:
-Gerüst, GDD_RULES-Neuzuschnitt und Verbrauchs-Log festgeschrieben;
-Doku in den DECISIONS von Kern und Pathmakers, `Kern/GDD_RULES.md` →
-„Aufbau", GDD → „Entwurf" vom 2026-12-16, ROADMAP Pathmakers → G2:)*
+*(überschrieben 2026-12-16 abends — Development-Session G2-Umbau:
+Kopf-Block fertig und Struktur in Gerüst-Reihenfolge; Doku in LOG und
+DECISIONS Pathmakers, Stand in ROADMAP Pathmakers → G2:)*
 
-**GDD-Umbau nach neuem Gerüst, Kopf-Block zuerst** (Pitch · Spielwelt ·
-Kern-Schleife · Wirtschaft) — Development-Session; je Kapitel Runde →
-Text Block für Block → Bilder direkt danach. Gerüst im GDD → „Entwurf"
-2026-12-16, Grobplan und Offenes in ROADMAP Pathmakers → G2 (Stand
-2026-12-16). Offizielle Abgabe Fr 18.12., Ziel Mi abends. Danach Slow
-fertigbauen (ROADMAP Pathmakers → P-R). Liegen geblieben:
-Glossar-Gegenlesen (Kurzform-Liste jetzt als Kern-ROADMAP-Punkt,
-danach `--glossar-ok`) · Code-Lageplan-Artifact · Pfad-Fund
+**GDD-Umbau fortsetzen: System-Block** (Spieler → Kacheln und Wegbau →
+Türme → Senden → Monster), danach Schluss-Block, Verweis-Durchgang,
+.docx-Neubau samt Word-Finish und PDF, Präsentation — je Kapitel Runde
+→ ganzer Kapiteltext zur Abnahme → Bild-Frage (Entwürfe vom 15.12. in
+`Bildquellen\Entwurf_2026-12-15\`: Steuerung, HUD, Bosse). Zuerst die
+Wirtschafts-Kür-Bilder klären (Gold und Einkommen, Startwerte).
+Offizielle Abgabe Fr 18.12. Danach Slow fertigbauen (ROADMAP
+Pathmakers → P-R). Liegen geblieben: Glossar-Gegenlesen (danach
+`--glossar-ok`) · Code-Lageplan-Artifact · Pfad-Fund
 `ARTIFACT_INDEX.md:971` sichten.
 
 ---

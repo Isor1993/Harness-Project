@@ -21,13 +21,18 @@ nicht und wurden zum 2026-08-25 nachgetragen (`Kern/LOG.md`, Vermerk
 ## Als Nächstes
 
 - [ ] **SessionStart-Hook-Ausfall nachgehen** — Der Hook lief vom
-  2026-12-11 bis zum 2026-12-16 sechsmal in Folge nicht,
+  2026-12-11 bis zum 2026-12-16 siebenmal in Folge nicht (zuletzt
+  zweimal am 2026-12-16),
   obwohl sein Eintrag deckungsgleich mit der Vorlage ist (Prüfung 6:
   jeweils 0 Funde); die Rückfallebene griff jedes Mal
-  (`Kern/STOERUNGEN.md`, sechs Einträge). Der Ausführung in der Desktop-App
+  (`Kern/STOERUNGEN.md`, sieben Einträge). Der Ausführung in der Desktop-App
   nachgehen — etwa den Hook testweise eine Marker-Datei schreiben
   lassen, damit „lief nicht" von „Ausgabe kam nicht an"
   unterscheidbar wird. Aufgenommen auf Isors Ja vom 2026-12-13.
+  Dazu auf Isors Ja vom 2026-12-16: den Hook-Eintrag und die Vorlage
+  (`Kern/Vorlagen/`) testweise von `python` auf `py` umstellen — auf
+  diesem Rechner ist `python` nur der Store-Alias (Exit 49), was
+  einen stillen Abbruch des Hooks erklären würde.
 - [ ] **Glossar-Gegenlesen** — 71 Kurzformen gegen ihre
   Besitzerdateien halten, danach
   `python Kern/Werkzeuge/pruefen.py --glossar-ok`. Die

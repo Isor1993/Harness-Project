@@ -1,4 +1,4 @@
-# DECISIONS.md — Entscheidungen Pathmakers TD
+﻿# DECISIONS.md — Entscheidungen Pathmakers TD
 
 Ownership: Nur Entscheidungen zum Spielkonzept Pathmakers TD
 (Arbeitstitel; Weg-Bau-Tower-Defense, seit dem 2026-10-20 das
@@ -2891,4 +2891,34 @@ eine dritte Überschriften-Ebene (Formatvorlage ungeprüft,
 Inhaltsverzeichnis lärmig — die Klassen sind Unterkapitel auf
 `##`-Ebene) · fremde Screenshots im GDD (Quellen- und Lizenzaufwand
 am Abgabetag; der Satz „alle Abbildungen selbst erstellt" fiele).
+Entschieden von Isor.
+
+## 2026-12-16 — Spielfeld-Abbildung: Draufsicht mit Portal rechts und Kristall links
+Was: Die neue Abbildung „Spielwelt von oben mit vier Gebieten und
+Fluss-Kreuz" (GDD → Spielwelt → Karte und Gebiete) zeigt Portal
+rechts, Kristall links und dazwischen den geraden gestrichelten
+Standardweg mit Laufrichtung nach links — so, wie das Spielfeld
+wirklich gebaut ist. Wirtschafts-Icons (Mine, Sendegebäude) in allen
+vier Gebieten, beschriftet nur in Gebiet 1; Gebiets-Zahlen als
+Schildchen im Uhrzeigersinn (1 oben links); quadratische Karte
+mittig, links die Maß-Notiz, rechts die Legende, damit die
+16:9-Fläche keine leeren Flanken hat.
+Warum: Der erste Entwurf zeigte Portal und Kristall seitenverkehrt
+und den Wirtschaftsraum nur in einem Gebiet — die Abbildung muss dem
+echten Feld-Aufbau entsprechen (Monster spawnen rechts und laufen
+nach links), und funktional Gleiches muss überall gleich aussehen.
+Verworfen: querformatige Gebiete (das Original ist quadratisch) ·
+kleine mittige Karte mit leeren Flanken · geknickter Beispielweg
+statt des geraden Standardwegs.
+Entschieden von Isor (drei Iterationen am 2026-12-16).
+
+## 2026-12-16 — Startwerte: ein Arbeiter von Partiebeginn an
+Was: Das Wirtschafts-Kapitel schließt mit dem Unterkapitel „Startwerte",
+und dort gilt jetzt: In der Mine pendelt von Partiebeginn an ein
+einzelner Arbeiter, weitere werden gegen Diamanten gekauft. Vorher
+stand der Start-Arbeiter nur als „wahrscheinlich" in der
+GDD-Entwurfsnotiz vom 2026-11-08.
+Warum: Diamanten starten bei null — ohne den Gratis-Arbeiter käme
+die Wirtschaft nie in Gang, und das sichtbare Pendel-Prinzip wäre
+beim Partiestart unsichtbar.
 Entschieden von Isor.

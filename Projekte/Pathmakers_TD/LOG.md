@@ -492,3 +492,21 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   G2-Plan: Final-Fassung Mi 16.12. abends, Feedback erbeten.
   Offen: Stationen 5–7 (Monster-Anbau, Strategie, Sichttest).
   Zeit heute 3 h 07 (Grindstone), Projekt gesamt 99 h 37.
+
+- 2026-12-16 (abends) — **G2-Umbau Kopf-Block: Pitch, Spielwelt,
+  Kern-Schleife und Wirtschaft stehen im neuen Gerüst.** Pitch neu
+  (drei Kernsätze + Anker-Satz zur WC3-Tradition); „Spielwelt" ersetzt
+  Welt-Struktur und Thema/Aussehen/Story (Karte und Gebiete · Bauzone
+  · Wirtschaftsraum · Thema und Stil), Spielfeld-Abbildung neu gebaut
+  und abgenommen (drei Iterationen, DECISIONS 2026-12-16);
+  Kern-Schleife mit neuer Einleitung samt Phasen-Vorschau;
+  „Wirtschaft" als eigenes Kapitel (Zwei Währungen · Gold und
+  Einkommen · Diamanten und Mine · Startwerte, Start-Arbeiter ergänzt
+  — DECISIONS 2026-12-16). Senden-Material unredigiert in ein neues
+  Kapitel „Senden" geparkt, die Alt-Unterkapitel der Kern-Schleife zu
+  eigenen Kapiteln in Gerüst-Reihenfolge hochgestuft (Spieler →
+  Weg-Bau → Türme und Upgrades → Senden → Wellen und Gegner).
+  Arbeitsregeln ergänzt: ganzer Kapiteltext zur Abnahme, Bild-Frage
+  nach jedem Kapitel, GDD-Fortschrittsstand bei jedem ende.
+  Offen: System-Block-Runden, Schluss-Block, Verweis-Durchgang,
+  .docx-Neubau (PLAN → „Für die nächste Session").

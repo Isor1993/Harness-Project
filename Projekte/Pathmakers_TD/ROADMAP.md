@@ -144,6 +144,22 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   Panels-Einbau dort) → Schluss-Block samt .docx-Neubau, Word-Finish,
   PDF und Präsentation. Offizielle Abgabe Fr 18.12.; Ziel bleibt
   Mi 16.12. abends, die zwei Tage sind Reserve.
+  **Stand 2026-12-16 (abends):** Kopf-Block durch — Pitch (drei
+  Kernsätze + Anker-Satz), Spielwelt mit neuer Spielfeld-Abbildung
+  (ersetzt Welt-Struktur und Thema/Aussehen/Story), Kern-Schleife
+  mit Phasen-Vorschau, Wirtschaft mit vier Unterkapiteln samt
+  Startwerten und Start-Arbeiter (DECISIONS 2026-12-16, zwei
+  Einträge). Die Struktur dahinter steht in Gerüst-Reihenfolge:
+  Senden-Material unredigiert in ein eigenes Kapitel geparkt,
+  Spieler/Weg-Bau/Türme/Wellen zu Kapiteln hochgestuft, Alt-Titel
+  bleiben bis zu ihren Runden. Offen: System-Block-Runden (Spieler
+  samt Queue-Frage → Kacheln und Wegbau → Türme-Gegenlesen samt
+  Panels-Einbau → Senden → Monster) · Schluss-Block samt UI-Kapitel
+  (HUD-Gesamtbild, Kachel-Vorrat) und Kapitel-Reihenfolge ·
+  Verweis-Durchgang · .docx-Neubau samt Word-Finish und PDF-Export ·
+  Präsentation. Bild-Entwürfe vom 15.12. (Steuerung, HUD, Bosse)
+  liegen in `Bildquellen\Entwurf_2026-12-15\`; zuerst die
+  Wirtschafts-Kür-Bilder klären (Gold und Einkommen, Startwerte).
 - [x] **P4 · Escape-Treppe und Mini-Ingame-Menü** — **erledigt am
   2026-12-05** (Beleg: LOG-Eintrag 2026-12-04/05; End-to-End-Test
   bestanden). Ursprünglicher Zuschnitt: erster

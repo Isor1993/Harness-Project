@@ -17,3 +17,4 @@ Eingetragen wird die Zeile im Ablauf von `/harness:ende`
 | Datum | Typ | Kontext beim Ende-Schritt | Fixkosten | Größte Lese-Posten |
 |---|---|---|---|---|
 | 2026-12-16 | Brainstorm/Design | 269.414 von 400.000 (67 %) | 67.317 | GDD Pathmakers komplett · ROADMAP Pathmakers · WORKFLOW · DOC_RULES · INDEX + PLAN · Chronik-Enden (2 × DECISIONS, STOERUNGEN) |
+| 2026-12-16 | Development | 147.558 von 400.000 (37 % — nach Auto-Kompaktierung, Spitze davor gemessen 321.255 = 80 %) | 66.595 | GDD Pathmakers komplett · WORKFLOW + INDEX + PLAN · ROADMAP Pathmakers · DECISIONS-Auszüge · 3 Spielfeld-Renders samt Sichtprüfung · Chronik-Enden |
