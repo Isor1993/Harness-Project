@@ -20,43 +20,6 @@ nicht und wurden zum 2026-08-25 nachgetragen (`Kern/LOG.md`, Vermerk
 
 ## Als Nächstes
 
-- [ ] **SessionStart-Hook-Ausfall nachgehen** — Der Hook lief vom
-  2026-12-11 bis zum 2026-12-16 neunmal in Folge nicht (zuletzt
-  viermal am 2026-12-16),
-  obwohl sein Eintrag deckungsgleich mit der Vorlage ist (Prüfung 6:
-  jeweils 0 Funde); die Rückfallebene griff jedes Mal
-  (`Kern/STOERUNGEN.md`, neun Einträge). Der Ausführung in der Desktop-App
-  nachgehen — etwa den Hook testweise eine Marker-Datei schreiben
-  lassen, damit „lief nicht" von „Ausgabe kam nicht an"
-  unterscheidbar wird. Aufgenommen auf Isors Ja vom 2026-12-13.
-  Dazu auf Isors Ja vom 2026-12-16: den Hook-Eintrag und die Vorlage
-  (`Kern/Vorlagen/`) testweise von `python` auf `py` umstellen — auf
-  diesem Rechner ist `python` nur der Store-Alias (Exit 49), was
-  einen stillen Abbruch des Hooks erklären würde.
-  Neuer Befund vom 2026-12-16 (neunter Fall): Python 3.14 steht nicht
-  im PATH und hatte kein pywin32 (Isor hat es nachinstalliert). Prüfen,
-  ob Python mit PATH-Eintrag neu eingerichtet oder der Hook auf `py`
-  umgestellt wird, und ob `abgabe_bauen.py` pywin32 vor dem Bau
-  abfragt statt mittendrin abzubrechen.
-- [ ] **Glossar-Gegenlesen** — 71 Kurzformen gegen ihre
-  Besitzerdateien halten, danach
-  `python Kern/Werkzeuge/pruefen.py --glossar-ok`. Die
-  Hinweis-Listen des Skripts sind seit dem Glossar-Eintrag vom
-  2026-12-16 weg (das Glossar ist dadurch jünger als die Besitzer);
-  hier der letzte Stand vom 2026-12-16: `Kern/DECISIONS.md` (Paket,
-  Kontrollzentrum, Schaufenster-Repo) · `Kern/LERNLOG.md` (Lern-Log) ·
-  Isor-Tower-ROADMAP (Fab) · Its D.O.T: DECISIONS (It's D.O.T), GDD
-  (Herzobjekt), ROADMAP (Testarea) · Lane-Defender-DECISIONS (Szene,
-  Zustandsautomat, Ein-Puffer-Rendering, Gelieferter Baustein,
-  Zeichen-Schleife, Balance-Datei) · Model-Viewer-DECISIONS (RAII,
-  Uniform, Tiefenpuffer, UV, Grundhelligkeit, Cubemap, Z-Fighting,
-  Unlit-Shader) · Pathmakers: DECISIONS (27 Kurzformen von
-  Client-Vorhersage bis Schnappschuss), GDD (Pathmakers TD, Send,
-  Wächter) · `Kern/STOERUNGEN.md` (Störung) · `Uni/DECISIONS.md`
-  (Stack-Entscheidung, Frontloading, Fertig-vor-fällig) ·
-  `Kern/WORKFLOW.md` (15 Kurzformen von Session bis Revier).
-  Geparkt am 2026-12-16, damit die Auswahl nicht verloren geht —
-  sonst müssten alle 104 Kurzformen gegengelesen werden.
 - [ ] **Kommentar-Pass als fester Review-Schritt festschreiben** — In
   `Kern/CODE_GUIDELINES.md` (Abschnitt „Kommentare & Datei-Header"
   bzw. Review-Gate) ergänzen: Nach jeder Tipp-Runde und jedem
@@ -110,7 +73,10 @@ nicht und wurden zum 2026-08-25 nachgetragen (`Kern/LOG.md`, Vermerk
   gegen — nie nur in einer Such- oder Diff-Anzeige, die die Darstellung
   verfälschen kann. Anlass: Fehlalarm „`\` statt `//`" am 2026-08-30
   (`Kern/STOERUNGEN.md`); dieselbe Linie wie der Ownership-Vorfall vom
-  2026-08-21 („Befund braucht Beleg").
+  2026-08-21 („Befund braucht Beleg"). Dasselbe gilt für Fakten in
+  einem Session-Auftrag: Sie kommen aus der besitzenden Datei, nicht
+  aus dem Gedächtnis (`Kern/STOERUNGEN.md`, 2026-10-16; angehängt am
+  2026-12-17, Isor).
 - [ ] **Pflege-Fälligkeiten als Hinweis in `pruefen.py`** — Gegenmittel
   zur Störung vom 2026-09-11 (`Kern/STOERUNGEN.md`): ein Hinweis (`?`,
   kein Fund), wenn der letzte Pflegetag-Eintrag in `Kern/LOG.md` älter
@@ -208,30 +174,6 @@ nicht und wurden zum 2026-08-25 nachgetragen (`Kern/LOG.md`, Vermerk
   vergleichen; der Namens-Fallback bleibt für Einträge ohne Pfad.
   Anlass: `Kern/STOERUNGEN.md`, 2026-09-19.
 
-- [ ] **Glossar gegen die jüngeren Besitzerdateien gegenlesen** — Rund
-  24 Kurzformen aus sieben Dateien (CODE_GUIDELINES, `Kern/PFADE.md`,
-  Isor-Tower-ROADMAP, Lane-Defender- und Model-Viewer-DECISIONS,
-  STOERUNGEN, Uni-DECISIONS) standen am 2026-10-16 als
-  Gegenlese-Hinweis an; der neue Glossar-Eintrag „Herzobjekt" aus
-  derselben Sicherung hat den Zeitstempel erneuert und die Hinweise
-  verdeckt — gegengelesen ist davon nur „Lern-Log". Die Kurzformen
-  einmal gegen ihre Besitzerdateien halten, danach
-  `pruefen.py --glossar-ok`. *(Erneut verdeckt am 2026-10-30 durch den
-  Eintrag „Fertig-Linie"; der Stand vom Session-Start nannte 9
-  Hinweise mit 25 Kurzformen — zusätzlich zur Liste oben inzwischen
-  auch die Pathmakers-DECISIONS: Client-Vorhersage, Rig,
-  Brief/Durchsage, Gym.)* *(Stand 2026-10-31: Beim Sichern wurden die
-  fünf angezeigten Gruppen gegengelesen und quittiert — Its_DOT,
-  Lane_Defender, Model_Viewer, Pathmakers, Uni. Offen aus der
-  10-16-Liste bleiben CODE_GUIDELINES, `Kern/PFADE.md`,
-  Isor-Tower-ROADMAP und STOERUNGEN; deren Hinweise sind durch den
-  neuen Zeitstempel weiter verdeckt.)* *(Erneut verdeckt am 2026-11-27
-  durch die Einträge Paket, Kontrollzentrum und Schaufenster-Repo; der
-  Lauf davor nannte 10 Hinweise mit 47 Kurzformen — zusätzlich zu den
-  Listen oben: Isor-Tower-ROADMAP (Fab), Its-DOT-DECISIONS, -GDD und
-  -ROADMAP, Lane-Defender- und Model-Viewer-DECISIONS,
-  Pathmakers-DECISIONS und -GDD, Uni-DECISIONS.)*
-
 - [ ] **Park-Regel um das Wortlaut-Gebot ergänzen** — In
   `Kern/WORKFLOW.md` (Typ Development) heißt es, Architektur-Fragen
   „werden notiert und in den nächsten Design-Abschnitt gegeben" —
@@ -253,50 +195,6 @@ nicht und wurden zum 2026-08-25 nachgetragen (`Kern/LOG.md`, Vermerk
   Formular-Verständnis — getippt wird in Elster von Isor. Anlass: Der
   Steuerberater fürs frühere Gewerbe war unverhältnismäßig teuer.
 
-- [ ] **Commit-Lieferform festschreiben** — In `Kern/WORKFLOW.md`
-  („Session-Ende") die Lieferform des Commit-Vorschlags vollständig
-  benennen: je berührtem Repo eine Datei `COMMIT_<Repo>_V<Nummer>.txt`,
-  abgelegt außerhalb der Repos (Session-Ordner), im Chat als Datei
-  angehängt. Heute sagt die Regel nur „als Datei zum Kopieren" — ohne
-  Ablageort und Benennung; so landeten die Texte am 2026-10-06 in den
-  Repo-Wurzeln und hingen am 2026-10-07 ohne Repo-Zuordnung im Chat
-  (`Kern/STOERUNGEN.md`, beide Einträge; Isors Ja vom 2026-10-07).
-- [ ] **Agenten nur lesend einsetzen** — In `Kern/WORKFLOW.md`
-  (Arbeitsteilung) festschreiben: Agenten prüfen, suchen und bereiten
-  Befunde vor; alles, was schreibt oder veröffentlicht, macht die
-  Hauptsession mit Isors direkter Freigabe. Am 2026-10-07 wurden sieben
-  delegierte Schreibschritte von der Rechteprüfung gesperrt, weil die
-  Freigabe nur über Claude kam (`Kern/STOERUNGEN.md`; Isors Ja vom
-  2026-10-07).
-- [ ] **Jüngste Korrektur zuerst** — In `Kern/ARTIFACT_RULES.md` („Wann
-  geschaut wird", gründliche Prüfung) ergänzen: Bei Zahlen auf einer
-  Seite in der führenden Quelle zuerst nach späteren Korrekturen suchen,
-  dann rechnen. Die Durchsicht vom 23./24.08. übersah so die
-  Poisson-Korrektur vom 08.08. (`Kern/STOERUNGEN.md`; Isors Ja vom
-  2026-10-07).
-- [ ] **VS-Reload-Regel festschreiben** — In `Kern/CODE_GUIDELINES.md`
-  bei der Arbeitsteilung ergänzen: Ändert Claude eine Datei, die in
-  Visual Studio geöffnet ist, wird vor dem nächsten Build der
-  Reload-Dialog bestätigt oder der Tab vorher geschlossen — sonst
-  schreibt der ältere VS-Puffer die Änderungen beim Build ungesehen
-  zurück. Am 2026-10-07 verschwanden so zwei Experiment-Einbauten
-  (`Kern/STOERUNGEN.md`; Isors Ja vom 2026-10-07).
-- [ ] **Abgeleitetes erst bestätigen, dann aufschreiben** — Regel
-  festschreiben (Ort beim Bau wählen, z. B. `Kern/WORKFLOW.md` oder
-  Claudes Gedächtnis): Was Claude aus Skizzen, Bildern oder Andeutungen
-  über den Spielaufbau ableitet, bestätigt Isor, bevor es in eine Datei
-  wandert — Code-Kommentar wie Harness-Dokument. Am 2026-10-10 standen
-  so vertauschte Welten in einem Datei-Header und einer ROADMAP
-  (`Kern/STOERUNGEN.md`; Isors Ja vom 2026-10-11).
-- [ ] **Erst Isors Bericht, dann der Text** — Regel festschreiben (Ort
-  beim Bau wählen, z. B. `Kern/WORKFLOW.md` bei der Doku-Pflicht oder
-  `CLAUDE.md`): Soll ein Text Isors **Urteil** wiedergeben — Reflexion,
-  Teamarbeit, Präsentation, Standortbestimmung —, holt Claude zuerst
-  seinen Bericht ein und schreibt erst danach; Repo-Fakten ergänzen
-  Zahlen und Belege, sie ersetzen den Bericht nicht. Am 2026-10-15
-  entstand so ein vollständiger Abgabetext mit fremden Urteilen, der
-  drei Korrekturrunden kostete (`Kern/STOERUNGEN.md`; Isors Ja vom
-  2026-10-15).
 - [ ] **Bei ausbleibender Antwort auf Typ und Modus einmal nachfassen**
   — `Kern/WORKFLOW.md` regelt in „Typ, Modus und Regler" und „Der
   geerbte Titel", dass gefragt wird, aber nicht, was gilt, wenn keine
@@ -306,6 +204,15 @@ nicht und wurden zum 2026-08-25 nachgetragen (`Kern/LOG.md`, Vermerk
   (`Kern/STOERUNGEN.md`) — ein ganzer Abschnitt lief ohne gesetzten Typ
   und behielt dabei die geerbte Klammer `zu`, die Arbeit für
   abgeschlossen erklärte.
+- [ ] **Regeln für Modellwahl und Agenten** — Festlegen, welche
+  Aufgabe mit welchem Modell und welcher Aufwandsstufe läuft und wann
+  Agenten oder Parallelsessions eingesetzt werden. Ziel: Ressourcen
+  bewusst nutzen, nie für Aufgaben, bei denen ein stärkeres Modell
+  nichts bringt. Bis dahin nennt Claude vor jeder Aufgabe das passende
+  Modell. Eine Design-Frage für die Revision im März (Opus auf Hoch
+  oder Fable). Aufgenommen auf Isors Ja vom 2026-12-17. Dazu gehört
+  die wachsende Berechtigungsliste (`Kern/STOERUNGEN.md`, 2026-08-22):
+  Einmal-Freigaben sammeln sich, ohne dass jemand aufräumt.
 - [ ] **Harness-Ausbau Anfang 2027: Stream-Schicht und
   Gewerbe-Planungsphase** — Zum Studio-Start (Gewerbe Anfang 2027,
   Stream-Start um den März; führendes Doku ist `06_Stream\STREAMLOG.md`
@@ -316,14 +223,6 @@ nicht und wurden zum 2026-08-25 nachgetragen (`Kern/LOG.md`, Vermerk
   die Selbstständigkeits-Fragen (Rechtsform, Krankenversicherung,
   Rente) — bewusst nicht früher. Das Steuer-Modul hat seinen eigenen
   Punkt oben. (Isors Reflexion vom 2026-10-27.)
-- [ ] **Tafel-Nachzug als feste Zeile der Doku-Pflicht** — In
-  `Kern/WORKFLOW.md` (Doku-Pflicht, Immer-Punkte) aufnehmen: Trägt
-  eine Artifact-Seite im `ARTIFACT_INDEX.md` eine Nachzieh-Zusage
-  („bei jedem Sichern"), wird sie beim Sichern geprüft und
-  nachgezogen. Heute steht die Zusage nur im Verzeichnis, das beim
-  Sichern nicht gelesen wird — so fiel der Nachzug am 28. und 29.10.
-  zweimal aus (`Kern/STOERUNGEN.md`, 2026-10-30; Isors Ja vom
-  2026-10-30).
 - [ ] **Review-Gate auch vor Claude-geschriebenen Stücken** — Das Gate
   in `Kern/CODE_GUIDELINES.md` greift gelebt nur vor Isors Bausteinen;
   am 2026-10-31 bekamen zwei Claude-geschriebene Skripte Fehlerlogs
@@ -463,33 +362,3 @@ aufgegangen und bleibt unbesetzt.
   (`Kern/STOERUNGEN.md`). Gefunden hat es Isor, nicht die Prüfliste. Der
   Punkt trifft die Lücke, weil die DECISIONS die einzige Stelle sind, an
   der **verworfene** Wege festgehalten werden.
-- [ ] **ARTIFACT_RULES: Lesepflicht vor dem Bau** (Isors Ja vom
-  2026-11-04) — in `ARTIFACT_RULES.md` → „Wann geschaut wird" der Satz:
-  Vor dem Bau oder Nachzug einer Seite wird diese Datei zuerst gelesen.
-  Gegenmittel zur Störung „Artifact-Seite ohne die Hausregeln gebaut"
-  (`Kern/STOERUNGEN.md`, 2026-11-04): Die Regeldatei existierte, aber
-  kein Ablauf erzwang ihr Lesen — dieselbe Heilung wie beim
-  TODO-Vorfall, nur dass der Anker hier in die Regeldatei selbst gehört.
-- [ ] **Viererpakete: Design-Ausnahme als Halbsatz** (Isors Ja vom
-  2026-11-04) — an die Viererpakete-Regel in `Kern/WORKFLOW.md` der
-  Halbsatz, dass Design-Gespräche frei im Chat laufen (Klickfelder und
-  Pakete sind fürs Sichten und Sortieren, nicht fürs Ausdesignen).
-  Gegenmittel zur Störung „Klickfeld-Dialoge mitten im Design-Gespräch"
-  (`Kern/STOERUNGEN.md`, 2026-11-04).
-- [ ] **Development: Design-Runde vor jeder neuen Klasse** (Isors Ja vom
-  2026-11-07) — in `Kern/WORKFLOW.md` → „Development" der Satz: Bevor
-  eine neue Klasse ein Gerüst oder TODOs bekommt, wird ihr Design
-  (Zweck, Datenmodell, verworfene Varianten samt Folgen) im Chat
-  entschieden — auch bei Claudes Algorithmus-Anteilen, denn Isor tippt
-  und muss das Design kennen. Gegenmittel zur Störung „Gerüst vor
-  Design" (`Kern/STOERUNGEN.md`, 2026-11-07): Die Regel „nur Umsetzung
-  des Vorentschiedenen" existierte, griff aber für das Innere neuer
-  Klassen nicht.
-
-- [ ] **Word-Automation absichern** — Jedes pywin32-Skript, das Word
-  öffnet, schließt Dokument und Word in `try/finally`; Läufe mit
-  `timeout`, und bei Hängern erst die eigenen `/Automation`-Prozesse
-  beenden, dann eine Kopie unter neuem Namen bearbeiten statt
-  denselben Pfad erneut zu öffnen. Festhalten in der Knowledge-Seite
-  oder bei `abgabe_bauen.py`. Belegt am 2026-12-17
-  (`Kern/STOERUNGEN.md`).

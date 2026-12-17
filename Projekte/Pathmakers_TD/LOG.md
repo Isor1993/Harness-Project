@@ -566,8 +566,10 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   Nachtrag 17.12. (Feedback einer Klassenkameradin): Überschriften mit
   zweistelliger Nummer sprangen einen Standard-Tabstopp (1,25 cm) weiter
   nach rechts. Behoben in DE- und EN-docx samt PDF und
-  `4_GamePitch`, feste Textposition 1,5 cm (Ebene 1) und 1,8 cm
-  (Ebene 2); `abgabe_bauen.py` richtet das künftig selbst aus.
+  `4_GamePitch`, danach auf Isors Wunsch Leerzeichen statt
+  Tabstopp: Ebene 1 zwei, Ebene 2 fünf (sichtbar tiefer, Lücke bei
+  ein- und zweistelligen Nummern gleich); `abgabe_bauen.py` macht das
+  künftig selbst.
   Ebenfalls angemerkt: zu viele „, und“-Satzketten (38 Stellen). Im
   Text noch nicht geändert, für künftige Texte als Schreibregel
   übernommen. Neu hochladen entscheidet Isor.

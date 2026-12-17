@@ -221,6 +221,10 @@ hatte.)*
 
 ## Wann geschaut wird
 
+- **Vor dem Bau oder Nachzug einer Seite:** diese Datei zuerst lesen
+  *(Isors Ja vom 2026-11-04)*. Die Regeln existierten, aber kein Ablauf
+  erzwang ihr Lesen. So entstand am 2026-11-04 eine Seite ohne die
+  Hausregeln (`Kern/STOERUNGEN.md`).
 - **Bevor man sich auf eine Seite stützt:** die echte Seite aufrufen, nie
   aus der Erinnerung oder aus einer älteren Fassung zitieren. Seiten
   altern zwischen zwei Sessions.
@@ -243,7 +247,10 @@ hatte.)*
   Durchsicht derselben acht Seiten fand rund dreißig. Deshalb wird je
   Pflegetag zusätzlich genau **eine** Seite inhaltlich geprüft: die
   echte Seite abrufen, jede Aussage und Zahl gegen Code und führende
-  Quelle halten, Befunde in die Vorschlagsliste; danach bekommt die
+  Quelle halten — **bei Zahlen zuerst in der führenden Quelle nach
+  späteren Korrekturen suchen, dann rechnen** (die Durchsicht vom
+  23./24.08. übersah so die Poisson-Korrektur vom 08.08.; Isors Ja vom
+  2026-10-07) —, Befunde in die Vorschlagsliste; danach bekommt die
   Seite im `ARTIFACT_INDEX.md` die Zeile `Geprüft` mit dem Datum.
   **Dran ist, in dieser Reihenfolge** *(seit 2026-10-07)*:
   1. eine Seite **ohne** `Geprüft`-Zeile — sie wurde nie gründlich

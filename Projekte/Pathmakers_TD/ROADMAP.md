@@ -722,6 +722,11 @@ lebt oben auf der Status-Tafel.
   Pipeline-Test; Minimal-HUD deckt „erste GUI" ab.
   Paket: Build, Ist-Soll-Präsentation, GDD-Update (Änderungen
   markiert).
+  **Beim GDD-Update ausprobieren (Isor, 2026-12-17):** Blocksatz statt
+  linksbündig. Die Dozentin findet ihn schöner, Stilfrage ohne
+  Punktabzug. Isors Einwand aus einem früheren Versuch waren zu große
+  Wortabstände. Gegenmittel ist die automatische Silbentrennung. Erst
+  ansehen, dann entscheiden.
 - [ ] **M4 · Beta** — fertig **Do 22.01.**, Abgabe Fr 29.01.,
   Präsentation Do 04.02. Bauzeit: die Ferien (27.12.–22.01.).
   UI-Design-Runde zuerst, dann Umsetzung + Menü-Branding raus. Assets

@@ -46,7 +46,7 @@ Welche C++-Konvention greift, entscheidet das Ziel-Repo:
 | Ziel | Konvention |
 |---|---|
 | Konsolenprojekt (`Kern/PFADE.md` → `PROJEKT_LANE_DEFENDER`) | SAE-C++-Konvention — Uni-Pflicht, die Abgabe wird danach bewertet |
-| 3D-Model-Viewer (OpenGL, Aufgabe 2 des Moduls 5-101 — eigenes Repo folgt) | SAE-C++-Konvention, wie im Konsolenprojekt — Dozenten-Auskunft vom 2026-09-10 |
+| 3D-Model-Viewer (OpenGL, Aufgabe 2 des Moduls 5FSC0XD101_P, eigenes Repo `PROJEKT_MODEL_VIEWER`) | SAE-C++-Konvention, wie im Konsolenprojekt — Dozenten-Auskunft vom 2026-09-10 |
 | Unreal (`Kern/PFADE.md` → `PROJEKT_UNREAL`) | Epic C++ Coding Standard — von Epic vorgegeben |
 
 Beide sind Vorgaben, keine Auswahl: Im Konfliktfall mit Gewohnheiten
@@ -160,6 +160,12 @@ als die SAE-Vorgabe aus Block 1 und erfüllt sie damit mit.
 Arbeitsteilung: Isor tippt Code ohne Kommentare; Header, Summaries und
 Kommentare ergänzt Claude automatisch beim Review bzw. wenn Code
 geschrieben wurde (vereinbart 2026-07-18).
+
+Ändert Claude eine Datei, die in Visual Studio offen ist, wird vor dem
+nächsten Build der Reload-Dialog bestätigt oder der Tab vorher
+geschlossen. Sonst schreibt der ältere VS-Puffer die Änderung beim
+Build ungesehen zurück (2026-10-07: zwei Einbauten verschwunden,
+`Kern/STOERUNGEN.md`; Isors Ja vom selben Tag).
 
 ### Datei-Header
 Jede Code-Datei beginnt mit diesem Block — `.cs` in Unity-Projekten,

@@ -76,6 +76,21 @@ durchlesen.**
   Sichttest (Prüfschritte 1 und 2).
 - **Word selbst** bleibt für Feldwerte und Verzeichnisse zuständig
   (`Strg+A`, `F9`) und für den PDF-Export mit aktualisierten Feldern.
+- **Word per Skript (pywin32)** nur nach drei Regeln, seit dem
+  Hänger vom 2026-12-17 (`Kern/STOERUNGEN.md`):
+  1. Eigenes Word starten (`DispatchEx`, nicht `Dispatch`). Sonst
+     hängt sich das Skript an ein offenes Word an und schließt es
+     am Ende mit.
+  2. Dokument und Word im `finally` schließen, auch nach einem Fehler.
+     Ein liegengebliebenes unsichtbares Word sperrt die Datei.
+  3. Hängt ein Lauf trotzdem, erst nur die eigenen unsichtbaren
+     Word-Prozesse beenden, dann eine **Kopie unter neuem Namen**
+     bearbeiten. Word merkt sich einen Absturz für den Pfad, derselbe
+     Pfad hängt danach weiter.
+
+  Vorbild ist `mit_titelteil_mergen` in `Kern/Werkzeuge/abgabe_bauen.py`,
+  das Fachwissen dazu steht im Wissensarchiv unter
+  `Werkzeuge\word-per-skript-steuern.md` (`Kern/PFADE.md` → `KNOWLEDGE`).
 - **Handarbeit am entpackten XML** bleibt nötig, wo gezielt in
   bestehenden Text eingegriffen wird — dafür gibt es kein Werkzeug.
 - **Nur lesen, nichts ändern:** Ein `.docx` lässt sich per Python in

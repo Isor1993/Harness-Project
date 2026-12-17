@@ -22,16 +22,15 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-17 nachts — Development-Abschnitt: Harvard-
-Quellen im GDD, Upload durch Isor, englische GDD-Fassung; Doku in LOG
-und DECISIONS Pathmakers, G2 und M2 abgehakt)*
+*(überschrieben 2026-12-17 abends — Development am Harness: Liegengebliebenes,
+Glossar, Paket A und Störungs-Chronik erledigt, `Kern/LOG.md`)*
 
-**Kommt Dozentinnen-Feedback zur M2-Abgabe:** erst ansehen, dann
-entscheiden (offene Feinheiten: spitze Klammern, „o. O."). Sonst weiter
-mit Slow (ROADMAP Pathmakers → P-R). Liegen geblieben:
-Python-PATH/pywin32 und Hook · Word-Automation absichern
-(`Kern/ROADMAP.md`) · Glossar-Gegenlesen · Pfad-Fund
-`ARTIFACT_INDEX.md:971`.
+**Weiter am Harness:** Paket B wählen und mit der Design-Runde
+beginnen (`Kern/ROADMAP.md` → Pakete; Paket C1 „Glossar-Quittung"
+gleich mitdenken, der Zeitstempel-Fehlalarm kam heute dreimal).
+Vorher 2 Minuten: die zwei Kommentar-Punkte der ROADMAP zusammenlegen.
+Offen für Isor: Zwischenversion für Paket A jetzt oder im März.
+Kommt Dozentinnen-Feedback zur M2-Abgabe, hat es Vorrang.
 
 ---
 

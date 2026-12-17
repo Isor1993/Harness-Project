@@ -58,7 +58,10 @@ Normalfall schweigt; so sagt die Klammer etwas, wenn sie etwas sagt.
 **Arbeitsteilung:** Das **Thema gehört Isor** — er benennt die Session,
 und Claude ändert daran kein Wort. Die **Klammer gehört Claude**: Er
 setzt sie beim ersten Typ und schreibt sie bei jedem Wechsel um. Fehlt
-eine Klammer, hängt er sie an, ohne den Rest anzufassen.
+eine Klammer, hängt er sie an, ohne den Rest anzufassen. Nach jedem
+Umbenennen prüft er den alten Titel aus der Rückmeldung und stellt ein
+überschriebenes Thema sofort wieder her *(seit 2026-12-17; `STOERUNGEN.md`,
+2026-08-25)*.
 
 **Der geerbte Titel** *(seit 2026-08-26)*: Eine frische Session kann den
 Titel der vorigen tragen, samt deren Klammer `zu`. Das ist **kein Thema,
@@ -144,13 +147,28 @@ Altbestand bewerten — werden **höchstens vier Posten pro Runde**
 vorgelegt, jeder mit Claudes Einschätzung und einem Zielvorschlag. Dann
 Isors Entscheidung abwarten, ausführen, nächstes Paket. Nie zwei Pakete
 auf einmal. Grund: Längere Listen werden abgenickt statt geprüft, und
-geprüft werden sollen sie.
+geprüft werden sollen sie. **Design-Gespräche sind ausgenommen**
+*(Isors Ja vom 2026-11-04)*: Sie laufen frei im Chat. Klickfelder und
+Pakete sind fürs Sichten und Sortieren da, nicht fürs Ausdesignen.
 
 ### Arbeitsteilung am Text (Isor, 2026-08-08)
 Korrekturen an bestehendem Text schreibt Claude direkt. **Neue
 Fachkapitel formuliert Isor selbst**; Claude liefert Struktur, geprüfte
 Fakten und Zahlen und glättet hinterher. Grund: Der Text soll von ihm
 kommen, und das Durchgehen ist zugleich das Lernen des Stoffs.
+
+**Abgeleitetes wird erst bestätigt, dann aufgeschrieben** *(Isors Ja
+vom 2026-10-11)*. Was Claude aus Skizzen, Bildern oder Andeutungen
+ableitet, etwa den Spielaufbau, bestätigt Isor, bevor es in eine Datei
+wandert. Das gilt für Code-Kommentare wie für Harness-Dokumente. Am
+2026-10-10 standen so vertauschte Welten in einem Datei-Header und
+einer ROADMAP (`STOERUNGEN.md`).
+
+**Erst Isors Bericht, dann der Text** *(Isors Ja vom 2026-10-15)*.
+Soll ein Text Isors Urteil wiedergeben, also Reflexion, Teamarbeit,
+Präsentation oder Standortbestimmung, holt Claude zuerst seinen Bericht
+ein und schreibt erst danach. Repo-Fakten ergänzen Zahlen und Belege,
+sie ersetzen den Bericht nicht (`STOERUNGEN.md`, 2026-10-15).
 
 ## Session-Typen
 
@@ -165,6 +183,13 @@ Bausteine vorentscheiden.
 
 ### Development
 Nur Umsetzung dessen, was vorentschieden ist.
+**Design-Runde vor jeder neuen Klasse** *(Isors Ja vom 2026-11-07)*:
+Bevor eine neue Klasse ein Gerüst oder TODOs bekommt, wird ihr Design
+im Chat entschieden: Zweck, Datenmodell und verworfene Varianten samt
+Folgen. Das gilt auch bei Claudes Algorithmus-Anteilen, denn Isor tippt
+und muss das Design kennen. „Vorentschieden" hatte bis dahin nur den
+Baustein als Ganzes erfasst, nicht das Innere neuer Klassen
+(`STOERUNGEN.md`, 2026-11-07).
 **Entwurf vor Gerüst (seit 2026-08-05):** Bevor Claude ein Gerüst zeigt,
 beschreibt Isor in zwei Sätzen, was das Stück tun muss und welche Werte
 es braucht. Erst danach kommt das Gerüst, und der Vergleich zeigt, wo der
@@ -301,6 +326,13 @@ das **Revier**, wer schreiben darf *(seit 2026-08-25; Begründung in
   dieselbe Schicht, entscheidet Isor, wer schreibt: Nur er sieht beide
   Sessions. Der Session-Titel bleibt dabei Anzeige, kein Beleg (siehe
   „Der Typ steht im Session-Titel").
+
+### Agenten *(seit 2026-12-17, Isors Ja vom 2026-10-07)*
+Agenten prüfen, suchen und bereiten Befunde vor. Alles, was schreibt
+oder veröffentlicht, macht die Hauptsession mit Isors direkter
+Freigabe. Eine Freigabe, die nur über Claude weitergereicht wird,
+sperrt die Rechteprüfung (`STOERUNGEN.md`, 2026-10-07). Jeder
+Agenten-Befund wird vor dem Einbau am Original nachgeprüft.
 
 ## Die Befehle
 
@@ -560,7 +592,7 @@ nicht mehr den Überblick habe")*. Dieser Abschnitt besitzt die
 | `Kern/Werkzeuge/pruefen.py` | Verweise · Chronik-Format · Befehle gegen Arbeitskopie · Zahlwörter · Glossar · Hooks gegen Vorlage · Pfade gegen `PFADE.md` · Artifact-IDs im Knowledge · liegengebliebene Befundlisten | Session-Start (**per Hook erzwungen**) und jedes `/harness:sichern` | Skript |
 | `Kern/Werkzeuge/index_bauen.py` | fehlt eine `Ownership:`-Zeile? | wenn Dateien dazukommen oder wegfallen | Skript |
 | `Projekte/<Name>/Werkzeuge/prefab_status.py` *(Unity-Altstand, ruht seit der Stack-Entscheidung — `Uni/DECISIONS.md`, 2026-09-07)* | welche Prefabs es gibt und was auffiel | bei Projektarbeit am Unity-Altstand | Skript und Mensch |
-| **Review-Gate** (`CODE_GUIDELINES.md`) | Fattening · Enum-Sicherheit · Werkzeugwahl · Naming · Artifact-Bezug | vor dem Coden | Mensch und Claude |
+| **Review-Gate** (`CODE_GUIDELINES.md`) | Fattening · Enum-Sicherheit · Werkzeugwahl · Naming · Artifact-Bezug · Log-Check | vor dem Coden | Mensch und Claude |
 | **Doku-Pflicht** (unten) | Knowledge- · Störungs- · INDEX- · Glossar-Frage | jedes `/harness:sichern` | Claude fragt, Isor entscheidet |
 | **Pflegetag** (`/harness:sonntag`) | stimmen die Artifact-Seiten noch? | wöchentlich | Mensch und Claude |
 | **Typ Prüfung** (oben) | stimmt der Inhalt? | auf Zuruf | Mensch und Claude |
@@ -605,6 +637,11 @@ Immer, bei jedem Typ:
    Arbeit — Claude schreibt, sobald etwas selbst gelang, Hilfe nötig war
    oder ein Fehlerbild auftrat. Diese Frage ist nur das Netz dagegen,
    dass das Laufende einschläft; „nichts Neues" ist eine gültige Antwort.
+6. **Tafel-Nachzug** *(seit 2026-12-17, Isors Ja vom 2026-10-30)*.
+   Trägt eine Artifact-Seite im `ARTIFACT_INDEX.md` die Zusage „bei
+   jedem Sichern", wird sie jetzt geprüft und nachgezogen. Die Zusage
+   steht nur im Verzeichnis, und das wird beim Sichern nicht gelesen.
+   So fiel der Nachzug am 28. und 29.10. zweimal aus (`STOERUNGEN.md`).
 
 Nach Typ zusätzlich:
 
@@ -624,6 +661,10 @@ Nach Typ zusätzlich:
   (vierstellig hochgezählt; die nächste Nummer wird per `git log`
   nachgeschlagen, nicht geschätzt). Titel und Beschreibung auf Englisch.
   Isor committet selbst über **GitHub Desktop** — der Vorschlag kommt
-  deshalb als Datei zum Kopieren, nie als `git commit`-Befehl. Claude
-  committet und pusht nicht.
+  deshalb als Datei zum Kopieren, nie als `git commit`-Befehl: je
+  berührtem Repo eine Datei `COMMIT_<Repo>_V<Nummer>.txt`, abgelegt
+  **außerhalb** der Repos im Session-Ordner von Claude und im Chat als
+  Datei angehängt. In einer Repo-Wurzel hat sie nichts zu suchen, sonst
+  landet sie im nächsten Commit *(seit 2026-12-17, Isors Ja vom
+  2026-10-07)*. Claude committet und pusht nicht.
   Die Bedeutung der Nummer steht in `VERSIONIERUNG.md`.

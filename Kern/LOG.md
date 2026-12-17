@@ -733,3 +733,72 @@ damals, nicht den von heute.
   (offene Fragen, Entwurf) bleiben in jeder Abgabefassung draußen.
   Erster Nutzer ist das GDD von It's D.O.T. *(Nachgetragen am
   2026-10-23 — die Zeile fehlte beim Sichern der GDD-Session.)*
+- 2026-12-17 — **Liegengebliebenes aus „Für die nächste Session"
+  abgearbeitet.** Python 3.14 steht jetzt im Benutzer-PATH vor dem
+  Store-Alias-Ordner (Isors Wahl gegen die Umstellung des Hooks auf
+  `py`); geprüft mit frischem PATH: `python` findet die Installation,
+  pywin32 lädt. `abgabe_bauen.py` fragt pywin32 vor Sicherung und Bau
+  ab, startet ein eigenes Word (`DispatchEx`, vorher konnte `Quit()`
+  ein offenes Word mitschließen) und schließt Dokument und Word im
+  `finally`; geprüft per Kompilieren und echtem Word-Start. Die drei
+  Regeln für Word-Skripte stehen in `Uni/DOCX_RULES.md` → „Werkzeuge"
+  (Harness, nicht Knowledge: eine Arbeitsregel, kein Fachwissen).
+  Pfad-Fund `ARTIFACT_INDEX.md:971` über die Marke `DATENBAUM`
+  behoben (Prüfung 7: 0 Funde). Glossar teilweise gegengelesen,
+  23 Kurzformen: drei veraltete Abschnittsverweise (Send, Wächter,
+  Stack-Entscheidung) korrigiert, Unlit-Shader um den Umriss ergänzt.
+  Das Zahlwort `GDD.md:202` („Zwei Währungen") bleibt, abgegebener
+  Text (Isor).
+- 2026-12-17 — **Glossar-Gegenlesen abgeschlossen**, alle 104
+  Kurzformen quittiert (`pruefen.py --glossar-ok`, Prüfung 5: 0 Funde).
+  Den Rest lasen zwei Agenten nur lesend gegen, jeder Fund wurde am
+  Original nachgeprüft. Korrigiert: sieben Abschnittsverweise (Bühne,
+  rigId, First-Regel, Frag-im-Takt, It's D.O.T, Auslöser, Review-Gate),
+  Tropf (P-B8 gestrichen), Gesperrte Zelle (`PathGrid` → `BuildGrid`),
+  rigId (Getter `GetRigId`), Auslöser (Original in `Kern/Befehle/`),
+  Review-Gate (sechs Punkte, auch in der Prüfebenen-Tabelle von
+  `Kern/WORKFLOW.md`). Dabei „5-101" → „5FSC0XD101_P" in
+  `CODE_GUIDELINES.md` und `PFADE.md`, „eigenes Repo folgt" beim
+  Model-Viewer ersetzt. Der doppelte ROADMAP-Punkt vom 2026-10-16
+  ging im neueren auf, beide sind damit erledigt.
+- 2026-12-17 — **Paket A, Runde 1: vier Regel-Nachzüge** (alle mit
+  Isors Ja vom 2026-10-07, Wortlaut am 2026-12-17 abgenommen):
+  Commit-Lieferform (`Kern/WORKFLOW.md`, Session-Ende), Agenten nur
+  lesend (`Kern/WORKFLOW.md`, neuer Abschnitt „Agenten"), jüngste
+  Korrektur zuerst (`Kern/ARTIFACT_RULES.md`, gründliche Prüfung),
+  VS-Reload (`Kern/CODE_GUIDELINES.md`, Arbeitsteilung). Neu in der
+  ROADMAP: „Regeln für Modellwahl und Agenten".
+- 2026-12-17 — **Paket A, Runde 2: vier Regel-Nachzüge**, Wortlaut am
+  selben Tag abgenommen: Abgeleitetes erst bestätigen und erst Isors
+  Bericht, dann der Text (`Kern/WORKFLOW.md`, Arbeitsteilung am Text),
+  Tafel-Nachzug als Immer-Punkt 6 der Doku-Pflicht, Lesepflicht vor dem
+  Bau (`Kern/ARTIFACT_RULES.md`, Wann geschaut wird). „Review-Gate auch
+  vor Claude-Stücken" bleibt offen, sein Zuschnitt ist fürs
+  Harness-Update vermerkt.
+- 2026-12-17 — **SessionStart-Hook läuft wieder.** Beim Fortsetzen der
+  Session meldete er sich mit `[SessionStart-Hook]` (1 Fund), der erste
+  Lauf nach zehn Ausfällen seit dem 2026-12-11. Ursache war das
+  fehlende Python im PATH. Der ROADMAP-Punkt ist erledigt, die
+  Störungsreihe geschlossen.
+- 2026-12-17 — **Paket A, Runde 3: die letzten zwei Regel-Nachzüge**
+  in `Kern/WORKFLOW.md`: Design-Ausnahme bei den Viererpaketen und
+  Design-Runde vor jeder neuen Klasse (Typ Development). Damit sind
+  alle ROADMAP-Punkte mit vermerktem Ja eingetragen, bis auf
+  „Review-Gate auch vor Claude-Stücken" (Zuschnitt beim
+  Harness-Update).
+- 2026-12-17 — **Paket A, Störungs-Chronik nachgeführt:** 25
+  Stand-Zeilen in `Kern/STOERUNGEN.md` auf „behoben" gesetzt, deren
+  Gegenmittel nachweislich in einer Regeldatei steht (darunter die neun
+  Hook-Ausfälle). Ein lesender Agent hat vorsortiert, jede Verankerung
+  wurde am Original nachgeprüft. 18 Einträge bleiben offen, weil ihr
+  ROADMAP-Punkt noch steht; 11 unklare gehen an Isor.
+- 2026-12-17 — **Die elf unklaren Störungen entschieden** (Isor, drei
+  Pakete): fünf geschlossen (Angekündigte Fragen, Auswahl statt
+  Vorschlag, fremde Schicht, Gemeinschaftsboden, Theorie-Happen), eine
+  über einen neuen Satz in `Kern/WORKFLOW.md` behoben (Titel nach dem
+  Umbenennen gegenprüfen), eine ruht mit dem Unity-Altstand, vier zeigen
+  jetzt auf ROADMAP-Punkte (zwei auf die Typ/Modus-Punkte, die
+  Berechtigungsliste auf „Regeln für Modellwahl und Agenten", die
+  Engine-Angabe auf „Datei-Befunde nur aus der Originalquelle").
+  Damit ist Paket A bis auf „Review-Gate auch vor Claude-Stücken"
+  abgearbeitet.

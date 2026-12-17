@@ -43,7 +43,8 @@ urteilte.
 ihn zu stellen. Isor musste nachfragen.
 **Ursache:** Reiner Ausführungsfehler, keine fehlende Regel.
 **Regel:** —
-**Stand:** offen. Beobachten, ob es sich wiederholt.
+**Stand:** behoben 2026-12-17 — beobachtet, kein Wiederholungsfall seit
+dem 2026-08-21 (Isor).
 
 ### 2026-08-22 — Kopfvorlage im Trennskript nicht je Datei angepasst
 **Was:** Die sieben neuen Projekt-Entscheidungsdateien trugen alle den Titel
@@ -89,8 +90,8 @@ Liste, nicht ein Muster. So sind die 314 entstanden.
 **Regel:** Fehlte. Bei einmaligen Befehlen „nur diesmal" wählen; dauerhaft
 nur, wenn der Befehl als Muster taugt. Sonst wächst die Liste in Wochen
 wieder auf ihren alten Stand.
-**Stand:** offen — die zwei Einträge sind am 2026-08-22 entfernt, die
-Ursache bleibt: Sie liegt in der Bedienung, nicht in der Datei.
+**Stand:** offen — aufgegangen im ROADMAP-Punkt „Regeln für Modellwahl
+und Agenten" (`Kern/ROADMAP.md`, Isor am 2026-12-17).
 
 ### 2026-08-22 — Typ des Abschnitts nie erfragt
 **Was:** Beim ersten Lauf von `/harness:sichern` war der Typ des
@@ -155,8 +156,8 @@ danach in einem Satz.
 **Regel:** Vorhanden und ausreichend. Der Fehler lag in der Anwendung,
 nicht in der Formulierung. Merkmal für den Wiederholungsfall: Wenn beide
 Antworten dieselbe Arbeit nach sich ziehen, ist es ein Detail.
-**Stand:** offen. Beobachten, ob es sich wiederholt — wie beim Eintrag
-vom 2026-08-21 oben.
+**Stand:** behoben — die Regel steht in `CLAUDE.md` → „Rückfrage an der
+Weggabelung, Empfehlung im Detail" (geschlossen am 2026-12-17, Isor).
 
 ### 2026-08-23 — Überholten Planabschnitt als gültig vorgelesen
 **Was:** Beim Session-Start gab Claude den Stand aus `PLAN.md` wieder und
@@ -174,8 +175,9 @@ gehalten, sondern vorgelesen.
 „Ablauf von `/harness:ende`", der die stehenden Punkte einmal bestätigt
 oder meldet. Ausführlich als Befund **P2** in
 `_HARNESS_PRUEFUNG_1_0_0.md`.
-**Stand:** offen. `PLAN.md` und `Kern/DECISIONS.md` sind am selben Tag
-richtiggestellt; die Regel selbst ist unverändert.
+**Stand:** behoben 2026-08-23 — die stehen gebliebenen PLAN-Punkte
+werden bei `/harness:ende` gegen den Stand gehalten (`Kern/WORKFLOW.md`
+→ Ablauf von `/harness:ende`, „Plan nachziehen").
 
 ### 2026-08-23 — Befundliste lag außerhalb des Repos
 **Was:** Eine Parallel-Session prüfte die acht Altbestand-Artifacts gegen
@@ -228,9 +230,8 @@ Gegenteil, und zwar für **jede** Art von Befund.
 **Regel:** Vorhanden und ausreichend, der Fehler lag in der Anwendung.
 Zweiter Fall derselben Sorte an einem Tag — der erste war der
 vorgelesene Planabschnitt oben.
-**Stand:** offen. Der eigentliche Fund dahinter ist kein Fehlverhalten,
-sondern eine Lücke: **Typ und Modus sind nirgends sichtbar** — weder
-während der Session noch hinterher. Als Aufgabe in `Kern/ROADMAP.md`.
+**Stand:** behoben 2026-08-23 — der Typ steht seither als Klammer im
+Session-Titel (`Kern/WORKFLOW.md` → „Der Typ steht im Session-Titel").
 
 ### 2026-08-23 — Befehlsdateien mit einem BOM zerschossen
 **Was:** Claude schrieb die zehn Befehlsdateien beim Pfad-Umbau mit
@@ -271,10 +272,10 @@ Regler"), der Fehler lag in der Anwendung. **Zweiter Vorfall dieser
 Sorte:** Der erste ist der Eintrag vom 2026-08-22 „Typ des Abschnitts nie
 erfragt", aus dem die Regel überhaupt entstanden ist. Damals fehlte sie,
 diesmal wurde sie übergangen.
-**Stand:** offen. Zu beobachten, ob ein in der Übergabe vorgeschlagener
-Typ die Frage regelmäßig verdrängt — dann liegt die Lücke im Format des
-Abschnitts „Für die nächste Session", der einen Vorschlag heute nicht von
-einer Festlegung unterscheidet.
+**Stand:** offen — das Gegenmittel wird in drei ROADMAP-Punkten gebaut:
+„Die Handgriffe vor Punkt 4 in `CLAUDE.md` nennen", „Bei ausbleibender
+Antwort auf Typ und Modus einmal nachfassen" und Paket B
+(`Kern/ROADMAP.md`; zugeordnet am 2026-12-17, Isor).
 
 ### 2026-08-23 — Das Prüfwerkzeug scheiterte an seinem eigenen Fund
 **Was:** `pruefen.py` brach mit einem `UnicodeEncodeError` ab, sobald
@@ -310,8 +311,8 @@ stehen lässt.
 Gegenmittel: Die Rückmeldung des Umbenennens nennt den alten Titel —
 nach jedem Setzen gegenprüfen und ein überschriebenes Thema sofort
 wiederherstellen.
-**Stand:** offen — der Werkzeug-Mangel bleibt; das Gegenmittel hat im
-selben Vorfall funktioniert.
+**Stand:** behoben 2026-12-17 — das Gegenprüfen nach dem Umbenennen
+steht in `Kern/WORKFLOW.md` → „Der Typ steht im Session-Titel".
 
 ### 2026-08-26 — In die fremde Schicht geschrieben statt gemeldet
 **Was:** Die Repo/Git-Session (Revier: Kern) schrieb zwei Einträge in
@@ -331,19 +332,8 @@ Schichten, das **Revier** folgt trotzdem dem Fokus des Abschnitts.
 hat sie nicht. Merkmal für den Wiederholungsfall: Wenn eine Datei
 außerhalb der eigenen Schicht liegt, ist die Frage nicht „passt der
 Inhalt dorthin", sondern „ist es mein Revier".
-**Stand:** offen. Beobachten, ob der schichtübergreifende Gegenstand
-regelmäßig zum Schreiben verführt — dann fehlt in der Regel ein Satz
-für genau diesen Fall.
-**Zum Nachbareintrag:** „Zwei Sessions wollten dieselbe Datei
-schreiben" (unten, gleicher Tag) beschreibt **denselben** Zusammenstoß
-von der anderen Seite und urteilt milder — „beide Sessions handelten
-für sich richtig". Das trifft auf die Projekt-Session zu: Sie schrieb
-in ihr eigenes Revier und konnte nicht wissen, dass jemand von außen
-hineinschreibt. Für **diese** Seite gilt es nicht: Die Regel hängt am
-eigenen Fokus, nicht am Wissen über die Nachbarsession, und war damit
-ohne jede Sichtbarkeit befolgbar. Beide Einträge bleiben stehen — eine
-Chronik wird nicht geändert —, aber wer nur einen liest, bekommt den
-Vorfall halb.
+**Stand:** behoben — die Revier-Regel steht in `Kern/WORKFLOW.md` →
+„Parallele Sessions" (geschlossen am 2026-12-17, Isor).
 
 ### 2026-08-26 — Zwei Sessions wollten dieselbe Datei schreiben
 **Was:** Die Design-Session „Isor's Tower · Multiplayer" wollte
@@ -365,9 +355,8 @@ kein Regelwerk, sondern das Werkzeug: Ein Schreibversuch auf einen
 veränderten Stand wird abgewiesen. Kandidat als bewusste Gegenmaßnahme:
 Vor dem Ersetzen einer ganzen Datei wird sie unmittelbar davor erneut
 gelesen, nicht nur zu Beginn des Abschnitts.
-**Stand:** offen. Der Zusammenstoß selbst ist aufgelöst — der fremde
-Punkt steht unverändert in der neuen `ROADMAP.md`, im Abschnitt „Nach dem
-Prototyp", mit Herkunftsvermerk.
+**Stand:** behoben 2026-08-26 — Neulesen vor dem Ersetzen steht in
+`Kern/WORKFLOW.md` → „Parallele Sessions".
 
 ### 2026-08-26 — „Später, nur bei Bedarf" ist ein blinder Fleck
 **Was:** In `Kern/ROADMAP.md` stand unter „Später, nur bei Bedarf" der
@@ -396,9 +385,9 @@ dessen **Voraussetzung** weggefallen ist. Kandidat als Gegenmaßnahme:
 Der Prüfbogen bekommt eine sechste Frage für Listendateien — *steht jeder
 zurückgestellte Punkt noch auf einer Grundlage, die es gibt?* Nicht
 maschinell prüfbar; ein Skript sieht die verworfene Architektur nicht.
-**Stand:** offen als Bauart. Der konkrete Punkt ist am 2026-08-26
-erledigt: archiviert in `Kern/_ARCHIV.md`, ersetzt durch Prüfung 8, und
-die unprüfbare Bedingung bei „ClaudeSetup" ist auf Zuruf umgestellt.
+**Stand:** behoben 2026-08-26 — der Prüfbogen fragt bei Listendateien
+nach der Grundlage jedes zurückgestellten Punkts (`Kern/WORKFLOW.md` →
+„Prüfung").
 
 ### 2026-08-26 — Session-Thema überschrieben, Wiederholungsfall
 **Was:** Beim Setzen der Klammer zu Beginn dieser Session hieß der Titel
@@ -424,8 +413,9 @@ gewesen, das neue Thema **vorzuschlagen** statt es zu setzen; Claude hat
 den alten Titel immerhin gemeldet, weil das Werkzeug ihn zurückgibt —
 genau das Gegenmittel aus dem Eintrag vom 2026-08-25, das hier den
 Nachweis überhaupt erst möglich machte.
-**Stand:** offen. Das Thema `Harness · Restpunkte` steht und ist von
-Isor nicht beanstandet, der Regelfall bleibt ungeklärt.
+**Stand:** behoben 2026-08-26 — der geerbte Titel ist in
+`Kern/WORKFLOW.md` → „Der geerbte Titel" geregelt: vorschlagen, nicht
+setzen.
 
 ### 2026-08-26 — Niemand fragt, ob eine temporäre Liste überfällig ist
 **Was:** `_HARNESS_PRUEFUNG_1_0_0.md` lag vom 2026-08-23 bis zum
@@ -664,8 +654,9 @@ nicht eingeplant.
 Bestands. Gegenmittel benannt und bereits als Werkzeug-Punkt in
 `Projekte/Isor_Tower/ROADMAP.md` (verwaiste Listen-Overrides erkennen,
 2026-09-06).
-**Stand:** offen — der Werkzeug-Punkt steht; Claudes eigene
-Inline-Prüfungen beachten die size-Zeile seit dem Vorfall.
+**Stand:** ruht mit dem Unity-Altstand von Isor's Tower
+(`Projekte/Isor_Tower/_ARCHIV.md`); wird nur aufgegriffen, wenn das
+Projekt wieder angefasst wird (Isor, 2026-12-17).
 
 ### 2026-09-06 — Abgabetext-Auftrag zielte auf ein Dokument, das es nicht gibt
 **Was:** Die Endsession vom Vormittag hinterließ nach Abschluss von
@@ -701,9 +692,10 @@ dem 2026-08-22 und wurde damals aus genau diesem Aussetzer geschrieben —
 sie ist eine Verhaltensregel geblieben und hat sich damit zum zweiten Mal
 als vergesslich erwiesen (`DOC_RULES.md`, Abschnitt 1: Ein
 Ausführungsfehler gehört automatisiert oder ins Format eingebaut).
-**Stand:** offen — kein ROADMAP-Punkt auf Isors Entscheidung
-(2026-09-06). Der Schaden blieb aus, weil Isor den Typ selbst benannt
-hatte; die Doku-Pflicht konnte am Ende darauf zurückgreifen.
+**Stand:** offen — das Gegenmittel wird in drei ROADMAP-Punkten gebaut:
+„Die Handgriffe vor Punkt 4 in `CLAUDE.md` nennen", „Bei ausbleibender
+Antwort auf Typ und Modus einmal nachfassen" und Paket B
+(`Kern/ROADMAP.md`; zugeordnet am 2026-12-17, Isor).
 
 ### 2026-09-06 — Zweimal ins Bauen gerutscht, bevor das Design stand
 **Was:** In einer Design-Session begann Claude zweimal zu modellieren,
@@ -737,8 +729,8 @@ Sessions sieht.
 „Gemeinschaftsboden". Gegenmittel wäre eine ausdrückliche
 Zuruf-Ausnahme in der Regel; als ROADMAP-Punkt am 2026-09-07 bewusst
 **nicht** aufgenommen (Isor: nur notieren).
-**Stand:** offen. Beobachten, ob der Fall wieder auftritt — beim
-zweiten Mal die Ausnahme-Frage neu stellen.
+**Stand:** behoben 2026-12-17 — beobachtet, kein zweiter Fall bis zum
+2026-12-17 (Isor).
 
 ### 2026-09-11 — Kommentar-Arbeitsteilung beim Review nicht angewandt
 **Was:** Beim Review der Ü3-Funktionen im Lane Defender gab Claude Isor
@@ -823,8 +815,8 @@ den Zweck des Lernmodus.
 Gegenmittel benannt (der Theorie-Happen als fester erster Schritt in
 jedem Aufgabenzettel), auf Isors Entscheidung vom 2026-09-12 bewusst
 **nicht** als ROADMAP-Punkt aufgenommen — erst bei Wiederholung.
-**Stand:** offen — im Vorfall behoben (Modelle nachgeliefert, die
-Erklärung auf eine einzige Unterscheidung eingedampft), beobachten.
+**Stand:** behoben 2026-12-17 — im Vorfall behoben, kein
+Wiederholungsfall bis zum 2026-12-17 (Isor).
 
 ### 2026-09-13 — Kommentar-Arbeitsteilung an Isor delegiert
 **Was:** Claude packte die SAE-Datei-Köpfe der neuen Output-Dateien in
@@ -979,10 +971,8 @@ Repo.
 „Session-Ende"). **Gegenmittel:** die Lieferform dort festschreiben —
 je Repo eine Datei `COMMIT_<Repo>_V<Nummer>.txt`, abgelegt außerhalb
 der Repos (Session-Ordner), im Chat als Datei angehängt.
-**Stand:** offen — im Vorfall behoben (Dateien am 2026-10-07 mit
-Repo-Namen neu benannt und neu geliefert); Gegenmittel als Aufgabe in
-`Kern/ROADMAP.md` → „Commit-Lieferform festschreiben" (Isors Ja,
-2026-10-07).
+**Stand:** behoben 2026-12-17 — die Lieferform steht in
+`Kern/WORKFLOW.md` → „Session-Ende" (Paket A, Runde 1).
 
 ### 2026-10-07 — Fließband-Code ohne gemeinsamen Durchgang
 **Was:** In der V3-Session des Model-Viewers schrieb Claude drei neue
@@ -1021,8 +1011,8 @@ Delegieren nicht bedacht.
 **Regel:** Fehlte. Gegenmittel: Agenten nur lesend einsetzen (prüfen,
 suchen, Befunde vorbereiten); alles, was schreibt oder veröffentlicht,
 macht die Hauptsession mit Isors direkter Freigabe.
-**Stand:** offen — Gegenmittel als Aufgabe in `Kern/ROADMAP.md` →
-„Agenten nur lesend einsetzen" (Isors Ja, 2026-10-07).
+**Stand:** behoben 2026-12-17 — die Regel steht in `Kern/WORKFLOW.md` →
+„Agenten".
 
 ### 2026-10-07 — Durchsicht übernahm eine Zahlen-Korrektur nicht
 **Was:** Die gründliche Prüfung von `💡 Poisson-Disc-Sampling` fand
@@ -1036,9 +1026,8 @@ Ein Korrektur-Vermerk weiter unten in TDD_NOTES blieb ungelesen.
 **Regel:** Fehlte. Gegenmittel: Bei Zahlen auf einer Seite in der
 führenden Quelle zuerst nach späteren Korrekturen suchen (Datum,
 „korrigiert"), dann erst rechnen.
-**Stand:** offen — Seite am 2026-10-07 nachgezogen; Gegenmittel als
-Aufgabe in `Kern/ROADMAP.md` → „Jüngste Korrektur zuerst" (Isors Ja,
-2026-10-07).
+**Stand:** behoben 2026-12-17 — „Jüngste Korrektur zuerst" steht in
+`Kern/ARTIFACT_RULES.md` → „Wann geschaut wird", gründliche Prüfung.
 
 ### 2026-10-07 — VS-Puffer überschrieb Claudes Datei-Änderungen
 **Was:** Für ein Experiment schrieb Claude zwei Änderungen in die
@@ -1054,10 +1043,8 @@ auf derselben Datei, und der spätere gewinnt.
 **Regel:** Fehlte — die Arbeitsteilung „Tippfehler und Konstanten
 schreibt Claude direkt in die Datei" kennt den Fall der in VS
 geöffneten Datei nicht.
-**Stand:** offen — im Vorfall behoben (Tab geschlossen, Änderungen
-erneut geschrieben, Experiment lief); Gegenmittel als Aufgabe in
-`Kern/ROADMAP.md` → „VS-Reload-Regel festschreiben" (Isors Ja,
-2026-10-07).
+**Stand:** behoben 2026-12-17 — die Reload-Regel steht in
+`Kern/CODE_GUIDELINES.md`, bei der Arbeitsteilung.
 
 ### 2026-10-09 — Modulname wiederholt falsch geschrieben
 **Was:** Claude schrieb die Modulbezeichnung ins Mini-GDD als „5-101";
@@ -1103,8 +1090,8 @@ Gedächtnisinhalt.
 mitten in der Arbeit. Gegenmittel als Aufgabe in `Kern/ROADMAP.md` →
 „Abgeleitetes erst bestätigen, dann aufschreiben" (Isors Ja,
 2026-10-11).
-**Stand:** offen — im Vorfall behoben (Header und ROADMAP am
-2026-10-10 korrigiert), die Regel folgt über den ROADMAP-Punkt.
+**Stand:** behoben 2026-12-17 — die Regel steht in `Kern/WORKFLOW.md` →
+„Arbeitsteilung am Text".
 
 ### 2026-10-15 — Abgabetext geschrieben, bevor Isor erzählt hatte
 **Was:** Isor bat um den Reflexionstext für die Game-Jam-Review. Claude
@@ -1125,8 +1112,8 @@ Spielaufbau, sondern über Menschen.
 sagt aber nicht, dass Isors Urteil selbst der Beleg ist und zuerst
 eingeholt wird. Gegenmittel als Aufgabe in `Kern/ROADMAP.md` → „Erst
 Isors Bericht, dann der Text" (Isors Ja, 2026-10-15).
-**Stand:** offen — der Text ist aus Isors Bericht neu geschrieben und
-abgabefertig; die Regel folgt über den ROADMAP-Punkt.
+**Stand:** behoben 2026-12-17 — die Regel steht in `Kern/WORKFLOW.md` →
+„Arbeitsteilung am Text".
 
 ### 2026-10-16 — Session-Auftrag mit überholter Engine-Angabe
 **Was:** Für die Vorbereitungs-Session „Ideen-Vorlauf: drittes
@@ -1146,10 +1133,9 @@ sind Behauptungen wie in einem Dokument — sie kommen aus der
 besitzenden Datei, nicht aus dem Gedächtnis. Verwandte Aufgabe:
 `Kern/ROADMAP.md` → „Abgeleitetes erst bestätigen, dann
 aufschreiben".
-**Stand:** offen — im Vorfall behoben (Session mit richtigem Rahmen
-neu gestartet, Claudes projektübergreifendes Gedächtnis am
-2026-10-16 berichtigt); ob das Gegenmittel ein ROADMAP-Punkt wird,
-liegt bei Isor.
+**Stand:** offen — im Vorfall behoben; das Gegenmittel hängt seit dem
+2026-12-17 am ROADMAP-Punkt „Datei-Befunde nur aus der Originalquelle"
+(`Kern/ROADMAP.md`, Isor).
 
 ### 2026-10-18 — Amend-Empfehlung gegen die Nummern-Regel
 **Was:** Nach Isors Commit mit dupliziertem Titel „Update V 0.0090"
@@ -1245,9 +1231,8 @@ Pflicht außerhalb der Pflicht-Liste fällt genau dann aus, wenn niemand
 zufällig an sie denkt.
 **Regel:** Existiert am falschen Ort — als Vermerk im
 `ARTIFACT_INDEX.md` statt als Zeile der Doku-Pflicht in `WORKFLOW.md`.
-**Stand:** offen — Gegenmittel als Punkt in `Kern/ROADMAP.md`:
-Tafel-Nachzug als feste Zeile der Doku-Pflicht (Isors Ja vom
-2026-10-30).
+**Stand:** behoben 2026-12-17 — der Tafel-Nachzug ist Immer-Punkt 6 der
+Doku-Pflicht in `Kern/WORKFLOW.md`.
 
 ### 2026-10-31 — Dozenten-Regel in neuem Code verletzt, Review-Gate ausgefallen
 **Was:** Zwei am selben Tag geschriebene Skripte (MatchSetup, der
@@ -1305,12 +1290,8 @@ Session-Start nennt die Datei nicht.
 nicht — dieselbe Lücke wie bei den TODO- und Versionslisten-Vorfällen,
 nur umgekehrt: Dort fehlte die Regeldatei, hier fehlte der Zwang, sie
 zu lesen.
-**Stand:** behoben 2026-11-04 in derselben Session (Neubau nach den
-Regeln, Fehlstart im `ARTIFACT_INDEX`-Eintrag vermerkt); als
-Sofort-Gegenmittel eine projektübergreifende Gedächtnis-Regel bei
-Claude. Gegenmittel verankert als Punkt in `Kern/ROADMAP.md`
-(Lesepflicht-Satz für `ARTIFACT_RULES.md` → „Wann geschaut wird" —
-Isors Ja vom 2026-11-04).
+**Stand:** behoben 2026-12-17 — die Lesepflicht steht in
+`Kern/ARTIFACT_RULES.md` → „Wann geschaut wird".
 
 ### 2026-11-04 — Klickfeld-Dialoge mitten im Design-Gespräch
 **Was:** Beim Ausdesignen des Ordnungssystems legte Claude Isor einen
@@ -1324,11 +1305,8 @@ Claudes projektübergreifendem Gedächtnis — im Harness steht nur die
 Viererpakete-Regel, die das Klickfeld-Format nahelegt.
 **Regel:** Existierte nur im Gedächtnis und driftete — dieselbe Bauart
 wie der TODO-Vorfall vom 2026-11-02.
-**Stand:** behoben 2026-11-04 in derselben Session (Design-Runde frei
-geführt); Eintrag auf Isors Entscheid vom 2026-11-04. Gegenmittel
-verankert als Punkt in `Kern/ROADMAP.md`: Design-Ausnahme als Halbsatz
-an die Viererpakete-Regel in `Kern/WORKFLOW.md` (Isors Ja vom
-2026-11-04).
+**Stand:** behoben 2026-12-17 — die Design-Ausnahme steht in
+`Kern/WORKFLOW.md` → „Entscheidungen in Viererpaketen".
 
 ### 2026-11-07 — Speichern-Teufel: dreimal ungespeicherte Dateien
 **Was:** In der P-B4-Session lagen dreimal frisch getippte Änderungen
@@ -1342,9 +1320,8 @@ Speicher-Handgriff dazwischen.
 **Regel:** Gab es nicht — der Fall war unbenannt. Sofort-Gegenmittel in
 der Session: Claude prüft bei Widersprüchen zuerst den Plattenstand
 statt den Befund zu melden.
-**Stand:** offen; Gegenmittel „Auto-Save-Einstellung im Editor prüfen"
-als Merkposten in `Projekte/Pathmakers_TD/ROADMAP.md` → P-B4 (Isors Ja
-vom 2026-11-07).
+**Stand:** behoben 2026-11-08 — Auto-Save geprüft, gibt es im Editor
+nicht; Isor bleibt bewusst bei Strg+S (`Projekte/Pathmakers_TD/LOG.md`).
 
 ### 2026-11-07 — Gerüst vor Design: TODOs für Unentschiedenes
 **Was:** Claude legte den WanderRouter-Rumpf samt TODOs an, obwohl
@@ -1361,11 +1338,8 @@ kennen.
 Umsetzung dessen, was vorentschieden ist"), griff aber für das Innere
 einer neuen Klasse nicht — dieselbe Bauart wie die
 Gedächtnis-Drift-Fälle.
-**Stand:** behoben 2026-11-07 in derselben Session (Design-Runde
-nachgeholt, Entscheidungen in den Projekt-DECISIONS); als
-Sofort-Gegenmittel eine Gedächtnis-Regel bei Claude. Gegenmittel
-verankert als Punkt in `Kern/ROADMAP.md`: Design-Runde-Satz in
-`Kern/WORKFLOW.md` → „Development" (Isors Ja vom 2026-11-07).
+**Stand:** behoben 2026-12-17 — die Regel steht in `Kern/WORKFLOW.md` →
+„Development".
 
 ### 2026-12-11 — SessionStart-Hook lief nicht, Rückfallebene griff
 **Was:** Beim Start der Block-6-Session fehlte die Zeile
@@ -1379,9 +1353,8 @@ Ausgabe hat den Kontext nicht erreicht.
 **Regel:** Vorhanden und ausreichend — die Rückfallebene in `CLAUDE.md`
 (Leseordnung, Punkt 5) ist genau für diesen Fall da und hat gegriffen;
 das Skript lief, bevor gearbeitet wurde.
-**Stand:** offen — bei den nächsten Session-Starts beobachten, ob die
-Hook-Zeile wieder erscheint; häuft sich der Ausfall, liegt die Ursache
-in der App und nicht im Harness.
+**Stand:** behoben 2026-12-17 — Python steht im Benutzer-PATH, der Hook
+läuft wieder (`Kern/LOG.md`; Abschluss beim Eintrag „zehnter Ausfall").
 
 ### 2026-12-12 — SessionStart-Hook erneut nicht gelaufen (Wiederholungsfall)
 **Was:** Zweiter Session-Start in Folge ohne `[SessionStart-Hook]`-Zeile;
@@ -1392,10 +1365,8 @@ Pfad-Fund).
 deckungsgleich mit der Vorlage (Prüfung 6 derselben Session: 0 Funde).
 **Regel:** Rückfallebene vorhanden und greift — gearbeitet wurde erst
 nach dem Lauf.
-**Stand:** offen — damit ist die Schwelle aus dem Eintrag vom
-2026-12-11 („häuft sich der Ausfall") erreicht. Gegenmittel-Kandidat:
-der Ausführung in der Desktop-App nachgehen, statt weiter nur zu
-beobachten.
+**Stand:** behoben 2026-12-17 — Python steht im Benutzer-PATH, der Hook
+läuft wieder (`Kern/LOG.md`; Abschluss beim Eintrag „zehnter Ausfall").
 
 ### 2026-12-13 — SessionStart-Hook dritter Ausfall in Folge
 **Was:** Dritter Session-Start nacheinander ohne
@@ -1408,8 +1379,8 @@ weiter deckungsgleich mit der Vorlage (Prüfung 6: 0 Funde). Die
 Häufung spricht für die App-Seite, nicht für den Harness.
 **Regel:** Rückfallebene vorhanden und greift — gearbeitet wurde erst
 nach dem Lauf.
-**Stand:** offen — das Gegenmittel vom 2026-12-12 (der Ausführung in
-der Desktop-App nachgehen) ist jetzt fällig statt nur Kandidat.
+**Stand:** behoben 2026-12-17 — Python steht im Benutzer-PATH, der Hook
+läuft wieder (`Kern/LOG.md`; Abschluss beim Eintrag „zehnter Ausfall").
 
 ### 2026-12-13 — Kommentar-Regeln beim Nachtragen nicht angewandt
 **Was:** Claude trug in die neuen Block-6-Dateien Summaries im
@@ -1439,10 +1410,8 @@ weiter deckungsgleich mit der Vorlage (Prüfung 6: 0 Funde). Die
 Häufung spricht weiter für die App-Seite.
 **Regel:** Rückfallebene vorhanden und greift — gearbeitet wurde erst
 nach dem Lauf.
-**Stand:** offen — das Gegenmittel trägt der ROADMAP-Punkt
-„SessionStart-Hook-Ausfall nachgehen" (`Kern/ROADMAP.md`, aufgenommen
-2026-12-13, heute um den vierten Fall ergänzt); dieser Eintrag zählt
-nur den Fall dazu.
+**Stand:** behoben 2026-12-17 — Python steht im Benutzer-PATH, der Hook
+läuft wieder (`Kern/LOG.md`; Abschluss beim Eintrag „zehnter Ausfall").
 
 ### 2026-12-15 — SessionStart-Hook fünfter Ausfall in Folge
 **Was:** Fünfter Session-Start nacheinander ohne
@@ -1454,9 +1423,8 @@ und der bekannte Pfad-Fund `ARTIFACT_INDEX.md:971`).
 deckungsgleich mit der Vorlage (Prüfung 6: 0 Funde).
 **Regel:** Rückfallebene vorhanden und greift — gearbeitet wurde
 erst nach dem Lauf.
-**Stand:** offen — der ROADMAP-Punkt „SessionStart-Hook-Ausfall
-nachgehen" (`Kern/ROADMAP.md`) ist um den fünften Fall ergänzt;
-dieser Eintrag zählt nur den Fall dazu.
+**Stand:** behoben 2026-12-17 — Python steht im Benutzer-PATH, der Hook
+läuft wieder (`Kern/LOG.md`; Abschluss beim Eintrag „zehnter Ausfall").
 
 ### 2026-12-16 — SessionStart-Hook sechster Ausfall in Folge
 **Was:** Sechster Session-Start nacheinander ohne
@@ -1468,9 +1436,8 @@ und der bekannte Pfad-Fund `ARTIFACT_INDEX.md:971`).
 deckungsgleich mit der Vorlage (Prüfung 6: 0 Funde).
 **Regel:** Rückfallebene vorhanden und greift — gearbeitet wurde
 erst nach dem Lauf.
-**Stand:** offen — der ROADMAP-Punkt „SessionStart-Hook-Ausfall
-nachgehen" (`Kern/ROADMAP.md`) ist um den sechsten Fall ergänzt;
-dieser Eintrag zählt nur den Fall dazu.
+**Stand:** behoben 2026-12-17 — Python steht im Benutzer-PATH, der Hook
+läuft wieder (`Kern/LOG.md`; Abschluss beim Eintrag „zehnter Ausfall").
 
 ### 2026-12-16 — SessionStart-Hook siebter Ausfall in Folge (zweite Session des Tages)
 **Was:** Siebter Session-Start nacheinander ohne
@@ -1483,10 +1450,8 @@ deckungsgleich mit der Vorlage (Prüfung 6: 0 Funde). Der Store-Alias
 (`python` bricht mit Exit 49 ab) bleibt der beste Kandidat.
 **Regel:** Rückfallebene vorhanden und greift — gearbeitet wurde
 erst nach dem Lauf.
-**Stand:** offen — der ROADMAP-Punkt „SessionStart-Hook-Ausfall
-nachgehen" (`Kern/ROADMAP.md`) ist um den siebten Fall und das
-py-Gegenmittel ergänzt (Isors Ja vom 2026-12-16); dieser Eintrag
-zählt nur den Fall dazu.
+**Stand:** behoben 2026-12-17 — Python steht im Benutzer-PATH, der Hook
+läuft wieder (`Kern/LOG.md`; Abschluss beim Eintrag „zehnter Ausfall").
 
 ### 2026-12-16 — SessionStart-Hook achter Ausfall in Folge (dritte Session des Tages)
 **Was:** Achter Session-Start nacheinander ohne
@@ -1500,9 +1465,8 @@ deckungsgleich mit der Vorlage (Prüfung 6: 0 Funde). Der Store-Alias
 (`python` bricht mit Exit 49 ab) bleibt der beste Kandidat.
 **Regel:** Rückfallebene vorhanden und greift — gearbeitet wurde
 erst nach dem Lauf.
-**Stand:** offen — der ROADMAP-Punkt „SessionStart-Hook-Ausfall
-nachgehen" (`Kern/ROADMAP.md`) ist um den achten Fall ergänzt;
-dieser Eintrag zählt nur den Fall dazu.
+**Stand:** behoben 2026-12-17 — Python steht im Benutzer-PATH, der Hook
+läuft wieder (`Kern/LOG.md`; Abschluss beim Eintrag „zehnter Ausfall").
 
 ### 2026-12-16 — SessionStart-Hook neunter Ausfall, dazu fehlendes pywin32
 **Was:** Vierter Session-Start des Tages ohne
@@ -1520,9 +1484,9 @@ Hook-Abbruch besser als der Store-Alias allein: Der Hook ruft
 **Regel:** Rückfallebene greift; für die Werkzeug-Voraussetzungen
 (pywin32 für den Titelteil-Modus) gibt es keine Prüfung vor dem
 Lauf, der Ausfall zeigte sich erst beim Bauen.
-**Stand:** offen — der ROADMAP-Punkt „SessionStart-Hook-Ausfall
-nachgehen" (`Kern/ROADMAP.md`) ist um die PATH-Ursache und die
-pywin32-Lücke ergänzt (Isors Ja vom 2026-12-16).
+**Stand:** behoben 2026-12-17 — Python steht im Benutzer-PATH, der Hook
+läuft wieder (`Kern/LOG.md`; Abschluss beim Eintrag „zehnter Ausfall");
+pywin32 wird in `abgabe_bauen.py` vor dem Bau abgefragt.
 
 ### 2026-12-17 — Word-Automation hängt, Datei danach blockiert
 **Was:** Beim Nachbearbeiten der englischen GDD-docx per pywin32 brach
@@ -1536,5 +1500,30 @@ bearbeiten und zurückkopieren; Sperrdatei und defekte Fassung nach
 **Ursache:** Word-Skripte ohne `try/finally` um `Close()` und
 `Quit()`, dazu harte Kills; Word merkt sich den Absturz für den Pfad.
 **Regel:** keine — es gab keine Vorgabe für Word-Skripte.
-**Stand:** offen — Gegenmittel als Punkt in `Kern/ROADMAP.md`
-(Isors Ja vom 2026-12-17).
+**Stand:** behoben am 2026-12-17 — die Gegenmittel stehen als Regel
+in `Uni/DOCX_RULES.md` → „Werkzeuge" und sind in `abgabe_bauen.py`
+umgesetzt (`Kern/LOG.md`).
+
+### 2026-12-17 — SessionStart-Hook zehnter Ausfall in Folge
+**Was:** Session-Start ohne `[SessionStart-Hook]`-Zeile; der Handstart
+über `python` scheiterte am Store-Alias, über `py` lief er (16 Funde).
+**Ursache:** wie beim neunten Fall: `python` steht nicht im PATH.
+**Regel:** Rückfallebene greift.
+**Stand:** behoben am 2026-12-17 — Python steht seit dieser Session im
+Benutzer-PATH (`Kern/LOG.md`). Bestätigt noch am selben Abend: Beim
+Fortsetzen der Session lief der Hook und meldete sich mit
+`[SessionStart-Hook]`. Damit sind auch die neun Einträge davor
+erledigt.
+
+### 2026-12-17 — Typ und Modus nicht erfragt, dritter Fall
+**Was:** Die Session begann mit Isors offener Frage, was heute geht.
+Claude meldete den Prüflauf und schlug Aufgaben vor, fragte aber weder
+Typ noch Modus. Der Typ kam erst beim Sichern zur Sprache.
+**Ursache:** Wie bei den Vorfällen vom 2026-08-23 und 2026-09-06: Die
+Frage hängt an keinem Schritt, der sie erzwingt.
+**Regel:** Vorhanden (`Kern/WORKFLOW.md` → „Typ, Modus und Regler"),
+übergangen.
+**Stand:** offen — das Gegenmittel wird in den ROADMAP-Punkten „Die
+Handgriffe vor Punkt 4 in `CLAUDE.md` nennen", „Bei ausbleibender
+Antwort auf Typ und Modus einmal nachfassen" und Paket B gebaut
+(`Kern/ROADMAP.md`).

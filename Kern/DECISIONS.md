@@ -1727,3 +1727,18 @@ Verworfen: ein Dateigrößen-Log (Git plus Skript liefern es jederzeit
 frisch) · ein ausführliches Analyse-Dokument je Session
 (wiederkehrende Kosten für Daten, die erst im März gebraucht werden).
 Entschieden von Isor, angestoßen von ihm am 2026-12-16.
+
+## 2026-12-17 — Python über den PATH, der Hook ruft weiter `python`
+
+Was: Python 3.14 steht im Benutzer-PATH, vor dem Ordner mit dem
+Store-Alias (`WindowsApps`). Hook-Eintrag und Vorlage bleiben bei
+`python`.
+Warum: So funktioniert `python` überall, im Hook wie in
+`abgabe_bauen.py` und in den Dokumenten, die `python pruefen.py`
+nennen. Die Vorlage bleibt rechnerunabhängig, `py` gibt es nur unter
+Windows. Die Reihenfolge im PATH macht das Abschalten des Store-Alias
+überflüssig. Bestätigt am selben Abend: Der Hook lief wieder.
+Verworfen: Hook und Vorlage auf `py` umstellen (am 2026-12-16
+vorgemerkt; nur Windows, und andere Aufrufe von `python` blieben
+kaputt).
+Entschieden von Isor.

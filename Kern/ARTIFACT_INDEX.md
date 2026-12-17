@@ -967,8 +967,9 @@ Stand    2026-12-08 — neu, gebaut direkt nach der Privatstunde zur
 Quelle   SAE-Folien „Datenbanken für Games I", Einheit 1 + Live-Session
          vom 2026-12-08 — eine Knowledge-Notiz gibt es noch nicht
          (Knowledge-Frage kommt beim Sichern dieser Session)
-Beispiel dungeon_loot.db unter
-         C:\IsorBackup\01_Uni\Semester_3\Unterricht\Datenbanken\ —
+Beispiel dungeon_loot.db im Datenbaum unter
+         01_Uni\Semester_3\Unterricht\Datenbanken\
+         (Kern/PFADE.md → DATENBAUM) —
          Endstand der Stunde (items 3/4/5 mit Lücken 1+2, Brakus
          600 Gold gildenlos, Gilde „Order By Chaos", zwei Slots)
 Seite →  keine

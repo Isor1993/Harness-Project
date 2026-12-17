@@ -33,9 +33,10 @@ einen neuen Abschnitt mit arabischer Zählung ab 1. Dieser Modus braucht
 Word und pywin32 auf dem Rechner — dieselbe Voraussetzung wie das
 F9-Füllen der Felder danach.
 
-Überschriften: Der Nachlauf `ueberschriften_ausrichten` setzt den Text
-nummerierter Überschriften auf feste Positionen (Ebene 1 bei 1,5 cm,
-Ebene 2 bei 1,8 cm), damit ein- und zweistellige Nummern bündig stehen.
+Überschriften: Der Nachlauf `ueberschriften_ausrichten` setzt zwischen
+Nummer und Text eine feste Zahl Leerzeichen statt eines Tabstopps
+(Ebene 1 zwei, Ebene 2 fünf). Die Lücke ist so bei „7.“ und „10.“
+gleich, und Ebene 2 ist an der breiteren Lücke erkennbar.
 
 Abgabe-Ende-Marke: Steht `<!-- abgabe-ende -->` im Manuskript, wird nur
 der Text davor gebaut — interne Abschnitte dahinter (offene Fragen,
@@ -249,13 +250,13 @@ def mit_titelteil_mergen(titelteil, hauptteil, ziel):
     """Titelteil unverändert übernehmen, Fließtext in neuem Abschnitt
     (arabisch ab 1) anhängen. Läuft über Word — die einzige Instanz,
     die Abschnitte, Medien und Felder verlässlich zusammenführt."""
-    try:
-        import win32com.client
-    except ImportError:
-        abbruch("Titelteil-Modus braucht pywin32 (pip install pywin32).")
-    word = win32com.client.Dispatch("Word.Application")
+    import win32com.client                   # checked in main()
+    # DispatchEx starts a private Word process, so Quit() never closes a
+    # Word window Isor has open for the visual check
+    word = win32com.client.DispatchEx("Word.Application")
     word.Visible = False
     word.DisplayAlerts = 0
+    doc = None
     try:
         doc = word.Documents.Open(os.path.abspath(titelteil),
                                   False, True)  # ReadOnly
@@ -289,19 +290,26 @@ def mit_titelteil_mergen(titelteil, hauptteil, ziel):
                         feld.Code.Text = " PAGE "
                         feld.Update()
         doc.Save()
-        doc.Close(0)
     finally:
-        word.Quit()
+        # Close and quit even after an error: a leftover hidden Word keeps
+        # the file locked and blocks the next run (STOERUNGEN 2026-12-17)
+        if doc is not None:
+            try:
+                doc.Close(0)
+            except Exception:
+                pass
+        word.Quit(0)
 
 
-# Text start after heading numbers in twips (567 = 1 cm): 1.5 cm and 1.8 cm
-UEBERSCHRIFT_POS = {"heading 1": 851, "heading 2": 1021}
+# Spaces between heading number and text: level 2 gets about double the
+# gap of level 1, so the hierarchy shows at a glance (Isor, 2026-12-17)
+UEBERSCHRIFT_LEERZEICHEN = {"heading 1": 2, "heading 2": 5}
 
 
 def ueberschriften_ausrichten(pfad):
-    """Gives numbered headings a fixed text position. Without it the tab
-    after the number jumps to the next default stop, so "10.1." lands
-    1.25 cm further right than "7.1." (found 2026-12-17)."""
+    """Puts a fixed number of spaces between heading number and text.
+    The old tab after the number jumped to the next default stop, so
+    "10.1." got a 1.25 cm wider gap than "7.1." (found 2026-12-17)."""
     import re
     with zipfile.ZipFile(pfad) as z:
         styles = z.read("word/styles.xml").decode("utf-8")
@@ -309,29 +317,29 @@ def ueberschriften_ausrichten(pfad):
             return
         numbering = z.read("word/numbering.xml").decode("utf-8")
 
-    pos_je_style = {}
-    for name, pos in UEBERSCHRIFT_POS.items():
+    leer_je_style = {}
+    for name, anzahl in UEBERSCHRIFT_LEERZEICHEN.items():
         m = re.search(r'w:styleId="([^"]+)"><w:name w:val="' + name + '"',
                       styles)
         if m:
-            pos_je_style[m.group(1)] = pos
+            leer_je_style[m.group(1)] = anzahl
 
     gezaehlt = [0]
 
     def ebene(m):
         lvl = m.group(0)
         stil = re.search(r'<w:pStyle w:val="([^"]+)"/>', lvl)
-        if not stil or stil.group(1) not in pos_je_style:
+        if not stil or stil.group(1) not in leer_je_style:
             return lvl
-        pos = pos_je_style[stil.group(1)]
-        ppr = ('<w:pPr><w:tabs><w:tab w:val="num" w:pos="%d"/></w:tabs>'
-               '<w:ind w:left="%d" w:hanging="%d"/></w:pPr>' % (pos, pos, pos))
+        leer = " " * leer_je_style[stil.group(1)]
         lvl = re.sub(r'<w:pPr>.*?</w:pPr>', '', lvl, flags=re.S)
-        # pPr must follow lvlJc in the schema, lvlText is the fallback
-        anker = (re.search(r'<w:lvlJc [^>]*/>', lvl)
-                 or re.search(r'<w:lvlText [^>]*/>', lvl))
+        lvl = re.sub(r'<w:suff [^>]*/>', '', lvl)
+        # suff must come right before lvlText in the schema
+        lvl = re.sub(r'<w:lvlText w:val="([^"]*?) *"/>',
+                     lambda t: '<w:suff w:val="nothing"/><w:lvlText w:val="'
+                     + t.group(1) + leer + '"/>', lvl)
         gezaehlt[0] += 1
-        return lvl[:anker.end()] + ppr + lvl[anker.end():]
+        return lvl
 
     neu = re.sub(r'<w:lvl w:ilvl="\d".*?</w:lvl>', ebene, numbering,
                  flags=re.S)
@@ -390,6 +398,12 @@ def main():
             abbruch("%s nicht gefunden: %s" % (rolle, pfad))
     if not os.path.isdir(bildordner):
         abbruch("Bildordner nicht gefunden: %s" % bildordner)
+
+    if titelteil:
+        try:
+            import win32com.client  # noqa: F401
+        except ImportError:
+            abbruch("Titelteil-Modus braucht pywin32 (pip install pywin32).")
 
     sperr_check(ziel)
     kopie = sichern(ziel)
