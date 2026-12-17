@@ -543,4 +543,31 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   nachgezogen, alte GDD- und Pitch-Fassungen nach
   `Arbeitsdateien\Sicherung` archiviert. Präsentation neu gebaut
   (19 Folien, DECISIONS 2026-12-16). Offen: Upload auf Canvas bis
-  Fr 18.12. (Isor).
+  Fr 18.12. (Isor). Zeit (Grindstone, Slice „Semester 3_ Pathmaker
+  TD"): 15.12. 2 h 00 (ab 16:30), 16.12. 4 h 31 (ab 18:00), zusammen
+  6 h 31 für den G2-Nachzug dieser zwei Tage.
+
+- 2026-12-17 (nachts) — **Quellenverzeichnis Harvard-konform,
+  Abgabe hochgeladen, englische GDD-Fassung.** Isor bemerkte, dass
+  das Quellenverzeichnis nicht dem SAE-Harvard-Leitfaden folgt
+  (`_Regelwerk/Leitfaden_Harvard_Zitation.md`, Bewertungskriterium
+  „alle Quellen angegeben"): Spiele fehlten, keine Kurzbelege. Neu
+  15 Einträge im Stil des TDD aus Semester 2 (Spiele, Warcraft-3-Karten,
+  Engine und Werkzeuge, zwei Texturen), Kurzbelege an der jeweils
+  ersten Nennung. Eingesetzt per Skript direkt in die fertige
+  `GDD Pathmakers TD.docx` (Isors Word-Finish bleibt), PDF neu
+  exportiert nach `Arbeitsdateien` und `4_GamePitch`, Vorfassungen in
+  `Arbeitsdateien\Sicherung\` (`_vor-quellen`); `GDD.md` gleichgezogen.
+  Isor hat hochgeladen. Daneben die englische Fassung für externes
+  Feedback: `Arbeitsdateien\GDD_EN\` (Manuskript, 17 Bilder samt SVG,
+  docx, PDF, 43 Seiten, ohne SAE-Deckblatt). Bekannt und bewusst
+  stehen gelassen: URL ohne spitze Klammern, „o. O." fehlt bei vier
+  Einträgen.
+  Nachtrag 17.12. (Feedback einer Klassenkameradin): Überschriften mit
+  zweistelliger Nummer sprangen einen Standard-Tabstopp (1,25 cm) weiter
+  nach rechts. Behoben in DE- und EN-docx samt PDF und
+  `4_GamePitch`, feste Textposition 1,5 cm (Ebene 1) und 1,8 cm
+  (Ebene 2); `abgabe_bauen.py` richtet das künftig selbst aus.
+  Ebenfalls angemerkt: zu viele „, und“-Satzketten (38 Stellen). Im
+  Text noch nicht geändert, für künftige Texte als Schreibregel
+  übernommen. Neu hochladen entscheidet Isor.

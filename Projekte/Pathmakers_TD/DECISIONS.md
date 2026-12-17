@@ -2996,3 +2996,22 @@ längste) · alle fünf auf einer Folie (Bilder zu klein) · ein
 Folien-Artifact statt pptx (Isor will in PowerPoint nachschieben
 können).
 Entschieden von Isor.
+
+## 2026-12-17 — Quellenverzeichnis nach Harvard, vor dem Upload
+
+Was: Das GDD bekommt vor dem Canvas-Upload ein Quellenverzeichnis
+nach dem SAE-Harvard-Leitfaden: alle im Text genannten Spiele,
+Warcraft-3-Karten, Engine, Netzwerk-Bibliothek, Werkzeuge und
+Texturen, alphabetisch, mit Kurzbelegen im Text. Muster wie im TDD
+aus Semester 2. Wintermaul Wars ohne gesicherten Urheber als
+„o. A., o. J.". Die Pitch-Präsentation bekommt keine Quellenfolie;
+die Bildzeilen unter den Referenzbildern bleiben, wie sie sind.
+Warum: Die Aufgabe fragt ausdrücklich nach allen Quellen und einem
+Quellenverzeichnis, und die SAE schreibt Harvard vor. Das alte
+Verzeichnis nannte nur Texturen und Werkzeuge, keines der
+Vergleichsspiele.
+Verworfen: deutsche Fassung unverändert lassen und nur die englische
+korrigieren · Neubau der docx (hätte Isors Word-Finish gekostet) ·
+die letzten Feinheiten (spitze Klammern, „o. O.") noch vor dem Upload
+(Isor hatte bereits hochgeladen; bei Feedback neu ansehen).
+Entschieden von Isor.

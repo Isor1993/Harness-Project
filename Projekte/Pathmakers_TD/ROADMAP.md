@@ -85,7 +85,8 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   eingereicht; offen nur noch der Vortrag am 03.12.
   **Stand 2026-12-03:** Vortrag gehalten — A1 ist damit ganz durch;
   das Feedback steht als Rohmaterial beim G2-Punkt unten.
-- [ ] **G2 · GDD-Nachzug nach der Präsentation** — die
+- [x] **G2 · GDD-Nachzug nach der Präsentation** — **erledigt am
+  2026-12-17** (Beleg: LOG-Eintrag 2026-12-17, Upload durch Isor). Die
   Aufgabenstellung verlangt das GDD mit eingearbeitetem Feedback
   (`Uni/Semester_3/ASSIGNMENT_GAME_PITCH.md`). Einzuarbeiten sind die
   Zweck-Kette der Mechaniken und die im Discord-Durchgang vom
@@ -177,6 +178,8 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   neue Präsentation mit 19 Folien samt Referenzbildern (DECISIONS
   2026-12-16), beides in `4_GamePitch` abgelegt. Offen nur noch der
   Upload auf Canvas bis Fr 18.12. (Isor); danach G2 abhaken.
+  **Stand 2026-12-17:** Quellenverzeichnis nach Harvard nachgezogen,
+  hochgeladen (Isor). Kommt Feedback, wird hier neu angesetzt.
 - [x] **P4 · Escape-Treppe und Mini-Ingame-Menü** — **erledigt am
   2026-12-05** (Beleg: LOG-Eintrag 2026-12-04/05; End-to-End-Test
   bestanden). Ursprünglicher Zuschnitt: erster
@@ -701,7 +704,8 @@ lebt oben auf der Status-Tafel.
   Projektdateien; Probe-Pitch vor dem 03.12.
   **Stand 2026-11-27:** Abgabe eingereicht (Zip, GDD-PDF,
   Pitch-PDF); offen nur noch Probe-Pitch und Vortrag am 03.12.
-- [ ] **M2 · Projektplanung (benotet)** — fertig **Fr 11.12.**, Abgabe
+- [x] **M2 · Projektplanung (benotet)** — **abgegeben am 2026-12-17**
+  (Beleg: LOG-Eintrag 2026-12-17). Fertig **Fr 11.12.**, Abgabe
   Fr 18.12. Reine Doku-Etappe (parallel läuft der Alpha-Bau): das GDD
   wird als PDF benotet („sinnvollen Projektplan erstellen");
   Pitch-Feedback vom 03.12. einarbeiten, Zeitplan auf Ist-Stand,

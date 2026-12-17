@@ -33,6 +33,10 @@ einen neuen Abschnitt mit arabischer Zählung ab 1. Dieser Modus braucht
 Word und pywin32 auf dem Rechner — dieselbe Voraussetzung wie das
 F9-Füllen der Felder danach.
 
+Überschriften: Der Nachlauf `ueberschriften_ausrichten` setzt den Text
+nummerierter Überschriften auf feste Positionen (Ebene 1 bei 1,5 cm,
+Ebene 2 bei 1,8 cm), damit ein- und zweistellige Nummern bündig stehen.
+
 Abgabe-Ende-Marke: Steht `<!-- abgabe-ende -->` im Manuskript, wird nur
 der Text davor gebaut — interne Abschnitte dahinter (offene Fragen,
 Entwurf) bleiben in jeder gebauten Fassung draußen.
@@ -290,6 +294,61 @@ def mit_titelteil_mergen(titelteil, hauptteil, ziel):
         word.Quit()
 
 
+# Text start after heading numbers in twips (567 = 1 cm): 1.5 cm and 1.8 cm
+UEBERSCHRIFT_POS = {"heading 1": 851, "heading 2": 1021}
+
+
+def ueberschriften_ausrichten(pfad):
+    """Gives numbered headings a fixed text position. Without it the tab
+    after the number jumps to the next default stop, so "10.1." lands
+    1.25 cm further right than "7.1." (found 2026-12-17)."""
+    import re
+    with zipfile.ZipFile(pfad) as z:
+        styles = z.read("word/styles.xml").decode("utf-8")
+        if "word/numbering.xml" not in z.namelist():
+            return
+        numbering = z.read("word/numbering.xml").decode("utf-8")
+
+    pos_je_style = {}
+    for name, pos in UEBERSCHRIFT_POS.items():
+        m = re.search(r'w:styleId="([^"]+)"><w:name w:val="' + name + '"',
+                      styles)
+        if m:
+            pos_je_style[m.group(1)] = pos
+
+    gezaehlt = [0]
+
+    def ebene(m):
+        lvl = m.group(0)
+        stil = re.search(r'<w:pStyle w:val="([^"]+)"/>', lvl)
+        if not stil or stil.group(1) not in pos_je_style:
+            return lvl
+        pos = pos_je_style[stil.group(1)]
+        ppr = ('<w:pPr><w:tabs><w:tab w:val="num" w:pos="%d"/></w:tabs>'
+               '<w:ind w:left="%d" w:hanging="%d"/></w:pPr>' % (pos, pos, pos))
+        lvl = re.sub(r'<w:pPr>.*?</w:pPr>', '', lvl, flags=re.S)
+        # pPr must follow lvlJc in the schema, lvlText is the fallback
+        anker = (re.search(r'<w:lvlJc [^>]*/>', lvl)
+                 or re.search(r'<w:lvlText [^>]*/>', lvl))
+        gezaehlt[0] += 1
+        return lvl[:anker.end()] + ppr + lvl[anker.end():]
+
+    neu = re.sub(r'<w:lvl w:ilvl="\d".*?</w:lvl>', ebene, numbering,
+                 flags=re.S)
+    if neu == numbering:
+        return
+    tmp = pfad + ".tmp"
+    with zipfile.ZipFile(pfad) as zin, \
+            zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+        for eintrag in zin.infolist():
+            daten = zin.read(eintrag.filename)
+            if eintrag.filename == "word/numbering.xml":
+                daten = neu.encode("utf-8")
+            zout.writestr(eintrag, daten)
+    os.replace(tmp, pfad)
+    print("Überschriften ausgerichtet: %d Listenebenen" % gezaehlt[0])
+
+
 def nachzaehlen(ziel):
     """Paket öffnen und die Kennzahlen melden — kein Urteil, nur Zahlen."""
     with zipfile.ZipFile(ziel) as z:
@@ -347,6 +406,7 @@ def main():
     else:
         bauen(quelle, vorlage, ziel, bildordner)
         beschriftungen_verfelden(ziel)
+    ueberschriften_ausrichten(ziel)
     print("geschrieben:", ziel)
     nachzaehlen(ziel)
     print("Sichttest bleibt Pflicht: in Word öffnen, Strg+A und F9, "

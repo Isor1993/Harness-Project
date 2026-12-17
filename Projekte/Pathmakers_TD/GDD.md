@@ -104,7 +104,7 @@ Wirtschaft, das Senden hat sein eigenes Kapitel.
 Pathmakers TD spielt in einer freundlichen Fantasy-Welt und sieht
 stilisiert aus. Low-Poly-Modelle, einfache Cartoon-Formen, kräftige
 Farben und ein Toon-Shading über allen Assets, angelehnt an
-Anime-Looks wie den von Genshin Impact. Der einheitliche Stil
+Anime-Looks wie den von Genshin Impact (miHoYo, 2020). Der einheitliche Stil
 entsteht dabei weniger in den einzelnen Modellen als im gemeinsamen
 Shading, das alle Assets auf einen Look zusammenzieht.
 
@@ -635,8 +635,8 @@ Release sind das rund 30 Einzelklänge:
 
 # Vergleichbare Produkte und Referenzen
 
-Pathmakers TD steht in der Tradition der Warcraft-3-Karten
-Wintermaul Wars und Legion TD. Von Wintermaul Wars übernimmt es das
+Pathmakers TD steht in der Tradition der Karten Wintermaul Wars (o. A., o. J.) und Legion TD (Batas, 2009) für
+Warcraft 3 (Blizzard Entertainment, 2002). Von Wintermaul Wars übernimmt es das
 Wellenmodell: Es gibt keine automatischen Wellen, jede Welle besteht
 aus den Monstern, die die Spieler einander schicken. Von Legion TD
 stammt das Einkommens-Modell, in dem jeder Send das eigene Einkommen
@@ -652,13 +652,13 @@ Spielerschaft von Warcraft 3, die mit dem mitgelieferten
 Karten-Editor eigene Spielmodi baute und über die Online-Lobbys
 verbreitete. Genres wie Tower Defense sind in dieser Szene groß
 geworden, und einzelne Karten wurden später zu eigenständigen
-Spielen, Legion TD etwa zu Legion TD 2.
+Spielen, Legion TD etwa zu Legion TD 2 (AutoAttack Games, 2021).
 
 Unter den neueren Spielen teilen drei je einen Baustein: Isle of
-Arrows legt Wege aus Kacheln, zieht sie aber zufällig wie in einem
-Brettspiel und bleibt ein Solo-Spiel. In Rogue Tower wächst der Weg
+Arrows (Gridpop, 2022) legt Wege aus Kacheln, zieht sie aber zufällig wie in einem
+Brettspiel und bleibt ein Solo-Spiel. In Rogue Tower (Die of Death Games, 2022) wächst der Weg
 von selbst und wird nur in der Richtung gelenkt, nicht frei verlegt.
-Thronefall spielt sich ähnlich entspannt mit einer eigenen Figur,
+Thronefall (Grizzly Games, 2024) spielt sich ähnlich entspannt mit einer eigenen Figur,
 die baut und verteidigt, kennt aber keinen Wettstreit unter
 Spielern. Die Kombination aus Wettstreit-Senden, eigener Spielfigur
 und dem frei verlegten Weg als halber Verteidigung ist in dieser
@@ -699,8 +699,8 @@ Weitere ist modular erweiterbar.
 
 ## Asset-Bedarf
 
-Für den Early-Access-Umfang werden folgende Assets gebraucht. Der
-Prototyp läuft mit Platzhaltern. Die echten Assets kommen in Alpha
+Für den Early-Access-Umfang werden folgende Assets gebraucht. Der Prototyp läuft mit Platzhaltern, darunter eine Gras-Textur
+(freestylized, o. J.) und eine Stein-Textur (ambientCG, o. J.). Die echten Assets kommen in Alpha
 und Beta: Gesucht wird in verschiedenen Stores nach frei
 lizenzierten CC0-Packs, dazu entstehen eigene Inhalte, wo Suchen
 länger dauert als Selbermachen.
@@ -914,15 +914,15 @@ Kaufdaten laufen dann über einen eigenen Dienst.
 
 # Entwicklungsumgebung
 
-Das Spiel entsteht in Unity (C#). Die Wahl fiel auf Unity aus drei
+Das Spiel entsteht in Unity (Unity Technologies, 2026a) mit C#. Die Wahl fiel auf Unity aus drei
 Gründen: Der Mehrspieler-Unterbau stand dort aus früheren Projekten
 bereits und ist erprobt, C# ist vertraut, und das Angebot an frei
 lizenzierten Assets ist groß. Dieser Unterbau umfasst Netcode for
-GameObjects mit Relay und Beitritts-Code, Lobby und netzsynchrones
+GameObjects (Unity Technologies, 2026b) mit Relay und Beitritts-Code, Lobby und netzsynchrones
 Laden, getestet über getrennte Netze. 3D-Assets, Musik und Sounds kommen
 aus fertigen, frei lizenzierten Packs. Eigene Inhalte entstehen bei
-Bedarf in Blender. Die Versionsverwaltung läuft über Git, die
-Arbeitszeit wird mit Grindstone je Arbeitspaket erfasst.
+Bedarf in Blender (Blender Foundation, 2026). Die Versionsverwaltung läuft über Git (Git, 2026), die
+Arbeitszeit wird mit Grindstone (Epiforge, o. J.) je Arbeitspaket erfasst.
 
 # Vorgehensweise und Qualitätssicherung
 
@@ -946,21 +946,37 @@ dem Einsatz: die Lizenz, die Passung zum Stil und der Preis.
 
 # Quellenverzeichnis
 
-Stand 28.11.2026. Das Verzeichnis wächst mit dem Projekt, jede neue
-Fremdquelle wird beim Einbau eingetragen.
+Stand 16.12.2026. Alle Abbildungen in diesem Dokument sind selbst erstellt. Weitere Fremdquellen werden beim Einbau eingetragen.
 
-- freestylized.com: Bodentextur „grass 05", Royalty Free.
-  Platzhalter-Textur im Prototyp.
-- ambientcg.com: Steintextur „Tiles144", CC0. Platzhalter-Textur im
-  Prototyp.
-- Unity und Netcode for GameObjects (Unity Technologies): Engine und
-  Netzwerk-Bibliothek.
-- Blender (Blender Foundation): Werkzeug für eigene 3D-Inhalte.
+ambientCG, o. J. *Tiles144*. [online] Verfügbar unter: https://ambientcg.com/view?id=Tiles144 [Zugegriffen 26.10.2026].
 
-Die weiteren Assets für Alpha und Beta kommen aus frei lizenzierten
-CC0-Packs oder entstehen selbst (Abschnitt „Asset-Bedarf"). Jede
-Quelle wird mit dem Einbau hier eingetragen. Alle Abbildungen in
-diesem Dokument sind selbst erstellt.
+AutoAttack Games, 2021. *Legion TD 2*. [PC-Spiel] Tampa: AutoAttack Games.
+
+Batas, B., 2009. *Legion TD*. [Warcraft-3-Karte, PC] Irvine: Blizzard Entertainment (Battle.net).
+
+Blender Foundation, 2026. *Blender* (5.1). [Computerprogramm] Amsterdam: Blender Foundation. Verfügbar unter: https://www.blender.org [Zugegriffen 16.12.2026].
+
+Blizzard Entertainment, 2002. *Warcraft III: Reign of Chaos*. [PC-Spiel] Irvine: Blizzard Entertainment.
+
+Die of Death Games, 2022. *Rogue Tower*. [PC-Spiel] Die of Death Games.
+
+Epiforge, o. J. *Grindstone*. [Computerprogramm] Epiforge.
+
+freestylized, o. J. *Grass 05*. [online] Verfügbar unter: https://freestylized.com/material/grass_05/ [Zugegriffen 11.08.2026].
+
+Git, 2026. *Git* (2.54). [Computerprogramm] Software Freedom Conservancy. Verfügbar unter: https://git-scm.com [Zugegriffen 16.12.2026].
+
+Gridpop, 2022. *Isle of Arrows*. [PC-Spiel] Gridpop.
+
+Grizzly Games, 2024. *Thronefall*. [PC-Spiel] Grizzly Games.
+
+miHoYo, 2020. *Genshin Impact*. [PC-Spiel] Shanghai: miHoYo.
+
+o. A., o. J. *Wintermaul Wars*. [Warcraft-3-Karte, PC] Irvine: Blizzard Entertainment (Battle.net).
+
+Unity Technologies, 2026a. *Unity* (6000.3.26f1). [Computerprogramm] San Francisco: Unity Technologies. Verfügbar unter: https://unity.com [Zugegriffen 16.12.2026].
+
+Unity Technologies, 2026b. *Netcode for GameObjects* (2.13.3). [Computerprogramm] San Francisco: Unity Technologies. Verfügbar unter: https://docs-multiplayer.unity3d.com [Zugegriffen 16.12.2026].
 
 <!-- abgabe-ende -->
 

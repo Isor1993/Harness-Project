@@ -1523,3 +1523,18 @@ Lauf, der Ausfall zeigte sich erst beim Bauen.
 **Stand:** offen — der ROADMAP-Punkt „SessionStart-Hook-Ausfall
 nachgehen" (`Kern/ROADMAP.md`) ist um die PATH-Ursache und die
 pywin32-Lücke ergänzt (Isors Ja vom 2026-12-16).
+
+### 2026-12-17 — Word-Automation hängt, Datei danach blockiert
+**Was:** Beim Nachbearbeiten der englischen GDD-docx per pywin32 brach
+ein Skript mit Ausnahme ab, ohne Word zu schließen. Der unsichtbare
+Word-Prozess hielt die Datei samt Sperrdatei; der nächste Lauf blieb
+beim Öffnen an einem unsichtbaren Dialog hängen. Nach dem harten
+Beenden hing jedes weitere Öffnen genau dieser Datei, auch nach einem
+Neubau unter demselben Pfad. Abhilfe: Kopie unter anderem Namen
+bearbeiten und zurückkopieren; Sperrdatei und defekte Fassung nach
+`99_Archiv\_Zu_Loeschen`.
+**Ursache:** Word-Skripte ohne `try/finally` um `Close()` und
+`Quit()`, dazu harte Kills; Word merkt sich den Absturz für den Pfad.
+**Regel:** keine — es gab keine Vorgabe für Word-Skripte.
+**Stand:** offen — Gegenmittel als Punkt in `Kern/ROADMAP.md`
+(Isors Ja vom 2026-12-17).

@@ -22,15 +22,16 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-16 nachts — Development-Session G2-Abschluss:
-GDD und Präsentation fertig in `4_GamePitch`; Doku in LOG und
-DECISIONS Pathmakers, Stand in ROADMAP Pathmakers → G2)*
+*(überschrieben 2026-12-17 nachts — Development-Abschnitt: Harvard-
+Quellen im GDD, Upload durch Isor, englische GDD-Fassung; Doku in LOG
+und DECISIONS Pathmakers, G2 und M2 abgehakt)*
 
-**Nach dem Canvas-Upload (Isor, bis Fr 18.12.):** G2 abhaken, dann
-Slow fertigbauen (ROADMAP Pathmakers → P-R). Liegen geblieben:
-Python-PATH/pywin32 und Hook (`Kern/ROADMAP.md`, Hook-Punkt) ·
-Glossar-Gegenlesen (danach `--glossar-ok`) · Code-Lageplan-Artifact ·
-Pfad-Fund `ARTIFACT_INDEX.md:971` sichten.
+**Kommt Dozentinnen-Feedback zur M2-Abgabe:** erst ansehen, dann
+entscheiden (offene Feinheiten: spitze Klammern, „o. O."). Sonst weiter
+mit Slow (ROADMAP Pathmakers → P-R). Liegen geblieben:
+Python-PATH/pywin32 und Hook · Word-Automation absichern
+(`Kern/ROADMAP.md`) · Glossar-Gegenlesen · Pfad-Fund
+`ARTIFACT_INDEX.md:971`.
 
 ---
 

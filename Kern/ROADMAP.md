@@ -485,3 +485,11 @@ aufgegangen und bleibt unbesetzt.
   Design" (`Kern/STOERUNGEN.md`, 2026-11-07): Die Regel „nur Umsetzung
   des Vorentschiedenen" existierte, griff aber für das Innere neuer
   Klassen nicht.
+
+- [ ] **Word-Automation absichern** — Jedes pywin32-Skript, das Word
+  öffnet, schließt Dokument und Word in `try/finally`; Läufe mit
+  `timeout`, und bei Hängern erst die eigenen `/Automation`-Prozesse
+  beenden, dann eine Kopie unter neuem Namen bearbeiten statt
+  denselben Pfad erneut zu öffnen. Festhalten in der Knowledge-Seite
+  oder bei `abgabe_bauen.py`. Belegt am 2026-12-17
+  (`Kern/STOERUNGEN.md`).

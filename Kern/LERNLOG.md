@@ -3918,3 +3918,12 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   (Treppen-Argument gegen den ersten Wurf hinter den Monstern), der
   Referenzen-Platz samt Anker-Satz im Pitch und der Zuschnitt der
   Regeln in Kopf-, System- und Schluss-Block.
+
+- **2026-12-17 · Pathmakers TD: Quellenverzeichnis und englisches GDD
+  (Development).** **Selbst:** Den Formfehler im Quellenverzeichnis
+  selbst bemerkt, ohne die Regel noch im Kopf zu haben, und auf die
+  eigene TDD-Abgabe als Muster verwiesen; ebenso die zu knappen
+  Bildtexte der englischen Fassung selbst gesehen. Upload-Zeitpunkt
+  selbst bestimmt. **Fehlerbild:** keines. **Stütze:** Claude
+  recherchierte die Quelldaten, schrieb Einträge und Kurzbelege und
+  baute die Übersetzung samt Bildern.
