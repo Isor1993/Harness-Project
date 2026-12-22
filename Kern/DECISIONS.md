@@ -1742,3 +1742,57 @@ Verworfen: Hook und Vorlage auf `py` umstellen (am 2026-12-16
 vorgemerkt; nur Windows, und andere Aufrufe von `python` blieben
 kaputt).
 Entschieden von Isor.
+
+## 2026-12-21 — Sparsam arbeiten: Opus als Standard, Fable als Gutachten
+
+Was: `CLAUDE.md` trägt die Regel „Sparsam arbeiten" — gezielt lesen
+nach Datei-Art, Schnitt-Meldung durch Isor ab 70 bis 75 % Kontext,
+Agenten mit kleinerem Modell für breite Suchen und Mechanisches,
+Hauptsession auf Opus mit Aufwand „hoch", Fable nur als Gutachten-Agent
+für eine einzelne, schwer umkehrbare Entscheidung. `/harness:ende`
+nennt Typ, Modell und Aufwand der nächsten Session
+(`Kern/WORKFLOW.md`). `Kern/VERBRAUCH.md` misst zusätzlich Modell und
+Aufwand, Agenten, Schnitt und Isors Qualitätseindruck.
+Warum: Der Verbrauch ist hoch — gemessen rund 66.000 Tokens Fixkosten
+je Session und 67 bis 81 % Kontext am Ende (`Kern/VERBRAUCH.md`). Jede
+Antwort schickt den ganzen Kontext mit, also zählen Modell der
+Hauptsession und Größe des Gelesenen am meisten. Ein Modellwechsel
+mitten in der Session liest den Kontext neu ein; abweichende Modelle
+laufen deshalb über Agenten, die nur ihre eine Frage lesen. Die Regel
+ist ein Versuch bis zum Harness-Update im März 2027 und weicht bewusst
+von „bis dahin nur messen" ab (Eintrag vom 2026-12-16): Sie ändert
+Verhalten, keine Struktur. Isors Sorge, dass Design- und
+Lern-Sessions auf Opus schlechter werden, fängt die Rückfallregel:
+zwei Qualitäts-Einträge bei Brainstorm/Design, und der Typ läuft
+wieder auf Fable.
+Verworfen: Fable für jede Design-Runde (teuerstes Modell über die
+ganze Session, auch für Kleines) · Sonnet als Hauptmodell für
+Routine-Sessions (Isor unsicher über die Qualität; Routine geht
+stattdessen an Agenten) · Schnitt-Meldung durch Claude bei halbem
+Kontext (Claude sieht die Prozentzahl nicht, Isor schon; 70 bis 75 %
+lässt Raum, den Baustein sauber zu beenden) · eine Regel für
+Bildgrößen (Bilder in voller Größe sind Absicht).
+Entschieden von Isor.
+
+## 2026-12-21 — Wiederholungsfall: Vermerk und Prüfung statt Regeltext
+
+Was: Eine Störung, die es schon einmal gab, bekommt die Zeile
+**Wiederholung** mit dem Datum des früheren Vorfalls
+(`Kern/STOERUNGEN.md`, Format). Vor jedem Eintrag wird danach gesucht.
+Im Wiederholungsfall kommt das Gegenmittel ohne Rückfrage in die
+ROADMAP und darf kein weiterer Regeltext sein, sondern eine Prüfung im
+Skript, ein Hook oder ein fester Schritt in einem Befehls-Ablauf
+(`Kern/WORKFLOW.md`, Doku-Pflicht, Störungs-Frage).
+Warum: Die Chronik zeigt, dass „behoben" bisher nur „Regel
+geschrieben" heißt. Viele Einträge lauten „Regel vorhanden,
+übergangen" — dort hilft ein zweiter Satz nicht. Der Vermerk stand
+bisher nur als Gewohnheit im Titel, und die Wiederholungs-Regel
+(Gegenmittel wird erst bei Wiederholung zur Aufgabe, Isor 2026-09-12)
+stand nur in einzelnen Einträgen. Beides ist jetzt an einer Stelle
+geschrieben und durchsuchbar. Die Änderung ergänzt einen bestehenden
+Ablauf und baut nichts um, deshalb vor dem Harness-Update im März
+2027.
+Verworfen: Alte Einträge nachrüsten (Chronik wird nur ergänzt) ·
+Regel-Inventur, Gedächtnis-Abgleich und Protokoll-Auswertung jetzt
+(sind Umbau und Lesearbeit, gehören ins Update im März).
+Entschieden von Isor.

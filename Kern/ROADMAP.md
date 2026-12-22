@@ -22,11 +22,18 @@ nicht und wurden zum 2026-08-25 nachgetragen (`Kern/LOG.md`, Vermerk
 
 - [ ] **Kommentar-Pass als fester Review-Schritt festschreiben** — In
   `Kern/CODE_GUIDELINES.md` (Abschnitt „Kommentare & Datei-Header"
-  bzw. Review-Gate) ergänzen: Nach jeder Tipp-Runde und jedem
-  Datei-Umzug läuft ungefragt Claudes Kommentar-Pass — Datei-Köpfe,
-  Summaries, sichtbare Texte —, bevor weitergebaut wird. Anlass:
-  Zweimal am 2026-09-13 mussten die Köpfe neuer Dateien angemahnt
-  werden (`Kern/STOERUNGEN.md`, Eintrag samt Wiederholungs-Vermerk).
+  bzw. Review-Gate) einen festen Punkt **nach** dem Coden verankern:
+  Nach jeder Tipp-Runde und jedem Datei-Umzug läuft ungefragt Claudes
+  Kommentar-Pass — Datei-Köpfe, Summaries, sichtbare Texte —, bevor
+  weitergebaut wird. Die Arbeitsteilung „Header, Summaries und
+  Kommentare ergänzt Claude automatisch beim Review" steht dort seit
+  dem 2026-07-18, hat aber keinen Prüfpunkt: Das Review-Gate greift
+  nur **vor** dem Coden. Anlässe: Am 2026-09-11 wurde die Regel
+  übergangen, bis Isor sie einforderte, und zweimal am 2026-09-13
+  mussten die Köpfe neuer Dateien angemahnt werden
+  (`Kern/STOERUNGEN.md`, beide Einträge). *(Am 2026-12-17 mit dem
+  gleichlautenden Punkt „Kommentar-Nachpflege ans Review anhängen"
+  zusammengelegt.)*
 - [ ] **Die Handgriffe vor Punkt 4 in `CLAUDE.md` nennen** — nämlich:
   den Session-Titel nicht anfassen, und Typ und Modus fragen. Beide
   Regeln stehen in `Kern/WORKFLOW.md` und damit an Punkt 4 der
@@ -156,14 +163,6 @@ nicht und wurden zum 2026-08-25 nachgetragen (`Kern/LOG.md`, Vermerk
   SAE-Konvention gilt auch für den Model-Viewer, wie fürs
   Konsolenprojekt; die Tabelle führt ihn jetzt als drittes Ziel.
   Belege: `Kern/LOG.md` (Eintrag), `Uni/LOG.md` (Auskunft).
-
-- [ ] **Kommentar-Nachpflege ans Review anhängen** — Die Arbeitsteilung
-  „Header, Summaries und Kommentare ergänzt Claude automatisch beim
-  Review" (`Kern/CODE_GUIDELINES.md`, seit 2026-07-18) hat keinen
-  Prüfpunkt: Das Review-Gate greift nur **vor** dem Coden, und am
-  2026-09-11 wurde die Regel übergangen, bis Isor sie einforderte
-  (`Kern/STOERUNGEN.md`). Als festen Punkt nach Coden/Review verankern,
-  damit die Regel im Format liegt statt im Gedächtnis.
 
 - [ ] **Glossar-Wächter: Besitzer pfadgenau prüfen** — Prüfung 5 in
   `Kern/Werkzeuge/pruefen.py` vergleicht die Zeitstempel aller

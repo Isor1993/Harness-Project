@@ -22,17 +22,34 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-17 abends — Development am Harness: Liegengebliebenes,
-Glossar, Paket A und Störungs-Chronik erledigt, `Kern/LOG.md`)*
+*(überschrieben 2026-12-22 nachts — Stream: Overlay gewählt, Streamwerk
+V 0.0003 gebaut, `DATENBAUM` → `06_Stream\STREAMLOG.md`)*
 
-**Weiter am Harness:** Paket B wählen und mit der Design-Runde
-beginnen (`Kern/ROADMAP.md` → Pakete; Paket C1 „Glossar-Quittung"
-gleich mitdenken, der Zeitstempel-Fehlalarm kam heute dreimal).
-Vorher 2 Minuten: die zwei Kommentar-Punkte der ROADMAP zusammenlegen.
-Offen für Isor: Zwischenversion für Paket A jetzt oder im März.
-Kommt Dozentinnen-Feedback zur M2-Abgabe, hat es Vorrang.
+**Typ Development · Modell Fable 5.2 · Aufwand hoch** (Ausnahme auf
+Isors Zuruf, Kontingent bis 25.12. ausnutzen). Weiter an
+Streamwerk (eigenes Repo, noch ohne Marke in `Kern/PFADE.md`):
+Zuschauer-Statistik je Stream.
+Zuerst klären: bekommt Streamwerk eine Schicht `Projekte/Streamwerk/`?
+Offen aus dem Sichern: Typ-Bestätigung, Knowledge-, Glossar-, Lern-Log-
+und zwei Gegenmittel-Fragen (`Kern/STOERUNGEN.md`, 21. und 22.12.).
 
 ---
+
+### Alpha Pathmakers TD — 19.12. bis 08.01.
+
+Richtung, kein fester Tagesplan (Isor, 2026-12-19): Was an den Tagen
+wirklich passiert, zeigt sich; Ziel ist, schneller zu sein als der Plan.
+Reihenfolge von Isor, Tage als Orientierung. Termine:
+`Uni/Semester_3/STUNDENPLAN.md`, Zuschnitt:
+`Projekte/Pathmakers_TD/ROADMAP.md` → M3.
+
+- [ ] Türme und Monster fertig: Turm-System samt Spielgefühl (~23.12.).
+- [ ] Sieg und Niederlage (~27./28.12.).
+- [ ] Mine mit pendelnden Arbeitern (~29./30.12.).
+- [ ] UI, dann Assets und Audio nach und nach (ab ~02.01.).
+- [ ] Vier-Spieler-Test und Build an die Tester (~03.01.).
+- [ ] Fehler, GDD-Update, Präsentation; fertig ~Mi 06.01.
+- Ohne Projektarbeit gedacht: 24.–26.12. (Stream), 31.12. und 01.01.
 
 ### Die Testphase läuft — seit 2026-08-27
 

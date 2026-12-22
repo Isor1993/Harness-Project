@@ -203,7 +203,13 @@ Seite ←  die B1-Stand-Zeile der Its-DOT-ROADMAP nennt die URL
 ### 📍 Status · Pathmakers TD
 ```
 URL      https://claude.ai/artifact/5JZCpkKe2MVnCC9R2ScuvJ
-Stand    2026-11-17 — Nachzug im P-B7-Bau (die Seite hing seit dem
+Stand    2026-12-19 — Sichern-Nachzug (die Seite hing seit dem
+         17.11. hinterher): Wochen-Karte durch „Richtung bis zur Alpha"
+         ersetzt, Block „Gerade in Arbeit" auf das Turm-System,
+         Klassennamen nach dem Refactor, P-B7/P2/P4 ✓, P-B8
+         gestrichen, M1/M2 abgegeben, M3-Fertig-Linie ~06.01.,
+         Kennzahlen. Vorher
+         2026-11-17 — Nachzug im P-B7-Bau (die Seite hing seit dem
          08.11. hinterher): Vorwoche als erledigt-Karte (P-B5 4:47 h,
          Ressourcen-Runde, P-B6/P-B6a/P-B6b am 14.11., P-B7-Design-
          Runde 15.11.), neue Wochen-Karte bis zum Feature-Stopp

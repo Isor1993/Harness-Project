@@ -10,8 +10,10 @@ index_bauen.py: erzeugen statt pflegen (Kern/DOC_RULES.md, Abschnitt 5).
 Was es tut:
   * Regeldateien, Werkzeuge, Befehle, Vorlagen, Bilder  -> unverändert
   * Chroniken und Bestandslisten -> Kopf plus genau ein Muster-Eintrag
+  * VERBRAUCH.md                 -> Kopf, Tabellenkopf und eine Musterzeile
   * index_geplant.txt            -> nur der Kommentarkopf
-  * PFADE.md                     -> Pfad-Spalte auf (nicht eingerichtet)
+  * PFADE.md                     -> Pfad-Spalte auf (nicht eingerichtet),
+                                    Projekt-Marken -> eine Musterzeile PROJEKT
   * Kern/Zeugnisse/              -> gar nicht
   * Kern/LERNLOG.md              -> gar nicht (beschreibt eine Person)
 
@@ -119,18 +121,56 @@ def auf_ein_muster(text, ausdruck):
     return kopf + MUSTER_VERMERK + eintrag, len(treffer) - 1
 
 
+def auf_eine_tabellenzeile(text, ausdruck):
+    """Kopf, Tabellenkopf und die erste Datenzeile; weitere Zeilen fallen weg.
+
+    Eigene Funktion, weil auf_ein_muster() eine Leerzeile und den Vermerk
+    zwischen Tabellenkopf und Zeile setzen würde, und das zerreißt die
+    Tabelle. Der Vermerk steht deshalb vor dem Tabellenkopf.
+    """
+    zeilen = text.split("\n")
+    muster = re.compile(ausdruck)
+    treffer = [i for i, z in enumerate(zeilen) if muster.match(z)]
+    if not treffer or treffer[0] < 2:
+        return text, 0
+    erster = treffer[0]
+    kopf = u"\n".join(zeilen[:erster - 2]).rstrip() + u"\n\n"
+    tabelle = u"\n".join(zeilen[erster - 2:erster + 1]) + u"\n"
+    rest = [z for i, z in enumerate(zeilen)
+            if i > erster and i not in treffer]
+    nachlauf = u"\n".join(rest).strip()
+    if nachlauf:
+        tabelle += u"\n" + nachlauf + u"\n"
+    return kopf + MUSTER_VERMERK + tabelle, len(treffer) - 1
+
+
+# Projekt-Marken sind Isors Repos und reisen nicht mit. An ihre Stelle tritt
+# eine einzige Musterzeile, damit /harness:einrichten die Marke abfragt.
+PROJEKT_MUSTER = (u"| `PROJEKT` | (nicht eingerichtet) | Das Repo des Projekts, "
+                  u"an dem gearbeitet wird. Wird über `additionalDirectories` "
+                  u"freigegeben, liegt nie im Harness. Bei mehreren Projekten "
+                  u"je eine Zeile mit eigener Marke (`PROJEKT_<NAME>`). |")
+
+
 def pfade_leeren(text):
-    """Marken und Zweck bleiben, die Pfad-Spalte wird zurückgesetzt."""
+    """Pfad-Spalte zurücksetzen, Projekt-Marken durch eine Musterzeile ersetzen."""
     neu = []
+    weg = 0
     for zeile in text.split("\n"):
         spalten = [s.strip() for s in zeile.strip().strip("|").split("|")]
-        if (zeile.startswith("|") and len(spalten) >= 3
-                and re.match(u"^`[A-ZÄÖÜ][A-ZÄÖÜ_]*`$", spalten[0])):
+        marke = None
+        if zeile.startswith("|") and len(spalten) >= 3:
+            marke = re.match(u"^`([A-ZÄÖÜ][A-ZÄÖÜ_]*)`$", spalten[0])
+        if not marke:
+            neu.append(zeile)
+        elif re.match(u"^PROJEKT(_|$)", marke.group(1)):
+            if weg == 0:
+                neu.append(PROJEKT_MUSTER)
+            weg += 1
+        else:
             neu.append(u"| %s | (nicht eingerichtet) | %s |"
                        % (spalten[0], spalten[2]))
-        else:
-            neu.append(zeile)
-    return u"\n".join(neu)
+    return u"\n".join(neu), weg
 
 
 def nur_kommentarkopf(text):
@@ -190,9 +230,13 @@ def main():
         if name in EINTRAG_BEGINNT:
             text, weg = auf_ein_muster(text, EINTRAG_BEGINNT[name])
             vermerk = u"Kopf + 1 Muster (%d Einträge weg)" % weg
+        elif name == u"VERBRAUCH.md":
+            text, weg = auf_eine_tabellenzeile(text, u"^\\| \\d{4}-")
+            vermerk = u"Kopf + 1 Muster (%d Einträge weg)" % weg
         elif name == u"PFADE.md":
-            text = pfade_leeren(text)
-            vermerk = u"Pfad-Spalte zurückgesetzt"
+            text, weg = pfade_leeren(text)
+            vermerk = (u"Pfad-Spalte zurückgesetzt · %d Projekt-Marken "
+                       u"durch 1 Musterzeile ersetzt" % weg)
         elif name == u"index_geplant.txt":
             text = nur_kommentarkopf(text)
             vermerk = u"nur Kommentarkopf"

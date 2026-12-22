@@ -536,6 +536,9 @@ Der Wechsel ist ein **Kontrollpunkt**, siehe „Wechsel des Abschnitts".
      Inhalt. Grund: Nur so findet die nächste Session ihren Auftrag —
      er lag zuletzt am Ende einer Bauliste und wurde übersehen
      (`Kern/DECISIONS.md`, 2026-08-23).
+     Der Auftrag nennt in einer Zeile **Typ, Modell und Aufwand** für
+     die nächste Session, damit Isor vor der ersten Nachricht umstellen
+     kann *(seit 2026-12-21 — Regel „Sparsam arbeiten" in `CLAUDE.md`)*.
    - Sind dabei **alle** Punkte eines Zeitraums abgehakt, meldet Claude
      das und fragt, ob der Zeitraum geschnitten wird. Entschieden wird
      das von Isor; melden ist Pflicht. Der Schnitt selbst steht im Kopf
@@ -624,6 +627,17 @@ Immer, bei jedem Typ:
    Chronik, und eine Chronik wird nach Belegen durchsucht, nicht nach
    Aufgaben. Belegt am 2026-08-26 — dort standen drei benannte
    Gegenmittel, von denen keines je eine Aufgabe geworden war.
+   **Wiederholungsfall** *(seit 2026-12-21)*: Vor dem Eintragen sucht
+   Claude in `STOERUNGEN.md` nach demselben Fehler (Stichwort suchen,
+   nicht die Chronik lesen). Gibt es ihn schon, gilt dreierlei: Der
+   Eintrag trägt den Vermerk (Format in `STOERUNGEN.md`). Das
+   Gegenmittel kommt **ohne Rückfrage** in die ROADMAP der Schicht.
+   Und es darf **kein weiterer Regeltext** sein — eine Regel, die
+   einmal übergangen wurde, wird durch einen zweiten Satz nicht
+   stärker. Das Gegenmittel ist eine Prüfung in `pruefen.py`, ein Hook
+   oder ein fester Schritt in einem Befehls-Ablauf. Lässt sich der
+   Fehler so nicht fassen, steht das im Eintrag, damit er beim
+   nächsten Harness-Update als Urteilsfrage vorliegt.
 3. **INDEX** nachziehen, falls Dateien dazukamen oder wegfielen.
 4. **Glossar-Frage.** Ist ein Begriff dazugekommen, oder hat sich eine
    Definition geändert? Dann `GLOSSARY.md` nachziehen. Der INDEX wird

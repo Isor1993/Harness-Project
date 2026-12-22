@@ -10,6 +10,15 @@ Format: `### JJJJ-MM-TT — Kurztitel` mit den Zeilen **Was**, **Ursache**,
 Liste der offenen Vorfälle ein Suchlauf nach `Stand: offen` statt eine
 Zählarbeit, bei der jeder Durchgang auf eine andere Zahl kommt.
 
+**Wiederholungsfall** *(seit 2026-12-21)*: Ist derselbe Fehler schon
+einmal eingetragen, bekommt der neue Eintrag zusätzlich die Zeile
+**Wiederholung** mit dem Datum des früheren Vorfalls, und der Titel
+endet auf „, Wiederholungsfall". So ist die Liste der Regeln, die nicht
+halten, ein Suchlauf nach `**Wiederholung:**`. Gesucht wird vor dem
+Eintragen — wann und was daraus folgt, besitzt `WORKFLOW.md`
+(Doku-Pflicht, Störungs-Frage). Einträge vor diesem Datum tragen den
+Vermerk nur im Titel oder im Text; sie werden nicht nachgerüstet.
+
 Warum die Datei existiert: Eine Überholung des Harness ist nur so gut
 wie die Belege, die ihr vorliegen — ohne sie wird sie Ratearbeit.
 Behobene Vorfälle bleiben stehen; sie sind der Beleg, dass die Änderung
@@ -1527,3 +1536,55 @@ Frage hängt an keinem Schritt, der sie erzwingt.
 Handgriffe vor Punkt 4 in `CLAUDE.md` nennen", „Bei ausbleibender
 Antwort auf Typ und Modus einmal nachfassen" und Paket B gebaut
 (`Kern/ROADMAP.md`).
+
+### 2026-12-19 — Typ und Modus nicht erfragt, Wiederholungsfall
+**Was:** Isor stieg mit der Planungsfrage zur Alpha ein. Claude las den
+Stand und legte einen Plan vor, fragte aber weder Typ noch Modus. Es
+fiel erst beim Sichern auf.
+**Ursache:** Wie am 2026-12-17: Die Frage hängt an keinem Schritt, der
+sie erzwingt, und eine inhaltliche Einstiegsfrage verdrängt sie.
+**Regel:** Vorhanden (`Kern/WORKFLOW.md` → „Typ, Modus und Regler"),
+übergangen.
+**Stand:** offen — dieselben ROADMAP-Punkte wie beim Vorfall vom
+2026-12-17 (`Kern/ROADMAP.md`).
+
+### 2026-12-21 — Typ und Modus nicht erfragt, Wiederholungsfall
+**Was:** Isor stieg mit der Ferienplanung ein, die Session lief über
+Spar-Regel, Stream-Grafik und Statistik bis in die Nacht. Typ und Modus
+wurden nie erfragt; beim Sichern war Isor schon schlafen, der Typ ist
+als Brainstorm/Design **angenommen**, nicht bestätigt.
+**Wiederholung:** 2026-12-19, 2026-12-17, 2026-09-06, 2026-08-23.
+**Ursache:** Wie zuvor: Die Frage hängt an keinem Schritt, der sie
+erzwingt.
+**Regel:** Vorhanden (`Kern/WORKFLOW.md` → „Typ, Modus und Regler"),
+übergangen.
+**Stand:** offen — dieselben ROADMAP-Punkte wie am 2026-12-17
+(`Kern/ROADMAP.md`). Nach der Wiederholungs-Regel vom selben Tag darf
+das Gegenmittel kein weiterer Regeltext sein; die Punkte dort zielen
+auf einen festen Schritt, das passt.
+
+### 2026-12-21 — Befund an verkleinertem Bild abgelesen
+**Was:** Beim Prüfen der Abzeichen las Claude die Ziffernfarbe an einer
+verkleinerten Übersicht ab und meldete sie falsch. Isor korrigierte.
+Am selben Tag zwei weitere unbelegte Aussagen: der Wochentag (Sonntag
+statt Montag gerechnet) und „WebM baut ChatGPT nicht" (es ging).
+**Ursache:** Aussage aus einer Quelle, die sie nicht trägt: zu kleines
+Bild, Kopfrechnen statt Kalender, Annahme statt Versuch.
+**Regel:** Vorhanden (Gedächtnis-Notiz „Visualisieren: erst Quelle
+lesen"; ROADMAP-Punkt „Datei-Befunde nur aus der Originalquelle").
+**Stand:** offen — gehört zu dem genannten ROADMAP-Punkt
+(`Kern/ROADMAP.md`). Als Prüfung nicht fassbar, bleibt Urteilsfrage
+fürs Harness-Update.
+
+### 2026-12-22 — Commit als Befehl statt als Datei geliefert
+**Was:** Für das neue Repo Streamwerk gab Claude die Commits dreimal
+als `git commit`-Befehle zum Ausführen in den Chat, statt als Datei
+zum Kopieren. Isor führte sie aus; ein Platzhalter „ADRESSE" im
+Remote-Befehl landete dabei wörtlich im Repo und musste korrigiert
+werden.
+**Ursache:** Die Lieferform steht nur im Ablauf von `/harness:ende`
+(`Kern/WORKFLOW.md` → „Session-Ende"). Mitten in der Arbeit, in einem
+Repo ohne Harness-Schicht, griff sie nicht.
+**Regel:** Vorhanden (`Kern/WORKFLOW.md` → „Session-Ende").
+**Stand:** offen — Gegenmittel-Frage an Isor gestellt am 2026-12-22,
+Antwort steht aus.

@@ -3015,3 +3015,19 @@ korrigieren · Neubau der docx (hätte Isors Word-Finish gekostet) ·
 die letzten Feinheiten (spitze Klammern, „o. O.") noch vor dem Upload
 (Isor hatte bereits hochgeladen; bei Feedback neu ansehen).
 Entschieden von Isor.
+
+## 2026-12-19 — Alpha-Plan als Richtung: Reihenfolge steht, Tage nicht
+
+Was: Für die Alpha (Abgabe Fr 08.01.) gilt eine Reihenfolge statt eines
+festen Tagesplans: Türme und Monster fertig → Sieg und Niederlage →
+Mine mit pendelnden Arbeitern → UI → Assets und Audio nach und nach.
+Die Tage dazu (`PLAN.md` → „Alpha Pathmakers TD") sind Orientierung.
+Die interne Fertig-Linie wandert vom 26.12. auf etwa Mi 06.01.
+Warum: Wie viel an den Ferientagen wirklich passiert, zeigt sich erst
+dabei; Ziel ist, schneller zu sein als der Plan (Isor). Der 26.12. war
+nicht mehr zu halten: Sieg und Niederlage, Mine, UI, Spielsounds und das
+erste Asset sind noch offen. Das Turm-System kommt zuerst, weil es
+angefangen daliegt.
+Verworfen: die Fertig-Linie 26.12. halten; ein fester Tagesplan.
+Entschieden von Isor (Reihenfolge und Richtung), Fertig-Linie auf
+Claudes Vorschlag.

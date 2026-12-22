@@ -658,6 +658,12 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   Tempo-Rechnung), `SlowAttackStrategy`, Sichttest (Asset-Dauer
   vorher auf 2 s) — danach GameLog-Zeilen im TowerNetMessenger,
   Demolish-Türme, Fragerunde.
+  **Stand 2026-12-19:** Einstiegspunkt ist die Effekt-Schleife in
+  `Monster.Update()`: Der Startindex greift einen Platz hinter die
+  Liste, deshalb läuft mit diesem Stand kein Monster. Die Asset-Dauer
+  steht schon auf 2 s. Nach der Fragerunde kommt die Gefühlsrunde mit
+  allen vier Angriffsarten (Strategie im Asset des VillageArcher
+  tauschen, er ist der einzige baubare Turm).
 - [ ] **P-T · Cheat-Tool für Playtests** — Editor-Tool, das den
   Spielstand zum Testen beeinflusst (Runde setzen, Tiles und Gold
   geben, Ähnliches). Entschieden am 2026-11-21: wird KI-geschrieben
@@ -714,6 +720,16 @@ lebt oben auf der Status-Tafel.
 - [ ] **M3 · Alpha** — fertig **Sa 26.12.** (Isors Wahl: zwei Wochen
   Puffer, Rest-Ferien gehören der Optik), Abgabe Fr 08.01.,
   Präsentation Do 14.01.
+  **Stand 2026-12-19:** Fertig-Linie auf **Mi 06.01.** verschoben, als
+  Richtung; Reihenfolge und Tage stehen in `PLAN.md` → „Alpha
+  Pathmakers TD" (DECISIONS → „2026-12-19 — Alpha-Plan als
+  Richtung"). Das GDD zieht mit dem Alpha-Update nach.
+  **Befunde aus dem Code (2026-12-19):** Leben auf null löst nichts
+  aus, `SeatState.Eliminated` hat noch keinen Schreiber ·
+  `MatchSnapshot.Capture` nimmt nur aktive Plätze auf, Ausgeschiedene
+  fehlten also in der Endszene · kein HUD zeigt die Leben · das
+  Sende-Panel schickt nur Typ 0 von 16 · Diamanten kommen noch vom
+  Tropf · im Projekt liegt nur Musik, kein Spielsound.
   Systeme: Win-/Lose-Condition simpel (Leben null → raus, letzter
   gewinnt, zurück ins Menü — Statistiken/Spielerprofil bewusst nicht
   im GDD), Einkommens-Schleife rund, Lade-Timeout, Vier-Spieler-

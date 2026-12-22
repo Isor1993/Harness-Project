@@ -5,7 +5,7 @@ Einstieg in eine Session. Regeln über Dokumente stehen in
 `Kern/DOC_RULES.md`, Session-Ablauf und Doku-Pflicht in
 `Kern/WORKFLOW.md`, Nummernsysteme in `Kern/VERSIONIERUNG.md`.
 
-**Harness-Version: 2.1.0.** Lesart der Nummer: `Kern/VERSIONIERUNG.md`.
+**Harness-Version: 2.2.0.** Lesart der Nummer: `Kern/VERSIONIERUNG.md`.
 
 Dieses Projekt entwickelt einen generischen Harness für Game-Dev- und
 Lern-Sessions. Der Harness wird mit seinen eigenen Mitteln gebaut: Diese
@@ -85,6 +85,31 @@ Harness nur als Auslieferung (`Kern/VERSIONIERUNG.md`).
 - **Zeigen statt vorstellen lassen.** Nie „stell dir vor" — stattdessen
   externe Bilder, Diagramme und Zahlen. Einzelheiten und die Regler dazu
   in `Kern/WORKFLOW.md`.
+- **Sparsam arbeiten** *(seit 2026-12-21, Versuch bis zum Harness-Update
+  im März 2027 — Begründung in `Kern/DECISIONS.md`)*:
+  - **Gezielt lesen.** Chroniken (DECISIONS, LOG, LERNLOG, STOERUNGEN)
+    nie ganz: Stelle suchen, Abschnitt lesen, beim Anhängen das
+    Datei-Ende. Ganz gelesen werden die Leseordnung, die Datei, an der
+    gearbeitet wird, und kleine Dateien. Verweist ein Abschnitt weiter,
+    wird nachgelesen. Wurde nur ein Teil gelesen, sagt Claude das dazu.
+  - **Den Schnitt meldet Isor**, ab etwa 70 bis 75 % Kontext. Claude
+    schätzt dann, was vom Baustein offen ist, und schlägt einen
+    Schnittpunkt vor. Nach einer Pause von über einer Stunde in einer
+    vollen Session weist Claude einmal darauf hin, dass ein Schnitt
+    jetzt günstiger ist als Weitermachen.
+  - **Agenten für Breites und Mechanisches.** Suchen über viele Dateien
+    und Arbeit, die sich in drei Sätzen beauftragen lässt, gehen an
+    einen Agenten mit kleinerem Modell. Zwei, drei gezielte Griffe
+    macht Claude selbst. Doku-Pflicht, Erklären und Review bleiben in
+    der Hauptsession.
+  - **Modell.** Die Hauptsession läuft auf Opus mit Aufwand „hoch".
+    Fable kommt als Gutachten-Agent für eine einzelne, schwer
+    umkehrbare Entscheidung — auf Isors Zuruf oder auf Claudes
+    Vorschlag mit Isors Ja. Isor darf jede Session auf Fable starten.
+  - **Rückfall.** Meldet Isor, dass Erklärung oder Ergebnis schwächer
+    waren, kommt das in die Messreihe (`Kern/VERBRAUCH.md`). Nach zwei
+    solchen Einträgen bei Brainstorm/Design läuft dieser Typ wieder auf
+    Fable.
 - **In freigegebenen Unity-Projekten nie durchsuchen:** `Library/`,
   `Temp/`, `Logs/`, `obj/`, `UserSettings/`. Unity-generiert, enthält
   kein Projektwissen. *(Stand bis 2.0.0 in der Wegweiser-`CLAUDE.md` des
