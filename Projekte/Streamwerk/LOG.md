@@ -67,3 +67,22 @@ Format: Ereignisse als `- JJJJ-MM-TT — Ereignis (1–3 Sätze)`.
   Baustein „Alert-Blatt mit Ton" steht mit allen Entscheidungen in der
   ROADMAP dieser Schicht, gebaut ist davon nichts. Isor schneidet die
   Session bei 68 % Kontext.
+- 2026-12-23 — Alert-Blatt und OBS-Umbau, abends: Schritte 1, 2 und 4
+  des Bausteins gebaut. Eigene Seite `alerts.html`, auf dem Nebenport
+  geprobt; Ton-Ordner mit sechs MP3 aus dem gekauften Paket, von Git
+  ausgenommen; OBS-Sammlung „Streamwerk" per Skript umgebaut und in OBS
+  je Szene geprüft, Ausgabe 1920×1080 bei 5800 kbps. OBS hat die
+  Sammlung um 17:19 selbst gespeichert, der Umbau stand darin.
+- 2026-12-23 — Zwischenspeicher-Fehler gefunden und behoben, abends:
+  OBS zeigte zweimal einen alten Stand (erst das „LIVE"-Schild, dann
+  die Alert-Logik), obwohl die Zentrale den neuen auslieferte. Isor
+  fand den zweiten Fall beim Durchdrücken der Test-Knöpfe: Abo und Bits
+  kamen klein unten statt mittel oben. Behoben mit „no-cache" in der
+  Zentrale und einmal „Cache aktualisieren" an der Quelle in OBS; die
+  Probe im frischen Browser hatte den Fehler nicht gezeigt.
+- 2026-12-23 — Drei Alert-Stufen und Kamera-Rahmen, abends: Stufe
+  „mittel" gebaut, Aufteilung nach Isor, auf dem Nebenport und in OBS
+  geprüft. Abzeichen am Kamera-Rahmen entfernt, „LIVE" bei 1476 links
+  im Rahmen. Streamwerk zweimal neu gebaut und neu gestartet, zuletzt
+  17:28, jeweils ohne Warnung. Offen geblieben: Schritt 3 (Ton) und
+  Schritt 5 (Prüf-Agent). Isor schneidet die Session bei 76 % Kontext.

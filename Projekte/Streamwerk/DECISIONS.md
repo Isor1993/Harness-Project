@@ -270,3 +270,73 @@ Git ignoriert. Sie sind für den Stream gekauft, nicht zur Weitergabe.
 Verworfen: Alerts im HUD-Blatt lassen und es in OBS nach oben schieben
 (Ton liefe in jeder Seite mit Alerts) · 1664×936 als Mittelweg · bei
 720 Zeilen bleiben.
+
+## 2026-12-23 — Arbeitsweise: Code im Hauptfenster, Agenten fürs Breite
+
+Was: Claude schreibt den Code im Hauptfenster, Block für Block mit
+Isors Go. Agenten lesen OBS-Dateien, bauen, erkunden und prüfen Regeln.
+Für Streamwerk gibt es keine Artifact-Seiten, Bilder nur im Chat.
+Warum: Der Code hat 3.604 Zeilen; was ein Agent schriebe, müsste das
+Hauptfenster zum Prüfen ohnehin lesen. Den dauerhaften Überblick soll
+der Reiter „Aufbau" im Programm liefern (Isor).
+Verworfen: Agenten schreiben auch (ändert die Agenten-Regel in
+`Kern/WORKFLOW.md`) · alles im Hauptfenster.
+
+## 2026-12-23 — Alert-Blatt: eine Seite, zwei Adressen
+
+Was: `alerts.html` zeigt die Alerts über dem Spiel-HUD,
+`alerts.html?layout=scene` an den Positionen der Vollbild-Szenen. In
+OBS sind das zwei Quellen: „Streamwerk Alerts" (Zocken, Dev) und
+„Streamwerk Alerts Szene" (Start, Pause, Ende).
+Warum: Die Szenen-Positionen standen in `scene.html` und hätten nach
+dem Umzug nicht mehr gewirkt. Eine OBS-Quelle hat nur eine Adresse.
+Verworfen: eine Position für alle Szenen (Alert läge über dem
+Szenen-Titel).
+
+## 2026-12-23 — OBS-Umbau vorgezogen, per Skript über das Terminal
+
+Was: Schritt 4 lief vor den Tönen, auf Isors Wunsch. Ein Skript schrieb
+die Sammlung „Streamwerk" und das Profil bei geschlossenem OBS, erst im
+Trockenlauf, dann mit Schreiben; kontrolliert wurde in OBS selbst per
+Computer-Steuerung. Isors drei Entscheidungen dazu: Start, Pause und
+Ende zeigen die Streamwerk-Seiten statt der Banner-Videos · die sechs
+ausgeblendeten Altlasten (StreamElements-Alerts, Streambar, Streambar
+Rahmen, Goal, Sub-Goal, Brave Hintergrund) sind aus der Sammlung
+entfernt · „Twitch Alerts" und die Banner bleiben ausgeblendet liegen.
+Warum: Was diese App direkt nach AppData schreibt, kann in einer
+privaten Kopie landen, die OBS nie sieht; das Terminal schreibt echt.
+Die Computer-Steuerung allein hätte 60 bis 100 Bildschirmfotos im
+Hauptfenster gekostet.
+Abweichung: Gesichert wurden nur die vier geänderten Dateien, nicht das
+ganze Profil. Die Datei mit dem Stream-Schlüssel blieb unberührt und
+unkopiert. Skript und Sicherung liegen im Lösch-Archiv des Datenbaums,
+Ordner `OBS_Umbau_2026-12-23`.
+Verworfen: alles per Computer-Steuerung · Isor klickt nach Ansage.
+
+## 2026-12-23 — Die Zentrale schickt „no-cache" mit jeder Seite
+
+Was: Jede Datei aus `overlay` geht mit `Cache-Control: no-cache`
+hinaus (`HubHost.cs`).
+Warum: Ohne den Hinweis behielt OBS Gestaltungs- und Skriptdateien
+rund zwei Stunden im Zwischenspeicher. `live.js` lädt nur die Seite
+selbst neu. Zweimal zeigte OBS deshalb einen alten Stand, obwohl Datei
+und Zentrale den neuen hatten.
+Verworfen: Versionsnummer an jeder Datei-Adresse (bleibt als Rest im
+Code) · warten, bis der Speicher verfällt.
+
+## 2026-12-23 — Drei Alert-Stufen: klein, mittel, groß
+
+Was: Neu ist „mittel", 720×130, oben mittig, eigene Dauer (6 s).
+Isors Aufteilung: Follow klein unten · Abo und Abo verlängert mittel ·
+verschenkte Abos, Raid, neues Ziel und Ziel geschafft groß. Bits unter
+100 bleiben klein.
+Warum: Der große Alert belegt 16 % des Spielbilds und fast alles
+landete in ihm; mittel belegt 6 %. Eine eigene Stufe lässt die Wahl je
+Meldungsart bei Isor im Reiter statt im Code.
+Von Claude gesetzt, nicht von Isor: Bits ab 100 auf mittel, „groß"
+unverändert bei 1000×250.
+Überholt in Teilen noch am selben Abend: Isor will den Platz von der
+Größe trennen und Bits in drei Stufen (ROADMAP dieser Schicht →
+„Alert-Regel je Meldungsart").
+Verworfen: „groß" selbst schrumpfen und nur „Ziel geschafft" als
+Sonderfall groß lassen · alles Normale als kleine Meldung nach oben.

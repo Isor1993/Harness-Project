@@ -22,15 +22,14 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-23 nachmittags — Streamwerk: zwei Regelprüfungen
-behoben, Meldungen statt Abfragen, Schnitt vor dem nächsten Baustein)*
+*(überschrieben 2026-12-23 abends — Streamwerk: Alert-Blatt, OBS-Umbau
+und drei Alert-Stufen gebaut, Ton offen)*
 
-**Typ Development · Modell Fable 5.2 · Aufwand hoch** (Ausnahme auf
-Isors Zuruf, Kontingent bis 25.12.). Streamwerk, Baustein „Alert-Blatt
-mit Ton": Schritte, Fundort der Töne und OBS-Plan stehen in
-`Projekte/Streamwerk/ROADMAP.md`. Vorher `LEITPLANKEN.md` der Schicht
-lesen. Beginnen mit Schritt 1, je Schritt Isors Go; OBS nur geschlossen
-und nach Sicherungskopie anfassen.
+**Typ Brainstorm/Design, danach Wechsel zu Development · Modell Fable
+5.2 · Aufwand hoch** (Ausnahme auf Isors Zuruf, Kontingent bis 25.12.).
+Streamwerk: erst die offene Liste abarbeiten, nichts Neues dazu (Isor).
+Beginnen mit der kurzen Design-Runde „Alert-Regel je Meldungsart" samt
+Ton, dann bauen: `Projekte/Streamwerk/ROADMAP.md`, vorher `LEITPLANKEN.md`.
 
 ---
 
