@@ -246,6 +246,13 @@ er benutzt statt gebaut — die Testphase läuft (`PLAN.md`).
   statt als Datei geliefert"). Gesucht ist ein fester Schritt oder eine
   Sperre, kein weiterer Regeltext. Isors Ja vom 2026-12-23; fürs
   Harness-Update im März.
+- [ ] **Prüflauf meldet einen Gegen-Commit** — `pruefen.py` vergleicht
+  beim Session-Start den Stand des letzten Commits mit dem des
+  vorvorletzten. Sind beide gleich, hat der letzte Commit den vorletzten
+  aufgehoben, und das wird als Fund gemeldet. Aus der Störung vom
+  2026-12-23 (`Kern/STOERUNGEN.md`, „Doku eines Abends durch einen
+  Gegen-Commit entfernt"), Isors Ja vom selben Tag. Gebaut wird beim
+  Harness-Update, nicht vorher.
 
 ## Harness-Ausbau — die Pakete
 

@@ -3940,3 +3940,20 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   Aufteilung zwischen OBS und Streamwerk (Ebenen, wer stellt was ein);
   geklärt an seiner echten Szenensammlung. **Stütze:** Claude schrieb
   allen Code, las Vertrag und Doku und führte die Prüfläufe.
+- 2026-12-23 · Streamwerk, Alert-Blatt und OBS-Umbau — **Selbst:** Jede
+  Meldungsart einzeln durchgetestet und Soll gegen Ist genau berichtet;
+  so fiel der Zwischenspeicher-Fehler in OBS auf, den Claudes Probe
+  nicht zeigte. Die Aufteilung der Alert-Stufen selbst vorgegeben, den
+  Tausch von Chat und Quests selbst vorgeschlagen und begründet (Chat
+  wird am meisten gelesen). Selbst gebremst: erst abarbeiten, bevor
+  mehr auf die Liste kommt. **Hilfe:** Wann ein Alert unten und wann
+  oben erscheint, war ihm unklar; geklärt mit einer Tabelle.
+  **Stütze:** Claude schrieb allen Code und das Umbau-Skript.
+- 2026-12-23 · Streamwerk, Alert-Regel und Ton — **Selbst:** Selbst
+  bemerkt, dass die Follower-Meldung in Start, Pause und Ende am
+  falschen Platz sitzt, und den Zielplatz benannt. Nach der Behebung
+  des Prüf-Funds von sich aus nach dem Testweg gefragt. **Hilfe:**
+  keine angefragt. **Stütze:** Auf sein „mach so, wie du denkst"
+  entschied Claude alle fünf Design-Punkte, schrieb allen Code und
+  prüfte per Bildschirmfoto; an diesem Baustein hat Isor nicht
+  mitentworfen, sein Test steht aus.

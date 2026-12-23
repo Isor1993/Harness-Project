@@ -43,23 +43,57 @@ Zielbild: ein Programm mit eigenem Fenster".
 - [ ] **Oberfläche abnehmen** — Seitenleiste mit Übersicht, Streams und
   Alerts ist gebaut (DECISIONS dieser Schicht → „2026-12-22 —
   Oberfläche"). Isors Eindruck nach dem ersten echten Stream steht aus.
-- [ ] **Alert-Blatt mit Ton** — als Nächstes dran (DECISIONS dieser
-  Schicht → „2026-12-23 — Eigenes Alert-Blatt mit Ton, OBS-Umbau").
-  Schritte, je mit Isors Go:
-  1. Eigene Seite nur für Alerts; `hud.html` und `scene.html` zeigen
-     dann keine mehr (heute binden beide `alerts.js` ein).
-  2. Ton-Ordner neben den Bildern, von Git ignoriert. Die Töne liegen im
-     gekauften Paket im Eingang des Datenbaums (Ordner `Alert-Sounds`,
-     sechs Töne als MP3 und WAV).
-  3. Reiter „Alerts": je Meldungsart Tondatei oder „kein Ton",
-     Gesamtlautstärke, Knopf „Probehören". Dauer und Größe gibt es schon.
-  4. OBS-Umbau in der Szenensammlung „Streamwerk", bei geschlossenem
-     OBS und nach einer Kopie von Sammlung und Profil ins Lösch-Archiv:
-     Quelle „Streamwerk Alerts" je Szene direkt über „Twitch Alerts",
-     mit Ton über OBS; „Twitch Alerts" nur ausblenden. Ausgabe
-     1920×1080, Video-Bitrate 5800. Die Sammlung „Neuer Versuch" bleibt
-     als Rückfall ohne Streamwerk unberührt.
-  5. Dritter Lauf des Prüf-Agenten (`LEITPLANKEN.md`).
+- [ ] **Alert-Blatt mit Ton** — in Arbeit (DECISIONS dieser Schicht →
+  „2026-12-23 — Eigenes Alert-Blatt mit Ton, OBS-Umbau"). Stand je
+  Schritt, Beleg: LOG, drei Einträge vom 2026-12-23 abends.
+  1. Erledigt: eigene Seite `alerts.html`, `hud.html` und `scene.html`
+     zeigen keine Alerts mehr.
+  2. Erledigt: Ton-Ordner `overlay\assets\sounds` mit sechs MP3, von
+     Git ausgenommen. Die Töne „Donation" und „Host" haben keine eigene
+     Meldungsart und sind frei zuzuordnen.
+  3. Erledigt am 2026-12-23 im Baustein „Alert-Regel je Meldungsart"
+     (unten): Ton je Regel, Lautstärke, Knopf „Hören".
+  4. Erledigt und vorgezogen: OBS-Umbau der Sammlung „Streamwerk"
+     (DECISIONS → „OBS-Umbau vorgezogen, per Skript über das Terminal").
+     Die Sammlung „Neuer Versuch" ist unberührt.
+  5. Gelaufen am 2026-12-23 abends: ein Fund und fünf Randfälle, alle
+     im Bestand von vor dem Ton. Der Fund ist behoben, die Randfälle
+     liegen bei Isor, geändert ist dazu nichts (unten, „Randfälle des dritten Prüflaufs").
+  **Offen** aus der Fertig-Linie: Isors Durchgang, und der Ton in OBS
+  selbst (bisher nur im Browser geprüft).
+- [ ] **Alert-Regel je Meldungsart** — gebaut am 2026-12-23 abends
+  (DECISIONS dieser Schicht → „2026-12-23 — Alert-Regel je Meldungsart,
+  Bits in Stufen, Ton"; `HubSettings.cs`, `HubHost.cs`, `alerts.js`,
+  `hud.css`, Reiter „Alerts" in `app.html` und `app.js`). Auf dem
+  Nebenport geprobt, Beleg im LOG. **Offen:** Isors Abnahme, denn fast
+  alles daran hat Claude gesetzt: Maß von „groß" (860×170), Zuordnung
+  der Töne (ungehört, nach Dateinamen), Stufe „Bits ab 1" ohne Ton ·
+  Bits ab 1000 und ab 2000 sind nicht ausgelöst worden · die letzte
+  Korrektur (Tabelle scrollt im schmalen Fenster) ist ungeprobt ·
+  Isors alte Größen-Auswahl wurde nicht übernommen, es gelten die
+  Vorgaben.
+- [ ] **Follower-Meldung in Start, Pause und Ende an ihren Platz** —
+  Isors Wunsch vom 2026-12-23 abends, nach seinem ersten Blick auf den
+  Neubau: In den drei Vollbild-Szenen gehört die Follower-Meldung nach
+  unten links, unter die Follower-Anzeige; Pause und Ende genauso wie
+  Start. Heute sitzt sie mittig bei 610/620 (`alerts.html`,
+  Szenen-Layout). Claudes Lesart, von Isor noch nicht bestätigt: unter
+  dem Ticker bei 130/954, dort sind 126 Zeilen frei und die kleine
+  Meldung braucht 84. Vor dem Bau klären: nur Follower, oder jede
+  Meldung am Platz „unten"?
+- [ ] **HUD-Leiste: Chat und Quests tauschen** — Isors Vorschlag vom
+  2026-12-23: Chat in die Mitte neben die Kamera, Quests und Follower
+  nach links. Claudes Einschätzung: sinnvoll, beide Felder sind fast
+  gleich breit. Zieht nach sich: drei Positionen in `hud.css`, die
+  Chat-Quelle in OBS in Zocken und Dev, und die Frage, wo die kleine
+  Meldung dann sitzt. Noch nicht entschieden.
+- [ ] **Aufbau des Fensters** — Isors Vorgabe vom 2026-12-23: modern,
+  übersichtlich, professionell, Reiter mit klarem Sinn; unten ein
+  Trenner „Einstellungen" mit je einem Eintrag pro Bereich. Gilt auch
+  für den Reiter „Aufbau": mehr als Kästen mit Pfeilen. Eigene
+  Design-Runde; dazu ein Agent, der Vorbilder guter Bedienoberflächen
+  sammelt. Für Grafiken und Töne steht bei Bedarf Isors ChatGPT-Abo
+  bereit.
 - [ ] **Reiter „Aufbau"** — vierter Bereich im Fenster: lebende Karte
   des Programms mit echten Dateinamen, eine Meldung läuft sichtbar durch
   die Stationen (DECISIONS dieser Schicht → „2026-12-23 — Reiter
@@ -74,10 +108,36 @@ Zielbild: ein Programm mit eigenem Fenster".
 
 ## Offene Aufgaben
 
-- [ ] **Ziel-Alerts laufen doppelt** — Twitch und Streamwerk melden
-  dasselbe Ziel; eine der beiden Meldungen muss weichen. Erledigt sich
-  mit dem Baustein „Alert-Blatt mit Ton"; bis dahin lassen sich die
-  beiden Ziel-Meldungen im Reiter „Alerts" auf „aus" stellen.
+- [x] **Ziel-Alerts laufen doppelt** — Twitch und Streamwerk melden
+  dasselbe Ziel; eine der beiden Meldungen muss weichen. Erledigt am
+  2026-12-23: „Twitch Alerts" ist in allen fünf Szenen ausgeblendet
+  (LOG, „Alert-Blatt und OBS-Umbau").
+- [ ] **OBS, vom Umbau am 2026-12-23 offen** — beim Start von OBS um
+  17:00 stand im Chat-Rahmen von Zocken und Dev ein Cookie-Hinweis von
+  Twitch, um 17:35 war der Rahmen leer; ungeklärt · Start, Pause und
+  Ende haben keine Chat-Quelle, der Chat-Rahmen bleibt leer · die
+  Fensteraufnahmen in „Dev" zeigen auf alte Fenster · Banner und
+  Hintergrund liegen im Eingang des Datenbaums, beim Umsortieren
+  brechen die Pfade · die Kopien der Sammlung im Repo-Ordner `obs` sind
+  veraltet.
+- [ ] **Stand im Stream-Fenster prüfen** — ob das Streamwerk-Fenster
+  die Regel-Tabelle im Reiter „Alerts" zeigt oder noch die alte Fassung aus
+  dem Zwischenspeicher (dann einmal Strg+F5), und ob „LIVE" bei 1476
+  für Isor passt.
+- [ ] **Randfälle des dritten Prüflaufs** — vom 2026-12-23 abends, die
+  Punkte zu `StreamRecorder.cs` und `HubLog.cs` am Code nachgeprüft,
+  nichts davon geändert. Isor entscheidet je Punkt. Der eine Fund
+  („Maß halten", fester 30-s-Takt nach einem Fehler) ist am selben
+  Abend behoben (DECISIONS dieser Schicht → „Nach der dritten
+  Regelprüfung"), aber nicht auslösbar und deshalb ungeprobt.
+  Eine Messzeile direkt nach einem Follow trägt die neue Follower-Zahl
+  auf die Sekunde (`StreamRecorder.cs`, `Update`) · jede Runde fragt
+  auch Follower und Ziele, die Twitch selbst meldet · ohne
+  Ereignisleitung 30-s-Takt auch offline, und die Zugangsprüfung nach
+  einem Fehler schon nach 5 statt 60 Minuten · ein hart beendeter
+  Probelauf lässt fremde Daten im Wegwerf-Ordner, bis Streamwerk wieder
+  startet · das Protokoll einer Nebenport-Instanz zählt seine zwei
+  Starts je Port und kann lange liegen.
 - [ ] **Herkunft der Alert-Videos klären** — stammen sie aus dem
   gekauften Paket, dürfen sie in kein öffentliches Repo. Vor einer
   Veröffentlichung die Lizenz des Anbieters lesen (`LEITPLANKEN.md` →

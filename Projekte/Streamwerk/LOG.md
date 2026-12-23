@@ -67,3 +67,46 @@ Format: Ereignisse als `- JJJJ-MM-TT — Ereignis (1–3 Sätze)`.
   Baustein „Alert-Blatt mit Ton" steht mit allen Entscheidungen in der
   ROADMAP dieser Schicht, gebaut ist davon nichts. Isor schneidet die
   Session bei 68 % Kontext.
+- 2026-12-23 — Alert-Blatt und OBS-Umbau, abends: Schritte 1, 2 und 4
+  des Bausteins gebaut. Eigene Seite `alerts.html`, auf dem Nebenport
+  geprobt; Ton-Ordner mit sechs MP3 aus dem gekauften Paket, von Git
+  ausgenommen; OBS-Sammlung „Streamwerk" per Skript umgebaut und in OBS
+  je Szene geprüft, Ausgabe 1920×1080 bei 5800 kbps. OBS hat die
+  Sammlung um 17:19 selbst gespeichert, der Umbau stand darin.
+- 2026-12-23 — Zwischenspeicher-Fehler gefunden und behoben, abends:
+  OBS zeigte zweimal einen alten Stand (erst das „LIVE"-Schild, dann
+  die Alert-Logik), obwohl die Zentrale den neuen auslieferte. Isor
+  fand den zweiten Fall beim Durchdrücken der Test-Knöpfe: Abo und Bits
+  kamen klein unten statt mittel oben. Behoben mit „no-cache" in der
+  Zentrale und einmal „Cache aktualisieren" an der Quelle in OBS; die
+  Probe im frischen Browser hatte den Fehler nicht gezeigt.
+- 2026-12-23 — Drei Alert-Stufen und Kamera-Rahmen, abends: Stufe
+  „mittel" gebaut, Aufteilung nach Isor, auf dem Nebenport und in OBS
+  geprüft. Abzeichen am Kamera-Rahmen entfernt, „LIVE" bei 1476 links
+  im Rahmen. Streamwerk zweimal neu gebaut und neu gestartet, zuletzt
+  17:28, jeweils ohne Warnung. Offen geblieben: Schritt 3 (Ton) und
+  Schritt 5 (Prüf-Agent). Isor schneidet die Session bei 76 % Kontext.
+- 2026-12-23 — Abend-Doku zurückgeholt, abends: Im Harness-Repo hatte
+  der Commit „Update V 0.0131" die Doku des Abends wieder entfernt
+  (sieben Dateien, Stand danach zeilengleich mit 0.0130). Auf Isors Ja
+  aus dem Commit davor zurückgeholt, nichts committet.
+- 2026-12-23 — Alert-Regel je Meldungsart und Ton, abends: Auf Isors
+  „mach so, wie du denkst" entschieden und gebaut (DECISIONS dieser
+  Schicht). Bau ohne Warnung. Auf dem Nebenport per Bildschirmfoto
+  geprüft: alle drei Größen oben und unten, Bits mit 50 und 150, Stil
+  „Figur", Szene „Start", Regel-Tabelle im Fenster. Gemessen: der Ton
+  startet mit der gewählten Datei bei 80 % und ist 1 s nach dem Ende
+  der Meldung still. Töne über die Tabelle zugeordnet, exe nach `app\`
+  veröffentlicht. Streamwerk und OBS waren die ganze Zeit aus, der Ton
+  in OBS ist also ungeprüft. Beim Test lief ein Ton einmal rund 5 s
+  über Isors PC-Ausgabe.
+- 2026-12-23 — Dritte Regelprüfung, abends: Der Prüf-Agent las den
+  ganzen Bestand gegen `LEITPLANKEN.md`: ein Fund bei „Maß halten",
+  fünf Randfälle, zwölf Regeln halten, die Herkunft der Bilder war
+  nicht prüfbar. Fund und zwei Randfälle am Code nachgeprüft. Geändert
+  ist nichts, die Punkte stehen in der ROADMAP dieser Schicht.
+- 2026-12-23 — Fund „Maß halten" behoben, abends: Auf Isors Ja wartet
+  die Zentrale nach einer gescheiterten Runde den laufenden Takt
+  (DECISIONS dieser Schicht). Bau ohne Fehler, exe nach `app\`
+  veröffentlicht um 18:32. Nicht gestartet und nicht geprobt: OBS lief
+  inzwischen, und der Fehlerfall lässt sich nicht gezielt auslösen.

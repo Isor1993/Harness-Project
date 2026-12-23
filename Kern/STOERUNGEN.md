@@ -1589,3 +1589,39 @@ Repo ohne Harness-Schicht, griff sie nicht.
 **Stand:** offen — Gegenmittel als Punkt in der ROADMAP
 (`Kern/ROADMAP.md`, „Commit-Vorschlag auch mitten in der Arbeit nur als
 Datei"), Isors Ja vom 2026-12-23.
+
+### 2026-12-23 — Doku eines Abends durch einen Gegen-Commit entfernt
+**Was:** Im Harness-Repo trug der Commit von 18:09 Titel und Text des
+Streamwerk-Commits („Update V 0.0005"), enthielt aber die richtige
+Abend-Doku (sieben Dateien, +162 Zeilen). Zwei Minuten später folgte
+„Update V 0.0131" mit dem richtigen Text und genau dem umgekehrten
+Inhalt; der Stand danach war zeilengleich mit 0.0130. Die nächste
+Session fand in `PLAN.md` einen überholten Auftrag („Schritt 1
+beginnen"), obwohl die Schritte 1, 2 und 4 im Code schon standen.
+Bemerkt wurde es nur, weil Code und Plan nicht zusammenpassten. Auf
+Isors Ja wurden die sieben Dateien aus dem Commit von 18:09
+zurückgeholt.
+**Ursache:** Wie der zweite Commit in GitHub Desktop entstand, ist
+nicht geklärt. Auf der Harness-Seite: Der Prüflauf beim Session-Start
+sieht nur den Arbeitsstand, nicht die Geschichte. Ein Stand, der in
+sich stimmig, aber einen Abend alt ist, besteht jede Prüfung.
+**Regel:** Fehlt. **Gegenmittel:** `pruefen.py` meldet beim
+Session-Start, wenn der letzte Commit den vorletzten genau aufhebt.
+**Stand:** offen — Gegenmittel als Punkt in der ROADMAP
+(`Kern/ROADMAP.md`, „Prüflauf meldet einen Gegen-Commit"), Isors Ja vom
+2026-12-23.
+
+### 2026-12-23 — Abschnittswechsel ohne den Wechsel-Ablauf
+**Was:** Nach einer Design-Runde zu Streamwerk antwortete Isor auf fünf
+offene Punkte mit „mach mal so, wie du denkst". Claude entschied, baute
+und stellte den Session-Titel auf Development um, ohne den Ablauf von
+`/harness:wechsel`: kein volles Sichern, Modus und Regler nicht neu
+gefragt. Vor dem Bauen geschrieben war nur der Eintrag in den DECISIONS
+der Schicht. Die Doku-Fragen kamen erst beim `/harness:ende`.
+**Ursache:** Der Wechsel ist ein Befehl, den Isor anstößt. Ein Zuruf
+mitten im Gespräch, der aus Entwerfen Bauen macht, löst ihn nicht aus,
+und der volle Ablauf ist für einen solchen Zuruf schwer.
+**Regel:** Vorhanden (`Kern/WORKFLOW.md` → „Wechsel des Abschnitts" und
+„Ablauf von `/harness:wechsel`"), aber nicht ausgelöst.
+**Stand:** offen — kein Gegenmittel benannt; Beleg für das
+Harness-Update im März 2027.
