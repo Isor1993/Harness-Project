@@ -1,0 +1,272 @@
+# DECISIONS.md — Entscheidungen Streamwerk
+
+Ownership: Nur Entscheidungen zu Streamwerk, dem eigenen Stream-System
+(C#-Zentrale plus Browser-Anzeigen) — was entschieden wurde, warum, und
+welche Alternativen verworfen wurden. Kein Plan (das ist die ROADMAP
+dieser Schicht), kein Ereignis (das ist das LOG). Kanal, OBS-Aufbau,
+Grafik und Gewerbe besitzt der STREAMLOG im Datenbaum unter `06_Stream\`
+(`Kern/PFADE.md` → `DATENBAUM`).
+Format: `## JJJJ-MM-TT — Titel` mit **Was** / **Warum** / **Verworfen**,
+je ein bis zwei Zeilen. **Älteste oben**, wie in einer Chronik.
+Überholte Einträge wandern ins Archiv der Schicht (wird beim ersten
+Fall angelegt), mit Angabe, wodurch sie abgelöst wurden.
+
+## 2026-12-22 — Eigene Projekt-Schicht, Gründungsentscheidungen bleiben im STREAMLOG
+
+Was: Streamwerk bekommt die Schicht `Projekte/Streamwerk/` (DECISIONS,
+ROADMAP, LOG) und die Marke `PROJEKT_STREAMWERK` in `Kern/PFADE.md`.
+Entscheidungen zum Code stehen ab jetzt hier. Die Gründungsentscheidungen
+vom selben Abend (eigenes System statt Twitch-Widgets, Zentrale als
+einzige Stelle mit Twitch-Zugang, Anzeigen als Browser-Quellen, Claude
+schreibt den Code) werden nicht kopiert: Sie stehen im STREAMLOG unter
+„2026-12-22 (abends) — Streamwerk: eigenes System statt Twitch-Widgets".
+Warum: Je Projekt eine Schicht (`Kern/DOC_RULES.md`, Abschnitt 10), und
+Code-Entscheidungen sollen sich nicht mit Kanal- und Gewerbe-Themen
+mischen. Entschieden von Isor beim Session-Start.
+Verworfen: STREAMLOG bleibt allein führend (weniger Dateien, aber
+gemischte Themen) · später entscheiden und vorläufig dort weiterschreiben.
+
+## 2026-12-22 — Zielbild: ein Programm mit eigenem Fenster
+
+Was: Isors Ziel in seinen Worten: auf die exe klicken, ein Fenster geht
+auf mit dem Programm, das ihn zu einem besseren Streamer macht. Die
+Reihenfolge hat er Claude überlassen: erst der Statistik-Sammler, dann
+das eigene Fenster, dann die Auswertung im Fenster.
+Warum: Zahlen eines Streams lassen sich nachträglich nicht mehr holen,
+und die nächsten Streams sind für den 24. bis 26.12. geplant. Ein
+Fenster ohne Daten zeigt nichts, was der Browser nicht schon zeigt.
+Verworfen: zuerst das Fenster (sichtbarer, aber die Feiertags-Streams
+blieben ungemessen).
+
+## 2026-12-22 — Statistik-Sammler: eine Datei je Stream, nur anhängen
+
+Was: `StreamRecorder` schreibt je Stream eine `.jsonl`-Datei: eine Zeile
+je Messpunkt (etwa alle 30 s: Zuschauer, Follower, Titel, Spiel) und
+eine je Ereignis (Follow, Abo, Bits, Raid). Ob ein Stream läuft, fragt
+die bestehende Schleife bei Twitch ab; der Dateiname kommt aus Twitchs
+Startzeit und Stream-ID. Der Ablageort steht als `dataFolder` in der
+lokalen Konfiguration, bei Isor `C:\IsorBackup\06_Stream\Statistik\`.
+Warum: Angehängte Zeilen überstehen einen Absturz. Die Stream-ID im
+Namen lässt einen Neustart mitten im Stream in derselben Datei
+weiterlaufen. Die Abfrage braucht kein neues Leserecht. Messdaten
+gehören dorthin, wo die Sicherung hinreicht.
+Verworfen: eine JSON-Datei, die je Messpunkt neu geschrieben wird
+(Absturz kostet die Datei) · eine Datenbank (Abhängigkeit ohne Nutzen
+bei einem Messpunkt je 30 s) · Twitchs Ereignisse „Stream an/aus" und
+Titelwechsel (Titel und Spiel stehen ohnehin in jedem Messpunkt) ·
+Daten im Repo-Ordner (von git ignoriert, von keiner Sicherung erfasst).
+
+## 2026-12-22 — Eigenes Fenster: WinForms mit WebView2, Zentrale im selben Prozess
+
+Was: Streamwerk ist ein Windows-Programm ohne Konsole (`Streamwerk.exe`,
+gebaut nach `app\`). Ein WinForms-Fenster zeigt das Kontrollpult über
+WebView2, die eingebaute Browser-Technik von Edge. Die Zentrale läuft
+im selben Prozess (`HubHost`), schreibt ihr Protokoll in eine Datei
+statt in die Konsole und zeigt die Twitch-Anmeldung im Fenster. Fenster
+zu heißt Zentrale aus.
+Warum: Ein Prozess und eine exe statt Konsole plus Browser-Tab. Die
+Seiten bleiben Webseiten, weil OBS dieselben als Browser-Quellen zeigt;
+das Kontrollpult wird so nicht doppelt gebaut, und die Auswertung kann
+später Web-Grafik nutzen. WebView2 ist auf Windows 11 vorinstalliert.
+Verworfen: Edge im App-Modus aus der Startdatei (kein eigenes Programm,
+zwei Prozesse, Fenster schließen beendet die Zentrale nicht) · die
+Oberfläche nativ neu bauen (Kontrollpult doppelt, OBS braucht die
+Seiten trotzdem) · Electron (zweite Laufzeit neben .NET).
+
+## 2026-12-22 — Oberfläche: Seitenleiste mit Übersicht, Streams und Alerts
+
+Was: Das Fenster zeigt eine Seite (`overlay/app.html`) mit Seitenleiste
+und drei Bereichen. „Übersicht" beantwortet zuerst „bin ich live?" und
+trägt, was während eines Streams gebraucht wird (Countdown). „Streams"
+zeigt je Stream Kennzahlen und Zuschauer-Kurve. „Alerts" fasst
+Einstellungen und Testknöpfe zusammen. Unten in der Leiste steht auf
+jeder Seite die Verbindungs-Prüfung (Twitch, Overlays). Zustände tragen
+Blau und Orange plus ein eigenes Zeichen, nie Rot gegen Grün. Beenden
+fragt einmal nach. Das alte Kontrollpult leitet nur noch weiter.
+Warum: Isor hat Gestaltung und Bedienbarkeit Claude überlassen. Das alte
+Kontrollpult stellte Stand, Testknöpfe und Einstellungen gleichrangig
+auf eine Seite; was selten gebraucht wird, stand neben dem, was im
+Stream zählt. Die Verbindungs-Prüfung zeigt vor dem Stream, ob OBS
+angeschlossen ist.
+Verworfen: eine lange Seite wie bisher · Reiter oben (wenig Platz für
+weitere Bereiche) · je Bereich ein eigenes Fenster.
+
+## 2026-12-23 — Keine Namen auf der Platte, Probe-Daten sind Wegwerf-Daten
+
+Was: Streamwerk speichert von Zuschauern nur, **was** geschah (Art und
+Menge), nie **wer** es war — weder in der Stream-Datei noch im
+Protokoll. Namen werden nur live angezeigt. Ein fremder Stream im
+Testmodus (`--watch`) wird in einen Wegwerf-Ordner im Temp-Verzeichnis
+gemessen, der beim Start und beim Ende des Probelaufs geleert wird.
+Warum: Twitchs Entwickler-Vertrag (gelesen am 2026-12-23, Stand laut
+Seite 11/01/2023): Kopien fremder Daten nur als Zwischenspeicher für 24
+Stunden (Schedule 1 C); Daten anderer Nutzer nur so lange wie nötig und
+mit Einwilligung, Datenschutzhinweis und Löschen auf Wunsch (VI D, VI F,
+XIII B). Die Statistik braucht keine Namen. Isors Maßstab: rechtliche
+Sicherheit geht vor Funktion.
+Offen: Ob die **eigene** Zuschauer-Kurve länger als 24 Stunden liegen
+darf, deckt der Wortlaut nicht eindeutig — Grauzone, Isor entscheidet.
+Verworfen: Namen speichern und auf Wunsch löschen (verlangt
+Datenschutzhinweis und Einwilligung, bringt der Statistik nichts).
+
+## 2026-12-23 — Eigene Zahlen bleiben, Zuschauer-Daten nie
+
+Was: Die Zahlen des eigenen Streams (Zuschauer-Kurve, Follower-Stand,
+Titel, Spiel, Zählungen von Ereignissen) bleiben dauerhaft gespeichert.
+Von Zuschauern selbst bleibt nichts: angezeigt, dann vergessen. Aus
+keiner Datei darf sich zurückverfolgen lassen, wer da war.
+Warum: Isors Entscheidung. Es sind reine Zähler über den eigenen Kanal
+ohne Bezug zu einer Person, und Twitch gibt dieselben Zahlen selbst als
+Export heraus. Die Grauzone im Wortlaut von Schedule 1 C ist damit
+bewusst angenommen, nicht übersehen.
+Verworfen: Twitch schriftlich fragen und bis dahin behalten (Claudes
+Empfehlung; Isor hält die Frage bei reinen Zählern für unnötig) · nach
+24 Stunden löschen (nimmt der Auswertung den Sinn).
+
+## 2026-12-23 — Leitplanken-Dokument und Prüf-Agent je Baustein
+
+Was: Die Schicht bekommt `LEITPLANKEN.md` — die Twitch-Regeln mit
+Fundstelle und Verweis aufs Original, eigene Regeln und die
+Fertig-Linie. Am Ende jedes Bausteins liest ein Agent den Code gegen
+dieses Dokument; seine Funde gehen an Isor.
+Warum: Isor will bei seiner ersten eigenen App abgesichert sein und eine
+Messlatte haben wie im Harness. Eine eigene Fassung macht die Regeln
+prüfbar, der Verweis aufs Original fängt ab, was die Fassung verkürzt.
+Der Agent prüft unabhängig — er bekommt das Dokument und den Code, nicht
+Claudes Urteil.
+Abgrenzung: Das Review bleibt in der Hauptsession (`CLAUDE.md`, „Sparsam
+arbeiten"). Der Prüf-Agent kommt dazu, er ersetzt es nicht.
+Verworfen: die Regeln verteilt in den DECISIONS lassen (nicht als
+Prüfliste benutzbar).
+
+## 2026-12-23 — Reiter „Aufbau" als lebende Karte
+
+Was: Das Fenster bekommt einen vierten Bereich, der zeigt, wie
+Streamwerk gebaut ist — mit den echten Dateinamen, und lebend: Eine
+Meldung läuft sichtbar durch die Stationen. Gebaut wird gleich die
+lebende Fassung, keine stehende Vorstufe.
+Warum: Isor will am eigenen Programm lernen und den Aufbau live im
+Stream erklären können. Die lebende Fassung zeigt den Weg einer Meldung,
+statt ihn zu behaupten.
+Verworfen: erst eine stehende Karte (Claudes Empfehlung als Zwischen-
+schritt; Isor will das Ziel direkt) · eine Karte außerhalb des Programms.
+
+## 2026-12-23 — Nach der ersten Regelprüfung: Protokoll bleibt aus dem Fenster, Zentrale antwortet nur eigenen Seiten
+
+Was: Die Funde 1 bis 8 des ersten Prüflaufs sind behoben, auf Isors Ja.
+- Die Statuszeile des Fensters entfällt. Protokollzeilen und rohe
+  Fehlertexte erscheinen nirgends mehr im Fenster; den Zustand zeigen
+  die Prüfpunkte der Seite.
+- Eine Abfragerunde fängt jeden Fehler ab, und jede Anfrage hat eine
+  Frist von 15 Sekunden. Nach einem Fehler gilt immer die volle Pause.
+- Die Zentrale prüft bei jeder Anfrage, woher sie kommt (Host, Origin,
+  Sec-Fetch-Site), und weist alles ab, was nicht von ihren eigenen
+  Seiten stammt.
+- Der Zugang wird stündlich bei Twitch geprüft. Lehnt Twitch die
+  Anmeldung ab, fragt Streamwerk nicht weiter. Die Meldungs-Leitung
+  wartet nach jedem Fehlversuch doppelt so lange, höchstens 5 Minuten.
+- Das Protokoll nennt weder Dateinamen noch Testnamen, weder den
+  Anmelde-Link noch den Kanal eines Probelaufs. Texte, die Zuschauer
+  einem Cheer oder Resub mitgeben, werden nicht mehr übernommen.
+Warum: Der wichtigste Fund war kein rechtlicher — eine hängende Abfrage
+hätte die Zentrale mitten im Stream beendet. Die übrigen schließen
+Stellen, an denen eine Regel aus `LEITPLANKEN.md` nur fast galt.
+Verworfen: eine Statuszeile mit gefilterten Texten (eine zweite Stelle,
+die sauber gehalten werden müsste; die Seite zeigt den Zustand schon) ·
+nur bestimmte Fehlerarten abfangen (genau das ließ die Zeitüberschreitung
+durch).
+Offen: Fund 9 (Ereignisse sekundengenau in der Stream-Datei) wartet auf
+Isors Entscheidung.
+
+## 2026-12-23 — Nach der zweiten Regelprüfung: Probe und Stream teilen sich die Anmeldung gefahrlos
+
+Was: Neun der zehn Punkte des zweiten Prüflaufs sind behoben, auf Isors
+Ja.
+- Bevor Streamwerk eine Anmeldung aufgibt, liest es die Anmelde-Datei
+  neu. Hat eine zweite Instanz den Zugang schon erneuert, übernimmt es
+  deren Stand. Die Datei wird erst daneben geschrieben und dann
+  getauscht.
+- Kein Fehler einer einzelnen Overlay-Seite kann die Zentrale mehr
+  beenden.
+- Nimmt Twitch kein einziges Abo an, zählt das als Fehlversuch — die
+  Pause wächst weiter.
+- Fehlertexte nennen nur noch den Pfad der Anfrage, nie den Kanal eines
+  Probelaufs.
+- Die stündliche Prüfung läuft nach jedem Fehler weiter und holt ihn
+  nach 5 Minuten nach.
+- Ein normaler Start räumt Probe-Dateien weg, die älter als eine Stunde
+  sind.
+- Der Anmelde-Code steht nicht mehr im Fenster, und eine abgelaufene
+  Anmeldung heißt dort auch so.
+Warum: Der wichtigste Punkt war wieder einer für den laufenden Stream —
+eine Probe hätte der echten Zentrale die Anmeldung nehmen können.
+Abgrenzung: Der dritte Prüflauf kommt mit dem nächsten Baustein, nicht
+eigens für diese Runde; er liest ohnehin den ganzen Code.
+Offen: die sekundengenauen Ereigniszeiten, weiter bei Isor.
+
+## 2026-12-23 — Ereignisse auf die Minute
+
+Was: Die Stream-Datei speichert ein Ereignis (Follow, Abo, Bits, Raid)
+mit der Zeit auf die Minute, nicht mehr auf die Sekunde. Die
+Messzeilen der Zuschauer-Kurve bleiben sekundengenau.
+Warum: Isors Entscheidung zum letzten offenen Fund der Regelprüfung —
+„Minuten reichen, Sekunden wären zu viel". Die genaue Sekunde ließe
+sich mit Twitchs eigener Follower-Liste abgleichen; der Grundsatz in
+`LEITPLANKEN.md` will, dass eine Datei möglichst wenig darüber verrät,
+wer da war.
+Grenze: Das Runden macht die Zuordnung gröber, nicht unmöglich. Der
+Rest steht in `LEITPLANKEN.md` unter „Bekannte offene Stelle".
+Verworfen: sekundengenau lassen und nur vermerken (Claudes Empfehlung)
+· Ereignisse ganz ohne Zeit (nimmt der Kurve ihre Zeichen).
+
+## 2026-12-23 — Twitch meldet, Streamwerk fragt nur noch das Nötige
+
+Was: Ob der Stream läuft und ob Titel oder Spiel sich ändern, meldet
+Twitch jetzt von selbst (Ereignisse `stream.online`, `stream.offline`,
+`channel.update` — kein neues Leserecht nötig, in Twitchs Doku
+nachgelesen). Regelmäßig gefragt wird nur noch im Stream, alle
+30 Sekunden, für die Zuschauerzahl. Offline fragt Streamwerk alle
+5 Minuten als Sicherheitsnetz. Reißt die Meldungs-Leitung ab, gilt
+wieder der 30-Sekunden-Takt, und nach jedem Wiederverbinden folgt eine
+Abfrage, die Verpasstes nachholt.
+Warum: Isors Vorschlag — ereignisgesteuert statt Abfragen im Takt (Push
+statt Pull). Der Gewinn liegt in der Zuständigkeit, nicht in der Last:
+Twitch sagt Bescheid, gefragt wird nur, wo es kein Ereignis gibt.
+Grenze: Für die Zuschauerzahl und für „jemand entfolgt" bietet Twitch
+kein Ereignis.
+Verworfen: alles im 30-Sekunden-Takt lassen · offline gar nicht fragen
+(ein verlorenes Ereignis bliebe bis zum Neustart unbemerkt).
+
+## 2026-12-23 — Probe bleibt bei echten Zahlen eines fremden Kanals
+
+Was: Der Probemodus misst weiter den gerade größten Live-Kanal, nur
+lesend und in den Wegwerf-Ordner.
+Warum: Isors Entscheidung, nachdem geklärt war, dass dabei nichts auf
+dem fremden Kanal geschieht und nichts liegen bleibt. Die Probe prüft so
+auch, ob Twitchs echte Antwort richtig gelesen wird.
+Verworfen: ein Probemodus mit erfundenem Stream (nähme die Regel
+„Fremde Kanäle nur flüchtig" aus dem Spiel, prüft aber Twitchs Antwort
+nicht mehr).
+
+## 2026-12-23 — Eigenes Alert-Blatt mit Ton, OBS-Umbau
+
+Was: Streamwerk bekommt eine eigene Seite nur für Alerts, die auch den
+Ton spielt; HUD und Szenen-Seiten zeigen dann keine Alerts mehr. In OBS
+tritt die Quelle „Streamwerk Alerts" an die Stelle von „Twitch Alerts"
+— dieselbe Ebene, Ton über OBS, die alte Quelle wird nur ausgeblendet.
+Eingestellt wird der Ton im Reiter „Alerts", laut gestellt im Mixer von
+OBS. Dazu sendet OBS künftig 1920×1080 mit 5800 kbps Video.
+Warum: Isors Vorschlag war Ton und Einstellungen in Streamwerk. Das
+eigene Blatt löst drei Dinge zugleich: Die Alerts liegen wieder ganz
+oben statt unter dem Chat, der Ton kann nie doppelt laufen, und der
+Tausch in OBS ist eins zu eins umkehrbar. Faustregel der Aufteilung:
+OBS entscheidet, wo etwas liegt und wie laut es ist; Streamwerk, was
+erscheint und wann.
+Zahlen: 5800 Video plus 160 Ton sind 5960 kbps, unter Twitchs Grenze
+von 6000; Twitch hatte „Bitrate zu hoch" gemeldet. 1080 statt 720
+Zeilen auf Isors Wahl — in seinen Dev-Streams zählt lesbarer Text.
+Abgrenzung: Die Töne des gekauften Pakets kommen in einen Ordner, den
+Git ignoriert. Sie sind für den Stream gekauft, nicht zur Weitergabe.
+Verworfen: Alerts im HUD-Blatt lassen und es in OBS nach oben schieben
+(Ton liefe in jeder Seite mit Alerts) · 1664×936 als Mittelweg · bei
+720 Zeilen bleiben.

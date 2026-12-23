@@ -37,6 +37,7 @@ für dieselbe Sache.
 | `PROJEKT_GAMEJAM` | `C:\Repos Isor\GameJam_S3_2026\` | Das Team-Repo des Game Jams Semester 3 (`Projekte/GameJam_S3_2026/`), Unity/C#; drei Programmierer, Isors Skripte unter `Assets/Scripts/`. Angelegt vom Team, als Schicht geführt seit dem 2026-10-10. |
 | `PROJEKT_ITS_DOT` | `C:\Repos Isor\Its-DOT\` | Das Unity-Repo von It's Dungeon Outbreak Time (`Projekte/Its_DOT/`), Unity 6.3 LTS, Unity-Projekt `ItsDOT`; angelegt am 2026-10-17. Privates Projekt, ruht seit der Konzept-Wahl (`Uni/DECISIONS.md` → „2026-10-20 — Semester-Spiel: Pathmakers TD; It's D.O.T wird privates Projekt"). |
 | `PROJEKT_PATHMAKERS` | `C:\Repos Isor\Pathmakers-TD\` | Das Unity-Repo des Semester-Spiels Pathmakers TD (`Projekte/Pathmakers_TD/`), Unity 6.3 mit URP, Unity-Projekt `PathmakersTD`; angelegt am 2026-10-20. |
+| `PROJEKT_STREAMWERK` | `C:\Repos Isor\Streamwerk\` | Das Repo von Streamwerk (`Projekte/Streamwerk/`), dem eigenen Stream-System: C#-Zentrale (.NET 9) unter `src\`, Browser-Anzeigen unter `overlay\`; angelegt am 2026-12-22, privat auf GitHub. |
 
 ## Regeln
 

@@ -3927,3 +3927,16 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   selbst bestimmt. **Fehlerbild:** keines. **Stütze:** Claude
   recherchierte die Quelldaten, schrieb Einträge und Kurzbelege und
   baute die Übersetzung samt Bildern.
+
+- **2026-12-23 · Streamwerk: Regelprüfung, Behebungen, Meldungen statt
+  Abfragen (Development).** **Selbst:** Den Umbau auf ereignisgesteuert
+  selbst vorgeschlagen („nur aktualisieren, wenn es einen Change gibt,
+  mit einem Invoke") und damit das Muster Push statt Pull aus Unity auf
+  ein fremdes System übertragen. Den Grundsatz „nur eigene Zahlen, nie
+  Zuschauer-Daten" selbst formuliert und zweimal gegen Claudes
+  Empfehlung entschieden (eigene Zahlen behalten, Zeiten auf die
+  Minute). Selbst nachgefragt, ob die Probe-Zahlen echt sind.
+  **Fehlerbild:** keines am Code, er tippt hier nicht. Unsicher war die
+  Aufteilung zwischen OBS und Streamwerk (Ebenen, wer stellt was ein);
+  geklärt an seiner echten Szenensammlung. **Stütze:** Claude schrieb
+  allen Code, las Vertrag und Doku und führte die Prüfläufe.

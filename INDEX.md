@@ -142,6 +142,10 @@ muss (`Kern/DOC_RULES.md`, Abschnitt 8).
 | `Projekte/Python_Lesen/DECISIONS.md` | Nur Entscheidungen zum Python-Lesekurs — was entschieden wurde, warum, und welche Alternativen verworfen wurden. |
 | `Projekte/Python_Lesen/LOG.md` | Nur was wann passiert ist — datierte Ereignisse und die Einheiten-Einträge des Kurses, älteste oben. |
 | `Projekte/Python_Lesen/ROADMAP.md` | Nur was im Python-Lesekurs als Nächstes drankommt — der Themenplan in Blöcken und die offenen Kurs-Aufgaben. |
+| `Projekte/Streamwerk/DECISIONS.md` | Nur Entscheidungen zu Streamwerk, dem eigenen Stream-System (C#-Zentrale plus Browser-Anzeigen) — was entschieden wurde, warum, und welche Alternativen verworfen wurden. |
+| `Projekte/Streamwerk/LEITPLANKEN.md` | Nur die Regeln, an denen jeder Streamwerk-Baustein geprüft wird — was Twitchs Entwickler-Vertrag für dieses Programm verlangt, Isors eigene Grundsätze dazu, und die Fertig-Linie. |
+| `Projekte/Streamwerk/LOG.md` | Nur was wann passiert ist — datierte Ereignisse, älteste oben. |
+| `Projekte/Streamwerk/ROADMAP.md` | Nur was an Streamwerk als Nächstes gebaut wird — Bausteine und offene Aufgaben am Code. |
 
 ## Werkzeuge — erzeugen und pflegen die Dateien oben
 

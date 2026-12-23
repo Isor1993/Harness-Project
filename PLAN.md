@@ -22,16 +22,15 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-22 nachts — Stream: Overlay gewählt, Streamwerk
-V 0.0003 gebaut, `DATENBAUM` → `06_Stream\STREAMLOG.md`)*
+*(überschrieben 2026-12-23 nachmittags — Streamwerk: zwei Regelprüfungen
+behoben, Meldungen statt Abfragen, Schnitt vor dem nächsten Baustein)*
 
 **Typ Development · Modell Fable 5.2 · Aufwand hoch** (Ausnahme auf
-Isors Zuruf, Kontingent bis 25.12. ausnutzen). Weiter an
-Streamwerk (eigenes Repo, noch ohne Marke in `Kern/PFADE.md`):
-Zuschauer-Statistik je Stream.
-Zuerst klären: bekommt Streamwerk eine Schicht `Projekte/Streamwerk/`?
-Offen aus dem Sichern: Typ-Bestätigung, Knowledge-, Glossar-, Lern-Log-
-und zwei Gegenmittel-Fragen (`Kern/STOERUNGEN.md`, 21. und 22.12.).
+Isors Zuruf, Kontingent bis 25.12.). Streamwerk, Baustein „Alert-Blatt
+mit Ton": Schritte, Fundort der Töne und OBS-Plan stehen in
+`Projekte/Streamwerk/ROADMAP.md`. Vorher `LEITPLANKEN.md` der Schicht
+lesen. Beginnen mit Schritt 1, je Schritt Isors Go; OBS nur geschlossen
+und nach Sicherungskopie anfassen.
 
 ---
 

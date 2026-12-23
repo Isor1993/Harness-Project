@@ -1586,5 +1586,6 @@ werden.
 (`Kern/WORKFLOW.md` → „Session-Ende"). Mitten in der Arbeit, in einem
 Repo ohne Harness-Schicht, griff sie nicht.
 **Regel:** Vorhanden (`Kern/WORKFLOW.md` → „Session-Ende").
-**Stand:** offen — Gegenmittel-Frage an Isor gestellt am 2026-12-22,
-Antwort steht aus.
+**Stand:** offen — Gegenmittel als Punkt in der ROADMAP
+(`Kern/ROADMAP.md`, „Commit-Vorschlag auch mitten in der Arbeit nur als
+Datei"), Isors Ja vom 2026-12-23.

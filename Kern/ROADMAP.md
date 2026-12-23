@@ -240,6 +240,13 @@ Doku-Pflicht in `Kern/WORKFLOW.md` nach beidem im selben Zug.
 er benutzt statt gebaut — die Testphase läuft (`PLAN.md`).
 <!-- /nicht ausliefern -->
 
+- [ ] **Commit-Vorschlag auch mitten in der Arbeit nur als Datei** —
+  Die Lieferform steht bisher nur im Ablauf von `/harness:ende` und
+  griff am 2026-12-22 nicht (`Kern/STOERUNGEN.md`, „Commit als Befehl
+  statt als Datei geliefert"). Gesucht ist ein fester Schritt oder eine
+  Sperre, kein weiterer Regeltext. Isors Ja vom 2026-12-23; fürs
+  Harness-Update im März.
+
 ## Harness-Ausbau — die Pakete
 
 Beschlossen am 2026-11-26 (`Kern/DECISIONS.md` → „2026-11-26 —
