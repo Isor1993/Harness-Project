@@ -22,14 +22,13 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-23 am späten Abend — Streamwerk: Alert-Regel
-je Meldungsart und Ton gebaut, Isors Test steht aus)*
+*(überschrieben 2026-12-23 am späten Abend — Streamwerk: fünf Blöcke
+und der Umbau zu zwei Schleifen sind gebaut, die neue exe fehlt noch)*
 
-**Typ Brainstorm/Design, kurz, danach Wechsel zu Development · Modell
-Fable 5.2 · Aufwand hoch** (Ausnahme auf Isors Zuruf, Kontingent bis
-25.12.). Streamwerk, erst reden: Isors Testergebnis zu Ton und „groß",
-Platz der Follower-Meldung in Start, Pause und Ende, die fünf Randfälle.
-Dann bauen: `Projekte/Streamwerk/ROADMAP.md`, vorher `LEITPLANKEN.md`.
+**Typ Development, kurz · Modell Fable 5.2 · Aufwand hoch** (Ausnahme
+auf Isors Zuruf, Kontingent bis 25.12.). Streamwerk schließen, dann
+`dotnet publish` nach `app\` und Isors Blick in OBS (Chat im Rahmen,
+Meldung unter dem Ticker). Offenes: `Projekte/Streamwerk/ROADMAP.md`.
 
 ---
 

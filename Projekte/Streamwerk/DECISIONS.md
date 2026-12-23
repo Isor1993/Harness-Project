@@ -386,3 +386,123 @@ Antworten scheitern und die Leitung steht. Die fünf Randfälle des
 Prüflaufs sind nicht entschieden.
 Verworfen: nach jedem Fehler länger warten als im Normalbetrieb (mehr
 Regelwerk, als die Regel verlangt).
+
+## 2026-12-23 — Platz „unten" sitzt bei den Quests, Chat rückt in die Mitte
+
+Was: In Start, Pause und Ende sitzt eine kleine Meldung mit Platz
+„unten" unter dem Ticker bei 130/954, bündig mit Quests und Ticker
+(alle 700 breit). Mittel und Groß stehen in diesen Szenen immer oben,
+auch wenn ihre Regel „unten" sagt. Im Spiel-HUD tauschen Chat und
+Quests die Seiten: Quests und Ticker links bei 24, Chat-Rahmen bei 748
+neben der Kamera. Der Platz „unten" zieht dort mit den Quests nach
+links.
+Warum: Mittig bei 610/620 deckte die Meldung die Ecke des Bildes und
+die Ecke des Chat-Rahmens (Isors Fund beim Test). Unter dem Ticker sind
+138 Bildzeilen frei, die kleine Meldung braucht 84; mittel (130) und
+groß (170) passen dort nicht. Nach dem Tausch gilt in jeder Szene
+dasselbe: Die Meldung „unten" sitzt bei den Quests.
+Von Isor: Follower und kleine Bits unter die Quests, Mittel und Groß
+nach oben, Chat in die Mitte, Meldung bei den Quests. Von Claude
+gesetzt: die Zahlen, und dass der Platz an Größe und Regel hängt statt
+an der Meldungsart. Heute stehen nur Follow und Bits unter 100 auf
+„klein unten".
+Folge: Die Chat-Quelle in OBS zieht in Zocken und Dev von 50/882 nach
+774/882.
+Verworfen: der mittige Platz für Mittel und Groß mit „unten" (genau
+der Platz, der störte) · ein fester Platz nur für die Meldungsart
+Follow (zweite Stelle neben der Regel-Tabelle, die über den Platz
+entscheidet).
+
+## 2026-12-23 — „LIVE"-Schild folgt dem Stream-Zustand
+
+Was: Das Schild am Kamera-Rahmen ist nur sichtbar, während der Stream
+läuft. Es erscheint schon auf Twitchs Meldung „Stream läuft", nicht
+erst, wenn der Stream in Twitchs Liste steht. Offline ist es weg.
+Warum: Es war ein fester Schriftzug in `hud.html` und stand auch
+offline im Bild (Isors Fund beim Test). Die Zentrale kennt den Zustand
+und schickt ihn jeder Seite schon mit. Twitchs Liste hinkt der eigenen
+Meldung um Minuten nach.
+Von Claude gesetzt, auf Isors „mach so, wie du denkst".
+Verworfen: ein Schild „OFFLINE" (stünde bei Aufnahmen ohne Stream im
+Bild).
+
+## 2026-12-23 — Spalte „Animation" statt „Video", Haken nur wo er wirkt
+
+Was: Die Spalte „Video" der Regel-Tabelle heißt „Animation". Der Haken
+steht nur in Zeilen, zu deren Meldungsart ein Video im Ordner liegt,
+sonst steht dort ein Strich. Ausgegraut bleibt er, solange die Größe
+der Zeile nicht „groß" ist.
+Warum: Isor konnte den Haken nicht deuten. Er wirkt nur beim großen
+Alert und nur, wenn es ein Video gibt; am 2026-12-23 sind das „Neue
+Quest" und „Quest geschafft". In allen anderen Zeilen tat er nichts.
+Verworfen: den Haken überall lassen und nur den Hinweistext unter der
+Tabelle schärfen.
+
+## 2026-12-23 — Randfälle der dritten Regelprüfung: zwei Sorten Runden, alte Protokolle weg
+
+Was: Im Stream fragt die Takt-Runde (alle 30 s) nur noch den Stream
+und schreibt die Messzeile. Die Runde nach einer Meldung fragt Follower
+und Ziele und schreibt keine Messzeile. Follower und Ziele kommen
+zusätzlich alle 5 Minuten als Sicherheitsnetz. Beim Start löscht die
+Zentrale jedes Protokoll, das älter als 2 Tage ist, gleich von welchem
+Port. Unverändert bleiben: der 30-s-Takt ohne Ereignisleitung, die
+neue Zugangsprüfung 5 Minuten nach einer gescheiterten, und die Reste
+eines hart beendeten Probelaufs bis zum nächsten Start. Diese drei
+stehen als bekannter Stand in `LEITPLANKEN.md`.
+Warum: „Maß halten" verlangt, nur zu fragen, was Twitch nicht selbst
+meldet, und Follower und Ziele meldet Twitch. Die Messzeile der
+Sonderrunde trug die neue Follower-Zahl rund 2 s nach dem Follow auf
+die Sekunde und hob damit das Runden der Ereignisse auf die Minute
+auf. Zahlen: 144 statt 360 Anfragen je Stunde im Stream, Runden nach
+Meldungen nicht mitgezählt. Ein Follow ist danach nur noch auf 30 s
+ablesbar, wie es die Leitplanken schon beschreiben.
+Von Claude vorgeschlagen, von Isor bestätigt.
+Verworfen: Messzeiten auf die Minute runden (zwei Messpunkte je Minute
+trügen dieselbe Zeit) · die Regel „Maß halten" dem Code anpassen statt
+den Code der Regel.
+
+## 2026-12-23 — Nach der vierten Regelprüfung: zwei getrennte Schleifen, Hauptprotokoll bleibt
+
+Was: Die Zentrale fragt in zwei unabhängigen Schleifen. Die
+Stream-Schleife fragt im Takt nur den Stream und schreibt die
+Messzeile. Meldungen über den Stream selbst („Stream läuft", „Stream
+beendet", Titelwechsel) wecken sie sofort. Die Kanal-Schleife fragt
+Follower und Ziele: 2 s nach einer Meldung, sonst alle 5 Minuten, ohne
+Ereignisleitung alle 30 s. Steht die Ereignisleitung (wieder), fragen
+beide. Solange die Follower-Zahl noch nie angekommen ist, trägt eine
+Messzeile keine. Beim Start gelöscht werden nur Protokolle von
+Nebenports, die älter als 2 Tage sind, das Hauptprotokoll und sein
+Vorgänger nie.
+Warum: Die erste Fassung vom selben Abend stellte beide Fragen in einer
+Schleife. Der Prüf-Agent fand darin zwei Fehler und einen Randfall:
+Bei dichten Meldungen fiel die Messung aus · scheiterte nur die
+Stream-Anfrage, galten Follower und Ziele trotzdem als frisch gefragt ·
+eine Messung direkt hinter einem Follow verriet ihn auf rund 3 s. Alle
+drei hatten dieselbe Ursache. Und das Löschen „gleich von welchem Port"
+hätte bei einem Probelauf das echte Protokoll entfernt, das nach einem
+Absturz gebraucht wird.
+Löst ab: aus „Randfälle der dritten Regelprüfung: zwei Sorten Runden,
+alte Protokolle weg" die Sätze zur Takt-Runde, zur Runde nach einer
+Meldung und zum Löschen. Die Zahlen dort (144 statt 360 Anfragen je
+Stunde, Follow auf 30 s ablesbar) gelten weiter.
+Von Isor: dieser Weg, gewählt aus dreien. Von Claude: der Zuschnitt.
+Verworfen: die eine Schleife flicken (die zwei Fragen blieben
+verknotet) · den Block zurücknehmen und später neu bauen.
+
+## 2026-12-23 — Nach dem Gegenlesen des Umbaus: eigener Takt nach einem Fehler, Senden in Reihenfolge
+
+Was: Scheitert eine Runde der Kanal-Schleife, wartet sie ihren eigenen
+Takt (5 Minuten, ohne Ereignisleitung 30 s), nicht den der
+Stream-Schleife. Zustand bauen und senden ist ein Schritt hinter einer
+Schranke (`PublishAsync` in `HubHost.cs`). Beim Start gelöscht werden
+nur Protokolle mit einer Portnummer im Namen.
+Warum: Der zweite Prüf-Agent des Abends fand einen Fund bei „Maß
+halten": Nach einem Fehler fragte die Kanal-Schleife im Stream alle
+30 s statt alle 5 Minuten. Dazu zwei Randfälle aus dem Umbau: Zwei
+Sender konnten sich beim Senden überholen, und das Lösch-Muster hätte
+auch eine von Hand angelegte Datei getroffen.
+Preis: Nach einem einzelnen Aussetzer können Follower und Ziele im Bild
+bis zu 5 Minuten alt sein; Isor hat das mit dem Fund bestätigt.
+Abgrenzung: Die übrigen Randfälle dieses Laufs sind nicht entschieden,
+sie stehen in der ROADMAP dieser Schicht.
+Verworfen: ein dritter Prüf-Agent über diese drei Stellen.

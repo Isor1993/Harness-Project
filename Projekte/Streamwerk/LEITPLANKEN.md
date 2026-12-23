@@ -35,7 +35,7 @@ sich zurückverfolgen lassen, wer da war. *(Isor, 2026-12-23)*
 |---|---|---|
 | Nur nötige Rechte | Ein Leserecht wird erst angefordert, wenn ein gebauter Baustein es braucht. Nie auf Vorrat. | Schedule 1 A |
 | Schlüssel geheim | Zugangsdaten liegen nur lokal in `*.local.json`. Nie im Repo, nie im Protokoll, nie auf einer Seite des Fensters. | IV B |
-| Maß halten | Gefragt wird nur, was Twitch nicht von selbst meldet: im Stream alle 30 Sekunden (Zuschauerzahl), offline alle 5 Minuten als Sicherheitsnetz, dazu einmal nach jeder Meldung. Keine Schleife, die nach einem Fehler schneller fragt. | IV C |
+| Maß halten | Gefragt wird nur, was Twitch nicht von selbst meldet: im Stream alle 30 Sekunden der Stream (Zuschauerzahl). Follower und Ziele einmal nach jeder Meldung und alle 5 Minuten als Sicherheitsnetz. Offline alles alle 5 Minuten. Keine Schleife, die nach einem Fehler schneller fragt. | IV C |
 | Keine Namen auf der Platte | Von Zuschauern wird nur gespeichert, **was** geschah (Art, Menge, Zeit auf die Minute), nie **wer**. Gilt für Stream-Dateien, Protokoll und Einstellungen. Namen leben nur im Arbeitsspeicher und in der Anzeige. | VI D, VI F, XIII B, Schedule 1 A |
 | Fremde Kanäle nur flüchtig | Daten anderer Kanäle höchstens als Zwischenspeicher für 24 Stunden. Bei uns: Der Testmodus schreibt in einen Wegwerf-Ordner, der mit dem Probelauf endet. | Schedule 1 C |
 | Nichts weitergeben | Kein Verkauf, kein Teilen, kein Hochladen von Daten aus der Schnittstelle. Alles bleibt auf Isors Rechner. Die Zentrale antwortet nur ihren eigenen Seiten, nie einer fremden Webseite im Browser. | VI C, Schedule 1 B, Schedule 1 C |
@@ -60,8 +60,29 @@ kann einen Follow zuordnen. Das Runden macht es gröber, nicht
 unmöglich — auch die Follower-Zahl in den Messzeilen ändert sich im
 30-Sekunden-Takt. Die zweite Liste hat nur Isor. Entschieden in den
 DECISIONS dieser Schicht → „2026-12-23 — Ereignisse auf die Minute".
-Das Protokoll führt weiter Sekunden und lebt höchstens zwei Starts
-lang. Für eine Prüfung ist das ein bekannter Stand, kein Fund.
+Das Protokoll führt weiter Sekunden. Das Hauptprotokoll lebt
+höchstens zwei Starts lang. Das Protokoll eines Nebenports wird beim
+ersten Start gelöscht, bei dem es älter als 2 Tage ist. Für eine
+Prüfung ist das ein bekannter Stand, kein Fund.
+
+**Takt ohne Ereignisleitung, Zugangsprüfung nach einem Fehler.** Steht
+die Ereignisleitung nicht, fragt die Zentrale auch offline alle 30
+Sekunden, denn dann meldet ihr niemand etwas. Kann eine
+Zugangsprüfung nicht durchgeführt werden (kein Netz, keine Antwort),
+wird sie nach 5 statt nach 60 Minuten wiederholt, damit eine verpasste
+Prüfung nicht eine Stunde offen bleibt. Antwortet Twitch und nimmt den
+Zugang nur nicht an, bleibt es bei 60 Minuten. Beides ist
+Absicht (DECISIONS dieser Schicht → „2026-12-23 — Randfälle der
+dritten Regelprüfung: zwei Sorten Runden, alte Protokolle weg"). Für
+eine Prüfung ist das ein bekannter Stand, kein Fund.
+
+**Reste eines hart beendeten Probelaufs.** Wird ein Probelauf hart
+beendet, bleiben die Zahlen des fremden Kanals im Wegwerf-Ordner, bis
+Streamwerk das nächste Mal startet und aufräumt. Das kann länger
+dauern als die 24 Stunden aus „Fremde Kanäle nur flüchtig". Es sind
+Zuschauerzahlen eines öffentlichen Streams ohne Namen. Entschieden im
+selben DECISIONS-Eintrag. Für eine Prüfung ist das ein bekannter
+Stand, kein Fund.
 
 ## Eigene Regeln
 

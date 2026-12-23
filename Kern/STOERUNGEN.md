@@ -1625,3 +1625,18 @@ und der volle Ablauf ist für einen solchen Zuruf schwer.
 „Ablauf von `/harness:wechsel`"), aber nicht ausgelöst.
 **Stand:** offen — kein Gegenmittel benannt; Beleg für das
 Harness-Update im März 2027.
+
+### 2026-12-23 — Ganze Dateien ungewollt in den Kontext gelesen
+
+**Was:** In der vierten Session des Tages gab ein Sammelbefehl die
+`.gitignore` von Streamwerk ganz aus, wie schon in den zwei Sessions
+davor (`Kern/VERBRAUCH.md`, Zeilen vom 2026-12-23). Später am Abend
+kamen Kopf und Ende von `Kern/VERBRAUCH.md` mit ihren langen Zeilen
+ungekürzt dazu.
+**Ursache:** Ausgaben in Sammelbefehlen ohne Begrenzung, bei Dateien,
+deren Länge Claude nicht kannte.
+**Regel:** Vorhanden (`CLAUDE.md` → „Sparsam arbeiten", „Gezielt
+lesen"), aber nicht gegriffen. Wiederholungsfall der Sache nach; ein
+früherer Eintrag hier fehlt, die Vorfälle standen nur in der Messreihe.
+**Stand:** offen — kein Gegenmittel benannt; als Regeltext wäre es
+wirkungslos, ein Urteilsfall für das Harness-Update im März 2027.

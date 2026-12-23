@@ -110,3 +110,46 @@ Format: Ereignisse als `- JJJJ-MM-TT — Ereignis (1–3 Sätze)`.
   (DECISIONS dieser Schicht). Bau ohne Fehler, exe nach `app\`
   veröffentlicht um 18:32. Nicht gestartet und nicht geprobt: OBS lief
   inzwischen, und der Fehlerfall lässt sich nicht gezielt auslösen.
+- 2026-12-23 — Isors Test und Design-Runde, abends: Isor hat
+  Alert-Regel und Ton geprüft: Regel-Tabelle im Fenster, Test-Knöpfe
+  laufen, Ton in OBS gehört. Seine zwei Funde: Die kleine Meldung deckt
+  in Start, Pause und Ende das Bild, und „LIVE" steht auch offline im
+  Bild. Daraus und aus den Randfällen der dritten Regelprüfung vier
+  Einträge in den DECISIONS dieser Schicht, zwei neue bekannte Stände
+  in `LEITPLANKEN.md`. Am Code nichts geändert. Danach Wechsel des
+  Abschnitts zu Development.
+- 2026-12-23 — Fünf Blöcke gebaut, abends: Kleine Meldung in Start,
+  Pause und Ende unter dem Ticker (gemessen 130 bis 830, 954 bis 1038),
+  Mittel und Groß dort immer oben. „LIVE"-Schild folgt der neuen Angabe
+  „auf Sendung": offline unsichtbar, im Beobachtungsmodus sichtbar.
+  Spalte „Animation" mit Haken nur bei „Ziel gestartet" und „Ziel
+  erreicht". Zwei Sorten Runden: vier Messzeilen im Abstand von 30,2 s,
+  die Ereignis-Runde 5 s nach dem Start schrieb keine. Alte Protokolle:
+  eine drei Tage alte Probe-Datei war nach dem Start weg, eine frische
+  blieb. Chat und Quests getauscht (Quests 24 bis 724, Chat 748 bis
+  1438), Chat-Quelle in Zocken und Dev per Skript von 50/882 nach
+  774/882. Bau jedes Mal ohne Warnung, exe nach `app\` veröffentlicht.
+  Isor hatte Streamwerk und OBS dafür geschlossen. Ungeprüft: alles in
+  OBS selbst und die Wege über echte Twitch-Meldungen.
+- 2026-12-23 — Vierte Regelprüfung und Umbau, abends: Der Prüf-Agent
+  las die fünf Blöcke gegen `LEITPLANKEN.md`: kein Fund, elf Regeln
+  halten, aber zwei Fehler und mehrere Randfälle in der neuen
+  Runden-Schleife und im Löschen der Protokolle; am Code nachgeprüft.
+  Auf Isors Wahl umgebaut zu zwei getrennten Schleifen (DECISIONS
+  dieser Schicht). Bau ohne Warnung. Probe auf dem Nebenport: im
+  Beobachtungsmodus Messzeilen bei 0, 33,4 und 63,6 s (die Meldung
+  „Leitung steht" weckte die Stream-Schleife einmal), die erste ohne
+  Follower-Zahl, weil die Kanal-Schleife noch nicht geantwortet hatte;
+  offline wechselte der Takt 3 s nach dem Start von 30 auf 300 s. Zwei
+  drei Tage alte Nebenport-Protokolle waren nach dem Start weg, das
+  gleich alte Vorgänger-Protokoll der Hauptinstanz blieb. Drei Sätze in
+  `LEITPLANKEN.md` nachgezogen. Isors Streamwerk lief währenddessen mit
+  der exe von 19:34, die neue liegt noch nicht in `app\`.
+- 2026-12-23 — Gegenlesen des Umbaus, abends: Ein zweiter Prüf-Agent
+  las die zwei Schleifen: ein Fund bei „Maß halten", dreizehn
+  Randfälle, sonst hält der Umbau. Auf Isors Ja drei Stellen behoben
+  (DECISIONS dieser Schicht), Bau ohne Warnung. Probe auf dem Nebenport:
+  Zustand kommt an, ein drei Tage altes Nebenport-Protokoll war nach
+  dem Start weg, eine gleich alte Datei ohne Portnummer blieb. Isors
+  Streamwerk lief bis zum Session-Ende, in `app\` liegt deshalb weiter
+  die exe von 19:34.

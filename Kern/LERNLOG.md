@@ -3957,3 +3957,17 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   entschied Claude alle fünf Design-Punkte, schrieb allen Code und
   prüfte per Bildschirmfoto; an diesem Baustein hat Isor nicht
   mitentworfen, sein Test steht aus.
+- 2026-12-23 · Streamwerk, Test und Design-Runde — **Selbst:** Im
+  eigenen Test bemerkt, dass „LIVE" auch offline im Bild steht. Den
+  Platz der kleinen Meldung selbst eingegrenzt (nur Follow und kleine
+  Bits unten, Mittel und Groß oben) und den Tausch von Chat und Quests
+  entschieden. Von sich aus gefragt, ob die Twitch-Anbindung Geld
+  kostet. **Hilfe:** Der Haken „Video" war ohne Erklärung nicht
+  deutbar. **Stütze:** „LIVE"-Verhalten und die Randfälle der
+  Regelprüfung entschied Claude, Isor bestätigte.
+- 2026-12-23 · Streamwerk, fünf Blöcke und Umbau — **Selbst:** Von
+  sich aus das Problem der Start-Reihenfolge (erst Streamwerk, dann
+  OBS) benannt. Bei drei Wegen für die Runden-Schleife den Umbau zu
+  zwei Schleifen gewählt. **Hilfe:** keine angefragt. **Stütze:**
+  Claude schrieb allen Code und entschied die Bau-Details; die Fehler
+  im ersten Wurf fanden zwei Prüf-Agenten, nicht Isor und nicht Claude.
