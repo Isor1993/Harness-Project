@@ -147,6 +147,12 @@ muss (`Kern/DOC_RULES.md`, Abschnitt 8).
 | `Projekte/Streamwerk/LOG.md` | Nur was wann passiert ist — datierte Ereignisse, älteste oben. |
 | `Projekte/Streamwerk/ROADMAP.md` | Nur was an Streamwerk als Nächstes gebaut wird — Bausteine und offene Aufgaben am Code. |
 
+## Temporär — eine Datei je Durchgang, danach ins Archiv
+
+| Dokument | Zuständigkeit |
+|---|---|
+| `_HARNESS_Streamwerk_Gutachten.md` | Nur die Befunde des neutralen Gutachtens vom 2026-12-23 über den Streamwerk-Code — temporäre Befundliste, bis jeder Punkt entschieden ist und als Aufgabe in `Projekte/Streamwerk/ROADMAP.md` steht oder verworfen wurde. |
+
 ## Werkzeuge — erzeugen und pflegen die Dateien oben
 
 | Skript | Zweck |

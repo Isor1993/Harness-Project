@@ -506,3 +506,172 @@ bis zu 5 Minuten alt sein; Isor hat das mit dem Fund bestätigt.
 Abgrenzung: Die übrigen Randfälle dieses Laufs sind nicht entschieden,
 sie stehen in der ROADMAP dieser Schicht.
 Verworfen: ein dritter Prüf-Agent über diese drei Stellen.
+
+## 2026-12-23 — Zielbild erweitert: Streamwerk ist der Controller
+
+Was: Streamwerk wird die Hauptschnittstelle für den Stream. Es holt
+Daten von Twitch, steuert OBS und steuert das eigene System. Später
+docken daran an: ein Stream Deck, Ziele anlegen, Käufe der Zuschauer
+mit Münzen, Chat-Befehle. Grundsatz dazu: Streamwerk steuert, was OBS
+und Twitch schon können, und baut es nicht nach.
+Warum: Eine Stelle, an der sich alles einstellen lässt, gibt die
+Freiheit, den Stream selbst zu gestalten. OBS zu ersetzen wäre
+Doppelarbeit. Gemessen am selben Abend: Zentrale 40 MB, Fenster 232 MB,
+OBS 530 MB, dessen Browser-Quellen 1.021 MB. Steuern kostet fast keinen
+Speicher, jede zusätzliche Browser-Seite schon.
+Ergänzt: „2026-12-22 — Zielbild: ein Programm mit eigenem Fenster",
+das Fenster bleibt.
+Von Isor: Zielbild und Grundsatz. Von Claude: die Messung.
+Verworfen: OBS durch Streamwerk ersetzen.
+
+## 2026-12-23 — OBS-Fernsteuerung, Stufe 1: Verbindung und Neuladen
+
+Was: Eine neue Klasse `ObsRemote` hält eine Verbindung zu OBS auf
+demselben Rechner (obs-websocket, in OBS eingebaut) und versucht es
+weiter, solange OBS nicht läuft. Jede Seite meldet beim Verbinden,
+welche sie ist. Fehlt die Seite einer Browser-Quelle, deren Adresse auf
+die Zentrale zeigt, lässt Streamwerk genau diese Quelle neu laden. Das
+Fenster zeigt, ob OBS verbunden ist, und die aktive Szene. Das Passwort
+liest Streamwerk aus OBS' eigener Einstellungsdatei, nur in den
+Arbeitsspeicher. Eingeschaltet wird die Fernsteuerung in OBS einmalig
+per Skript bei geschlossenem OBS.
+Warum: Startete OBS vor Streamwerk, blieben die Browser-Quellen leer,
+denn eine nie geladene Seite kann nicht warten. Die Fernsteuerung löst
+das und ist zugleich der Anschluss, den das Zielbild ohnehin braucht
+(Szenen schalten, Stream Deck).
+Preis: eine neue Verbindung im Programm, und Streamwerk liest eine
+Datei von OBS.
+Von Isor: die Fernsteuerung, gewählt aus vier Wegen, und das Go zum
+Zuschnitt. Von Claude: der Zuschnitt.
+Verworfen: lokale Warte-Seite je Quelle (die Zentrale weist fremde
+Seiten ab, `IsOwnRequest` in `HubHost.cs`, es hätte eine Tür in dieser
+Sperre gebraucht) · Streamwerk startet OBS mit (hilft nur, wenn OBS nie
+direkt gestartet wird) · OBS-Schalter „neu laden, wenn Szene aktiv
+wird" (bricht laufende Meldungen ab) · Passwort als Kopie in einer
+eigenen Datei · Passwortschutz in OBS aus · immer alle Quellen neu
+laden · Quellennamen fest im Code.
+
+## 2026-12-23 — Nach der Regelprüfung der Fernsteuerung: nur Seiten in OBS zählen
+
+Was: Eine Seite meldet sich der Zentrale nur noch, wenn sie in OBS
+läuft (OBS gibt seinen Browser-Quellen das Objekt `window.obsstudio`).
+Nur solche Seiten zählen als Overlay und als „verbunden". Der
+Neulade-Zähler je Quelle lebt so lange wie die Zentrale. Lehnt OBS eine
+einzelne Anfrage ab, läuft die Runde für die übrigen Quellen weiter.
+Neuer Zustand „gestört": der Port antwortet, die Verbindung kommt aber
+nicht zustande.
+Warum: Der Prüf-Agent fand, dass eine Vorschau oder ein Browser-Tab mit
+derselben Seite eine leere OBS-Quelle verdeckte. Die Zentrale fragte
+nur „ist irgendwer verbunden", nicht „ist es OBS".
+Folge: Die Kennung „Fenster" (`data-role="app"`) entfällt, und die
+Vorschau zählt nicht mehr als drei Overlays.
+Von Isor: die Wahl der vier Punkte. Von Claude: der Weg über
+`window.obsstudio`.
+Verworfen: eingebettete Seiten am Rahmen erkennen (ein Browser-Tab
+hätte weiter verdeckt).
+
+## 2026-12-23 — OBS-Fernsteuerung, Stufe 2: Szenen schalten über einen Befehls-Eingang
+
+Was: Das Fenster bekommt je Szene einen Knopf und zeigt, welche Szene
+läuft. Die Namen kommen aus OBS (heute Start, Ende, Pause, Zocken,
+Dev). Der Befehl geht über einen gemeinsamen Befehls-Eingang in die
+Zentrale, „Szene wechseln" ist der erste Befehl darauf. OBS steuern
+darf nur die Zentrale auf dem Hauptport, eine Probe auf dem Nebenport
+liest nur.
+Warum: Stream Deck und Chat-Befehle sollen später denselben Eingang
+benutzen, sonst entsteht jede Funktion mehrfach und wird wieder
+umgebaut (Gutachten vom 2026-12-23, Naht „Befehls-Eingang"). Eine
+Probe, die schalten könnte, würde mitten im Stream die Szene wechseln.
+Stand: entworfen, nicht gebaut.
+Von Isor: Knöpfe mit den Szenennamen aus OBS, das Ja zu Eingang und
+Probe-Sperre. Von Claude: Befehls-Eingang und Probe-Sperre als
+Vorschlag.
+Verworfen: eine eigene Route nur für Szenen · feste Szenennamen im Code.
+
+## 2026-12-23 — Übersicht wird das Kontrollpult für den Stream, Countdown zieht in „Einstellungen"
+
+Was: Die Übersicht zeigt klein, ob Isor on oder offline ist, den Kanal
+mit Followern und Abos, die Szenen-Knöpfe mit der laufenden Szene, und
+nimmt später weitere Schalter auf: ein neues Ziel anlegen, den Look
+wechseln (Weihnachten, normal). **Die Zuschauerzahl steht nicht in der
+Live-Anzeige**; in der Statistik bleibt sie. Der Countdown zieht in
+einen eigenen Reiter „Einstellungen": an oder aus, Zeit frei wählbar
+in Stunden, Minuten und Sekunden, für die Szenen, die ihn zeigen
+können (nach Isors Stand nur die Startszene).
+Warum: Isor will die Zuschauerzahl während des Streams für sich
+ausgeblendet haben. Die Übersicht soll die eine Stelle sein, von der
+aus er den Stream steuert.
+Stand: Isors Vorgabe, nicht entworfen und nicht gebaut. Zu klären beim
+Entwurf: ob die Abo-Zahl ein neues Leserecht braucht
+(`LEITPLANKEN.md` → „Nur nötige Rechte").
+Von Isor: alles in „Was". Von Claude: der Hinweis auf das Leserecht.
+
+## 2026-12-23 — Weihnachtsversion: Schmuck-Ebene über dem Layout, Bewegung aus der Seite
+
+Was: Der Weihnachtslook ist eine durchsichtige Schmuck-Ebene, die über
+den bestehenden Seiten liegt. Sie entsteht per Skript: ChatGPT
+bearbeitet einen Screenshot unseres Layouts, und alles, was sich
+gegenüber dem eigenen Screenshot geändert hat, wird zur Ebene. Text,
+Zahlen, Balken und Rahmen bleiben Besitz der Seite. Es gibt eine Ebene
+für Start, Pause und Ende und eine fürs HUD. Bewegung kommt aus der
+Seite, nicht aus dem Bild: Lichter blinken, Schnee fällt, Kugeln
+pendeln, Schneemann und Figur wippen, die Laterne flackert; bewegliche
+Stücke werden dafür einzeln ausgeschnitten. Im großen Bildrahmen steht
+je Szene ein eigenes Weihnachtsbild statt des Emotes. Der Look ist
+schaltbar, die Normalversion bleibt unberührt.
+Warum: Gemessen am 2026-12-23 an drei Bildern: ChatGPT hält die Rahmen
+auf 0 bis 1 Pixel (bezogen auf 1920×1080) und liefert 16:9. Die Probe
+mit den Originalen trägt: Schmuck vollständig, lebende Inhalte frei,
+Spielfläche und Kamera-Feld im HUD unberührt. Eine eigene Ebene lässt
+sich aus- und einschalten, ohne die Seiten anzufassen.
+Stand: entworfen und geprobt, nicht gebaut. Der erste HUD-Entwurf war
+Isor zu schlicht (Claudes Auftrag hielt ChatGPT zu eng); die zweite
+Fassung ragt links und rechts 17 % der Bildhöhe ins Spielbild, in der
+Mitte 2,6 %. Vorlagen, Aufträge 21 bis 23 und Ergebnisse liegen im
+Datenbaum unter `06_Stream\Grafik\` (`Kern/PFADE.md` → `DATENBAUM`).
+Offen für den Bau: Rahmenlinien aus der Ebene nehmen · der Schneemann
+der Startszene sitzt auf dem Ladebalken und darf nur mit ihm
+erscheinen · wo der Schalter sitzt · die Last in OBS messen.
+Von Isor: der Weg (ChatGPT bearbeitet das Layout, das Ergebnis liegt
+über dem jetzigen), der Wunsch nach Bewegung, eigene Bilder statt
+Emote, mehr Schmuck im HUD, das Go. Von Claude: Abheben per Skript,
+die Bewegungsarten, die Messung.
+Verworfen: das bearbeitete Bild deckend über die Seite legen (verdeckt
+die lebenden Zahlen) · ein Blatt mit Einzelteilen von ChatGPT, per CSS
+gesetzt · nur der Hintergrund gemalt (wirkt nicht im HUD) · Emote mit
+aufgemalter Mütze (passt nur auf ein Bild) · animierte Figur als Video.
+
+## 2026-12-24 — Look als Ordner und als Einstellung der Zentrale
+
+**Was:** Die Optik heißt im Code „Look". Ein Look ist ein Ordner
+`overlay\assets\looks\<Name>\` mit den Bildern, einer von Hand
+geschriebenen `look.css` (wie er sich bewegt) und je Seite einer
+erzeugten Stil-Datei (`scene.css`, `hud.css`: wo Stücke und Lampen
+sitzen). Welcher Look gilt, steht als Wert `Look` in den Einstellungen
+der Zentrale („normal" oder „christmas") und reist mit der
+Zustands-Nachricht zu allen Seiten. Das gemeinsame Skript `look.js`
+kleidet die Seite ein. Geschaltet wird in der Übersicht des Fensters,
+Karte „Overlay".
+**Warum:** Die Leitung für Einstellungen gab es schon (so kommt auch
+der Stil der großen Alerts an), ein eigener Weg wäre doppelt. Der
+Ordner macht einen zweiten Look zu einer Frage von Dateien, nicht von
+Code. Im normalen Look lädt keine Seite eine einzige Datei des Looks.
+**Einzelheiten:** Die Seite merkt sich den letzten Look selbst, damit
+ein Szenenwechsel in OBS nicht kurz das normale Layout zeigt (gemerkt
+wird nur der Name des Looks). `?look=christmas` in der Adresse zeigt
+einen Look als Vorschau, ohne ihn zu schalten. Die Ebene liegt unter
+LIVE-Schild, Plakette und Münze. Der Schneemann ist ein eigenes Stück
+und fehlt in Szenen ohne Ladebalken. Bewegt wird nur über `transform`
+und `opacity`.
+**Aus dem Bau gelernt:** ChatGPT zeichnet die Oberkanten der Felder
+rund 3 Pixel tiefer als die Seite. Farbtests gegen die fremde Linie
+treffen auch Lämpchen und Schleifen; es gilt eine feste Regel (im
+Streifen an der Oberkante jedes Felds darf nur Schnee in der Ebene
+stehen). Helligkeits-Animationen zählt das Foto-Werkzeug (Edge ohne
+Fenster) nicht mit, geprüft wird das im echten Browser.
+Von Isor: der Schalter in der Zentrale („Weihnachts-Overlay
+einklicken oder normales"), die drei Rückmeldungen zur Ebene. Von
+Claude: Ordner je Look, Vorschau über die Adresse, gemerkter Look.
+Verworfen: reines CSS über ein Attribut an der Seite (lädt alle Bilder
+immer mit) · Zweige als pendelnde Stücke (Schnittkante am Bildrand) ·
+Rahmenreste über die Farbe erkennen.

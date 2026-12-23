@@ -253,6 +253,31 @@ er benutzt statt gebaut — die Testphase läuft (`PLAN.md`).
   2026-12-23 (`Kern/STOERUNGEN.md`, „Doku eines Abends durch einen
   Gegen-Commit entfernt"), Isors Ja vom selben Tag. Gebaut wird beim
   Harness-Update, nicht vorher.
+- [ ] **Kurzer Wechsel für den Zuruf im Gespräch** — ein leichter
+  Ablauf neben `/harness:wechsel`, der nur die Entscheidungen
+  festschreibt und die Klammer im Titel umstellt. Der volle Ablauf wird
+  bei einem Zuruf mitten im Gespräch übergangen, zweimal am 2026-12-23
+  (`Kern/STOERUNGEN.md`, „Abschnittswechsel ohne den Wechsel-Ablauf,
+  Wiederholungsfall"). Ohne Rückfrage eingetragen, weil
+  Wiederholungsfall; gebaut wird beim Harness-Update, nicht vorher.
+- [ ] **Verbrauchszeile per Werkzeug anhängen** — ein Skript nimmt die
+  Werte entgegen und hängt die Zeile an `Kern/VERBRAUCH.md`, damit die
+  Datei mit ihren langen Zeilen beim Ende-Schritt nicht mehr gelesen
+  wird (`Kern/STOERUNGEN.md`, „Unbegrenzte Ausgaben in Sammelbefehlen,
+  Wiederholungsfall"). Ohne Rückfrage eingetragen, weil
+  Wiederholungsfall; gebaut wird beim Harness-Update, nicht vorher.
+- [ ] **Glossar-Gegenlesen per Werkzeug** — `pruefen.py` zeigt zu einem
+  Glossar-Hinweis die Kurzform und die Ownership-Zeile der jüngeren
+  Datei nebeneinander, gekürzt, damit zum Gegenlesen keine Datei
+  geöffnet wird (`Kern/STOERUNGEN.md`, „Lange Zeilen von VERBRAUCH.md
+  erneut gelesen, Wiederholungsfall"). Ohne Rückfrage eingetragen, weil
+  Wiederholungsfall; gebaut wird beim Harness-Update, nicht vorher.
+- [ ] **Optionen-Runde für Bild-Aufträge in die ART_RULES** — in
+  `Kern/ART_RULES.md` beim Typ „Gemaltes" die Abfolge nachtragen: erst
+  Optionen mit Für und Wider, Isor wählt, dann einmal erzeugen
+  (`Kern/STOERUNGEN.md`, „Bild-Auftrag ohne Optionen-Runde
+  geschrieben"). Isors Ja vom 2026-12-23; umgesetzt wird beim
+  Harness-Update, nicht vorher.
 
 ## Harness-Ausbau — die Pakete
 

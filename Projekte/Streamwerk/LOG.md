@@ -153,3 +153,132 @@ Format: Ereignisse als `- JJJJ-MM-TT — Ereignis (1–3 Sätze)`.
   dem Start weg, eine gleich alte Datei ohne Portnummer blieb. Isors
   Streamwerk lief bis zum Session-Ende, in `app\` liegt deshalb weiter
   die exe von 19:34.
+- 2026-12-23 — Neue exe und Isors Blick, gegen 21:00 in einer neuen
+  Session: Streamwerk regulär geschlossen, exe mit den zwei Schleifen
+  nach `app\` veröffentlicht (Bau ohne Warnung) und neu gestartet; im
+  Protokoll steht der Takt der Stream-Schleife, sechs Seiten verbanden
+  sich von selbst wieder. Isors Blick in OBS und ins Fenster: Chat im
+  Rahmen, kleine Meldung unter dem Ticker, Spalte „Animation" samt
+  Scrollen im schmalen Fenster und das „LIVE"-Schild passen. Die
+  Bits-Stufen ab 1000 und ab 2000 hatte er um 20:09 selbst ausgelöst
+  (Test-Bits 1111 und 2222 im Protokoll), auch sie passen.
+- 2026-12-23 — OBS-Fernsteuerung Stufe 1, gegen 21:30: `ObsRemote.cs`
+  neu, Anschluss in `HubHost.cs`, `OverlayClients.cs`, `StreamState.cs`,
+  `live.js`, `app.html`, `app.js` (DECISIONS dieser Schicht). Bau ohne
+  Warnung. Probe auf dem Nebenport: bei ausgeschalteter Fernsteuerung
+  meldet der Status „off". Danach auf Isors Ja OBS geschlossen, den
+  Schalter in OBS' Einstellungsdatei per Skript eingeschaltet
+  (Passwortschutz blieb an), exe nach `app\` veröffentlicht. Echter
+  Fall: OBS um 21:31:39 zuerst gestartet, die Probe-Instanz verband
+  sich um 21:31:42 und las die Szene „Ende"; Streamwerk um 21:32:12
+  gestartet, verbunden um 21:32:13, um 21:32:19 sechs Quellen neu
+  geladen, danach 6 Overlays verbunden und kein weiteres Neuladen. Die
+  Zentrale belegte danach 37 MB. Ungeprüft: Passwort abgelehnt, in OBS
+  beendete Sitzung, eine Quelle, die leer bleibt.
+- 2026-12-23 — Neutrales Gutachten, gegen 21:00 bis 21:30: Ein
+  unabhängiger Agent las den ganzen Code ohne Claudes Urteil: kein
+  Verstoß gegen `LEITPLANKEN.md`, acht Fehler-Punkte, zehn
+  Entwurfs-Schwächen, fünf Nähte für das Ziel „Steuerzentrale". Die
+  Befunde stehen in `_HARNESS_Streamwerk_Gutachten.md` in der
+  Repo-Wurzel, mit dem Stand der Nachprüfung je Punkt. Entschieden ist
+  dazu noch nichts.
+- 2026-12-23 — Erstes Viererpaket aus dem Gutachten gebaut, gegen
+  21:40: auf Isors Wahl alle vier. Alert-Leitung als eigene Zeile im
+  Fenster (`TwitchEvents.cs`, `HubHost.cs`, `StreamState.cs`,
+  `app.html`, `app.js`). Alert-Schlange läuft nach einem Fehler weiter
+  und nimmt nur bekannte Arten (`alerts.js`). Ein abgelaufener
+  Countdown wird beim Start verworfen (`HubHost.cs`). Ein Schreibfehler
+  der Stream-Datei bleibt im Recorder und wird getrennt gemeldet
+  (`StreamRecorder.cs`). Bau ohne Warnung. Probe auf dem Nebenport im
+  Beobachtungsmodus: Alert-Leitung „steht" nach 3 s; Stream-Datei 32 s
+  gesperrt, währenddessen „Twitch ok" weiter wahr und „Statistik wird
+  nicht geschrieben" gemeldet, danach wieder gut, eine Messzeile
+  verloren. Im Browser: nach einer unbekannten Art und nach einer
+  absichtlich zerstörten Meldung erschien die nächste Meldung. Nicht
+  auslösbar und ungeprobt: der verworfene Countdown. exe nach `app\`
+  veröffentlicht und um 21:42 gestartet; OBS lief weiter, keine Quelle
+  wurde neu geladen.
+- 2026-12-23 — Regelprüfung der OBS-Fernsteuerung, bis gegen 21:45:
+  Der Prüf-Agent las Stufe 1 gegen `LEITPLANKEN.md`: kein
+  Regelverstoß, keine Verklemmung, kein Weg für das Passwort nach
+  außen. Ein Fund mittleren Gewichts (eine Vorschau oder ein
+  Browser-Tab mit derselben Seite verdeckt eine leere OBS-Quelle) und
+  sechs kleine. Am Code noch nichts dazu geändert.
+- 2026-12-23 — Vier Punkte der Regelprüfung behoben, gegen 21:50: auf
+  Isors Wahl. Eine Seite meldet sich nur noch, wenn sie in OBS läuft
+  (`window.obsstudio`), und nur solche Seiten zählen als Overlay und
+  als „verbunden" (`live.js`, `OverlayClients.cs`, `HubHost.cs`); die
+  Kennung „Fenster" in `app.html` entfällt damit. Der Neulade-Zähler
+  überlebt Verbindungsabbrüche, eine abgelehnte Anfrage bricht die
+  Runde nicht mehr ab, jeder Fehlerweg schreibt eine Protokollzeile,
+  neuer Zustand „gestört" (`ObsRemote.cs`, `app.js`). Satz zum
+  OBS-Passwort in `LEITPLANKEN.md` bei „Schlüssel geheim". Bau ohne
+  Warnung. Echter Fall erneut: OBS um 21:48:13 zuerst, Streamwerk um
+  21:48:36, um 21:48:42 sechs Quellen neu geladen, danach 6 Overlays.
+  Gegenprobe: HUD zusätzlich in einem Browser-Tab geöffnet, die Seite
+  verband sich, die Zahl blieb bei 6, kein weiteres Neuladen. Nicht auf
+  dem Nebenport geprobt, weil der Weg nur mit OBS-Quellen des eigenen
+  Ports läuft; Isor war offline. Ungeprobt bleiben „gestört",
+  abgelehntes Passwort und beendete Sitzung.
+- 2026-12-23 — **Weihnachtsversion: entworfen, Generator für die
+  Schmuck-Ebene gebaut (Block 1 von 5).** Entwurf: fünf Knowledge-Seiten
+  (OBS fernsteuern · Seite erkennt OBS · lokale Schnittstelle sperren ·
+  Bild-Differenz als Schmuck-Ebene · Aufträge an ein Bildwerkzeug),
+  Vorlagen-Fotos des Layouts, Aufträge 21 bis 23, ChatGPT-Ergebnisse
+  einsortiert (`06_Stream\Grafik`). Bau: `weihnachten_ebene.py` in
+  `06_Stream\Grafik\Werkzeuge` erzeugt `Weihnachten_Ebene_Szene_v1.png`
+  und `Weihnachten_Ebene_HUD_v1.png`. Drei Sorten Pixel: festes Stück
+  (deckend, Löcher gefüllt), dünne Linie (so durchsichtig wie gemalt),
+  Lichtschein (hellt nur auf, im Grünkanal gemessen). Rahmenlinien
+  bleiben bei der Seite; Schnee darf von oben und von der Seite in ein
+  lebendes Feld hängen. **Geprüft:** gegen das ChatGPT-Bild gerechnet
+  (Abweichung über 45 nur an Rahmenlinien und im großen Bildrahmen, beides
+  gewollt), Ausschnitte in voller Größe neben dem Original, HUD über
+  gelbem Testgrund. Drei Rückmeldungen von Isor eingearbeitet: Flecken
+  (fehlender Lichtschein, Loch im Hut), abgeschnittener Schnee am
+  Quest-Feld, gelbe Strichreste unter dem Schnee in der Startszene.
+  Ursache der Strichreste: ChatGPT zeichnet die Oberkanten der Felder
+  rund 3 Pixel tiefer als die Seite. Farbtests dagegen haben Lämpchen
+  und Schleife beschädigt und wurden zurückgenommen; es gilt eine feste
+  Regel (im Streifen an der Oberkante jedes Felds darf nur Schnee in
+  der Ebene stehen). **Nicht geprüft:** in der Seite, in OBS, Szenen Pause und
+  Ende. Am Streamwerk-Code ist noch nichts geändert.
+- 2026-12-24 — **Weihnachtsversion: Blöcke 2 bis 4 gebaut, in der
+  Nacht bis gegen 00:45.** Zentrale: Einstellung `Look` (`HubSettings.cs`,
+  Log-Zeile in `HubHost.cs`). Seiten: `look.js` neu, Ebene, Stücke,
+  Licht- und Schneekästen in `scene.html` und `hud.html`, Regeln in
+  `hud.css`, Schalter „Overlay" in `app.html` und `app.js`. Look-Ordner
+  `overlay\assets\looks\christmas` (2,0 MB, vom Generator geschrieben,
+  dazu `look.css` von Hand). **Geprüft:** Bau mit 0 Warnungen; Probe
+  auf Port 5511: „christmas" wird angenommen, ein unbekannter Wert fällt
+  auf „normal", die Seiten zeigen den Look pixelgleich zur Vorschau
+  über die Adresse, die Karte „Overlay" zeigt die Wahl; die
+  Einstellungsdatei danach bytegleich zurückgespielt, Probe beendet.
+  Normaler Look auf allen vier Seiten gegen die Fotos von vor dem
+  Umbau: 0 abweichende Pixel. Bewegung im echten Browser gemessen:
+  Lampen im Wechsel, Kugeln und Schneemann drehen, 70 Flocken.
+  **Nicht geprüft:** in OBS, Last in OBS, die neue Fassung im Ordner
+  `app` (Isors Fenster lief die ganze Zeit mit der alten). Ab dem
+  Schalter ohne Erklärteil gebaut, auf Isors Ansage („mach einfach").
+- 2026-12-24 — **Regelprüfung des Looks, gegen 01:00.** Prüf-Agent
+  gegen `LEITPLANKEN.md`: kein Verstoß. Fünf Hinweise, vier behoben:
+  Look-Namen aus Adresse, Speicher und Zentrale gehen nur noch als
+  schlichte Namen durch (sie werden Teil einer Datei-Adresse) ·
+  ausgeschnittene Stücke bleiben unsichtbar, bis ihre Stil-Datei sie
+  gesetzt hat, und `look.js` läuft in `scene.html` vor dem Skript der
+  Seite (kein Aufblitzen von Stück oder Bild) · Kommentar in
+  `HubSettings.cs` berichtigt · das Geschenk am großen Bildrahmen war
+  links gerade abgeschnitten, es wird jetzt über drei enge Kästen
+  gehalten. Nicht behoben, weil nur mit einer alten Fassung der Zentrale
+  möglich: Der Schalter meldet „Gespeichert", obwohl die alte Zentrale
+  den Look verwirft. Danach alle vier Seiten neu fotografiert und am
+  Bild geprüft.
+- 2026-12-24 — **Lichtflächen des Looks verkleinert, gegen 01:20.**
+  Die drei Kästen für Lampenschein und Laterne waren je so groß wie das
+  ganze Bild. Der Generator gibt ihnen jetzt Platz und Größe ihrer
+  Lampen (`scene.css`, `hud.css` im Look-Ordner), die Regel in
+  `overlay\hud.css` legt keine Größe mehr fest. Im HUD belegen die
+  drei Kästen zusammen noch 3,8 % der früheren Fläche. **Geprüft** im
+  echten Browser: Maße und laufende Animation ausgelesen, Lampen und
+  Laterne leuchten an ihren Plätzen, die zwei Lampengruppen stehen
+  gegenläufig. **Nicht geprüft:** die Last in OBS, vorher wie nachher.

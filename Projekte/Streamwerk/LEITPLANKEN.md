@@ -34,7 +34,7 @@ sich zurückverfolgen lassen, wer da war. *(Isor, 2026-12-23)*
 | Kurzname | Regel für Streamwerk | Fundstelle |
 |---|---|---|
 | Nur nötige Rechte | Ein Leserecht wird erst angefordert, wenn ein gebauter Baustein es braucht. Nie auf Vorrat. | Schedule 1 A |
-| Schlüssel geheim | Zugangsdaten liegen nur lokal in `*.local.json`. Nie im Repo, nie im Protokoll, nie auf einer Seite des Fensters. | IV B |
+| Schlüssel geheim | Zugangsdaten liegen nur lokal in `*.local.json`. Nie im Repo, nie im Protokoll, nie auf einer Seite des Fensters. Das Passwort der OBS-Fernsteuerung bleibt in OBS' eigener Einstellungsdatei: Streamwerk liest es nur in den Arbeitsspeicher und schreibt es nirgends hin. | IV B; der Satz zu OBS ist ein eigener Zusatz (Isor, 2026-12-23) |
 | Maß halten | Gefragt wird nur, was Twitch nicht von selbst meldet: im Stream alle 30 Sekunden der Stream (Zuschauerzahl). Follower und Ziele einmal nach jeder Meldung und alle 5 Minuten als Sicherheitsnetz. Offline alles alle 5 Minuten. Keine Schleife, die nach einem Fehler schneller fragt. | IV C |
 | Keine Namen auf der Platte | Von Zuschauern wird nur gespeichert, **was** geschah (Art, Menge, Zeit auf die Minute), nie **wer**. Gilt für Stream-Dateien, Protokoll und Einstellungen. Namen leben nur im Arbeitsspeicher und in der Anzeige. | VI D, VI F, XIII B, Schedule 1 A |
 | Fremde Kanäle nur flüchtig | Daten anderer Kanäle höchstens als Zwischenspeicher für 24 Stunden. Bei uns: Der Testmodus schreibt in einen Wegwerf-Ordner, der mit dem Probelauf endet. | Schedule 1 C |

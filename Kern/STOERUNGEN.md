@@ -1640,3 +1640,156 @@ lesen"), aber nicht gegriffen. Wiederholungsfall der Sache nach; ein
 früherer Eintrag hier fehlt, die Vorfälle standen nur in der Messreihe.
 **Stand:** offen — kein Gegenmittel benannt; als Regeltext wäre es
 wirkungslos, ein Urteilsfall für das Harness-Update im März 2027.
+
+### 2026-12-23 — Abschnittswechsel ohne den Wechsel-Ablauf, Wiederholungsfall
+
+**Was:** In der fünften Session des Tages (Typ Development) liefen
+drei Design-Runden zu Streamwerk im Chat: Start-Reihenfolge,
+OBS-Fernsteuerung Stufe 1, Stufe 2 mit der neuen Übersicht. Claude
+nannte `/harness:wechsel design` einmal, Isor tippte ihn nicht, und es
+ging weiter. Titel und Typ blieben auf Development, Modus und Regler
+wurden nicht neu gefragt. Die Entscheidungen standen jeweils vor dem
+Bauen in den DECISIONS der Schicht, LOG und ROADMAP schrieb Claude
+laufend außerhalb eines Befehls.
+**Ursache:** Dieselbe wie beim ersten Fall: Ein Zuruf mitten im
+Gespräch macht aus Bauen Entwerfen und zurück, der volle
+Wechsel-Ablauf ist dafür zu schwer und wird übergangen.
+**Regel:** Vorhanden (`Kern/WORKFLOW.md` → „Wechsel des Abschnitts"),
+nicht ausgelöst.
+**Wiederholung:** 2026-12-23, „Abschnittswechsel ohne den
+Wechsel-Ablauf".
+**Stand:** offen — Gegenmittel als Aufgabe in `Kern/ROADMAP.md` →
+„Kurzer Wechsel für den Zuruf im Gespräch".
+
+### 2026-12-23 — Unbegrenzte Ausgaben in Sammelbefehlen, Wiederholungsfall
+
+**Was:** In der fünften Session des Tages dreimal. Eine Dateisuche
+über den Streamwerk-Ordner gab 100 Zeilen aus `app\` und `bin\` aus.
+Eine Abfrage der OBS-Szenensammlung gab die Adressen aller
+Browser-Quellen aus, darunter die Adresse der Twitch-Alertbox samt
+ihrem Schlüssel; er steht damit im Verlauf dieser Session, geschrieben
+wurde er nirgends. Beim Ende-Schritt kamen Kopf und Ende von
+`Kern/VERBRAUCH.md` erneut mit ihren langen Zeilen ungekürzt.
+**Ursache:** Wie beim ersten Fall: Ausgabe ohne Begrenzung bei
+Beständen, deren Größe und Inhalt Claude nicht kannte.
+**Regel:** Vorhanden (`CLAUDE.md` → „Sparsam arbeiten", „Gezielt
+lesen"), nicht gegriffen.
+**Wiederholung:** 2026-12-23, „Ganze Dateien ungewollt in den Kontext
+gelesen".
+**Stand:** offen — für die Messreihe Gegenmittel als Aufgabe in
+`Kern/ROADMAP.md` → „Verbrauchszeile per Werkzeug anhängen". Für
+Dateisuche und fremde Einstellungsdateien lässt sich der Fehler nicht
+als Prüfung oder fester Schritt fassen: Urteilsfrage für das
+Harness-Update im März 2027.
+
+### 2026-12-23 — Lange Zeilen von VERBRAUCH.md erneut gelesen, Wiederholungsfall
+
+**Was:** In der sechsten Session des Tages, beim Sichern vor dem
+Wechsel auf Development. Für das Gegenlesen der Glossar-Kurzform
+„Verbrauchs-Messreihe" gab ein Sammelbefehl Kopf und Ende von
+`Kern/VERBRAUCH.md` aus, darunter die Tabellenzeilen in voller Länge,
+einige doppelt.
+**Ursache:** Gebraucht wurden nur die Ownership- und die Format-Zeile.
+Die Ausgabe war nach Zeilen begrenzt, nicht nach Zeichen, und bei
+dieser Datei sind die Zeilen das Lange.
+**Regel:** Vorhanden (`CLAUDE.md` → „Sparsam arbeiten", „Gezielt
+lesen"), nicht gegriffen. Die offene Aufgabe „Verbrauchszeile per
+Werkzeug anhängen" hätte diesen Fall nicht verhindert: Sie deckt das
+Anhängen, nicht das Gegenlesen.
+**Wiederholung:** 2026-12-23, „Unbegrenzte Ausgaben in Sammelbefehlen,
+Wiederholungsfall".
+**Stand:** offen — Gegenmittel als Aufgabe in `Kern/ROADMAP.md` →
+„Glossar-Gegenlesen per Werkzeug".
+
+### 2026-12-23 — Zuschauer-Name in Vorlagen-Bildern auf der Platte
+
+**Was:** Für die Weihnachtsversion erzeugte Claude vier Bildschirmfotos
+der laufenden Streamwerk-Seiten als Vorlage für ChatGPT. Der Ticker
+zeigte den Namen des letzten Followers, er stand damit in vier Dateien
+im Datenbaum. Bemerkt beim Sichten des ersten Bildes, wenige Minuten
+später in allen vier übermalt und am Bild geprüft. Weitergegeben wurde
+keines mit Namen.
+**Ursache:** Die Fotos kamen von der Zentrale auf dem Hauptport mit
+echten Daten. Dass ein Foto der Anzeige die Anzeige zur Datei macht,
+war beim Auslösen nicht bedacht.
+**Regel:** Vorhanden (`Projekte/Streamwerk/LEITPLANKEN.md` → „Keine
+Namen auf der Platte"). Sie nennt Stream-Dateien, Protokoll und
+Einstellungen, Bildschirmfotos nennt sie nicht.
+**Stand:** behoben 2026-12-23 — die vier Bilder unter
+`06_Stream\Grafik\Vorlagen\` (`Kern/PFADE.md` → `DATENBAUM`) tragen
+keinen Namen. Gegenmittel als Aufgabe in
+`Projekte/Streamwerk/ROADMAP.md` → „Vorlagen-Fotos nur mit Testdaten".
+
+### 2026-12-23 — Aussagen über Bestand und Fremdwerkzeug ungeprüft, Wiederholungsfall
+
+**Was:** Zwei Aussagen an Isor stimmten nicht. „`hud.css` hat keine
+Farbvariablen": Die Suche traf nur Zeilenanfänge, die Datei führt vier
+Variablen in einer Zeile. „ChatGPT liefert kein 16:9, die Rahmen sitzen
+einige Pixel daneben": Gemessen waren es 16:9 und 0 bis 1 Pixel. Auf
+der zweiten Aussage ruhte Claudes Einwand gegen Isors Weg. Beide hat
+Claude später selbst berichtigt, die zweite durch Messung.
+**Ursache:** Null Treffer einer engen Suche wurden als „gibt es nicht"
+gemeldet, und eine Vorhersage über ein Fremdwerkzeug wurde als Befund
+formuliert, bevor ein Ergebnis vorlag.
+**Regel:** Vorhanden als Gegenmittel des ersten Falls (erst nachsehen,
+sonst die Unsicherheit benennen), nicht gegriffen.
+**Wiederholung:** 2026-08-28, „Versionsabhängige Unity-Angaben aus dem
+Gedächtnis behauptet".
+**Stand:** offen — als Prüfung oder fester Schritt lässt sich der
+Fehler nicht fassen: Urteilsfrage für das Harness-Update im März 2027.
+
+### 2026-12-23 — Bild-Auftrag ohne Optionen-Runde geschrieben
+
+**Was:** Den Auftrag 22 (HUD, Weihnachtsversion) schrieb Claude, ohne
+vorher mit Isor zu klären, wo Schmuck sitzen darf, und hielt ChatGPT
+darin eng („keine Lichterkette", „weniger ist besser"). Das Ergebnis
+war Isor zu schlicht, ein Lauf war umsonst. Isor steuerte mit einem
+eigenen Satz nach; die Optionen-Runde kam erst danach.
+**Ursache:** Die Abfolge „erst Optionen mit Für und Wider, Isor wählt,
+dann einmal erzeugen" steht nur in Claudes Gedächtnis-Notizen.
+**Regel:** Fehlt im Harness. `Kern/ART_RULES.md` kennt *Entscheiden vor
+Bauen* für den Bau per Skript; für den Typ „Gemaltes", bei dem ein
+Auftrag an ein Bildwerkzeug entsteht, steht dort nichts dazu.
+**Stand:** offen — Gegenmittel als Aufgabe in `Kern/ROADMAP.md` →
+„Optionen-Runde für Bild-Aufträge in die ART_RULES".
+
+### 2026-12-24 — Zuschauer-Name erneut in Seitenfotos, Wiederholungsfall
+
+**Was:** Beim Bau der Weihnachtsversion fotografierte Claude die
+laufenden Streamwerk-Seiten mehrfach vom Hauptport, um Ebene, Schalter
+und Bewegung zu prüfen. Der Ticker zeigte den Namen des letzten
+Followers, er stand damit in Fotos im flüchtigen Arbeitsordner der
+Session. Bemerkt am ersten Sammelbild, danach in jedem Foto direkt
+nach der Aufnahme übermalt oder das Foto nach der Messung entfernt. An
+Isor ging kein Bild mit Namen, im Datenbaum und in den Repos liegt
+keines.
+**Ursache:** Dieselbe wie am Vortag: Fotos von der Zentrale mit echten
+Daten. Das Gegenmittel von dort war eine Aufgabe und noch nicht gebaut.
+**Regel:** Vorhanden (`Projekte/Streamwerk/LEITPLANKEN.md` → „Keine
+Namen auf der Platte"), nicht gegriffen.
+**Wiederholung:** 2026-12-23, „Zuschauer-Name in Vorlagen-Bildern auf
+der Platte".
+**Stand:** offen — Gegenmittel als Aufgabe in
+`Projekte/Streamwerk/ROADMAP.md` → „Seitenfotos per Werkzeug mit
+Testdaten". Die Aufgabe „Vorlagen-Fotos nur mit Testdaten" geht darin
+auf.
+
+### 2026-12-24 — Abnahmebild am verkleinerten Bild geprüft, Wiederholungsfall
+
+**Was:** Die Schmuck-Ebene ging dreimal mit „am Bild geprüft" an Isor,
+und dreimal fand er einen Fehler, den Claude nicht gesehen hatte:
+Flecken (fehlender Lichtschein, Loch im Hut), abgeschnittener Schnee
+am Quest-Feld, gelbe Strichreste unter dem Schnee. Ein viertes Mal
+fand der Prüf-Agent ein links abgeschnittenes Geschenk. Alle vier
+betrafen Stellen von wenigen Pixeln.
+**Ursache:** Geprüft wurde zuerst am auf zwei Drittel verkleinerten
+Gesamtbild und an wenigen selbst gewählten Ausschnitten. Die Stellen,
+an denen Schmuck auf einem Rahmen oder einem lebenden Feld liegt,
+waren nicht alle darunter.
+**Regel:** Vorhanden (Gedächtnis-Notiz „Visualisieren: erst Quelle
+lesen"; `Kern/ROADMAP.md` → „Datei-Befunde nur aus der
+Originalquelle"), nicht gegriffen.
+**Wiederholung:** 2026-12-21, „Befund an verkleinertem Bild abgelesen".
+**Stand:** offen — Gegenmittel als Aufgabe in
+`Projekte/Streamwerk/ROADMAP.md` → „Prüfblatt des Generators in voller
+Größe".

@@ -3971,3 +3971,29 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   zwei Schleifen gewählt. **Hilfe:** keine angefragt. **Stütze:**
   Claude schrieb allen Code und entschied die Bau-Details; die Fehler
   im ersten Wurf fanden zwei Prüf-Agenten, nicht Isor und nicht Claude.
+- 2026-12-23 · Streamwerk, OBS-Fernsteuerung — **Selbst:** Gegen
+  Claudes Empfehlung (Warte-Seite) die Fernsteuerung gewählt und mit
+  dem Zielbild begründet: Streamwerk als Controller, später Stream
+  Deck. Von sich aus nach doppelter Arbeit und dem RAM-Preis gefragt,
+  ein neutrales Gutachten verlangt und die Übersicht samt Countdown-
+  Reiter selbst entworfen. **Hilfe:** Beim Befehls-Eingang unsicher,
+  die eigene Zusammenfassung stimmte. **Stütze:** Claude schrieb allen
+  Code; den Fund zur verdeckten Quelle fand der Prüf-Agent.
+- 2026-12-23 · Streamwerk, Weihnachtsversion entwerfen — **Selbst:**
+  Den Weg selbst vorgeschlagen (ChatGPT bearbeitet das Layout, das
+  Ergebnis liegt über dem jetzigen); er trug besser als Claudes
+  Vorhersage. Den ersten HUD-Entwurf selbst als zu schlicht beurteilt
+  und ChatGPT mit einem eigenen Satz nachgesteuert, ohne auf einen
+  neuen Auftrag zu warten. Eigene Bilder statt Emote entschieden.
+  **Hilfe:** Hielt Bewegung für fraglich, bis die Probe sie zeigte;
+  nach dem Go einmal gefragt, was als Nächstes zu tun ist. **Stütze:**
+  Aufträge 21 bis 23, Messung und Probe-Ebene kamen von Claude.
+- 2026-12-24 · Streamwerk, Weihnachtsversion bauen. **Selbst:** drei
+  Fehler der Schmuck-Ebene am Abnahmebild gefunden, die Claude
+  übersehen hatte (Flecken, Schnee „über der Maske" am Quest-Feld,
+  gelbe Reste unter dem Schnee), jeweils mit eigenen Worten für die
+  Stelle; den Schalter als Wahl in der Zentrale beschrieben, bevor der
+  Bauplan stand; nachgefragt, warum es ruckeln sollte, statt die
+  Warnung hinzunehmen. **Hilfe:** keine am Code, der Code kam ganz von
+  Claude. **Stütze:** ab dem Schalter auf eigene Ansage ohne Erklärteil
+  („zu müde zum Lernen"), der Lernmodus lief also nur bis Block 2.

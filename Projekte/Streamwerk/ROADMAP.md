@@ -61,7 +61,9 @@ Zielbild: ein Programm mit eigenem Fenster".
      liegen bei Isor, geändert ist dazu nichts (unten, „Randfälle des dritten Prüflaufs").
   Isors Durchgang am 2026-12-23: passt, den Ton hat er in OBS gehört
   (LOG, „Isors Test und Design-Runde").
-- [ ] **Alert-Regel je Meldungsart** — gebaut am 2026-12-23 abends
+- [x] **Alert-Regel je Meldungsart** — fertig: Bits ab 1000 und ab 2000
+  hat Isor ausgelöst, das Scrollen im schmalen Fenster gesehen (LOG,
+  „Neue exe und Isors Blick"). Stand davor: gebaut am 2026-12-23 abends
   (DECISIONS dieser Schicht → „2026-12-23 — Alert-Regel je Meldungsart,
   Bits in Stufen, Ton"; `HubSettings.cs`, `HubHost.cs`, `alerts.js`,
   `hud.css`, Reiter „Alerts" in `app.html` und `app.js`). Auf dem
@@ -71,15 +73,18 @@ Zielbild: ein Programm mit eigenem Fenster".
   „Eigene Töne" unten). **Offen:** Bits ab 1000 und ab 2000 sind nicht
   ausgelöst worden · die letzte Korrektur (Tabelle scrollt im schmalen
   Fenster) ist ungeprobt.
-- [ ] **Kleine Meldung in Start, Pause und Ende unter den Ticker** —
-  entschieden am 2026-12-23 (DECISIONS dieser Schicht → „Platz ‚unten'
+- [x] **Kleine Meldung in Start, Pause und Ende unter den Ticker** —
+  fertig, Isors Blick in OBS: passt (LOG, „Neue exe und Isors Blick").
+  Stand davor: entschieden am 2026-12-23 (DECISIONS dieser Schicht → „Platz ‚unten'
   sitzt bei den Quests, Chat rückt in die Mitte"): klein mit Platz
   „unten" bei 130/954, Mittel und Groß in diesen Szenen immer oben.
   Betrifft das Szenen-Layout in `alerts.html` und die Platzwahl in
   `alerts.js`. Gebaut am 2026-12-23, auf dem Nebenport in allen drei
   Szenen gemessen (LOG, „Fünf Blöcke gebaut"). **Offen:** Isors Blick
   in OBS.
-- [ ] **HUD-Leiste: Chat und Quests tauschen** — entschieden am
+- [x] **HUD-Leiste: Chat und Quests tauschen** — fertig, Isors Blick
+  in OBS: der Chat sitzt im Rahmen (LOG, „Neue exe und Isors Blick").
+  Stand davor: entschieden am
   2026-12-23 (derselbe DECISIONS-Eintrag): Quests und Ticker links bei
   24, Chat-Rahmen bei 748, der Platz „unten" zieht mit den Quests.
   Betrifft die Positionen in `hud.css` und die Chat-Quelle in OBS in
@@ -92,23 +97,74 @@ Zielbild: ein Programm mit eigenem Fenster".
   Stream-Zustand"). Betrifft `HubHost.cs`, `StreamState.cs` und
   `hud.html`.
   Gebaut am 2026-12-23, offline und im Beobachtungsmodus geprobt (LOG,
-  „Fünf Blöcke gebaut"). **Offen:** der Weg über Twitchs Meldungen
-  „Stream läuft" und „Stream beendet", den zeigt erst ein eigener
-  Stream.
-- [ ] **Spalte „Animation" in der Regel-Tabelle** — entschieden am
+  „Fünf Blöcke gebaut"). Isors Blick am 2026-12-23: offline aus, die
+  Stelle passt (LOG, „Neue exe und Isors Blick"). **Offen:** der Weg
+  über Twitchs Meldungen „Stream läuft" und „Stream beendet", den zeigt
+  erst ein eigener Stream.
+- [x] **Spalte „Animation" in der Regel-Tabelle** — fertig, Isors Blick
+  ins Fenster: passt (LOG, „Neue exe und Isors Blick"). Stand davor:
+  entschieden am
   2026-12-23 (DECISIONS dieser Schicht → „Spalte ‚Animation' statt
   ‚Video', Haken nur wo er wirkt"). Betrifft den Reiter „Alerts" in
   `app.html` und `app.js`.
   Gebaut am 2026-12-23, auf dem Nebenport geprüft (LOG, „Fünf Blöcke
   gebaut"). **Offen:** Isors Blick ins Fenster.
-- [ ] **Start-Reihenfolge absichern** — Isors Punkt vom 2026-12-23:
-  Heute muss erst Streamwerk laufen, dann OBS. Claudes Lesart, in OBS
-  nicht nachgestellt: Startet OBS zuerst, lädt die Browser-Quelle
-  nichts und versucht es nicht erneut; die Wiederverbindung in
-  `live.js` greift nur bei einer schon geladenen Seite. Wege für die
-  Design-Runde: lokale Warte-Seite je Quelle, die auf die Zentrale
-  wartet · Streamwerk startet OBS mit · Streamwerk lässt OBS über
-  dessen Fernsteuerung neu laden. Noch nicht entworfen.
+- [ ] **OBS-Fernsteuerung, Stufe 1: Verbindung und Neuladen** — löst
+  Isors Punkt vom 2026-12-23 „erst Streamwerk, dann OBS" (DECISIONS
+  dieser Schicht → „OBS-Fernsteuerung, Stufe 1: Verbindung und
+  Neuladen"). Gebaut am 2026-12-23: `ObsRemote.cs`, Anschluss in
+  `HubHost.cs`, `OverlayClients.cs`, `StreamState.cs`, `live.js`,
+  `app.html`, `app.js`. Echter Fall bestanden: OBS zuerst, Streamwerk
+  danach, sechs Quellen neu geladen (LOG, „OBS-Fernsteuerung Stufe 1").
+  Regelprüfung am 2026-12-23: kein Verstoß (LOG, „Regelprüfung der
+  OBS-Fernsteuerung"). Vier Punkte daraus am selben Abend behoben und
+  im echten Fall erneut bestanden (LOG, „Vier Punkte der Regelprüfung
+  behoben"): Vorschau verdeckt keine Quelle mehr, Neulade-Zähler und
+  Prüfrunde robuster, Texte und Protokoll, Satz in `LEITPLANKEN.md`.
+  **Offen, Isor entscheidet je Punkt:** der Adressvergleich ist ein
+  genauer Textvergleich, eine Quelle mit „abschalten, wenn nicht
+  sichtbar" bekäme drei wirkungslose Neuladen · nach 6 s kann eine
+  langsame, gesunde Seite einmal neu geladen werden · der Szenenname
+  kann veralten (Umbenennen in OBS). **Weiter offen:** Isors Durchgang
+  und sein Blick auf die neuen Zeilen im Fenster · ungeprobt sind
+  „gestört", ein abgelehntes Passwort, eine in OBS beendete Sitzung
+  und eine Quelle, die leer bleibt · der Prüf-Agent hat die vier
+  Korrekturen selbst nicht gegengelesen.
+- [ ] **OBS-Fernsteuerung, Stufe 2: Szenen schalten** — entworfen am
+  2026-12-23, nicht gebaut (DECISIONS dieser Schicht →
+  „OBS-Fernsteuerung, Stufe 2: Szenen schalten über einen
+  Befehls-Eingang"): Knopf je Szene mit den Namen aus OBS, laufende
+  Szene sichtbar, gemeinsamer Befehls-Eingang, nur der Hauptport
+  steuert OBS. Offen vor dem Bau: die Design-Runde für die neue Klasse
+  des Befehls-Eingangs (Zweck, Datenmodell, verworfene Varianten).
+- [ ] **Übersicht als Kontrollpult** — Isors Vorgabe vom 2026-12-23
+  (DECISIONS dieser Schicht → „Übersicht wird das Kontrollpult für den
+  Stream, Countdown zieht in ‚Einstellungen'"): on/offline, Kanal mit
+  Followern und Abos, Szenen-Knöpfe, keine Zuschauerzahl in der
+  Live-Anzeige. Noch nicht entworfen.
+- [ ] **Reiter „Einstellungen" mit dem Countdown** — an oder aus, Zeit
+  frei in Stunden, Minuten, Sekunden (derselbe DECISIONS-Eintrag).
+  Noch nicht entworfen.
+- [ ] **Weihnachtsversion der Optik** — soll zum ersten Stream am
+  2026-12-24 stehen. Entworfen am 2026-12-23, gebaut in der Nacht zum
+  2026-12-24 (DECISIONS dieser Schicht → „2026-12-23 — Weihnachtsversion:
+  Schmuck-Ebene über dem Layout, Bewegung aus der Seite" und
+  „2026-12-24 — Look als Ordner und als Einstellung der Zentrale").
+  **Steht im Code:** Generator `weihnachten_ebene.py` · Ebene in
+  `scene.html` und `hud.html` · eigenes Bild je Szene · Schalter
+  „Overlay" in der Übersicht · Bewegung (Schnee in den Szenen,
+  Lichterketten blinken abwechselnd, Laterne flackert, Schneemann wippt,
+  zwei Kugeln pendeln).
+  Neu gestartet und von Isor abgenommen am 2026-12-24 gegen 01:05
+  („ok klappt"); Regelprüfung ohne Verstoß, vier von fünf Hinweisen
+  behoben; Lichtflächen danach auf die Streifen ihrer Lampen verkleinert.
+  **Fehlt bis zum Abhaken:** die Last in OBS messen (vor und nach dem
+  Verkleinern ungemessen) · der erste Stream damit.
+  **Bewusst offen gelassen:** im HUD wippt nichts (Schneemann und Figur
+  hängen dort am durchgehenden Schneestreifen, ein Ausschnitt gäbe
+  Schnittkanten) · die Zweige in den Szenen stehen still, nur die
+  Kugeln pendeln · der dünne Draht der Lichterkette im HUD fehlt
+  stellenweise · die Alerts tragen keinen Schmuck.
 - [ ] **Eigene Töne** — Isors Wunsch vom 2026-12-23: die Töne aus dem
   gekauften Paket später durch eigene ersetzen. Wie sie entstehen, ist
   offen. Noch nicht entworfen.
@@ -116,8 +172,9 @@ Zielbild: ein Programm mit eigenem Fenster".
   übersichtlich, professionell, Reiter mit klarem Sinn; unten ein
   Trenner „Einstellungen" mit je einem Eintrag pro Bereich. Gilt auch
   für den Reiter „Aufbau": mehr als Kästen mit Pfeilen. Eigene
-  Design-Runde; dazu ein Agent, der Vorbilder guter Bedienoberflächen
-  sammelt. Für Grafiken und Töne steht bei Bedarf Isors ChatGPT-Abo
+  Design-Runde **ganz am Schluss**, wenn alles andere steht, dann Stück
+  für Stück (Isor, 2026-12-23); dazu ein Agent, der Vorbilder guter
+  Bedienoberflächen sammelt. Für Grafiken und Töne steht bei Bedarf Isors ChatGPT-Abo
   bereit.
 - [ ] **Reiter „Aufbau"** — vierter Bereich im Fenster: lebende Karte
   des Programms mit echten Dateinamen, eine Meldung läuft sichtbar durch
@@ -144,11 +201,26 @@ Zielbild: ein Programm mit eigenem Fenster".
   Fensteraufnahmen in „Dev" zeigen auf alte Fenster · Banner und
   Hintergrund liegen im Eingang des Datenbaums, beim Umsortieren
   brechen die Pfade · die Kopien der Sammlung im Repo-Ordner `obs` sind
-  veraltet.
-- [ ] **Stand im Stream-Fenster prüfen** — das Fenster zeigt die
+  veraltet · die Quelle „Twitch Alerts" ist überall ausgeblendet,
+  bleibt aber geladen und belegt Speicher (Beobachtung vom 2026-12-23
+  abends, nichts geändert).
+- [ ] **Gutachten vom 2026-12-23 abarbeiten** — Isor entscheidet je
+  Punkt, in Viererpaketen; was gebaut wird, bekommt hier eine eigene
+  Zeile. Die Befunde stehen in `_HARNESS_Streamwerk_Gutachten.md` in
+  der Repo-Wurzel. Vom Agenten als gewichtigster Punkt genannt und am
+  Code bestätigt: Das Fenster zeigt nicht, ob die Ereignisleitung
+  steht; fällt sie aus, erscheint kein Alert, und nichts meldet es.
+  Erstes Viererpaket gebaut am 2026-12-23 (LOG, „Erstes Viererpaket
+  aus dem Gutachten gebaut"): Alert-Leitung im Fenster (b1),
+  Alert-Schlange abgesichert (a7), alter Countdown verworfen (a3),
+  Schreibfehler getrennt gemeldet (a1). **Offen:** Isors Blick auf die
+  Zeile „Alerts bereit" · der verworfene Countdown ist ungeprobt · die
+  übrigen Punkte der Liste.
+- [x] **Stand im Stream-Fenster prüfen** — das Fenster zeigt die
   Regel-Tabelle im Reiter „Alerts" (Isors Bericht vom 2026-12-23: Ton,
   Platz, Größe, Lautstärke und Video-Haken sind da, die Test-Knöpfe
-  laufen). **Offen:** ob „LIVE" bei 1476 für Isor passt.
+  laufen). „LIVE" bei 1476 passt für Isor (LOG, „Neue exe und Isors
+  Blick").
 - [ ] **Zwei getrennte Schleifen** — Stream-Schleife fragt im Takt den
   Stream und misst, Kanal-Schleife fragt Follower und Ziele nach einer
   Meldung und alle 5 Minuten (DECISIONS dieser Schicht → „Nach der
@@ -157,10 +229,11 @@ Zielbild: ein Programm mit eigenem Fenster".
   2026-12-23, auf dem Nebenport offline und im Beobachtungsmodus
   geprobt (LOG, „Vierte Regelprüfung und Umbau"). Vom zweiten Prüf-Agenten gegengelesen, sein
   Fund und zwei Randfälle sind behoben (DECISIONS dieser Schicht →
-  „Nach dem Gegenlesen des Umbaus"). **Offen:** die neue exe liegt noch
-  nicht in `app\`, dort läuft die Fassung von 19:34 mit einer Schleife
-  · eine echte Meldung im eigenen Stream.
-- [ ] **Alte Protokolle beim Start löschen** — nur Protokolle von
+  „Nach dem Gegenlesen des Umbaus"). Die exe mit zwei Schleifen läuft
+  seit dem 2026-12-23 gegen 21:00 aus `app\` (LOG, „Neue exe und Isors
+  Blick"). **Offen:** eine echte Meldung im eigenen Stream.
+- [x] **Alte Protokolle beim Start löschen** — fertig, die exe liegt in
+  `app\` (LOG, „Neue exe und Isors Blick"). Stand davor: nur Protokolle von
   Nebenports, die älter als 2 Tage sind (derselbe DECISIONS-Eintrag).
   Betrifft `HubLog.cs`. Gebaut am 2026-12-23, mit gealterten
   Probe-Dateien geprüft, der Satz in `LEITPLANKEN.md` ist nachgezogen
@@ -215,6 +288,26 @@ Zielbild: ein Programm mit eigenem Fenster".
   auf die Minute, stündliche Zugangsprüfung im Protokoll.
 - [ ] **Echte Twitch-Meldung beobachten** — bisher nur über den
   Test-Schalter ausgelöst, noch kein echtes Ereignis gesehen.
+- [ ] **Seitenfotos per Werkzeug mit Testdaten** — ein Skript, das
+  die Seiten fotografiert und dabei nur erfundene Daten zeigt, etwa
+  über einen Schalter in der Adresse, der Ticker und Zahlen mit
+  Testwerten füllt. Jedes Foto für Vorlage, Prüfung oder Vergleich
+  läuft darüber, nie mehr von Hand vom laufenden Fenster. Ohne
+  Rückfrage aufgenommen, weil Wiederholungsfall (`Kern/STOERUNGEN.md`,
+  „Zuschauer-Name erneut in Seitenfotos, Wiederholungsfall", 2026-12-24;
+  davor „Zuschauer-Name in Vorlagen-Bildern auf der Platte",
+  2026-12-23, Isors Ja vom selben Tag zur Vorgänger-Aufgabe
+  „Vorlagen-Fotos nur mit Testdaten", die hierin aufgeht). Zu klären
+  beim Bau: ob der Satz dazu in `LEITPLANKEN.md` bei „Keine Namen auf
+  der Platte" ergänzt wird.
+- [ ] **Prüfblatt des Generators in voller Größe** — `weihnachten_ebene.py`
+  schreibt mit `--proof` zusätzlich ein Blatt, das jede Stelle, an der
+  Schmuck auf einem Rahmen oder in einem lebenden Feld liegt, in voller
+  Größe neben das Original stellt, dazu die Abweichungskarte. Angesehen
+  wird dieses Blatt, bevor ein Abnahmebild an Isor geht. Ohne Rückfrage
+  aufgenommen, weil Wiederholungsfall (`Kern/STOERUNGEN.md`,
+  „Abnahmebild am verkleinerten Bild geprüft, Wiederholungsfall",
+  2026-12-24).
 - [ ] **Begriff „Fertig-Linie" ist doppelt belegt** — im Glossar meint
   er ein Datum je Pathmakers-Meilenstein, in `LEITPLANKEN.md` dieser
   Schicht eine Prüfliste. Befund vom 2026-12-23, beim Glossar-Nachzug

@@ -22,13 +22,15 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-23 am späten Abend — Streamwerk: fünf Blöcke
-und der Umbau zu zwei Schleifen sind gebaut, die neue exe fehlt noch)*
+*(überschrieben 2026-12-24 gegen 01:40 — Streamwerk: Weihnachtsversion
+gebaut und von Isor abgenommen, läuft in `app\`; erster Stream am 24.12.)*
 
-**Typ Development, kurz · Modell Fable 5.2 · Aufwand hoch** (Ausnahme
-auf Isors Zuruf, Kontingent bis 25.12.). Streamwerk schließen, dann
-`dotnet publish` nach `app\` und Isors Blick in OBS (Chat im Rahmen,
-Meldung unter dem Ticker). Offenes: `Projekte/Streamwerk/ROADMAP.md`.
+**Typ Brainstorm/Design, dann Development · Modell Fable 5.2 · Aufwand
+hoch** (Ausnahme auf Isors Zuruf, Kontingent bis 25.12.; danach Opus,
+hoch). Streamwerk: zuerst Isor fragen, wie der Stream mit dem
+Weihnachts-Overlay lief, und die Last in OBS messen. Dann Stufe 2 der
+OBS-Fernsteuerung („Szenen schalten" samt Befehls-Eingang), Design-Runde
+zuerst. Offenes: `Projekte/Streamwerk/ROADMAP.md`.
 
 ---
 
