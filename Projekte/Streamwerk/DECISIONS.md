@@ -675,3 +675,366 @@ Claude: Ordner je Look, Vorschau über die Adresse, gemerkter Look.
 Verworfen: reines CSS über ein Attribut an der Seite (lädt alle Bilder
 immer mit) · Zweige als pendelnde Stücke (Schnittkante am Bildrand) ·
 Rahmenreste über die Farbe erkennen.
+
+## 2026-12-24 — Befehls-Eingang `HubCommands`: eine Tür für alles, was etwas auslöst
+
+**Was:** Eine neue Klasse `HubCommands` nimmt jeden Befehl an die
+Zentrale entgegen, über eine einzige Adresse (`POST /api/command`). Ein
+Befehl ist ein Name plus benannte Werte, beides im Inhalt der Anfrage,
+nie in der Adresse. Die Klasse kennt eine feste Liste und lehnt alles
+andere mit Grund ab. Die ersten vier Befehle: `scene.switch`,
+`countdown.set`, `alert.test`, `hub.stop`. Countdown, Test-Alert und
+Beenden ziehen damit im selben Baustein um, ihre alten Adressen
+entfallen. Die Einstellungen behalten ihre eigene Adresse.
+**Szenen:** `ObsRemote` hält die Szenenliste aus OBS (beim Verbinden
+geholt, danach über OBS' Meldungen zu neuen, gelöschten und umbenannten
+Szenen) und kann eine Szene schalten. Das Fenster bekommt in der
+Übersicht eine Karte „Szenen" mit einem Knopf je Szene, alle fünf in
+der Reihenfolge aus OBS. Der Knopf schaltet direkt das Programm; den
+Studio-Modus benutzt Isor nicht. Als aktiv gilt ein Knopf erst, wenn
+OBS den Wechsel meldet. Ohne Verbindung zu OBS sind die Knöpfe grau,
+mit Grund daneben.
+**Probe-Sperre:** OBS steuert nur die Zentrale auf dem Hauptport (5510)
+außerhalb des Beobachtungsmodus. Eine Probe liest die Liste, das
+Schalten wird ihr verweigert.
+**Warum:** Heute gibt es vier Formen nebeneinander (Einstellungen als
+Paket, Countdown mit Minuten in der Adresse, Test-Alert als Abruf mit
+Namen in der Adresse, Beenden ohne Inhalt). Jede neue Funktion wüchse
+als fünfte daneben. Stream Deck und Chat-Befehle sollen später dieselbe
+Tür benutzen. Einstellungen sind Speichern und kein Befehl. Die
+Szenenliste löst nebenbei den Randfall „der Szenenname kann veralten"
+aus Stufe 1.
+Ergänzt: „2026-12-23 — OBS-Fernsteuerung, Stufe 2: Szenen schalten über
+einen Befehls-Eingang".
+Von Isor: alles zieht mit um, kein Studio-Modus, alle fünf Szenen. Von
+Claude: Klasse, Datenmodell, Befehlsnamen, Rückmeldung erst nach OBS'
+Bestätigung, Platz der Karte; Isor hat den Entwurf mit dem Bauauftrag
+angenommen.
+Verworfen: eine Route je Funktion · Werte in der Adresse (sie landen in
+Protokollen) · ein allgemeines Nachrichten- oder Plugin-System · den
+Knopf schon beim Klick als aktiv markieren.
+
+## 2026-12-24 — Gutachten, zweites Viererpaket: Schlange, Senden, Seiten und Einstellungen werden gebaut
+
+**Was:** Vier Punkte des Gutachtens vom 2026-12-23 werden gebaut, jeder
+als eigene Zeile in der ROADMAP dieser Schicht.
+b5: Die Alert-Schlange bekommt eine Obergrenze, dazu „überspringen" und
+„leeren" als Knöpfe im Fenster über den Befehls-Eingang.
+b3: Das Senden an eine Seite bekommt eine Zeitgrenze. Eine Seite, die
+nicht annimmt, wird getrennt und verbindet sich von selbst neu.
+b7: Beim Bau wandern die Seiten mit in den Ordner `app`, die exe von
+dort zeigt nur diese Kopie. Die Probe auf dem Nebenport liest weiter
+den Arbeitsordner.
+b4: Der Countdown wird aus den Einstellungen gelöst, und die
+Einstellungen werden über eine Entwurfsdatei geschrieben.
+**Warum:** Es sind die vier Punkte, die in einem laufenden Stream am
+ehesten schaden: eine Bot-Welle ohne Bremse, eine hängende Seite, die
+alles anhält, eine halbfertige Seite auf Sendung, eine zerstörte
+Einstellungsdatei. Zu b7 kam der Beleg in derselben Nacht: Isors
+Fenster lud die neuen Seiten, während noch die alte exe lief.
+**Preis:** Bei b7 braucht jede Seitenänderung einen neuen Bau, bevor
+sie im Stream ankommt.
+**Stand:** entschieden, nicht entworfen und nicht gebaut. b5 und b7
+brauchen vor dem Bau eine Design-Runde (Größe der Grenze und was mit
+dem Rest geschieht; woran die Zentrale erkennt, welchen Ordner sie
+liest).
+Von Isor: die vier Entscheidungen. Von Claude: Auswahl des Pakets und
+die Vorschläge, am Code gegengelesen.
+Verworfen: bei b7 „die Startdatei baut neu, wenn die Quellen jünger
+sind" (löst nicht das Senden halbfertiger Seiten) und „lassen wie es
+ist" · bei b4 „nur die Entwurfsdatei".
+
+## 2026-12-24 — Die exe entscheidet, welche Seiten sie zeigt
+
+**Was:** `dotnet publish` legt eine Kopie des Ordners `overlay` neben
+die exe (`app\overlay`). Findet die Zentrale beim Start einen Ordner
+`overlay` neben ihrer eigenen exe, zeigt sie nur den. Sonst zeigt sie
+den Arbeitsordner im Repo. Das gebaute Programm in `app` hat die Kopie
+immer, ein Bau aus den Quellen (die Probe) nie. Das Protokoll nennt
+beim Start, woher die Seiten kommen.
+**Warum:** So hängt die Frage an einer einzigen Tatsache, die sich
+nicht verstellen lässt: Welches Programm läuft. Was auf Sendung ist,
+ändert sich erst mit dem nächsten Bau nach `app`.
+**Folge:** Eine Probe, die aus `app` gestartet wird, zeigt ebenfalls
+die Kopie. Töne werden aus demselben Ordner gelistet wie die Seiten.
+Die Kopie wird bei jedem Bau erst gelöscht und dann neu geschrieben,
+damit eine im Repo gelöschte Seite nicht weiterlebt.
+Setzt um: „2026-12-24 — Gutachten, zweites Viererpaket", Punkt b7.
+Von Isor: Seiten mit in `app`, und die Ansage, die offenen Punkte zu
+bauen. Von Claude: der Weg über den Ordner neben der exe; die
+angekündigte Design-Runde fiel auf Isors Ansage weg.
+Verworfen: nach dem Port entscheiden (eine Probe aus `app` läse dann
+den Arbeitsordner, das gebaute Programm auf einem anderen Port auch) ·
+ein Schalter in der Konfiguration (lässt sich vergessen).
+
+## 2026-12-24 — Zuschnitt von Sende-Grenze, Countdown und Alert-Schlange
+
+**Was:** Drei Punkte aus „Gutachten, zweites Viererpaket" im Einzelnen.
+b3: Nimmt eine Seite eine Nachricht nicht binnen 3 Sekunden an, trennt
+die Zentrale sie; die Seite verbindet sich von selbst neu. Es bleibt
+bei einer Sende-Sperre für alle Seiten.
+b4: Der Countdown steht nicht mehr in den Einstellungen, sondern oben
+im Zustand, den die Zentrale an die Seiten schickt, und nur noch im
+Arbeitsspeicher. Die Einstellungen werden erst als Entwurf geschrieben
+und dann an ihren Platz verschoben, wie die Anmeldedatei.
+b5: Es warten höchstens 20 Alerts. Was darüber hinaus kommt, wird nicht
+gezeigt; die Statistik zählt es trotzdem. Zwei neue Befehle über den
+Befehls-Eingang: `alert.skip` beendet den Alert, der gerade zu sehen
+ist, `alert.clear` verwirft zusätzlich alles, was wartet. Die Zentrale
+reicht beide als neue Nachrichtenart „control" an die Seiten weiter,
+die Schlange selbst bleibt in der Alert-Seite. Im Fenster stehen die
+zwei Knöpfe in der Übersicht, Karte „Alerts im Stream".
+**Warum:** 3 Sekunden sind weit über dem, was eine gesunde Seite auf
+demselben Rechner braucht, und kurz genug, dass eine hängende Seite
+keinen Alert spürbar aufhält. 20 wartende Alerts sind bei 5 bis 8
+Sekunden je Alert rund zwei bis drei Minuten. Die Schlange bleibt in
+der Seite, weil nur sie weiß, was gerade zu sehen ist.
+**Folge:** Ein Neustart der Zentrale beendet einen laufenden Countdown.
+Die Zentrale weiß nicht, wie viele Alerts warten oder verworfen wurden,
+das Fenster zeigt deshalb keine Zahl dazu.
+Von Isor: bauen, und die Ansage, die offenen Punkte ohne Rückfrage zu
+bauen. Von Claude: alle Zahlen und der Zuschnitt; die angekündigte
+Design-Runde zu b5 fiel auf Isors Ansage weg.
+Verworfen: eine Sende-Sperre je Seite (größerer Umbau, die Zeitgrenze
+begrenzt den Schaden schon) · den Countdown in einer eigenen Datei
+behalten · überzählige Alerts zu einer Sammelmeldung zusammenfassen ·
+die Schlange in die Zentrale holen.
+
+## 2026-12-24 — Rest des Gutachtens: drei kleine Punkte gebaut, neun als Aufgabe, zwei als bekannter Stand
+
+**Was:** Isor hat den Rest der Gutachten-Liste Claude überlassen („nach
+meiner Empfehlung", Auswahl im Klickfeld). Entschieden ist damit:
+Gebaut werden a4 (das Fenster beantwortet „live?" wie das HUD aus „auf
+Sendung"), a5 (das unbenutzte Pflichtfeld `channel` entfällt, ein
+Fehler vor dem Lesen der Konfiguration nennt die Konfigurationsdatei
+statt des Protokolls) und aus a8 das verschwundene Ziel (die Zeile
+fällt auf den Strich zurück).
+Als Aufgabe in die ROADMAP, nicht gebaut: a6 (Umzug der
+Ereignisleitung ohne Lücke) · aus a8 der Serverfehler beim Start und
+das abgelehnte Thema · b2 (Start ohne Netz, neu anmelden ohne
+Neustart) · b6 mit Naht 4 und dem Teilen von `HubHost.cs` · b9 mit
+Naht 2 (Tabelle der Ereignisarten) · der Rest von Naht 3 (gezieltes
+Senden) · der Rest von Naht 5 (Farben als Variablen-Datei) · b8
+(Tests) · b10 (.NET 10).
+Bekannter Stand, wird nicht gebaut: a2 (die Pause nach einem Fehler,
+von Isor am 2026-12-23 als Preis bestätigt) · die zwei Randbemerkungen
+zu den Leitplanken (versteckte Warnung MSB3277, Pause der
+Ereignisleitung springt bei jeder Begrüßung auf 5 Sekunden).
+**Warum:** Gebaut ist, was klein ist und nur eine Stelle berührt. Die
+neun Aufgaben greifen in die Anmeldung, die Ereignisleitung oder den
+Aufbau von `HubHost.cs` ein; das sind eigene Bausteine mit Design-Runde
+und nichts für die Nacht vor dem ersten Stream. a6 und b10 stützen
+sich auf Aussagen über Twitch und .NET, die erst am Original
+gegengelesen werden.
+**Folge:** Jeder Punkt der Liste ist entschieden. Die Liste kann ins
+Archiv, sobald Isor diese Entscheidungen gesehen hat.
+Von Isor: der Auftrag. Von Claude: jede einzelne Zuordnung.
+Verworfen: die neun Aufgaben in derselben Nacht mitzubauen.
+
+## 2026-12-24 — Offene Randfälle: vier erledigt, die übrigen bleiben bekannter Stand
+
+**Was:** Isor hat auch die offenen Randfälle Claude überlassen (Auswahl
+im Klickfeld). Erledigt sind durch die Arbeit derselben Nacht: „der
+Szenenname kann veralten" (Szenenliste folgt OBS' Meldungen) · „hängt
+eine Seite beim Empfang, steht die Messung" (Zeitgrenze beim Senden) ·
+„Fenster und HUD zeigen am Anfang und Ende Verschiedenes" (eine Quelle
+für „live") · „ein Plattenfehler beim Messen setzt ‚Twitch ok' auf
+falsch" (schon seit dem 2026-12-23 getrennt gemeldet, am Code
+nachgesehen: `StreamRecorder.cs` fängt den Fehler selbst).
+Alle übrigen bleiben als bekannter Stand in der ROADMAP stehen und
+werden nicht gebaut: die zwei weiteren Punkte der OBS-Fernsteuerung
+Stufe 1, die neun weiteren aus dem Gegenlesen des Umbaus, und das
+„LIVE"-Schild, das beim Wegfall der Zentrale stehen bleibt.
+**Warum:** Die übrigen Punkte sitzen in den zwei Frage-Schleifen und
+im Schreiben der Stream-Datei. Dieser Code ist viermal geprüft und
+läuft; keiner der Punkte verletzt eine Regel, und jeder wäre ein
+Eingriff in den Takt in der Nacht vor dem ersten Stream. Beim
+„LIVE"-Schild ist der heutige Stand der richtige: Fällt die Zentrale
+mitten im Stream weg, ist Isor weiter live.
+Von Isor: der Auftrag. Von Claude: die Zuordnung.
+Verworfen: das „LIVE"-Schild ausblenden, sobald die Zentrale nicht
+mehr antwortet.
+
+## 2026-12-24 — Erste Fassung: Übersicht ohne Zuschauerzahl, Reiter „Einstellungen" mit freiem Countdown
+
+**Was:** Eine erste Fassung von Isors Vorgabe vom 2026-12-23
+(„Übersicht wird das Kontrollpult für den Stream, Countdown zieht in
+‚Einstellungen'"). Die Übersicht zeigt oben nur noch on oder offline,
+im Stream dazu „Live seit" und „Aufzeichnung", **keine Zuschauerzahl**.
+Darunter die Karten Szenen, Alerts im Stream, Dein Kanal und Overlay.
+Der Countdown steht in einem neuen vierten Reiter „Einstellungen":
+Stunden, Minuten, Sekunden frei, „Starten" und „Aus". Das Fenster
+merkt sich die zuletzt eingetragene Zeit. Der Befehl `countdown.set`
+nimmt Sekunden statt Minuten, höchstens einen Tag.
+**Warum:** Die Vorgabe war genau genug für eine Fassung, an der Isor
+weiterformen kann. Der Countdown hatte seit derselben Nacht seinen
+eigenen Befehl und lag nicht mehr in den Einstellungen der Zentrale.
+**Nicht gebaut:** die Abo-Zahl im Kanal (braucht ein neues Leserecht
+und davor das Original des Entwickler-Vertrags, `LEITPLANKEN.md` →
+„Nur nötige Rechte") · „ein neues Ziel anlegen" · der Aufbau des
+Fensters mit Trenner und Einträgen je Bereich, der nach Isors Ansage
+ganz am Schluss entworfen wird.
+**Stand:** gebaut und auf dem Nebenport geprobt, von Isor nicht
+gesehen. Es ist ein Vorschlag, kein abgenommener Entwurf.
+Von Isor: die Vorgabe und der Auftrag, sie ohne Rückfrage zu bauen
+(Klickfeld; Claude hatte davon abgeraten). Von Claude: Aufteilung,
+Feldgrenzen, der gemerkte Wert.
+Verworfen: die Abo-Zahl über ein neues Leserecht noch in dieser Nacht.
+
+## 2026-12-24 — Test: über Nacht automatisch von Version 1.0 auf Version 3.0
+
+**Was:** Isor nennt den Stand von 01:30 „Version 1.0" und gibt Claude
+für die Nacht den Auftrag, ohne Rückfragen und ohne Freigaben eine
+„Version 3.0" zu bauen: so viel Inhalt und Schliff, als wären drei
+Wochen am Stück daran gearbeitet worden. Was 3.0 enthält, entscheidet
+Claude. Ein Team aus Prüf-Agenten bewertet die App neutral, wie ein
+Fachteam ein fremdes Produkt: Gestaltung, Fehler, Aufbau, Tempo. Claude
+setzt um, das Team prüft erneut, bis es nichts mehr findet.
+**Warum:** Ein Test, wie weit ein solcher Kreislauf ohne Isor kommt.
+Der Rückweg auf Version 1.0 ist Bedingung.
+**Regeln, die Claude sich dafür setzt:**
+- Der Ordner `app` bleibt der eingefrorene Stand von 01:14; der erste
+  Stream läuft mit ihm.
+- Version 1.0 liegt als startbares Programm samt Quelltext unter
+  `releases\v1.0` im Streamwerk-Repo, Version 3.0 daneben.
+- Kein Commit und kein Push durch Claude. Isor bekam vor dem Start
+  einen Befehl zum Anklicken, der Version 1.0 committet.
+- Nichts, was nach außen wirkt: kein neues Leserecht bei Twitch, keine
+  neue Anmeldung, nichts schreibt in den Chat, kein Zugang aus dem
+  Netz.
+- Geprobt wird nur auf dem Nebenport, der OBS nicht steuern darf.
+- `LEITPLANKEN.md` gilt unverändert und wird in jeder Runde geprüft.
+- Die Prüf-Agenten lesen und bewerten nur; geschrieben wird in der
+  Hauptsession. Jeder Fund wird am Original gegengelesen.
+- Schluss ist, wenn eine Runde keinen Fund über „Kleinigkeit" bringt,
+  spätestens nach sechs Runden. „Bis das Team nichts mehr findet" hat
+  sonst kein Ende.
+**Abweichung von der Fertig-Linie:** Der Punkt „durchgegangen" entfällt
+für die Nacht, Isor schläft. Version 3.0 ist deshalb bis zu seinem
+Durchgang ein Vorschlag und kein fertiger Baustein.
+Von Isor: Auftrag, Versionsnamen, das Prüf-Team als Idee, der Rückweg
+als Bedingung. Von Claude: die Regeln und die Abbruchbedingung.
+
+## 2026-12-24 — Sieben neue Twitch-Rechte für Version 3.0, Chat-Tests erlaubt
+
+**Was:** Isor will in Version 3.0 einen Chat-Bot mit Befehlen,
+Abstimmungen, Wetten und ein Zufallsrad, und er will vor dem
+Schlafengehen alle Freigaben erteilen, die dafür nötig sein könnten.
+Die Anmeldung fragt seitdem elf Rechte an, vier alte und sieben neue:
+`user:read:chat`, `user:write:chat`, `channel:manage:broadcast`,
+`channel:manage:polls`, `channel:manage:predictions`,
+`channel:read:redemptions`, `clips:edit`. Isor hat die neue Anmeldung
+gegen 01:50 nach der Rechneruhr selbst im Browser bestätigt.
+Erlaubt ist außerdem, nachts Testzeilen in den Chat seines Kanals zu
+schreiben (Klickfeld: bis zu 30, „kannst auch höher gehen").
+**Warum:** Die Bestätigung im Browser kann nur Isor geben, und nur
+solange er wach ist.
+**Damit überholt** ist die Regel aus dem Eintrag darüber „kein neues
+Leserecht bei Twitch, keine neue Anmeldung, nichts schreibt in den
+Chat". Es bleibt: kein Zugang aus dem Netz, kein Eingriff in OBS.
+**Abweichung von den Leitplanken:** „Nur nötige Rechte" verlangt ein
+Recht erst, wenn ein gebauter Baustein es braucht. Hier wurden die
+Rechte einige Stunden vor dem Bau geholt. Ausgleich: Ein Recht, dessen
+Baustein am Morgen nicht steht, kommt wieder aus der Liste, und der
+Bericht nennt es. Der Entwickler-Vertrag ist vorher neu gelesen
+worden (Stand unverändert 11/01/2023).
+**Folge:** Zwei Zeilen in `LEITPLANKEN.md`: „Chat nur live" ist in
+Kraft, „Bot ohne Spam" ist neu (Wortlaut von Claude).
+Ein Zugang mit mehr Rechten passt auch zu den älteren Ständen in `app`
+und `releases\v1.0`: sie prüfen nur, ob ihre vier Rechte dabei sind.
+Von Isor: der Wunsch, der Auftrag „alle Freigaben holen", die
+Bestätigung. Von Claude: die Auswahl der sieben Rechte.
+Verworfen: nur Chat lesen und schreiben, mit eigener Abstimmung über
+den Chat statt der von Twitch.
+
+## 2026-12-24 — Version 3.0: Aufbau und Umfang
+
+**Was:** Version 3.0 ist ein eigener Stand neben Version 1.0
+(`releases\v1.0`, Etikett `v1.0`) und neben dem Stream-Stand in `app`.
+Sie liegt als startbarer Ordner in `releases\v3.0`. Isor hat alle
+Entscheidungen über Inhalt und Aufbau an Claude abgegeben (Eintrag
+„Test: über Nacht automatisch von Version 1.0 auf Version 3.0").
+Entschieden von Claude:
+- **Umfang.** Bühne im Alert-Blatt (Bauchbinde, Laufschrift, Zähler,
+  Uhr, Tagesziele, Zufallsrad, Effekte, Töne) · Deck mit eigenen
+  Tasten und Tastenkürzeln · Abläufe aus mehreren Befehlen ·
+  Chat-Befehle und Kanalpunkte · Titel, Spiel, Marker, Clip ·
+  Abstimmung und Vorhersage von Twitch, zusätzlich als Tafel im Bild ·
+  Werte von OBS (Mikrofon, Aufnahme, verlorene Bilder) · Fenster neu
+  mit neun Seiten und Befehlssuche.
+- **Besitzer je Feature.** `HubStage`, `HubDeck`, `HubTwitch` besitzen
+  je ihren Zustand, ihre Datei und ihre Befehle und melden die Befehle
+  beim Befehls-Eingang an. `HubHost` verdrahtet nur.
+- **Themen statt einer Sammelmeldung.** Eine Seite sagt beim Verbinden,
+  welche Themen sie hören will (`stage`, `deck`, `twitch`, `vote`,
+  `obs`). Die Zentrale merkt sich je Thema die letzte Meldung.
+- **Eine Datei je Feature und je Port.** `stage.local.json`,
+  `deck.local.json`, `twitch.local.json`; eine Probe schreibt
+  `<name>.<port>.local.json`. `settings.local.json` behält ihr Format,
+  damit Version 1.0 und `app` sie weiter lesen.
+- **Chat.** Der Bot schreibt unter Isors eigenem Konto, kein zweites
+  Konto. Schreiben ist ab Werk aus. Höchstens eine Zeile je drei
+  Sekunden, höchstens fünf wartende. Eine Probe schreibt nie von
+  selbst, auch wenn das Schreiben in der echten Datei an ist.
+- **Zuschauer steuern OBS nicht.** Ein Chat-Wort oder eine Belohnung
+  darf keinen Befehl auslösen, der OBS steuert, auch nicht über einen
+  Ablauf (Fund der Prüfrunde am Morgen, behoben in `HubDeck.cs`).
+- **Was der Editor nicht überschreibt.** Was Befehle ändern
+  (Zählerstand, sichtbar oder nicht, Haken der Tagesziele), nimmt die
+  Zentrale nie aus dem Editor, nur Namen, Texte und Reihenfolge.
+- **Tastenkürzel.** Ein Buchstabe braucht Strg, Alt oder Win dazu,
+  allein dürfen nur F13 bis F24 stehen. Sonst würde ein Kürzel das
+  Tippen im Spiel schlucken.
+**Warum:** Jedes Feature sollte sich einzeln prüfen und einzeln
+abschalten lassen, und der alte Stand sollte lesbar bleiben.
+**Nicht gebaut** (stand im Plan der Nacht, fiel dem Stillstand zum
+Opfer, `Kern/STOERUNGEN.md`): `HubHost` aufteilen · Start ohne Netz ·
+Tests · Sparen an `scene.html` und an der Stream-Liste.
+**Offen für Isor:** Der ganze Umfang ist Claudes Wahl. Isor hat ihn
+noch nicht gesehen und nichts davon abgenommen.
+Verworfen: ein zweites Bot-Konto (zweite Anmeldung, zweiter Schlüssel)
+· eine eigene Abstimmung über Chat-Zeilen statt der von Twitch ·
+Tasten, die frei JavaScript ausführen.
+
+## 2026-12-24 — Version 3.5: Bedienung und Aussehen
+
+**Was:** Isor hat Version 3.0 am Vormittag selbst gestartet und
+gemeldet: „hier gibt es extrem viel", er wisse nicht mehr, was was
+ist. Auftrag: bis zu seinem Stopp-Zuruf in einer Schleife eine
+Version 3.5 bauen, die nichts Neues kann, aber übersichtlicher,
+ruhiger und schöner ist. Ein Agenten-Team prüft nur das Design, ein
+Prüfer liest jede Runde auf Fehler, einer gegen die Leitplanken; alle
+gemeldeten Fehler werden behoben. Entschieden von Claude nach zwei
+Design-Gutachten (Erstnutzer-Blick, Gestalter-Blick):
+- **Alltag und Einrichten getrennt.** Was im Stream gedrückt wird,
+  steht offen. Was einmal eingerichtet wird, liegt in Karten, die zu
+  sind, bis man sie öffnet (im Code `fold`). Zu zeigt eine Karte
+  ihren Zustand in einer Zeile und die ein, zwei Knöpfe für den
+  Stream.
+- **Seitenleiste mit vier Seiten.** Kontrollpult, Deck, Bühne,
+  Chat & Twitch. Abläufe, Alerts, Streams und Einstellungen liegen
+  hinter „Mehr". Der Check hat keinen Eintrag mehr, ihn öffnet das
+  Statusfeld unten links.
+- **Nichts doppelt.** Die Leiste oben zeigt auf dem Kontrollpult nur
+  noch, was einen Blick braucht. Countdown, Szene, Mikrofon und
+  Aufnahme stehen dort auf der Seite selbst.
+- **Rahmen nur mit Bedeutung.** Karten sind Flächen ohne Rand. Ein
+  Rand steht nur noch für einen Zustand (live, Warnung, gewählt, im
+  Bild) oder für ein schwebendes Teil. Fünf Schriftgrößen statt elf.
+  Gold heißt Marke, „im Bild" und die eine Hauptaktion einer Karte.
+- **Namen.** „Bauchbinde" heißt jetzt „Textschild". „Deck" und
+  „Bühne" bleiben. Der Prüfer schlug „Tasten" und „Einblenden" vor;
+  das ist Isors Wahl und offen.
+- **Umzug.** „Streamwerk beenden", die Adressen für OBS und die
+  Ordner stehen jetzt unter „Einstellungen", nicht mehr auf dem Check.
+**Warum:** Der Befund beider Gutachten deckt sich mit Isors Eindruck:
+Alltag und Einrichten lagen auf denselben Seiten, vieles stand
+doppelt da, überall lagen Kästen in Kästen.
+**Unverändert:** Befehle, Dateien, Twitch-Rechte, das Stream-Bild.
+Version 3.0 bleibt in `releases\v3.0`, 3.5 kommt nach `releases\v3.5`.
+Von Isor: der Auftrag, der Maßstab („userfreundlicher für den
+App-Bediener, der ich bin"), die Prüfer für Fehler und Richtlinien.
+Von Claude: jede einzelne Gestaltungs-Entscheidung.
+Verworfen: ein Schalter „Erklärungen zeigen" (noch eine Einstellung;
+stattdessen ist jede Erklärung auf eine kurze Zeile gekürzt und steht
+in der geöffneten Karte) · Seiten zusammenlegen.

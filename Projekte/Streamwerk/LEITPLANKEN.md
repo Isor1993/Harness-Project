@@ -15,6 +15,9 @@ wird auf den Kurznamen, nie auf die Zeilennummer.
 - **Original:** Twitch Developer Services Agreement,
   `https://legal.twitch.com/legal/developer-agreement/`
 - **Gelesen am** 2026-12-23, **Stand laut Seite** 11/01/2023.
+  Neu gelesen am 2026-12-24 vor den sieben neuen Rechten (Chat lesen
+  und schreiben, Kanal bearbeiten, Abstimmungen, Vorhersagen,
+  Kanalpunkte lesen, Clips): Stand unverändert 11/01/2023.
 - **Bei Zweifel gilt das Original**, nicht diese Zusammenfassung. Diese
   Datei ist keine Rechtsberatung.
 - **Neu gelesen wird das Original**, bevor ein Baustein neue Daten
@@ -41,7 +44,8 @@ sich zurückverfolgen lassen, wer da war. *(Isor, 2026-12-23)*
 | Nichts weitergeben | Kein Verkauf, kein Teilen, kein Hochladen von Daten aus der Schnittstelle. Alles bleibt auf Isors Rechner. Die Zentrale antwortet nur ihren eigenen Seiten, nie einer fremden Webseite im Browser. | VI C, Schedule 1 B, Schedule 1 C |
 | Kein Marketing aus Daten | Daten dienen nie dazu, Zuschauer anzuschreiben oder in Gruppen einzuteilen. | Schedule 1 B |
 | Nur dokumentierte Wege | Nur die offizielle Schnittstelle und die offizielle Anmeldung. Keine Seiten auslesen, keine undokumentierten Endpunkte. | II B 3, XI I |
-| Chat nur live | Chat-Nachrichten dürfen angezeigt, aber nicht gespeichert werden. Gilt ab dem Baustein „Eigener Chat". | Schedule 1 C |
+| Chat nur live | Chat-Nachrichten dürfen angezeigt, aber nicht gespeichert werden. Gilt ab dem Baustein „Eigener Chat". Seit 2026-12-24 in Kraft: Streamwerk liest den Chat für Befehle. Keine Chat-Zeile und kein Name daraus kommt in eine Datei oder ins Protokoll. | Schedule 1 C |
+| Bot ohne Spam | Streamwerk schreibt nur in den eigenen Chat, nur als Antwort auf einen Befehl oder auf Isors eigenen Tastendruck. Keine Werbung, keine Reihenbotschaften, nichts Täuschendes. Höchstens eine Zeile alle 3 Sekunden. Das Schreiben ist ab Werk aus. *(Wortlaut von Claude nach dem Neulesen am 2026-12-24, von Isor noch nicht gesehen.)* | Schedule 1 A (Schreibrechte), Schedule 1 „Chat" |
 | Twitch-Regeln gelten mit | Nichts bauen, was Nutzungsbedingungen oder Community-Richtlinien verletzt oder dazu einlädt. | II B 4 |
 | Zugang stündlich prüfen | Der Zugang wird beim Start und danach jede Stunde bei Twitch geprüft. Hat Twitch ihn entzogen, fragt Streamwerk nicht weiter, bis neu angemeldet ist. | Twitch-Doku „Validating Tokens", `https://dev.twitch.tv/docs/authentication/validate-tokens/`, gelesen 2026-12-23 |
 

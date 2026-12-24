@@ -282,3 +282,712 @@ Format: Ereignisse als `- JJJJ-MM-TT — Ereignis (1–3 Sätze)`.
   echten Browser: Maße und laufende Animation ausgelesen, Lampen und
   Laterne leuchten an ihren Plätzen, die zwei Lampengruppen stehen
   gegenläufig. **Nicht geprüft:** die Last in OBS, vorher wie nachher.
+- 2026-12-24 — **Last des Looks in OBS gemessen, gegen 00:40 nach der
+  Rechneruhr, vor dem ersten Stream.** Gemessen an Isors laufendem OBS und Streamwerk
+  (Hauptport), je 20 Sekunden: Prozessorzeit von OBS und seinen
+  Browser-Seiten, dazu die Auslastung der Grafikkarte durch diese
+  Prozesse. Den Schalter „Overlay" hat Claude mit Isors Ja über die
+  Kontrollpult-Seite umgestellt, die Szene hat Isor in OBS gewählt.
+  **Szene Start:** Weihnachten 4,6 % des Prozessors (16 Kerne), Seiten
+  48 % eines Kerns, Grafikkarte im Mittel 3,0 %; Normal 3,2 %, Seiten
+  25 %, Grafikkarte 1,5 %; Wiederholung mit Weihnachten 4,6 %, Seiten
+  46 %, Grafikkarte 3,3 %. **Szene Zocken:** Weihnachten 2,5 %, Seiten
+  13 %, OBS selbst 27 % eines Kerns, Grafikkarte 2,7 %; Normal 1,2 %,
+  Seiten 0,7 %, OBS selbst 19 %, Grafikkarte 2,3 %. Der Look kostet in
+  beiden Szenen rund 1,4 Prozentpunkte des Prozessors. Danach steht der
+  Schalter wieder auf Weihnachten. **Nicht gemessen:** mit laufendem
+  Spiel · OBS' Zahl der verpassten Frames · der Stand vor dem
+  Verkleinern der Lichtflächen. Die Zocken-Werte sind je eine Messung.
+  Das Messskript lag nur im Session-Ordner, nicht im Repo.
+- 2026-12-24 — **OBS-Fernsteuerung Stufe 2 und Befehls-Eingang gebaut,
+  gegen 01:00 nach der Rechneruhr.** Alle vier Blöcke in einem Zug, auf
+  Isors Ansage („alle Blöcke nach und nach, dann Bescheid"). Neu:
+  `HubCommands.cs` (eine Adresse `POST /api/command`, feste Liste von
+  vier Befehlen, Probe-Sperre, je Befehl eine Zeile im Protokoll ohne
+  Werte). `ObsRemote.cs` hält die Szenenliste (einmal beim Verbinden,
+  danach auf OBS' Meldungen) und schaltet eine Szene. `StreamState.cs`
+  trägt die Liste zu den Seiten. `HubHost.cs`: die Adressen für
+  Countdown, Test-Alert und Beenden sind weg, ihre Arbeit hängt an den
+  Befehlen. Fenster: Karte „Szenen" als erste Karte der Übersicht,
+  Countdown, Test-Knöpfe und „Streamwerk beenden" laufen über die neue
+  Adresse (`app.html`, `app.js`, `app.css`). **Geprüft:** Bau mit 0
+  Warnungen. Probe auf Port 5511 neben Isors laufendem Streamwerk: die
+  Liste kommt in OBS' Reihenfolge an (Start, Ende, Pause, Zocken, Dev,
+  gegen OBS' eigene Szenendatei verglichen), die laufende Szene ist
+  hervorgehoben; Schalten wird der Probe verweigert, mit Satz im
+  Fenster und Zeile im Protokoll, OBS blieb auf seiner Szene;
+  unbekannter Befehl, unlesbarer Inhalt und falscher Wert werden
+  abgelehnt; Countdown an und aus, Test-Alert und Beenden laufen; die
+  drei alten Adressen antworten mit 404, eine fremde Herkunft mit 403.
+  In der Seite mit nachgestelltem Zustand geprüft: ohne OBS bleiben die
+  fünf Knöpfe grau stehen, eine ältere Zentrale bekommt den Hinweis
+  „neu starten". Die Einstellungsdatei war danach bytegleich.
+  **Nicht geprüft:** das echte Schalten einer Szene (geht nur auf dem
+  Hauptport) · OBS' Meldungen zu neuen, gelöschten und umbenannten
+  Szenen · die neue exe im Ordner `app`. Isors Fenster läuft noch mit
+  der alten exe und hat die neue Seite schon geladen; bis zum Neustart
+  zeigen Szenen, Countdown, Test und Beenden dort den Hinweis auf die
+  ältere Zentrale.
+- 2026-12-24 — **Regelprüfung des Befehls-Eingangs, gegen 01:15 nach
+  der Rechneruhr.** Prüf-Agent gegen `LEITPLANKEN.md`, nur gelesen. Ein
+  Fund als Belastung bei „Keine Namen auf der Platte": Die Art eines
+  Test-Alerts kommt als freier Text aus der Anfrage und steht so im
+  Protokoll (`SendTestAlertAsync` und `HandleEventAsync` in
+  `HubHost.cs`); die alte Adresse hatte dieselbe Lücke, das Fenster
+  selbst schickt nur feste Arten. Alle übrigen Regeln ohne Fund. Dazu
+  fünf Fehler, keiner hält die Zentrale an: ein Fehlersatz verdeckt die
+  Countdown-Anzeige bis zum nächsten gelungenen Klick · der Fehlersatz
+  der Szenen-Karte bleibt stehen, bis wieder geklickt wird · scheitert
+  „Streamwerk beenden", steht der Grund nur im Hinweis am Knopf · eine
+  Szenenmeldung kann von der Antwort auf die Listenfrage überholt
+  werden, dann ist kurz der falsche Knopf hervorgehoben · ein
+  Sonderzeichen-Rest im Befehl kann statt einer Ablehnung einen
+  Serverfehler geben. Am Code gegengelesen: der Fund und die ersten
+  drei Fehler stimmen, die letzten beiden sind möglich, nicht
+  nachgestellt. Geändert ist nichts, die Punkte liegen bei Isor.
+- 2026-12-24 — **Sechs Punkte der Regelprüfung behoben, neue exe im
+  Ordner `app`, gegen 01:05 nach der Rechneruhr.** Auf Isors Ja („mach
+  alles"). Test-Alert nimmt nur noch die Arten, die einen Alert haben
+  (`HubSettings.IsAlertKind`, `HubHost.cs`) · der Fehlersatz am
+  Countdown verschwindet nach 6 Sekunden · der Fehlersatz der
+  Szenen-Karte verschwindet, sobald OBS eine andere Szene meldet oder
+  die Verbindung wechselt · scheitert „Streamwerk beenden", steht der
+  Grund sichtbar unter dem Knopf (`app.html`, `app.js`) · eine
+  Szenenmeldung, die die Antwort auf die Listenfrage überholt, behält
+  recht (`ObsRemote.cs`, Zähler `_sceneStamp`) · ein Befehl mit
+  kaputtem Zeichen gilt als unlesbar (`HubCommands.cs`). **Geprüft:**
+  Bau mit 0 Warnungen; Probe auf Port 5511: freie Art mit Zeilenumbruch
+  abgelehnt, „cheer" und „goaldone" laufen, kaputtes Zeichen gibt die
+  Ablehnung „unlesbar", der Szenen-Satz bleibt bei fremden Neuigkeiten
+  stehen und verschwindet beim Szenenwechsel (nachgestellter Zustand),
+  Beenden über den Befehl sauber, Einstellungsdatei bytegleich.
+  **Nicht geprüft:** der Countdown-Satz und der Satz unter dem
+  Beenden-Knopf (lassen sich nur mit einer scheiternden Zentrale
+  auslösen) · der überholte Listen-Fall (nicht auslösbar) · der
+  Prüf-Agent hat die Korrekturen nicht gegengelesen. Isor hatte
+  Streamwerk inzwischen geschlossen; danach `dotnet publish` nach
+  `app`. Die neue exe ist noch nicht gestartet worden.
+- 2026-12-24 — **Isors Test der Szenen-Knöpfe.** Neue exe aus `app`
+  gestartet, die Szenen am echten OBS geschaltet. Isors Bericht: „ok
+  klappt". Einzelheiten hat er nicht genannt.
+- 2026-12-24 — **Gutachten, zweites Viererpaket entschieden, gegen
+  01:08 nach der Rechneruhr.** b3, b4, b5 und b7 werden gebaut
+  (DECISIONS, „Gutachten, zweites Viererpaket"). Alle vier vorher am
+  Code gegengelesen.
+- 2026-12-24 — **Seiten wandern beim Bau mit (b7), gegen 01:11 nach
+  der Rechneruhr.** `Streamwerk.Hub.csproj` kopiert `overlay` beim
+  `publish` neben die exe, `HubConfig.cs` wählt den Ordner
+  (`PagesFolder`), `HubHost.cs` zeigt Seiten und Töne von dort und
+  schreibt die Herkunft ins Protokoll. **Geprüft:** Bau ohne Fehler;
+  ein Probe-Bau in einen Wegwerf-Ordner auf Port 5511 meldet „eigene
+  Kopie" und liefert eine Datei, die es nur in der Kopie gibt; der Bau
+  aus den Quellen meldet „Arbeitsordner" und kennt die Datei nicht;
+  die Tonliste kommt an. Einstellungsdatei bytegleich. **Nicht
+  geprüft:** der Bau nach `app` selbst (Isors Streamwerk lief) und
+  damit die Overlays in OBS aus der Kopie.
+- 2026-12-24 — **Stand für den ersten Stream eingefroren, gegen 01:14
+  nach der Rechneruhr.** Auf Isors Wahl („jetzt einfrieren"): der von
+  ihm getestete Stand plus „Seiten wandern mit" liegt in `app`, samt
+  `app\overlay`. Gebaut in einen Zwischenordner, solange sein
+  Streamwerk lief, und nach dem Schließen hineinkopiert; die Kopie der
+  Seiten ist gleich dem Arbeitsordner von 01:11. Was danach gebaut
+  wurde, ist nicht darin. **Nicht geprüft:** der Start aus `app` und
+  die Overlays in OBS.
+- 2026-12-24 — **Isors Meldung: „Streamwerk beenden" ging nicht.**
+  Nicht nachgestellt. Das Hauptprotokoll zeigt um 01:13:25 den Befehl
+  `hub.stop` als ausgeführt und zwei Sekunden später das Ende. In einer
+  Probe auf Port 5511 beendet der Knopf mit zwei echten Klicks. Der
+  Knopf fragt nach dem ersten Klick 4 Sekunden lang „Wirklich
+  beenden?". Offen ist, was Isor gesehen hat.
+- 2026-12-24 — **Sende-Grenze, Countdown und Alert-Schlange gebaut (b3,
+  b4, b5), gegen 01:18 nach der Rechneruhr.** `OverlayClients.cs`
+  (3 Sekunden je Nachricht, dann Trennen mit Zeile im Protokoll),
+  `HubSettings.cs`, `StreamState.cs`, `HubHost.cs`, `scene.html`,
+  `app.js` (Countdown im Zustand, Entwurfsdatei), `alerts.js`,
+  `live.js`, `app.html` (Grenze 20, „überspringen", „verwerfen").
+  **Geprüft:** Bau mit 0 Warnungen. Probe auf Port 5511: von 25
+  Test-Alerts erschienen 21, einer nach dem anderen per „überspringen";
+  „verwerfen" leert Bild und Schlange; der Countdown kommt im Zustand
+  an, die Startszene zählt ihn, die Einstellungsdatei enthält ihn nach
+  dem Speichern nicht mehr, kein Entwurf bleibt liegen; eine
+  nachgebaute Seite, die nichts mehr annimmt, hielt eine Sendung 3,0
+  Sekunden auf und wurde getrennt, danach lief alles weiter. Isors
+  Einstellungsdatei danach aus der Sicherung zurückgespielt.
+  **Nicht geprüft:** in OBS · „überspringen" bei einem großen Alert mit
+  Video · keine Regelprüfung durch einen Agenten · nichts davon liegt
+  in `app`.
+- 2026-12-24 — **Drei kleine Gutachten-Punkte gebaut (a4, a5, a8),
+  gegen 01:21 nach der Rechneruhr.** `app.js` (Fenster zeigt „Live"
+  nach „auf Sendung", Zahlen erst, wenn Twitchs Liste sie liefert),
+  `quests.js` und `goals.html` (eine Zeile ohne Ziel fällt auf den
+  Strich zurück), `HubConfig.cs`, `HubHost.cs`, `MainWindow.cs`,
+  `config.example.json` (Feld `channel` weg, eigener Satz für eine
+  unlesbare Konfiguration). **Geprüft:** Bau mit 0 Warnungen; im
+  Fenster mit nachgestelltem Zustand alle vier Fälle von „auf Sendung"
+  und Liste; im HUD ein nachgestellt verschwundenes Abo-Ziel.
+  **Nicht geprüft:** der neue Satz bei unlesbarer Konfiguration (hätte
+  Isors Konfigurationsdatei gebraucht) · am echten Stream.
+- 2026-12-24 — **Offene Randfälle entschieden, gegen 01:22 nach der
+  Rechneruhr.** Vier erledigt, die übrigen bleiben bekannter Stand
+  (DECISIONS, „Offene Randfälle"). Gebaut wurde dafür nichts.
+- 2026-12-24 — **Zweite Regelprüfung, über alles Uncommittete, gegen
+  01:23 nach der Rechneruhr.** Prüf-Agent gegen `LEITPLANKEN.md`, nur
+  gelesen: kein Verstoß, alle Regeln einzeln ohne Fund. Fünf Randfälle,
+  am Code gegengelesen, vier behoben: zwei Speicherungen der
+  Einstellungen zugleich (eine Sperre in `HubHost.cs`, Speicher und
+  Datei wechseln zusammen) · ein Bau in die Repo-Wurzel hätte den
+  Seitenordner gelöscht (der Kopierschritt in `Streamwerk.Hub.csproj`
+  rührt dann nichts an) · eine Seite an einer Zentrale ohne Countdown
+  rechnete mit einem leeren Wert (`scene.html`) · ein übersprungener
+  großer Alert konnte nach einer langsamen Video-Abfrage noch in den
+  Kasten des nächsten schreiben (`alerts.js`, die Abfrage steht jetzt
+  vor dem Befüllen). Nicht behoben, als bekannter Stand: Ein Bau nach
+  `app`, während Streamwerk läuft und sich nur Seiten geändert haben,
+  tauscht die Seiten unter dem laufenden Programm.
+- 2026-12-24 — **Übersicht und Reiter „Einstellungen", erste Fassung,
+  gegen 01:26 nach der Rechneruhr.** `app.html`, `app.js`,
+  `HubHost.cs` (DECISIONS, „Erste Fassung: Übersicht ohne
+  Zuschauerzahl"). **Geprüft:** Bau mit 0 Warnungen, Test-Bau kopiert
+  49 von 49 Seitendateien. Probe auf Port 5511: vier Reiter, keine
+  Zuschauer-Kachel, Countdown von 1 Std 2 Min 3 Sek läuft und geht aus,
+  eine Zeit von null gibt den Satz „Trag zuerst eine Zeit ein"; zwei
+  große Alerts und ein kleiner erscheinen nacheinander und lassen sich
+  einzeln überspringen. Einstellungsdatei bytegleich. **Nicht
+  geprüft:** zwei Speicherungen zugleich und der Bau in die
+  Repo-Wurzel (beides hätte Isors Dateien berührt) · in OBS · nichts
+  davon liegt in `app`. **Beinahe-Fehler:** Ein Prüfaufruf von Claude
+  hätte ein leeres Paket an die Einstellungs-Adresse der Probe
+  geschickt und damit Isors Einstellungsdatei auf Standard gesetzt,
+  denn die Probe teilt sich die Datei mit dem Hauptprogramm. Die
+  Rechteprüfung der App hat den Aufruf abgelehnt, bevor etwas lief.
+- 2026-12-24 — **Gesichert, gegen 01:40 nach der Rechneruhr.** Auf
+  Isors Zuruf. Zwei Störungen eingetragen (`Kern/STOERUNGEN.md`:
+  geschätzte Uhrzeiten, Prüfaufruf an die Probe), zwei Glossar-Zeilen
+  nachgezogen (Fernsteuerung, Befehls-Eingang). Die Frage nach einer
+  Wissensseite zur Lastmessung ist gestellt und unbeantwortet.
+- 2026-12-24 — **Nacht-Test „Version 3.0" begonnen, gegen 01:40 nach
+  der Rechneruhr.** Auftrag und Regeln in DECISIONS, „Test: über Nacht
+  automatisch von Version 1.0 auf Version 3.0".
+- 2026-12-24 — **Version 1.0 committet und abgelegt, gegen 01:43 nach
+  der Rechneruhr.** Isor hat „Update V 0.0010" mit dem Etikett `v1.0`
+  committet und gepusht. Daneben liegt `releases\v1.0` (Programm, 65
+  Quelldateien, Kopie der Einstellungen).
+- 2026-12-24 — **Erste Runde des Prüf-Teams auf Version 1.0.** Drei
+  Agenten, nur gelesen: Produkt, Fehler, Aufbau und Tempo. Kein Fund
+  als „schwer für den Stream" eingestuft. Kurzfassungen in
+  `releases\NACHT-NOTIZEN.md` im Streamwerk-Repo.
+- 2026-12-24 — **Sieben neue Twitch-Rechte, gegen 01:50 nach der
+  Rechneruhr.** Entwickler-Vertrag neu gelesen, Stand unverändert.
+  Isor hat die Anmeldung der Probe im Browser bestätigt (DECISIONS,
+  „Sieben neue Twitch-Rechte"). Zwei Zeilen in `LEITPLANKEN.md`.
+- 2026-12-24 — **Version 3.0, Zentrale, gegen 02:15 nach der
+  Rechneruhr.** Neu im Streamwerk-Repo: `JsonStore.cs` (eine Probe
+  schreibt eigene Dateien), `HubStage.cs` (Bühne), `HubDeck.cs` (Deck
+  und Abläufe), `HubTwitch.cs` (Chat, Titel, Marker, Clip, Abstimmung,
+  Vorhersage, Kanalpunkte), `Hotkey.cs`; stark geändert:
+  `OverlayClients.cs` (Themen), `HubCommands.cs` (Katalog),
+  `TwitchEvents.cs` (21 Themen, Doppel-Schutz, Umzug ohne Lücke),
+  `ObsRemote.cs` (Werte von OBS), `MainWindow.cs` (Tastenkürzel).
+  Entscheidungen in DECISIONS, „Version 3.0: Aufbau und Umfang".
+  **Geprüft** auf Port 5511: Bau mit 0 Warnungen · 55 Befehle im
+  Katalog · Bühne im Alert-Blatt (Bauchbinde, Laufschrift, Zähler, Uhr,
+  Rad mit Gewinner, Konfetti) · Werte von OBS gelesen · Twitch nahm
+  alle 21 Themen an · drei Chat-Testzeilen gesendet und gelesen,
+  `!bugs` antwortet mit dem Zählerstand · Schreiben aus gibt
+  „chat-write-off" · Marker und Clip offline geben „not-live" ·
+  Tastenkürzel Strg+Alt+F24 löst die Taste aus, ein blanker Buchstabe
+  wird abgelehnt · Ablauf bis zum Ende mit Warten auf den Countdown,
+  zweiter Start abgelehnt, Abbruch am abgelehnten Schritt.
+  **Nicht geprüft:** Titel setzen, Abstimmung, Vorhersage, Kanalpunkte
+  (bräuchten echte Aktionen auf dem Kanal) · Mikrofon und Aufnahme
+  umschalten (die Probe darf OBS nicht steuern) · Ordner öffnen ·
+  Töne des Soundboards · alles in OBS · nichts davon liegt in `app`.
+- 2026-12-24 — **Stillstand von 02:31 bis 09:43 nach der Rechneruhr.**
+  Sieben Stunden des Nacht-Auftrags fehlen (`Kern/STOERUNGEN.md`,
+  „Nacht-Auftrag stand sieben Stunden still").
+- 2026-12-24 — **Version 3.0, Fenster, gegen 09:45 nach der
+  Rechneruhr** (geschrieben vor dem Stillstand, geprüft danach). Das
+  Fenster ist neu: `overlay/app.html` und Module unter `overlay/app/`
+  (`core.js`, `health.js`, `main.js`, `palette.js`, neun Seiten).
+  `overlay/app.js` und `overlay/app.css` sind entfernt, sie stehen im
+  Etikett `v1.0`. Dazu `demo.js` und `demo.meta.js` (erfundene Daten
+  für Fotos). **Geprüft:** alle neun Seiten laden ohne Skriptfehler ·
+  gegen die Probe gespeichert: neue Deck-Taste, Zähler,
+  Laufschrift-Zeile, Chat-Befehl, Ablauf mit Schritt, Alert-Regel ·
+  die Probe schrieb nur `*.5511.local.json`, `settings.local.json`
+  blieb bytegleich · 18 Fotos mit erfundenen Daten. **Gefunden und
+  behoben:** Eine neue Taste bekam die Kennung einer bestehenden, die
+  Zentrale benannte darauf alle folgenden um (`HubDeck.cs`,
+  `HubStage.cs`). **Nicht geprüft:** im eingebauten Fenster des
+  Programms (nur im Browser der Session) · Tastenkürzel aufnehmen per
+  echter Tastatur · mit schmalem Fenster bedient.
+- 2026-12-24 — **`releases\v3.0` gebaut, gegen 09:47 nach der
+  Rechneruhr.** Veröffentlichter Bau samt `overlay\app`. **Geprüft:**
+  einmal auf Port 5511 gestartet, meldet Version 3.0 und 55 Befehle,
+  liefert Seite, Module und Stilblatt aus, danach beendet. **Nicht
+  geprüft:** Start auf dem Hauptport.
+- 2026-12-24 — **Prüfrunde 2 und ihre Korrekturen, 09:47 bis 09:57
+  nach der Rechneruhr.** Vier Agenten, nur lesend: Design,
+  Fehler in der Zentrale, Fehler im Fenster, Regeln. Jeder Fund wurde
+  vor dem Beheben am Original nachgelesen. **Gefunden und behoben:**
+  ein Chat-Wort konnte über einen Ablauf OBS steuern (`HubDeck.cs`) ·
+  der Editor der Bühne setzte Zählerstände und Sichtbarkeit zurück
+  (`HubStage.cs`, `app/core.js`) · eine Abstimmung überschrieb eine
+  laufende Vorhersage (`HubTwitch.cs`, je ein eigener Zustand) ·
+  abgelehnte Twitch-Themen wurden nach einem Umzug nicht mehr neu
+  angefragt (`TwitchEvents.cs`) · eine Probe hätte neben der echten
+  Zentrale in den Chat geantwortet · „Belohnung verknüpfen" verschwand
+  beim Speichern · Sternenregen zeigte ein Siebtel der Sterne · ein
+  doppelter Stilname malte Balken auf drei Seiten · Statusleiste
+  schnitt „LIVE" ab · Tasten zeigen, was gerade an ist · stummes
+  Mikrofon steht groß auf dem Kontrollpult · zwei neue Dateimuster in
+  `.gitignore` (`*.local.json.draft`, `*.local.json.broken`).
+  **Geprüft** auf Port 5511: Bau mit 0 Warnungen · alle neun Seiten
+  ohne Skriptfehler · Laufschrift bleibt an, Zähler bleibt bei 5, wenn
+  der Editor mit altem Stand speichert · zwei Chat-Testzeilen: Ablauf
+  mit OBS-Schritt aus dem Chat abgelehnt („read-only"), Ablauf ohne
+  OBS läuft · 18 Fotos neu · `releases\v3.0` neu gebaut und einmal
+  gestartet · `settings.local.json` bytegleich zur Sicherung.
+  **Nicht geprüft:** Abstimmung neben Vorhersage und der Umzug der
+  Twitch-Leitung (nur gelesen, nicht ausgelöst) · alles aus dem
+  Eintrag „Version 3.0, Zentrale" bleibt ungeprüft.
+  **Nicht behoben:** Tasten verlieren nach einem Klick auf der Bühne
+  den Tastatur-Fokus · Löschen kurz nach einer Meldung der Zentrale
+  kann ins Leere gehen · „Zeigen" binnen einer halben Sekunde nach dem
+  Tippen nimmt den alten Text · Ordner-Knöpfe fragen nur live nach.
+  Chat-Testzeilen dieser Session insgesamt: 5. Die Probe-Dateien
+  liegen im Scratchpad der Session, nicht mehr im Repo.
+- 2026-12-24 — **Zwei offene Fragen von Isor beantwortet.**
+  „Streamwerk beenden" funktioniert, die Meldung von oben („Isors
+  Meldung: ‚Streamwerk beenden' ging nicht") ist damit erledigt; Isor
+  sagt, er habe das schon früher gemeldet. Eine Knowledge-Seite zur
+  Last-Messung in OBS: vorerst nicht. Offen bleibt sein Blick auf den
+  Wortlaut von „Bot ohne Spam" (`LEITPLANKEN.md`). Isor meldet
+  außerdem, dass ihn der Umfang von Version 3.0 überwältigt: Er weiß
+  nicht mehr, was was ist.
+- 2026-12-24 — **Version 3.5: Fenster umgebaut, 10:05 bis 10:50 nach
+  der Rechneruhr.** Auftrag von Isor nach seinem ersten Blick auf 3.0:
+  schöner, übersichtlicher, leichter, nichts soll überfordern. Die
+  Entscheidungen dazu stehen in `DECISIONS.md` („Version 3.5:
+  Bedienung und Aussehen"). **Gebaut**, alles im Fenster
+  (`overlay\app`): Karten ohne Rahmen, Rahmen nur noch für einen
+  Zustand · drei Knopf-Stufen · Karten, die zugeklappt eine Zeile
+  zeigen (`fold` in `app/core.js`) · Kontrollpult neu, mit „Deine
+  Tasten", Countdown und „Gerade im Bild" · Bühne als sechs
+  Zuklapp-Karten · „Chat & Twitch" in „Jetzt" und „Einrichten"
+  geteilt · Check zeigt nur noch, wo man schauen muss · Seitenleiste
+  mit „Mehr" · „Bauchbinde" heißt „Textschild" · „Streamwerk beenden",
+  Adressen und Ordner stehen unter Einstellungen · Version meldet 3.5.
+  **Dabei gefunden und behoben:** Der Knopf „Mikro stumm" oben im
+  Fenster tat in 3.0 nichts (ein Name in `app/main.js` war doppelt
+  vergeben).
+- 2026-12-24 — **Version 3.5, Prüfrunde 1 und ihre Korrekturen, 10:35
+  bis 10:50 nach der Rechneruhr.** Vier Agenten, nur lesend: Design,
+  Fehler im Fenster, Fehler in der Zentrale, Regeln. Design-Urteil:
+  „ruhig und klar" 6 von 10, „fertiges Produkt" 5 von 10 (vor dem
+  Umbau 4 und 6,5). Jeder Fund wurde vor dem Beheben am Original
+  nachgelesen. **Gefunden und behoben, Fenster:** das Wort „null" auf
+  Check und Kontrollpult (neue Funktion `fill` in `app/core.js`, auf
+  allen Seiten eingesetzt) · „Alles bereit", obwohl OBS nicht
+  verbunden war · „Im Stream ausblenden" bei der Abstimmung blendete
+  die Vorhersage aus · jede Chatzeile baute die Karten auf „Jetzt" neu
+  und konnte einen Klick schlucken · die Leiste oben wurde alle halbe
+  Sekunde neu gebaut, ein Klick auf „Mikro stumm" ging dabei verloren
+  · eine gesendete Chatzeile blieb im Feld · ein Chat-Befehl
+  verschwand, wenn sein Wort beim Tippen kurz leer war (das Speichern
+  wartet jetzt und sagt warum) · die Marker-Notiz wurde ein zweites
+  Mal mitgeschickt · Tasten doppelt auf dem Kontrollpult · Rohwörter
+  wie „confetti" in Listen. **Gefunden und behoben, Zentrale:** ein
+  Aussetzer von Twitch beim Start führte zu einer unnötigen neuen
+  Anmeldung (`TwitchAuth.cs`) · ein Tagesziel verlor seinen Haken,
+  wenn man seinen Text korrigierte (`HubStage.cs`) · eine verspätete
+  Meldung holte eine beendete Abstimmung zurück (`HubTwitch.cs`) · der
+  Gewinner des Zufallsrads ging bei jedem Speichern verloren.
+  **Gefunden und behoben, Regeln:** eine Kanalpunkte-Belohnung konnte
+  eine Zeile in den Chat schreiben, jetzt lehnt die Zentrale das ab ·
+  ein Ablauf konnte 20 Chatzeilen senden, jetzt höchstens 3 · die
+  Befehlssuche öffnete Ordner ohne Rückfrage, auch live · eine Probe
+  mit `--watch` ohne Nebenport galt für den Chat nicht als Probe · die
+  Beispiel-Streams zeigten Namen an den Marken. **Geprüft:** Bau mit 0
+  Warnungen · kurze Probe auf Port 5511 ohne Tastenkürzel: alle neun
+  Seiten ohne Skriptfehler und ohne „null", Countdown in der Leiste
+  läuft im selben Knoten weiter, Schalter auf der Bühne erscheinen und
+  verschwinden mit dem Inhalt, ein Chat-Befehl ohne Wort wird nicht
+  gespeichert und danach mit Wort gespeichert und wieder gelöscht ·
+  alle neun Seiten mit Beispieldaten ohne Skriptfehler · 23 Fotos neu.
+  **Nicht geprüft:** Kanalpunkte, Abstimmung, Vorhersage, Titel
+  setzen, Anmeldung bei gestörtem Netz (alles nur gelesen, nichts
+  ausgelöst) · 3.5 im eigenen Programmfenster und auf dem Hauptport ·
+  alles in OBS. **Nicht behoben, bekannt:** ein fehlgeschlagenes
+  Speichern der Anmeldung kann sie in einem seltenen Fall kosten ·
+  eine gelöschte Zähler-Kennung kann im selben Speichern neu vergeben
+  werden. **Von Claude entschieden, Isor sieht es noch an:** Eine
+  Belohnung schreibt nie in den Chat. Das ist die strenge Lesart von
+  „Bot ohne Spam".
+- 2026-12-24 — **Version 3.5, Prüfrunde 2 und ihre Korrekturen, 10:51
+  bis 10:56 nach der Rechneruhr.** Wieder vier Agenten, nur lesend.
+  Design-Urteil: „ruhig und klar" 7 von 10, „fertiges Produkt" 6 von
+  10. Zentrale: kein schwerer und kein mittlerer Fund. **Gefunden und
+  behoben, Regeln:** Das Ausschalten des Schreibens hielt wartende
+  Zeilen nicht auf (`HubTwitch.cs`, wird nach dem Warten noch einmal
+  gefragt) · ein Chat-Wort konnte über einen Ablauf bis zu vier Zeilen
+  auslösen, jetzt lehnt die Zentrale einen Ablauf mit Chatzeile für
+  Chat und Kanalpunkte ab · die Antwort einer Regel kam auch, wenn ihr
+  Befehl abgelehnt wurde · die Rückfrage vor dem Öffnen eines Ordners
+  konnte sich mit derselben Eingabetaste selbst bestätigen
+  (`app/palette.js`) und gilt jetzt auch, wenn OBS sendet oder
+  aufnimmt. **Gefunden und behoben, Fenster:** die Liste der Abläufe
+  blieb auf „läuft" stehen · ein Chat-Wort, das die Zentrale verwirft
+  („!rad", nur Satzzeichen), wurde als gespeichert gemeldet · zwei
+  neue Belohnungen mit gleichem Namen sperrten das Speichern · auch
+  „Einrichten" wurde bei jeder Chatzeile neu gebaut. **Gefunden und
+  behoben, Zentrale (Kleinigkeiten):** eine Probe auf dem Hauptport
+  schrieb ihr erzwungenes „Schreiben aus" in die echte Datei · ein vom
+  Rad genommener eigener Eintrag kam beim Speichern zurück · eine
+  unlesbare Stream-Datei leerte die ganze Liste · ein gesperrtes
+  Protokoll konnte eine Schleife beenden (`HubLog.cs`). **Design, 14
+  von 15 Punkten umgesetzt:** unter anderem kürzere Sätze auf
+  „Einrichten" und im Check, nur noch ein goldener Knopf je Ansicht,
+  „min" und „Strg" einheitlich, Kanalpunkte ohne Knöpfe, wenn der
+  Kanal keine hat. Nicht umgesetzt: die halb sichtbare letzte Zeile in
+  der Befehlssuche bleibt, sie zeigt, dass die Liste weitergeht.
+  **Geprüft:** Bau mit 0 Warnungen · Probe auf Port 5511: neun Seiten
+  ohne Skriptfehler, ein Tagesziel behält seinen Haken, wenn sein Text
+  korrigiert wird · mit Beispieldaten: Eingabetaste in der
+  Befehlssuche öffnet die Rückfrage und bestätigt sie nicht, „!rad"
+  als Wort wird mit Begründung nicht gespeichert, „Einrichten" tauscht
+  seine Knöpfe ohne Änderung nicht aus · 23 Fotos neu. **Nicht
+  geprüft:** die Chat-Sperren selbst (keine Chatzeile gesendet, nur
+  gelesen) · alles aus dem Eintrag zu Runde 1 bleibt ungeprüft. **Von
+  Claude entschieden, Isor sieht es noch an:** Ein Ablauf, den ein
+  Chat-Wort oder eine Belohnung startet, schreibt nicht in den Chat.
+  Ein Ablauf auf Isors eigenen Tastendruck darf es, mit höchstens drei
+  Zeilen. Offen für Isor bleibt außerdem: Zuschauer können, wenn er es
+  selbst so einrichtet, Titel, Abstimmung oder Vorhersage auslösen.
+- 2026-12-24 — **Version 3.5, Prüfrunde 3 und ihre Korrekturen, 10:58
+  bis 11:05 nach der Rechneruhr.** Drei Agenten, nur lesend: Design,
+  Fehler im Fenster, Zentrale samt Regeln. Design-Urteil: „ruhig und
+  klar" 7 von 10, „fertiges Produkt" 7 von 10. Kein schwerer Fund.
+  **Gefunden und behoben:** eine Chat-Regel mit dem Befehl „Zeile in
+  den Chat schreiben" und einer Antwort schrieb zwei Zeilen
+  (`HubTwitch.cs`) · das Ausschalten des Schreibens kam nicht an,
+  solange eine unfertige Regel das Speichern zurückhielt
+  (`app/pages/twitch.js`, das Ausschalten geht jetzt sofort einzeln
+  raus) · „Einrichten" konnte nach einer Korrektur der Zentrale an
+  einer alten Kopie hängen, Getipptes ging dann verloren · nach einem
+  fehlgeschlagenen Speichern nahm die nächste Meldung der Zentrale die
+  Eingabe weg (`app/core.js`) · die Befehlsliste wurde nur einmal
+  geholt, jetzt nach jedem Wiederverbinden. **Design:** die Seite
+  Alerts ist jetzt eine einzige Liste, jedes Ereignis hat seine
+  Einstellungen und sein eigenes „Testen" · ein laufender Countdown
+  bietet zuerst +1 und −1 an, der Neustart ist ein stiller Knopf · im
+  schmalen Fenster steht unter jedem Zeichen der Seitenleiste das Wort
+  · Kurzformen wie „Tode +1" statt „Zähler ändern · Tode, 1" · die
+  OBS-Adressen zeigen nur noch Namen und „Kopieren". **Geprüft, mit
+  sechs Chat-Testzeilen auf der Probe** (Schreiben dort von Hand
+  eingeschaltet, danach alles zurückgestellt): ein Chat-Wort, das
+  einen Ablauf mit Chatzeile starten will, wird abgelehnt („read-only")
+  und bekommt keine Antwort, der Zähler im Ablauf blieb stehen · eine
+  Regel mit Zähler und Antwort schreibt genau eine Zeile · eine Regel
+  mit dem Chat-Befehl und einer Antwort schreibt genau eine Zeile ·
+  drei Zeilen auf einmal, dann Schreiben aus: eine ging raus, zwei
+  wurden verworfen („chat-write-off"). Chat-Testzeilen dieser Session
+  insgesamt: 11. **Außerdem geprüft:** Bau mit 0 Warnungen · neun
+  Seiten mit Beispieldaten ohne Skriptfehler · 29 Fotos, sechs davon
+  neu vom schmalen Fenster · `releases\v3.5` um 11:05 mit diesem Stand
+  neu gebaut, noch nicht gestartet. **Nicht geprüft:** Kanalpunkte
+  (bräuchte eine echte Einlösung) · der Test-Knopf je Zeile auf der
+  Alerts-Seite nur mit Beispieldaten, nicht gegen ein Overlay in OBS.
+- 2026-12-24 — **Version 3.5, Prüfrunde 4 und ihre Korrekturen, 11:05
+  bis 11:08 nach der Rechneruhr.** Zwei Agenten, nur lesend: Design
+  mit 29 Fotos (sechs neu vom schmalen Fenster), dazu Fehler und
+  Regeln in einem. Design-Urteil: „ruhig und klar" 8 von 10, „fertiges
+  Produkt" 7 von 10, auf die Frage „heute Abend senden?" ein Ja. Kein
+  schwerer Fehler. **Gefunden und behoben:** „Einstellungen" war in
+  der schmalen Seitenleiste abgeschnitten · im schmalen Fenster rutschte
+  die OBS-Karte über „Du bist live" · Kontrollpult meldete „Prozessor
+  hoch", der Check nicht (`app/health.js`, jetzt dieselbe Grenze) ·
+  „Kein Overlay verbunden" sagt jetzt, was zu tun ist, und hat einen
+  Knopf zu den Adressen · ein Ablauf mit Chatzeile, den ein Zuschauer
+  starten soll, tat still nichts: das Fenster warnt jetzt schon beim
+  Auswählen · „Tode +0" stand da, wo die Zentrale 1 zählt · ein
+  fehlgeschlagenes Speichern wird neu versucht, sobald die Zentrale
+  sich meldet · die Rückfrage vor „Ordner öffnen" kommt jetzt immer,
+  außer OBS meldet sicher, dass es weder sendet noch aufnimmt.
+  **Nicht umgesetzt:** das Wort „Hören" neben jedem „Testen" auf der
+  Alerts-Seite (wären wieder zwanzig Knöpfe mit Wort, das Zeichen hat
+  einen Hinweistext). **Geprüft:** Bau mit 0 Warnungen · neun Seiten
+  mit Beispieldaten ohne Skriptfehler · der Hinweis erscheint beim
+  Ablauf mit Chatzeile und nicht beim anderen · 29 Fotos neu ·
+  `releases\v3.5` gegen 11:08 neu gebaut. **Nicht geprüft:** dieser
+  Stand lief noch nicht als Probe.
+- 2026-12-24 — **Version 3.5, Prüfrunde 5 und ihre Korrekturen, 11:10
+  bis 11:14 nach der Rechneruhr.** Drei Agenten, nur lesend, diesmal
+  auf Stellen, die bisher keiner ganz gelesen hatte: die übrigen
+  Dateien der Zentrale (OBS-Leitung, Twitch-Ereignisse, Seiten-
+  Verbindungen, Start und Ende), die Overlay-Seiten in OBS, und ein
+  Durchgang durch 14 Handgriffe eines Stream-Abends. Kein schwerer
+  Fehler in Zentrale und Overlays. Der Durchgang fand fünf Stellen,
+  an denen Isor live wahrscheinlich hängen geblieben wäre.
+  **Gefunden und behoben, Handgriffe:** „Alles bereit, du kannst live
+  gehen" stand da, obwohl das Mikrofon stumm, kein Overlay verbunden
+  oder die Alert-Leitung nicht aufgebaut war (`app/health.js`, alle
+  drei sind jetzt auch vor dem Stream ein Hinweis) · die leuchtende
+  Taste „Bin gleich zurück" nahm das Textschild beim zweiten Druck
+  nicht wieder weg (`HubStage.cs`, eine Taste oder ein Tastenkürzel
+  schaltet ihr Schild jetzt um) · „Alles ausblenden" ließ Abstimmung
+  und Vorhersage stehen (`HubStage.cs`, `HubTwitch.cs`) · „Alert
+  überspringen" rutschte bei vielen Einblendungen unter den
+  Fensterrand, steht jetzt fest im Kopf der Karte · ein Zähler, der
+  nicht im Bild ist, gab keinen Beleg für den Tastendruck: der Stand
+  steht jetzt auf der Taste · eine neue Taste kam nie aufs
+  Kontrollpult: es zeigt jetzt die ersten 12 statt 8, das Deck sagt
+  das · „Chat & Twitch" öffnet immer mit „Jetzt" · der Knopf
+  „Adressen" im Check öffnet die Karte gleich mit · steht die Szene
+  „Ende" im Bild, erinnert das Kontrollpult daran, den Stream in OBS
+  zu stoppen · die Mikrofon-Warnung wartet nicht mehr auf Twitchs
+  verspätetes „live", es reicht, dass OBS sendet. **Gefunden und
+  behoben, Zentrale:** das Verbinden zu Twitchs Ereignisleitung hatte
+  keine Zeitgrenze und konnte für immer hängen (`TwitchEvents.cs`, 15
+  Sekunden) · ein fehlgeschlagenes Speichern der Anmeldung konnte sie
+  Stunden später kosten (`TwitchAuth.cs`, der Fund stand seit Runde 1
+  offen) · eine langsame Antwort von OBS riss die ganze OBS-Leitung
+  ab (`ObsRemote.cs`) · ein von Twitch entzogenes Thema wurde nur
+  protokolliert, jetzt zeigt der Check es als fehlend. **Gefunden und
+  behoben, Overlays:** ein langer Name in der unteren Laufzeile lief
+  aus dem Rahmen (`hud.css`, `quests.js`, die Bits stehen jetzt vor
+  dem Namen) · mehr als vier Zähler liefen unter das Rad (`stage.css`)
+  · der Ladebalken behielt nach dem Löschen eine Restbreite
+  (`scene.html`) · Funken nach einem ausgeblendeten Rad (`stage.js`).
+  **Geprüft** auf Port 5511: Bau mit 0 Warnungen · neun Seiten ohne
+  Skriptfehler · Textschild-Taste: erster Druck zeigt, zweiter nimmt
+  weg · Zähler-Taste zeigt 0, nach dem Druck 1 · „Alles ausblenden"
+  nimmt Laufschrift und Schild weg · mit Beispieldaten: 12 Tasten,
+  „Was tun?" führt zum Check, „Adressen" öffnet die Karte · 29 Fotos
+  neu, das Overlay-Bild zeigt die neue Laufzeile · `releases\v3.5`
+  gegen 11:14 neu gebaut. **Nicht geprüft:** „Alles ausblenden" mit
+  einer echten Abstimmung · die Zeitgrenze der Ereignisleitung und das
+  Speichern der Anmeldung (nur gelesen) · die Overlay-Änderungen in
+  OBS selbst. **Nicht behoben, bewusst:** bleibt die Zentrale stehen,
+  bleiben Schild und Abstimmung im Bild, bis sie wieder läuft · die
+  Balken der Abstimmung springen statt zu gleiten · langer Zusatztext
+  im kleinen Alert. **Für Isor zum Nachsehen in OBS:** Spielt der Ton
+  eines Alerts doppelt, ist an zwei Browser-Quellen der Ton an (Fund
+  des Prüfers, in OBS nicht nachgesehen).
+- 2026-12-24 — **Version 3.5, Prüfrunde 6 und ihre Korrekturen, 11:15
+  bis 11:20 nach der Rechneruhr.** Zwei Agenten, nur lesend: Design
+  mit den neuen Fotos, dazu Fehler und Regeln für alles, was Runde 5
+  geändert hat. Design-Urteil: „ruhig und klar" 7 von 10 (einen Punkt
+  weniger, wegen der zwölf Tasten), „fertiges Produkt" 8 von 10,
+  „heute senden?" ja. Kein schwerer Fehler. **Gefunden und behoben:**
+  zwölf Tasten machten das Kontrollpult schwer: sie sind jetzt
+  niedriger und passen wieder ins Fenster, im schmalen Fenster stehen
+  acht · das Kontrollpult sagt offline, dass man in OBS live geht ·
+  „Marker" und „Clip" sind offline grau · die Werte der OBS-Karte
+  enden in einer Linie · die Korrektur der Laufzeile aus Runde 5
+  wirkte nicht, lange Namen liefen weiter aus dem Rahmen (`hud.css`) ·
+  die zweite Zähler-Zeile aus Runde 5 lag unter der Abstimmung
+  (`stage.js`, die Abstimmung rückt jetzt nach unten) · eine langsame
+  OBS-Antwort beim Neuladen einer Quelle riss weiter die Leitung ab
+  (`ObsRemote.cs`, zwei weitere Stellen) · ein entzogenes Twitch-Thema
+  konnte von einer laufenden Nachfrage wieder als „da" überschrieben
+  werden (`TwitchEvents.cs`) · der Drei-Sekunden-Abstand zwischen
+  Chatzeilen zählt jetzt ab dem Versuch, nicht erst ab der Antwort.
+  **Geprüft:** Bau mit 0 Warnungen · im Overlay-Bild bei 1920 × 1080
+  nachgestellt: zwei Namen mit je 25 Zeichen enden mit Punkten im
+  Rahmen, fünf Zähler stehen in zwei Zeilen, die Abstimmung beginnt
+  darunter und das Rad wird nicht berührt · 29 Fotos neu ·
+  `releases\v3.5` um 11:19 neu gebaut. **Nicht geprüft:** dieser Stand
+  lief nicht als Probe · die Overlays in OBS selbst.
+- 2026-12-24 — **Version 3.5, Prüfrunde 7 und ihre Korrekturen, 11:21
+  bis 11:27 nach der Rechneruhr.** Zwei Agenten, nur lesend, mit zwei
+  neuen Blickwinkeln: ein Lektor für alle deutschen Texte im Fenster
+  und ein Vergleich mit Version 1.0 (was OBS lädt, Dateien auf der
+  Platte, Anmeldung, Start). **Vergleich mit 1.0:** kein schwerer
+  Fund. Alle Adressen der Overlays, die Leitung zu den Seiten, die
+  alten Befehle und die Dateien von 1.0 sind verträglich, 1.0 liest
+  seine Dateien auch nach einem Lauf von 3.5. Ein mittlerer Fund:
+  Seiten der gebauten Fassung luden sich in OBS nie neu, nach einem
+  Wechsel der Version zeigte OBS also weiter die alten Seiten.
+  **Behoben:** eine Seite lädt sich jetzt selbst neu, sobald eine
+  andere Version antwortet als die, von der sie kam (`live.js`). Das
+  gilt erst für Seiten aus 3.5. **Folge für heute:** Die Seiten, die
+  jetzt in OBS stehen, kommen aus 3.0 und laden sich beim Wechsel auf
+  3.5 nicht von selbst neu. Nach dem Start von 3.5 also einmal OBS
+  neu starten oder die Browser-Quellen aktualisieren. **Lektor:** 31
+  Punkte, die echten Fehler alle behoben: doppelte Klammern an
+  Feldern der Befehlssuche · falsche Versprechen („der nächste
+  Messpunkt kommt gleich" bei alten Streams, „!rad" ohne den Hinweis,
+  dass der Chat mitmachen dürfen muss, „Der Look bleibt" beim
+  Zurücksetzen) · „Zentrale" heißt im Fenster jetzt überall
+  „Streamwerk" · „Mikro" heißt überall „Mikrofon" · Tastennamen auf
+  Deutsch (Umschalt, Leertaste, Bild auf) · „Strg+K" einheitlich ·
+  „Nebenport", „Layout", „Soundboard" ersetzt · lange Sätze geteilt.
+  Bewusst gelassen: „Bug gefixt" und „Rad drehen" auf den Tasten,
+  „Höchstwert", „Neu: 5 min" (kein Platz für mehr), der Satz über die
+  12 Tasten (kam aus der Design-Runde). **Geprüft:** Bau mit 0
+  Warnungen · Probe auf 5511: neun Seiten ohne Skriptfehler · das
+  Neuladen bei anderer Version mit Attrappen im Browser durchgespielt
+  (gleiche Version: kein Neuladen, 3.5 gegen 1.0, 1.0 gegen 3.5 und
+  3.5 gegen 3.0: je ein Neuladen) · 29 Fotos neu, zwei angesehen ·
+  `releases\v3.5` um 11:26 neu gebaut. **Nicht geprüft:** das Neuladen
+  mit zwei echten Fassungen und in OBS.
+- 2026-12-24 — **Version 3.5, Prüfrunde 8 und ihre Korrekturen, 11:27
+  bis 11:32 nach der Rechneruhr.** Zwei Agenten, nur lesend: Design
+  mit den neuen Fotos, dazu Fehler in den Änderungen der Runden 6 und
+  7 und in Dateien, die noch keine Runde gelesen hatte (Alert-Schlange
+  im Overlay, vier Fensterseiten, `OverlayClients.cs`,
+  `StreamRecorder.cs`). Design-Urteil: „ruhig und klar" 8 von 10,
+  „fertiges Produkt" 8 von 10, „heute senden?" ja. Kein schwerer und
+  kein mittlerer Fehler, die ungelesenen Dateien sind ohne Fund.
+  **Behoben:** die Tasten „Marker setzen" und „Clip erstellen" sahen
+  offline bereit aus: sie sind jetzt blasser und tragen „nur live",
+  bleiben aber klickbar, weil Twitch einen Start spät meldet ·
+  „Taste löschen" fragt jetzt nach · während ein Countdown läuft, ist
+  „Neu: 5 min" weg (ein falscher Klick hätte ihn neu gestartet) · ein
+  laufender Ablauf zeigt ein Schild „läuft" statt eines grauen Knopfs ·
+  die kurze Alert-Liste zeigt nur noch „Testen", der Knopf zum
+  Probehören kommt mit „Mehr Spalten" · der Satz „Live gehst du in
+  OBS" ist heller · im schmalen Fenster fällt bei den Streams die
+  Spalte „Zeit" weg · ein Haken an einem Tagesziel wartet, bis eine
+  geänderte Reihenfolge gespeichert ist · die Abstimmung gleitet statt
+  zu springen · ein kurzer Name in der Laufzeile wird nicht mehr
+  wegen eines langen daneben gekürzt. **Geprüft:** Probe auf 5511:
+  neun Seiten ohne Skriptfehler, die Frage vor dem Löschen erscheint
+  und „Abbrechen" lässt die Taste stehen · 29 Fotos neu, zwei
+  angesehen · `releases\v3.5` um 11:32 neu gebaut. **Nicht geprüft:**
+  die blassen Tasten mit echten Daten (die Probe hat keine solche
+  Taste, nur die Beispieldaten) · die Overlay-Änderungen in OBS.
+- 2026-12-24 — **Version 3.5, Prüfrunde 9 und ihre Korrekturen, 11:33
+  bis 11:37 nach der Rechneruhr.** Zwei Agenten, nur lesend: der Abend
+  in 13 Schritten (vor dem Stream, live gehen, währenddessen, Ende),
+  dazu die Stil-Regeln im Code über alle 45 geänderten Dateien.
+  **Stil-Regeln:** keine Objekt-Initialisierer, nichts Geheimes, keine
+  fremden Pakete oder Adressen, kein Zuschauername in Datei, Protokoll
+  oder Browser-Speicher. Gefunden und behoben: zwei deutsche Wörter in
+  Kommentaren, vier zu lange Kommentare, eine tote Funktion, zwei
+  unbenutzte Importe. **Abend-Durchgang, behoben:** nennt OBS kein
+  Mikrofon, hieß es trotzdem „Alles bereit": das ist jetzt eine
+  Warnung · ein Spiel, das Twitch nicht kennt, bekam den Satz „Das
+  gibt es gerade nicht": jetzt „Twitch kennt dieses Spiel nicht.
+  Nichts wurde geändert." · zwischen „Stream starten" in OBS und der
+  Meldung von Twitch stand „Offline": jetzt „OBS sendet", oben und im
+  Kontrollpult · „Statistik aus" erschien in den ersten Minuten zu
+  Unrecht · die OBS-Karte nennt jetzt auch zu späte Bilder und eine
+  gestörte Verbindung zu Twitch, wie der Check · der Rat „Bitrate
+  senken" ging im Stream gar nicht, er heißt jetzt abwarten und
+  Downloads stoppen · „Alles ausblenden" steht immer da, auch bei
+  einem Eintrag, stoppt einen Ton und beendet einen laufenden Ablauf ·
+  der Test-Alert sagt, wo man schaut, wenn er nicht ankommt.
+  **Bewusst gelassen:** eine Taste aus dem Spiel gibt keinen Ton als
+  Beweis · nach „Titel senden" zeigt die Karte offline den neuen Titel
+  nicht, und bei einem ungenauen Spielnamen nimmt Twitch den ersten
+  Treffer, ohne dass das Fenster ihn nennt · kein Hinweis „Schild noch
+  im Bild" nach einer Pause · die Zahl verlorener Bilder zählt seit
+  Stream-Beginn, die Warnung bleibt also länger als das Problem.
+  **Geprüft:** Bau mit 0 Warnungen · Probe auf 5511: neun Seiten ohne
+  Skriptfehler, der Check nennt bei Isors OBS kein fehlendes Mikrofon,
+  „Alles ausblenden" erscheint bei einem Eintrag und räumt ihn weg ·
+  die gebaute Fassung `releases\v3.5` lief um 11:33 einmal als Probe
+  (Version 3.5, 55 Befehle, alle Adressen antworten) · um 11:37 neu
+  gebaut. **Nicht geprüft:** „OBS sendet" und die Statistik-Marke,
+  weil dafür ein echter Stream laufen müsste · das Spiel, das Twitch
+  nicht kennt (Titel setzen ist als Test nicht erlaubt).
+- 2026-12-24 — **Version 3.5, Prüfrunde 10 und ihre Korrekturen, 11:38
+  bis 11:42 nach der Rechneruhr.** Zwei Agenten, nur lesend: Design mit
+  den neuen Fotos, dazu Fehler und Regeln in den Änderungen der Runden
+  8 und 9. Design-Urteil: „ruhig und klar" 8 von 10, „fertiges
+  Produkt" 8 von 10, „heute senden?" ja. Kein schwerer Fehler, keine
+  Regel verletzt. **Behoben:** ein Tastenkürzel, das Windows nicht
+  hergibt, sah auf dem Kontrollpult normal aus: es trägt jetzt wie im
+  Deck eine orange Marke mit Raute · die Marke „Statistik aus" konnte
+  nach der Korrektur aus Runde 9 praktisch nie erscheinen: sie hört
+  jetzt auch auf die Meldung, dass die Statistik-Datei nicht
+  geschrieben wird · „Taste löschen" löschte nach der Rückfrage
+  nichts, wenn inzwischen gespeichert worden war (neue Taste anlegen
+  und gleich löschen): die Taste wird jetzt an ihrem Platz im
+  aktuellen Stand gesucht · „Alles ausblenden" beendet den Ton jetzt
+  in der Zentrale, also auch über eine Taste oder die Befehlssuche ·
+  antwortet Twitch bei der Spielsuche gar nicht, heißt es „Twitch ist
+  nicht erreichbar" statt „kennt dieses Spiel nicht" · die Zahl der
+  Follower in der Laufzeile wird nicht mehr wegen eines langen Namens
+  gekürzt · „Abbrechen, Punkte zurück" ist leiser als „Gewonnen hat" ·
+  „Ablauf läuft" heißt auf beiden Seiten gleich. **Bewusst gelassen:**
+  ein laufender Ablauf endet nur über den Knopf „Alles ausblenden" im
+  Fenster, nicht über die Taste (ein Ablauf darf selbst „Alles
+  ausblenden" enthalten) · wer sein Mikrofon nur als Quelle in einer
+  Szene hat, bekäme die Warnung dauerhaft (bei Isors OBS nicht der
+  Fall). **Geprüft:** Bau mit 0 Warnungen · Probe auf 5511: Taste
+  anlegen, sofort löschen, Rückfrage, die Taste ist weg (17, 18, 17),
+  neun Seiten ohne Skriptfehler, 55 Befehle · 29 Fotos neu ·
+  `releases\v3.5` um 11:42 neu gebaut. **Nicht geprüft:** die orange
+  Marke am Kürzel mit echten Daten (nur Beispieldaten) · der Ton-Stopp
+  bei „Alles ausblenden" mit einem echten Ton im Overlay.
+- 2026-12-24 — **Version 3.5, Prüfrunde 11 und ihre Korrekturen, 11:43
+  bis 11:49 nach der Rechneruhr.** Zwei Agenten, nur lesend: eine Prüfung
+  gegen Isors Klage vom Morgen („zu viel, ich weiß nicht mehr, was was
+  ist") und eine Fehlersuche in den letzten Änderungen und in Dateien
+  der Zentrale, die noch keine Runde gelesen hatte (`Hotkey.cs`,
+  `JsonStore.cs`, `HubCommands.cs`, `HubSettings.cs`, `TwitchApi.cs`,
+  `MainWindow.cs`). **Urteil zur Klage:** weitgehend beantwortet, die
+  Seiten sind im Grundzustand ruhig, am schwersten ist „Alerts" (20
+  Auswahlfelder, aber selten besucht). Kein schwerer Fehler.
+  **Behoben:** „Mehr" in der Seitenleiste blieb nach einem Besuch für
+  immer offen: jetzt nur, wenn Isor es selbst aufklappt · das
+  Kontrollpult hat oben einen Satz, wofür es da ist, „Deck" und
+  „Alerts" haben klarere · „Befehl suchen" heißt „Suchen", weil
+  „Befehl" im Fenster vier Dinge meinte · die Laufschrift nennt sich
+  zugeklappt „Band oben" · Schließen fragte in den ersten Minuten
+  eines Streams nicht nach, weil Twitch den Start spät meldet: jetzt
+  zählt auch, dass OBS sendet · stürzt die Seite im Fenster ab, lädt
+  das Fenster sie neu (höchstens fünfmal) · eine Datei, die beim Start
+  kurz gesperrt ist, wird fünfmal gelesen statt sofort durch Vorgaben
+  ersetzt · schlägt die genaue Spielsuche fehl, wird nicht mehr still
+  der erste Treffer der unscharfen Suche gesetzt · wer live ein
+  Tastenkürzel aufnimmt, wird gewarnt, dass ein vergebenes Kürzel
+  dabei seine Taste auslöst. **Eigener Fehler in dieser Runde:** ein
+  Zwischenstand der Laufzeile im Overlay machte den Trennstrich zu
+  einem breiten Balken. Aufgefallen beim Ansehen im Bild, vor dem Bau,
+  und zurückgenommen. Der Endstand ist in drei Fällen im Bild geprüft
+  (normal, kurzer Name neben langem, zwei lange). **Geprüft:** Bau
+  mit 0 Warnungen · Probe auf 5511: „Mehr" klappt nach dem Besuch
+  wieder zu und bleibt nach eigenem Klick offen, neun Seiten ohne
+  Skriptfehler · 29 Fotos neu · `releases\v3.5` um 11:49 neu gebaut.
+  **Nicht geprüft:** die Rückfrage beim Schließen und das Neuladen
+  nach einem Absturz (beides braucht einen echten Stream oder einen
+  echten Absturz) · das mehrfache Lesen einer gesperrten Datei.
+- 2026-12-24 — **Version 3.5 fertig gebaut, Chat in OBS nachgezogen,
+  11:50 bis 11:58 nach der Rechneruhr.** Isor meldet den Schnitt: der
+  Stream geht bald los. **Prüfrunde 12** (ein Agent, nur lesend, las
+  die Änderungen aus Runde 11, die sich vor dem Stream nicht testen
+  lassen): Rückfrage beim Schließen, Neuladen nach einem Absturz und
+  das mehrfache Lesen einer Datei sind am Code schlüssig, kein
+  Stillstand zwischen den Sperren. Ein Fund, der den Normalfall im
+  Stream trifft: bei einem Follower-Namen ab 14 Zeichen wurde die
+  Follower-Zahl daneben abgeschnitten. Nachgemessen und bestätigt.
+  **Behoben:** die Laufzeile ist jetzt ein Raster, ein kurzer Text
+  behält seine Breite, nur ein langer Name endet mit Punkten
+  (`hud.css`). In 13 Fällen im Bild geprüft, auch auf der
+  Szenen-Seite · ein zweiter Klick aufs X während des Beendens fragt
+  nicht noch einmal. **Endbau:** `releases\v3.5` um 11:52, einmal als
+  Probe auf 5511 gestartet: Version 3.5, 55 Befehle, alle
+  Overlay-Adressen antworten, neun Fensterseiten ohne Skriptfehler.
+  Probe beendet, der Seiten-Server für die Fotos beendet. **Chat in
+  OBS, auf Isors Frage:** In der Szenensammlung „Streamwerk" fehlte
+  die Chat-Quelle in Start, Pause und Ende ganz. Dazu war die Seite
+  der Chat-Quelle 886 breit und die Szenen schnitten rechts 244 ab,
+  lange Chat-Zeilen hätten also ihr Ende verloren. Isor wählte „per
+  Skript" und schloss Streamwerk 3.0 und OBS. Den Platz des Chats in
+  Dev und Zocken hatte er kurz davor selbst zurechtgerückt (770/875
+  und 781/880), das blieb unangetastet. Geändert: Chat-Seite 642
+  breit, kein Zuschnitt rechts · neue Quelle „Chat Szenen" (554 × 296,
+  oben 42 abgeschnitten, nur geladen, solange eine ihrer Szenen
+  gezeigt wird) in Start, Pause und Ende bei 1208/716, über der
+  Szenen-Seite und unter den Alerts. Sicherung der Sammlung davor:
+  `releases\obs-sicherung\szenen.vor-chat.local.json` im
+  Streamwerk-Repo (von git ausgenommen). Das Skript lief zuerst auf
+  einer Kopie: außer der Chat-Quelle und den fünf Szenen änderte sich
+  nichts. **Nicht geprüft:** alles in OBS selbst, also ob der Chat in
+  den drei Szenen erscheint und im Rahmen sitzt, und ob lange Zeilen
+  jetzt umbrechen · Version 3.5 auf dem Hauptport und im eigenen
+  Fenster.

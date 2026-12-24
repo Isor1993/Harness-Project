@@ -1793,3 +1793,69 @@ Originalquelle"), nicht gegriffen.
 **Stand:** offen — Gegenmittel als Aufgabe in
 `Projekte/Streamwerk/ROADMAP.md` → „Prüfblatt des Generators in voller
 Größe".
+
+### 2026-12-24 — Uhrzeiten in LOG und PLAN geschätzt statt abgelesen
+
+**Was:** Die Session der Nacht zum 2026-12-24 schrieb Uhrzeiten in
+`PLAN.md` („überschrieben gegen 01:40") und in
+`Projekte/Streamwerk/LOG.md` (01:00, 01:05, 01:20). Beim Start der
+Folgesession zeigte die Rechneruhr 00:49, und `PLAN.md` trug als
+Änderungszeit 00:31. Die notierten Zeiten liegen rund eine Stunde vor
+der Uhr.
+**Ursache:** Die Zeiten wurden nicht von der Rechneruhr gelesen.
+Claudes Vermutung, nicht belegt: aus der Weltzeit mit einer Stunde zu
+viel umgerechnet.
+**Regel:** Vorhanden (`WORKFLOW.md`, Ablauf von `/harness:sichern`,
+„Nur Belegtes": keine Zahl, die nicht gemessen wurde), nicht
+gegriffen.
+**Stand:** offen — die Einträge stehen unverändert. Die Folgesession
+schreibt Uhrzeiten mit dem Zusatz „nach der Rechneruhr". Ein
+Gegenmittel ist nicht entschieden.
+
+### 2026-12-24 — Prüfaufruf an die Probe hätte Isors Einstellungen überschrieben
+
+**Was:** Beim Proben auf Port 5511 schickte Claude in einem
+Sammelaufruf ein leeres Paket an die Einstellungs-Adresse der Probe.
+Die Probe teilt sich `settings.local.json` mit Isors Hauptprogramm; das
+leere Paket hätte alle Alert-Regeln und den Look auf Standard gesetzt.
+Die Rechteprüfung der App lehnte den Aufruf ab, bevor etwas lief. Die
+Datei blieb bytegleich.
+**Ursache:** Ein Rest aus einem verworfenen Prüfschritt blieb im
+Aufruf stehen. Dahinter: Die Probe schreibt in dieselbe Datei wie das
+Hauptprogramm, ein Fehler in einem Prüfaufruf trifft damit echte
+Daten.
+**Regel:** Fehlt. `Projekte/Streamwerk/LEITPLANKEN.md` verlangt in der
+Fertig-Linie nur, Isors laufendes Fenster nicht zu berühren, nicht
+seine Dateien.
+**Stand:** behoben am 2026-12-24 — eine Probe auf einem Nebenport
+schreibt seither jede Datei unter eigenem Namen
+(`<name>.<port>.local.json`, `JsonStore.cs` im Streamwerk-Repo).
+Geprüft: Nach fünf Speicherungen aus dem Fenster der Probe war
+`settings.local.json` bytegleich. Die Regel in `LEITPLANKEN.md` fehlt
+weiter.
+
+### 2026-12-24 — Nacht-Auftrag stand sieben Stunden still
+
+**Was:** Isor gab gegen 01:55 den Auftrag, Streamwerk über Nacht
+allein auf „Version 3.0" zu bringen, und ging schlafen. Ein Befehl von
+Claude (Probe-Dateien löschen, Probe neu bauen und starten) ging um
+02:31 nach der Rechneruhr hinaus und kam um 09:43 zurück. Dazwischen lief nichts. Von rund neun
+Stunden blieben zwei. Die Prüfrunden des Agenten-Teams und der innere
+Umbau fielen dadurch aus; Isor fand am Morgen einen Zwischenstand
+statt des versprochenen Ergebnisses.
+**Ursache:** Nicht belegt. Claudes erste Vermutung (Ruhezustand) war
+falsch: Isor sagt, der Rechner lief durch. Belegt ist: Der Befehl hat
+erst um 09:43 zu arbeiten begonnen (die gebauten Dateien tragen diese
+Zeit), er hat also sieben Stunden gewartet, nicht gearbeitet. Im selben
+Befehl stand das Löschen von drei Probe-Dateien
+(`*.5511.local.json`). Am wahrscheinlichsten hat das Löschen eine
+Rückfrage der App ausgelöst, die bis zu Isors Rückkehr offen stand.
+Claude hatte zugesagt, dass nichts eine Freigabe braucht.
+**Regel:** Fehlt. Kein Dokument sagt, was vor einem unbeaufsichtigten
+Lauf zu prüfen ist und was in ihm nicht vorkommen darf.
+**Stand:** offen — Vorschlag, nicht entschieden: In einem Lauf ohne
+Isor löscht, verschiebt und überschreibt Claude nichts außerhalb des
+Scratchpads; jeder Befehl, der fragen könnte, wird vorher einmal im
+Beisein von Isor ausgeführt. Dazu schreibt Claude alle 30 Minuten eine
+Zeile mit Uhrzeit in seine Notizen, damit ein Stillstand am Morgen
+sofort sichtbar ist.

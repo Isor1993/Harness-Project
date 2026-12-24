@@ -16,8 +16,30 @@ gebaut. Stand des Codes: vor der OBS-Fernsteuerung; Zeilennummern in
 **Umgesetzt am 2026-12-23** (Beleg: `Projekte/Streamwerk/LOG.md`,
 „Erstes Viererpaket aus dem Gutachten gebaut" und „Vier Punkte der
 Regelprüfung behoben"): a1, a3, a7, b1, aus a8 die Vorschau-Zählung,
-aus den Nähten der erste Teil von Naht 3. Alle übrigen Punkte sind
-unentschieden.
+aus den Nähten der erste Teil von Naht 3.
+
+**Umgesetzt am 2026-12-24** (Beleg: `Projekte/Streamwerk/LOG.md`,
+„OBS-Fernsteuerung Stufe 2 und Befehls-Eingang gebaut" und „Sechs
+Punkte der Regelprüfung behoben"; `Projekte/Streamwerk/DECISIONS.md`,
+„Look als Ordner und als Einstellung der Zentrale"): Naht 1
+(Befehls-Eingang), aus Optimierung 7 der Test nur für bekannte Arten,
+aus Naht 5 der Look als Einstellung (die Variablen-Datei für Farben
+fehlt).
+
+**Entschieden am 2026-12-24, wird gebaut** (Beleg:
+`Projekte/Streamwerk/DECISIONS.md`, „Gutachten, zweites Viererpaket";
+je eine Zeile in `Projekte/Streamwerk/ROADMAP.md`): b3, b4, b5, b7.
+Alle vier sind am selben Tag gebaut.
+
+**Entschieden am 2026-12-24 von Claude auf Isors Auftrag** (Beleg:
+`Projekte/Streamwerk/DECISIONS.md`, „Rest des Gutachtens"): gebaut a4,
+a5 und aus a8 das verschwundene Ziel · als Aufgabe in der ROADMAP a6,
+der Rest von a8, b2, b6, b8, b9, b10, die Nähte 2 und 4, der Rest der
+Nähte 3 und 5, das Teilen von `HubHost.cs` · bekannter Stand a2 und
+die zwei Randbemerkungen zu den Leitplanken.
+**Damit ist jeder Punkt entschieden.** Offen ist nur Isors Blick auf
+die Entscheidungen des letzten Absatzes, danach geht die Liste ins
+Archiv.
 
 **Nachprüfung:** „bestätigt" heißt von Claude am Code gegengelesen,
 „bekannt" heißt schon in ROADMAP oder DECISIONS der Schicht geführt,
@@ -111,10 +133,14 @@ wenn vorher drei, vier Nähte geschnitten werden. Tests gibt es keine.
 - **b4 · Einstellungen: ganzes Paket ersetzen, Laufzeit-Zustand darin,
   Schreiben nicht abgesichert** (`/api/settings`, `HubSettings.cs`).
   Mit mehreren Schreibern überschreibt der Letzte alles; `{}` setzt
-  alles auf Standard. *Nachprüfung: offen.*
+  alles auf Standard. *Nachprüfung: bestätigt am 2026-12-24 (ganzes
+  Paket ersetzt, Countdown-Zeiten liegen darin, `Save` schreibt direkt
+  in die Datei); der Fall `{}` ist nicht nachgestellt.*
 - **b5 · Alert-Schlange ohne Grenze und ohne Bedienung.** 300 Follows
   einer Bot-Welle ergäben rund 28 Minuten Alerts; kein „leeren", kein
-  „pausieren". *Nachprüfung: offen.*
+  „pausieren". *Nachprüfung: Bauform bestätigt am 2026-12-24
+  (`alertQueue` in `alerts.js` ohne Grenze), die 28 Minuten nicht
+  nachgerechnet.*
 - **b6 · Geteilter Zustand jenseits der einen Sperre** (Begleitfelder in
   `HubHost.cs`, `StreamRecorder.cs`). *Nachprüfung: für den Recorder
   bekannt, Rest offen.*

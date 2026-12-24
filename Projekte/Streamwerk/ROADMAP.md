@@ -121,7 +121,10 @@ Zielbild: ein Programm mit eigenem Fenster".
   im echten Fall erneut bestanden (LOG, „Vier Punkte der Regelprüfung
   behoben"): Vorschau verdeckt keine Quelle mehr, Neulade-Zähler und
   Prüfrunde robuster, Texte und Protokoll, Satz in `LEITPLANKEN.md`.
-  **Offen, Isor entscheidet je Punkt:** der Adressvergleich ist ein
+  Die drei Punkte sind am 2026-12-24 entschieden (DECISIONS dieser
+  Schicht → „Offene Randfälle"): der Szenenname ist mit der
+  Szenenliste erledigt, die zwei anderen bleiben bekannter Stand.
+  **Stand davor:** der Adressvergleich ist ein
   genauer Textvergleich, eine Quelle mit „abschalten, wenn nicht
   sichtbar" bekäme drei wirkungslose Neuladen · nach 6 s kann eine
   langsame, gesunde Seite einmal neu geladen werden · der Szenenname
@@ -135,16 +138,35 @@ Zielbild: ein Programm mit eigenem Fenster".
   „OBS-Fernsteuerung, Stufe 2: Szenen schalten über einen
   Befehls-Eingang"): Knopf je Szene mit den Namen aus OBS, laufende
   Szene sichtbar, gemeinsamer Befehls-Eingang, nur der Hauptport
-  steuert OBS. Offen vor dem Bau: die Design-Runde für die neue Klasse
-  des Befehls-Eingangs (Zweck, Datenmodell, verworfene Varianten).
+  steuert OBS. Design-Runde für die neue Klasse am 2026-12-24
+  (DECISIONS dieser Schicht → „2026-12-24 — Befehls-Eingang
+  `HubCommands`"). Bau in vier Blöcken: Szenenliste und Schalten in
+  `ObsRemote` · `HubCommands` mit der neuen Adresse · Karte „Szenen" im
+  Fenster · Umzug von Countdown, Test-Alert und Beenden. Alle vier
+  gebaut und auf dem Nebenport geprobt am 2026-12-24 (LOG, „OBS-
+  Fernsteuerung Stufe 2 und Befehls-Eingang gebaut"). Regelprüfung ohne
+  Verstoß, ein Fund und fünf Fehler am selben Abend behoben, die neue
+  exe liegt in `app` (LOG, „Sechs Punkte der Regelprüfung behoben").
+  Isors Test am echten OBS am 2026-12-24: klappt (LOG, „Isors Test der
+  Szenen-Knöpfe").
+  **Offen:** ungeprobt sind OBS' Meldungen zu neuen,
+  gelöschten und umbenannten Szenen, die Fehlersätze an Countdown und
+  Beenden-Knopf und der überholte Listen-Fall · der Prüf-Agent hat die
+  Korrekturen nicht gegengelesen · Isors Durchgang durch den Code.
 - [ ] **Übersicht als Kontrollpult** — Isors Vorgabe vom 2026-12-23
   (DECISIONS dieser Schicht → „Übersicht wird das Kontrollpult für den
   Stream, Countdown zieht in ‚Einstellungen'"): on/offline, Kanal mit
   Followern und Abos, Szenen-Knöpfe, keine Zuschauerzahl in der
-  Live-Anzeige. Noch nicht entworfen.
+  Live-Anzeige. Erste Fassung gebaut am 2026-12-24 (DECISIONS dieser
+  Schicht → „Erste Fassung: Übersicht ohne Zuschauerzahl"; LOG,
+  „Übersicht und Reiter ‚Einstellungen'"). **Offen:** Isors Blick, es
+  ist ein Vorschlag · die Abo-Zahl (neues Leserecht) · „ein neues Ziel
+  anlegen" · nicht in `app`.
 - [ ] **Reiter „Einstellungen" mit dem Countdown** — an oder aus, Zeit
   frei in Stunden, Minuten, Sekunden (derselbe DECISIONS-Eintrag).
-  Noch nicht entworfen.
+  Erste Fassung gebaut am 2026-12-24 als vierter Reiter (dieselben
+  Belege wie der Punkt darüber). **Offen:** Isors Blick · nicht in
+  `app`.
 - [ ] **Weihnachtsversion der Optik** — soll zum ersten Stream am
   2026-12-24 stehen. Entworfen am 2026-12-23, gebaut in der Nacht zum
   2026-12-24 (DECISIONS dieser Schicht → „2026-12-23 — Weihnachtsversion:
@@ -158,8 +180,11 @@ Zielbild: ein Programm mit eigenem Fenster".
   Neu gestartet und von Isor abgenommen am 2026-12-24 gegen 01:05
   („ok klappt"); Regelprüfung ohne Verstoß, vier von fünf Hinweisen
   behoben; Lichtflächen danach auf die Streifen ihrer Lampen verkleinert.
-  **Fehlt bis zum Abhaken:** die Last in OBS messen (vor und nach dem
-  Verkleinern ungemessen) · der erste Stream damit.
+  Last in OBS gemessen am 2026-12-24: rund 1,4 Prozentpunkte des
+  Prozessors mehr als ohne Look, in Start wie in Zocken (LOG, „Last des
+  Looks in OBS gemessen").
+  **Fehlt bis zum Abhaken:** der erste Stream damit, samt OBS' Zahl der
+  verpassten Frames (Ansicht → Statistiken) neben einem laufenden Spiel.
   **Bewusst offen gelassen:** im HUD wippt nichts (Schneemann und Figur
   hängen dort am durchgehenden Schneestreifen, ein Ausschnitt gäbe
   Schnittkanten) · die Zweige in den Szenen stehen still, nur die
@@ -187,6 +212,28 @@ Zielbild: ein Programm mit eigenem Fenster".
   Chatter-Zahl für die Statistik. Braucht ein neues Leserecht. Noch
   nicht entworfen. Vorher das Original des Entwickler-Vertrags neu lesen
   (`LEITPLANKEN.md` → „Chat nur live").
+- [ ] **Version 3.0** — Bühne, Deck, Abläufe, Chat-Befehle, Twitch-
+  Funktionen und neues Fenster (DECISIONS, „2026-12-24 — Version 3.0:
+  Aufbau und Umfang"). Gebaut am 2026-12-24, liegt in `releases\v3.0`,
+  geprobt auf Port 5511 (LOG, drei Einträge „Version 3.0 …" und
+  „Prüfrunde 2"). Isor hat sie am 2026-12-24 vormittags selbst auf
+  dem Hauptport gestartet und grob ausprobiert. **Offen:** alles in
+  OBS · Titel setzen, Abstimmung, Vorhersage, Kanalpunkte, Mikrofon
+  und Aufnahme umschalten sind ungeprobt · nichts davon liegt in
+  `app`.
+- [ ] **Version 3.5** — dasselbe Programm mit ruhigerem, leichterem
+  Fenster (DECISIONS, „2026-12-24 — Version 3.5: Bedienung und
+  Aussehen"). Gebaut am 2026-12-24 vormittags in zwölf Runden aus
+  Bauen und Prüfen, Isor hat um 11:50 den Schnitt gemeldet (LOG,
+  „Version 3.5: Fenster umgebaut", die Einträge „Prüfrunde …" und
+  „Version 3.5 fertig gebaut"). Endbau in `releases\v3.5`, Start über
+  `Version 3.5 starten.cmd` dort. Rückweg: `releases\v1.0`.
+  **Offen:** Isors Blick und der erste Stream damit · alles, was bei
+  3.0 ungeprobt ist, bleibt es auch hier (Kanalpunkte, echte
+  Abstimmung und Vorhersage, Titel setzen, Clip und Marker) · Isors
+  Wahl, ob „Deck" und „Bühne" so heißen bleiben · Isors Blick in OBS,
+  ob der Chat in Start, Pause und Ende im Rahmen sitzt (neue Quelle
+  „Chat Szenen", am 2026-12-24 per Skript angelegt).
 
 ## Offene Aufgaben
 
@@ -215,12 +262,61 @@ Zielbild: ein Programm mit eigenem Fenster".
   Alert-Schlange abgesichert (a7), alter Countdown verworfen (a3),
   Schreibfehler getrennt gemeldet (a1). **Offen:** Isors Blick auf die
   Zeile „Alerts bereit" · der verworfene Countdown ist ungeprobt · die
-  übrigen Punkte der Liste.
+  übrigen Punkte der Liste. Zweites Viererpaket entschieden am
+  2026-12-24 (DECISIONS dieser Schicht → „Gutachten, zweites
+  Viererpaket"), die vier Zeilen stehen direkt darunter. Den Rest hat
+  Claude auf Isors Auftrag entschieden (DECISIONS → „Rest des
+  Gutachtens"): a4, a5 und das verschwundene Ziel aus a8 sind gebaut
+  und auf dem Nebenport geprobt (LOG, „Drei kleine Gutachten-Punkte
+  gebaut"), neun Punkte stehen als Aufgabe weiter unten. **Offen:**
+  Isors Blick auf diese Entscheidungen, danach die Liste ins Archiv.
+- [ ] **Alert-Schlange mit Grenze und Bedienung** (Gutachten b5) —
+  Obergrenze, „überspringen" und „leeren" als Knöpfe über den
+  Befehls-Eingang. Gebaut am 2026-12-24 (DECISIONS dieser Schicht →
+  „Zuschnitt von Sende-Grenze, Countdown und Alert-Schlange"), auf dem
+  Nebenport geprobt (LOG, „Sende-Grenze, Countdown und Alert-Schlange
+  gebaut"). **Offen:** nicht in `app` · Isors Test in OBS ·
+  „überspringen" bei einem großen Alert mit Video · Regelprüfung.
+- [ ] **Zeitgrenze beim Senden an eine Seite** (Gutachten b3) — eine
+  Seite, die nicht annimmt, wird getrennt. Gebaut am 2026-12-24 in
+  `OverlayClients.cs`, mit einer nachgebauten hängenden Seite geprobt
+  (LOG, derselbe Eintrag). Erledigt den Randfall „hängt eine Seite
+  beim Empfang" weiter unten. **Offen:** nicht in `app` ·
+  Regelprüfung.
+- [ ] **Seiten wandern beim Bau mit in `app`** (Gutachten b7) — die exe
+  aus `app` zeigt nur ihre Kopie, die Probe liest den Arbeitsordner.
+  Gebaut am 2026-12-24 in `Streamwerk.Hub.csproj`, `HubConfig.cs`,
+  `HubHost.cs` (DECISIONS dieser Schicht → „Die exe entscheidet,
+  welche Seiten sie zeigt"), auf dem Nebenport mit einem Wegwerf-Bau
+  geprobt (LOG, „Seiten wandern beim Bau mit"). Liegt seit dem
+  2026-12-24 gegen 01:14 in `app` (LOG, „Stand für den ersten Stream
+  eingefroren"). **Offen:** Isors Start aus `app` und sein Blick, ob
+  die Overlays in OBS aus der Kopie kommen · keine Regelprüfung durch
+  einen Agenten.
+- [ ] **Countdown aus den Einstellungen, Schreiben über Entwurfsdatei**
+  (Gutachten b4) — gebaut am 2026-12-24 in `HubSettings.cs`,
+  `StreamState.cs`, `HubHost.cs`, `scene.html`, `app.js`, auf dem
+  Nebenport geprobt (LOG, derselbe Eintrag). Ein Neustart der Zentrale
+  beendet jetzt einen laufenden Countdown. Berührt den geplanten
+  Reiter „Einstellungen mit dem Countdown". **Offen:** nicht in `app`
+  · Regelprüfung.
 - [x] **Stand im Stream-Fenster prüfen** — das Fenster zeigt die
   Regel-Tabelle im Reiter „Alerts" (Isors Bericht vom 2026-12-23: Ton,
   Platz, Größe, Lautstärke und Video-Haken sind da, die Test-Knöpfe
   laufen). „LIVE" bei 1476 passt für Isor (LOG, „Neue exe und Isors
   Blick").
+- [ ] **Aus dem Gutachten, nicht gebaut** — entschieden am 2026-12-24
+  (DECISIONS dieser Schicht → „Rest des Gutachtens"), jeder Punkt ein
+  eigener Baustein mit Design-Runde:
+  Umzug der Ereignisleitung ohne Lücke (a6, vorher Twitchs Vorgabe am
+  Original lesen) · ein Serverfehler von Twitch beim Start gilt als
+  ungültiger Zugang, ein abgelehntes Thema bleibt bis zum Neuaufbau
+  stumm (a8) · Start ohne Netz und neu anmelden ohne Neustart (b2) ·
+  ein Besitzer für den Zustand, `HubHost.cs` teilen (b6, Naht 4) ·
+  Tabelle der Ereignisarten statt Text in sechs Dateien (b9, Naht 2) ·
+  gezieltes Senden an eine Seite (Naht 3) · Farben als Variablen-Datei
+  (Naht 5) · Tests für die reinen Stücke (b8) · .NET 10 (b10, die
+  Aussage zum Ende der Unterstützung erst am Original prüfen).
 - [ ] **Zwei getrennte Schleifen** — Stream-Schleife fragt im Takt den
   Stream und misst, Kanal-Schleife fragt Follower und Ziele nach einer
   Meldung und alle 5 Minuten (DECISIONS dieser Schicht → „Nach der
@@ -241,7 +337,10 @@ Zielbild: ein Programm mit eigenem Fenster".
   noch nicht in `app\`.
 - [ ] **Randfälle aus dem Gegenlesen des Umbaus** — vom 2026-12-23,
   keiner verletzt eine Regel, die meisten sind älter als der Umbau.
-  Isor entscheidet je Punkt. Während einer Fehlerpause wird „Stream
+  Entschieden am 2026-12-24 (DECISIONS dieser Schicht → „Offene
+  Randfälle"): „Plattenfehler beim Messen" und „hängt eine Seite beim
+  Empfang" sind erledigt, die übrigen bleiben bekannter Stand und
+  werden nicht gebaut. Die Liste, wie sie am 2026-12-23 stand: Während einer Fehlerpause wird „Stream
   läuft" nicht beachtet · bricht die Ereignisleitung in einer langen
   Wartezeit ab, gilt der schnelle Takt erst danach · eine Meldung spät
   im 2-s-Nachlauf wird mit abgeräumt · beim Start senden die Seiten
@@ -255,7 +354,10 @@ Zielbild: ein Programm mit eigenem Fenster".
   beim Empfang, steht nach der nächsten Sendung auch die Messung
   (`OverlayClients.cs`) · ein Titelwechsel kann eine Messlücke bis rund
   55 s erzeugen.
-- [ ] **Anzeige-Kleinigkeiten aus der vierten Regelprüfung** — das
+- [x] **Anzeige-Kleinigkeiten aus der vierten Regelprüfung** —
+  entschieden am 2026-12-24 (DECISIONS dieser Schicht → „Offene
+  Randfälle"): der erste Punkt ist mit a4 gebaut, das „LIVE"-Schild
+  bleibt bewusst, wie es ist. Stand davor: das
   Fenster richtet sich nach Twitchs Liste, das HUD nach „auf Sendung";
   am Anfang und Ende eines Streams zeigen beide einige Minuten
   Verschiedenes (`app.js`) · fällt die Zentrale weg, bleibt das
@@ -279,6 +381,17 @@ Zielbild: ein Programm mit eigenem Fenster".
   Probelauf lässt fremde Daten im Wegwerf-Ordner, bis Streamwerk wieder
   startet · das Protokoll einer Nebenport-Instanz zählt seine zwei
   Starts je Port und kann lange liegen.
+- [x] **Probe mit eigener Einstellungsdatei** — die Probe auf einem
+  Nebenport teilt sich `settings.local.json` mit dem Hauptprogramm. Ein
+  falscher Aufruf an die Probe ändert damit Isors Einstellungen; am
+  2026-12-24 hat das nur die Rechteprüfung der App verhindert (LOG,
+  „Übersicht und Reiter ‚Einstellungen'", Beinahe-Fehler). Erledigt am
+  2026-12-24 mit `JsonStore.cs`: je Port eine eigene Datei (LOG,
+  „Version 3.0, Fenster": die Probe schrieb nur `*.5511.local.json`).
+- [ ] **Bau nach `app` nur bei geschlossenem Streamwerk** — ändern
+  sich nur Seiten, läuft der Bau auch bei laufendem Programm durch und
+  tauscht dessen Seiten (zweite Regelprüfung vom 2026-12-24). Bekannter
+  Stand, nicht entschieden, ob der Bau das selbst verhindern soll.
 - [ ] **Herkunft der Alert-Videos klären** — stammen sie aus dem
   gekauften Paket, dürfen sie in kein öffentliches Repo. Vor einer
   Veröffentlichung die Lizenz des Anbieters lesen (`LEITPLANKEN.md` →
@@ -312,3 +425,43 @@ Zielbild: ein Programm mit eigenem Fenster".
   er ein Datum je Pathmakers-Meilenstein, in `LEITPLANKEN.md` dieser
   Schicht eine Prüfliste. Befund vom 2026-12-23, beim Glossar-Nachzug
   bemerkt; einer der beiden braucht einen anderen Namen.
+- [ ] **Version 3.0, Rest aus dem Nacht-Plan** — `HubHost` aufteilen ·
+  Start ohne Netz (heute endet die Anmeldung dann als ungültig) ·
+  Tests ohne fremde Pakete · `scene.html` und Stream-Liste sparsamer.
+  Nicht gebaut wegen des Stillstands (`Kern/STOERUNGEN.md`,
+  „Nacht-Auftrag stand sieben Stunden still").
+- [x] **Version 3.0, offene Funde der Prüfrunde 2** — Fokus bleibt
+  nach einem Klick nicht auf der Taste (Bühne, Kontrollpult) · Löschen
+  nach Rückfrage kann ins Leere gehen · „Zeigen" kurz nach dem Tippen
+  nimmt den alten Text · Bühne nutzt breite Fenster schlecht · Seite
+  „Einstellungen" ist dünn (LOG, „Prüfrunde 2 und ihre Korrekturen").
+  Erledigt am 2026-12-24 mit dem Umbau zu Version 3.5.
+- [ ] **Version 3.5, bekannt und nicht behoben** — eine gelöschte
+  Zähler-Kennung kann im selben Speichern neu vergeben werden
+  (`HubStage.cs`) · steht die Zentrale, bleiben Schild und Abstimmung
+  im Bild, bis sie wieder läuft · die Balken der Abstimmung springen
+  statt zu gleiten · langer Zusatztext im kleinen Alert überlappt
+  einen langen Namen · möglicher doppelter Alert-Ton, wenn in OBS zwei
+  Browser-Quellen ihren Ton selbst spielen (in OBS nachsehen) · eine
+  Taste aus dem Spiel gibt keinen Ton als Beweis, dass sie ankam ·
+  nach „Titel senden" zeigt die Karte offline den neuen Titel nicht,
+  und bei einem ungenauen Spielnamen nimmt Twitch den ersten Treffer,
+  ohne dass das Fenster ihn nennt · kein Hinweis „Schild noch im Bild"
+  nach einer Pause · verlorene Bilder zählen seit Stream-Beginn, die
+  Warnung bleibt länger als das Problem · Seiten aus Version 3.0 laden
+  sich beim Wechsel der Version nicht selbst neu, erst Seiten ab 3.5
+  tun das (nach dem ersten Start von 3.5 die Browser-Quellen in OBS
+  einmal aktualisieren). Befunde vom 2026-12-24 (LOG, „Version 3.5,
+  Prüfrunde 1", „Prüfrunde 5", „Prüfrunde 7" und „Prüfrunde 9").
+- [ ] **Regel „Bot ohne Spam", strenge Lesart gebaut** — seit Version
+  3.5 schreibt eine Kanalpunkte-Belohnung nie in den Chat, ein Ablauf
+  sendet höchstens 3 Chatzeilen, und ein Ablauf, den ein Chat-Wort
+  oder eine Belohnung startet, schreibt gar nicht. Von Claude
+  entschieden am 2026-12-24 (LOG, „Version 3.5, Prüfrunde 1" und
+  „Prüfrunde 2"). **Offen:** Isors Blick, ob er das so will, und ob
+  der Wortlaut in `LEITPLANKEN.md` das deutlicher sagen soll · seine
+  Entscheidung, ob Zuschauer über eine Regel Titel, Abstimmung oder
+  Vorhersage auslösen dürfen (heute ja, wenn er es so einrichtet).
+- [ ] **Begriff „Bühne" ist doppelt belegt** — im Glossar meint er
+  einen Pathmakers-Begriff, in Streamwerk die Ebene mit Bauchbinde,
+  Laufschrift und Zählern. Befund vom 2026-12-24.
