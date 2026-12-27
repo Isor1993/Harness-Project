@@ -93,7 +93,7 @@ Stand, kein Fund.
 | Kurzname | Regel |
 |---|---|
 | Nichts Geheimes im Bild | Jede Seite des Fensters muss sich live zeigen lassen: keine Schlüssel, keine Pfade mit Benutzernamen, keine Werte aus der Konfiguration. |
-| Eigene oder lizenzierte Bilder | Bilder, Videos und Töne in den Overlays haben eine bekannte Herkunft. Keine Emotes fremder Kanäle, keine Twitch-eigenen. |
+| Eigene oder lizenzierte Bilder | Bilder, Videos und Töne in den Overlays haben eine bekannte Herkunft. Keine Emotes fremder Kanäle, keine Twitch-eigenen. Ausnahme Chat (seit 2026-12-27): Emotes, die Zuschauer schreiben, dürfen als Bild erscheinen, live von Twitch geladen, nie gespeichert. |
 | Testdaten sind erfunden | Test-Meldungen tragen erfundene Namen, gehen nie an Twitch und landen in keiner Statistik. |
 
 ## Fertig-Linie

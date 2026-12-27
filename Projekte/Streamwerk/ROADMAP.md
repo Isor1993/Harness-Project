@@ -205,13 +205,35 @@ Zielbild: ein Programm mit eigenem Fenster".
   des Programms mit echten Dateinamen, eine Meldung läuft sichtbar durch
   die Stationen (DECISIONS dieser Schicht → „2026-12-23 — Reiter
   ‚Aufbau' als lebende Karte"). Muss die Regel „Nichts Geheimes im Bild"
-  halten (`LEITPLANKEN.md`). Noch nicht entworfen.
+  halten (`LEITPLANKEN.md`). Die Karte selbst gibt es seit dem
+  2026-12-26 als eigene Seite `werkstatt.html` (Punkt „Werkstatt-Monitor"
+  direkt darunter). **Offen:** der Platz im Fenster und die Meldung, die
+  durch die Stationen läuft.
+- [ ] **Werkstatt-Monitor** — zeigt live, was Agenten an Streamwerk
+  bauen: Büro von oben und Karte der Dateien (DECISIONS dieser Schicht →
+  „2026-12-26 — Werkstatt-Monitor: Büro von oben und Karte der Dateien").
+  Gebaut und von den Prüfern bestanden am 2026-12-27 (LOG,
+  „Werkstatt-Monitor, das Büro"). **Offen:** Isors Blick · die kleinen
+  Funde aus demselben LOG-Eintrag · nicht in `app`.
 - [ ] **Code-Runden** — Isor geht den Bestand mit Claude durch, eine
   Runde je Station der Karte, beginnend mit `HubHost.cs`.
-- [ ] **Eigener Chat** — Chat als eigene Anzeige; bringt nebenbei die
-  Chatter-Zahl für die Statistik. Braucht ein neues Leserecht. Noch
-  nicht entworfen. Vorher das Original des Entwickler-Vertrags neu lesen
-  (`LEITPLANKEN.md` → „Chat nur live").
+- [ ] **Eigener Chat** — Chat als eigene Anzeige in den Rahmen
+  „Chat-Log" und als freie Seite. Gebaut und von den Prüfern bestanden am
+  2026-12-27, ohne neues Leserecht (DECISIONS dieser Schicht →
+  „2026-12-27 — Eigener Chat statt Twitchs Chat-Seite"; LOG, „Eigener
+  Chat gebaut und geprüft"). **Offen:** Isors Umstieg in OBS: Quellen
+  `Chat` und `Chat Szenen` ausblenden, dann im Fenster unter „Chat &
+  Twitch", Reiter „Chat im Bild", den Rahmen einschalten · mit echtem
+  Chat löschen, sperren und leeren · alle Emotes als Bild (entschieden am
+  2026-12-27, DECISIONS → „Emotes der Zuschauer erscheinen im Chat als
+  Bild", noch nicht gebaut: `MayShowPicture` in `ChatLine.cs`, der Satz
+  dazu im Fenster) · ob `LEITPLANKEN.md` die 60 Zeilen und 10 Minuten nennen
+  soll · die Chatter-Zahl für die Statistik · nicht in `app`.
+- [ ] **Verlässlich verbunden (Version 3.7)** — Start ohne Netz (b2),
+  neu anmelden im Fenster, Leitung zu Twitch heilt sich selbst. Gebaut am
+  2026-12-27, aber **nicht geprüft** (LOG, „Teams-Lauf auf Isors Wunsch
+  angehalten"). **Offen, bevor es in `app` darf:** neutrale Prüfung ·
+  Start mit der echten Anmeldung · Blick ins Programmfenster.
 - [ ] **Version 3.0** — Bühne, Deck, Abläufe, Chat-Befehle, Twitch-
   Funktionen und neues Fenster (DECISIONS, „2026-12-24 — Version 3.0:
   Aufbau und Umfang"). Gebaut am 2026-12-24, liegt in `releases\v3.0`,

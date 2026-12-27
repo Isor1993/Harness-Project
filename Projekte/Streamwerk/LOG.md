@@ -991,3 +991,208 @@ Format: Ereignisse als `- JJJJ-MM-TT — Ereignis (1–3 Sätze)`.
   den drei Szenen erscheint und im Rahmen sitzt, und ob lange Zeilen
   jetzt umbrechen · Version 3.5 auf dem Hauptport und im eigenen
   Fenster.
+- 2026-12-24 — **Fünf Weihnachts-Töne für die Alerts, mittags.** Auf
+  Isors Wunsch kurz vor dem Stream. Per Skript selbst erzeugt, nichts
+  heruntergeladen: Glockenspiel-Töne und Schlittenglocken aus
+  Sinus-Schwingungen (`Weihnacht-Klingeln`, `-Glockenspiel`,
+  `-Schlitten`, `-Jingle`, `-Stille-Nacht`, je 1,8 bis 5,4 s, WAV).
+  Die zwei Melodien sind die ersten Takte von „Jingle Bells" (1857)
+  und „Stille Nacht" (1818), beide gemeinfrei. Abgelegt in
+  `overlay\assets\sounds` und im Ton-Ordner der laufenden 3.5. Die
+  laufende 3.5 listet sie. **Geprüft:** nur gemessen (Pegel, sauberer
+  Anfang und Schluss, die Melodie-Töne an der richtigen Stelle).
+  **Nicht geprüft:** der Klang selbst. Claude kann nicht hören, Isor
+  hört Probe. Die Zuordnung zu den Alerts wählt Isor im Fenster.
+- 2026-12-24 — **Weihnachts-Töne, zweite Fassung, und zugewiesen,
+  mittags.** Isor fand die ersten Töne nicht schön und bat um Töne,
+  die zu den einzelnen Alerts passen. Neu erzeugt mit weichem
+  Celesta-Klang (FM), einer großen Glocke, leisen Schlittenglocken,
+  einem warmen Akkord darunter und einem Hall aus vielen leisen
+  Echos. Sieben Töne, die fünf alten Namen sind überschrieben (die
+  erste Fassung liegt nur noch im Arbeitsordner der Session), neu
+  dazu `Weihnacht-Raid` (Anfang von „Deck the Halls") und
+  `Weihnacht-Ziel` (Anfang von „Joy to the World", 1839). Auf Isors
+  Zuruf im laufenden 3.5 zugewiesen, über die Einstell-Adresse des
+  Fensters, nur die Ton-Felder geändert: Follower Klingeln · Abo
+  Glockenspiel · Abo verlängert Stille Nacht · Abos verschenkt
+  Jingle · Raid Raid · Ziel erreicht Ziel · Bits 1 und 100 Schlitten,
+  1000 Glockenspiel, 2000 Jingle · „Ziel gestartet" bleibt stumm.
+  Vorher standen dort für Abos verschenkt und Abo verlängert
+  `Subscriber-Brave-Brave`, für Raid `Raid-Brave-Brave`, für Ziel
+  erreicht `Donation-Brave-Brave`. **Nicht geprüft:** der Klang,
+  Claude kann nicht hören.
+- 2026-12-24 — **Weihnachts-Töne wieder abgewählt, kurz vor dem
+  Stream.** Isors Urteil nach dem Anhören: unangenehm und teils zu
+  hoch, bei mehreren Alerts hintereinander zu anstrengend. Auf seinen
+  Zuruf wieder die gewohnten Töne zugewiesen: Follower
+  `Follow-Brave-Brave` · Abo, Abo verlängert und Abos verschenkt
+  `Subscriber-Brave-Brave` · Raid `Raid-Brave-Brave` · Ziel erreicht
+  `Donation-Brave-Brave` · alle Bits-Stufen `Cheer-Brave-Brave` ·
+  „Ziel gestartet" stumm. Eigener Fehler dabei: zuerst die
+  Programm-Vorgabe eingesetzt, die „kein Ton" heißt. Dadurch waren
+  für weniger als eine Minute alle Alerts stumm, vor dem Stream,
+  gleich bemerkt und behoben. Die sieben Weihnachts-Dateien liegen
+  noch im Ton-Ordner und in der Auswahl. **Offen:** ob Isor sie
+  behalten will, und falls später neue Töne: tiefer, kürzer, ohne
+  Melodie, und am Ohr geprüft statt nur gemessen.
+- 2026-12-24 — **Alert-Lautstärke in OBS angeglichen, kurz vor dem
+  Stream.** Isor hatte die Alerts in Zocken auf angenehm gestellt und
+  bemerkt, dass Start, Pause und Ende nicht mitziehen. Grund: zwei
+  OBS-Quellen mit je eigenem Regler (`Streamwerk Alerts` für Zocken
+  und Dev, `Streamwerk Alerts Szene` für Start, Pause, Ende). Auf
+  Isors Zuruf in OBS selbst gesetzt, über „Erweiterte
+  Audioeigenschaften": `Streamwerk Alerts Szene` von −18,5 dB auf
+  −41,0 dB, den Wert, den `Streamwerk Alerts` in dem Moment hatte.
+  Sonst nichts geändert, der Haken „Nur aktive Quellen" steht wieder.
+  **Merkposten:** Zwei Regler für dieselbe Sache laufen wieder
+  auseinander, sobald Isor einen verstellt. Ob es bei zwei Quellen
+  bleiben muss, ist nach dem Stream zu klären.
+- 2026-12-24 — **OBS-Quelle umbenannt: `Streamwerk Alerts Szene`
+  heißt jetzt `Alerts Szene`.** Der vorige Eintrag traf Isors Frage
+  nicht ganz: Er suchte den Alert-Regler in Start, Pause und Ende im
+  Audiomixer und fand ihn nicht, weil OBS den langen Namen zu
+  „Stream... Szene" kürzte. Der Regler war in allen fünf Szenen da.
+  Nach Rückfrage (Klickfeld) umbenannt, in OBS selbst. Der neue Name
+  steht im Mixer ungekürzt. Im Streamwerk-Code hängt nichts an dem
+  Namen (gesucht in cs, js, json, md). Ältere Einträge nennen die
+  Quelle noch beim alten Namen.
+- 2026-12-24 — **Erster eigener Stream: Start erkannt.** Um 12:56:13
+  kam Twitchs Meldung „Stream läuft", die Aufzeichnung startete, der
+  Takt ging auf 30 s (Protokoll von Version 3.5 aus `releases\v3.5`).
+  Davor lief der Countdown über 600 s ab 12:54:37.
+- 2026-12-24 — **Chat-Quellen in OBS: Kopfzeile nicht mehr per CSS
+  ausgeblendet, im laufenden Stream.** Isors Meldung: Der Chat geht in
+  OBS nicht ganz. Befund: Das eigene CSS der Quellen `Chat` und
+  `Chat Szenen` blendete Twitchs Kopfzeile aus (40 px, an der Seite
+  gemessen), und der Zuschnitt in den Szenen nahm oben zusätzlich
+  42 px weg. Twitch füllt den Chat von oben, also fielen die ersten
+  ein bis zwei Zeilen weg. Auf Isors Go (Klickfeld „Jetzt ändern") in
+  beiden Quellen aus der zweiten CSS-Zeile `.stream-chat-header, `
+  gestrichen, es bleibt `.chat-input { display: none !important; }`.
+  Platz, Größe und Zuschnitt sind unverändert. Gesetzt über OBS'
+  Fernsteuer-Anschluss mit einem Wegwerf-Skript, weil sich OBS'
+  Knöpfe im Hintergrund nicht bedienen ließen. Der Stream lief weiter.
+  Beleg: Bild der Quelle `Chat Szenen` aus OBS, die Kopfzeile steht
+  wieder in den obersten 40 px. **Nicht geprüft:** die Quelle `Chat`
+  in Zocken und Dev (außerhalb ihrer Szene liefert OBS ein leeres
+  Bild).
+- 2026-12-24 — **Chat in OBS bleibt leer: Twitchs Chat-Seite verbindet
+  sich nicht.** Isors Testzeile nach der CSS-Änderung kam im Rahmen
+  nicht an, das Bild der Quelle `Chat Szenen` zeigt Kopfzeile und eine
+  leere Liste. Die CSS-Änderung war damit richtig, aber nicht die
+  Hauptursache. Gegenprobe in Claudes eigenem Browser, unangemeldet:
+  Dieselbe Adresse bleibt dauerhaft bei „Verbindung zum Chat" und
+  zeigt keine Zeile, auch nach abgelehnter Cookie-Abfrage. Eine
+  unangemeldete Lese-Verbindung zu Twitchs Chat-Server aus derselben
+  Seite heraus klappte dagegen sofort (Antwort „Welcome, GLHF!"). Das
+  Netz ist also frei, die Seite selbst baut die Verbindung nicht auf.
+  OBS' Protokoll nennt zu den Chat-Quellen keinen Fehler. **Nicht
+  geprüft:** die Statuszeile in OBS selbst, sie liegt im ausgeblendeten
+  Eingabefeld. Der Schluss von Claudes Browser auf OBS ist eine
+  Annahme. **Offen:** wie der Chat ins Bild kommt, Isors Entscheidung.
+- 2026-12-24 — **Chat in OBS läuft: die Quellen zeigten auf den alten
+  Kanalnamen.** Isors Frage, ob die Adresse der Quelle falsch ist, traf
+  es: In `Chat` und `Chat Szenen` stand `isor_dev`, der Kanal heißt
+  seit der Umbenennung `rosidev` (so ist auch Streamwerk angemeldet).
+  Der Schluss im vorigen Eintrag war damit falsch: Die Seite verbindet
+  sich unangemeldet sehr wohl, nur nicht mit einem Kanal, den es nicht
+  mehr gibt. Claude hatte die Adresse zweimal gelesen und den Namen
+  nicht gegen den Kanal gehalten. Auf Isors Ja im laufenden Stream
+  geändert, wieder über OBS' Fernsteuer-Anschluss: Adresse in beiden
+  Quellen auf `rosidev` · dazu eine CSS-Zeile, die die Rangliste der
+  Geschenk-Abos unter der Kopfzeile ausblendet (71 px, sie hätte gut
+  ein Viertel des Rahmens belegt; nur wirksam, wenn es die Rangliste
+  gibt). Beleg: Bild der Quelle `Chat Szenen` und OBS-Vorschau der
+  Szene Start, die Begrüßungszeile steht oben im Rahmen. **Nicht
+  geprüft:** die Quelle `Chat` in Zocken und Dev · eine Zeile eines
+  Zuschauers · lange Zeilen am rechten Rand. **Offen:** ob Isor die
+  Rangliste im Rahmen haben will.
+- 2026-12-24 — **Erster eigener Stream durchgelaufen: 10 h 34 min,
+  Version 3.5, Weihnachtsversion.** Nach dem Stream aus den
+  Protokollen gelesen, nichts geändert.
+  *OBS* (`2026-12-24 12-11-39.txt`): Start 12:55:56, Stopp 23:30:28 ·
+  2 284 282 Bilder ausgegeben · 1 082 verzögert durch Render-Verzug
+  (0,0 %) · 1 759 vom Encoder ausgelassen (0,1 %) · keine Zeile zu
+  Bildern, die das Netz verloren hat (OBS schreibt sie nach Claudes
+  Kenntnis nur, wenn es welche gab).
+  *Streamwerk* (`streamwerk.log`, Datei
+  `2026-12-24_1255_319879920997.jsonl`): Start über Twitchs Meldung
+  12:56:13 · 1 Startzeile, 1 261 Messpunkte, größter Abstand 30,6 s,
+  also keine Lücke · Zuschauer 0 bis 4, im Schnitt 2,05 · Follower 62
+  am Anfang und am Ende · stündliche Token-Prüfung elfmal „ok" (13:25
+  bis 23:25) · Ende: Twitchs Meldung „offline" 23:30:46, „stream
+  ended, file complete" 23:32:16, danach wieder Abfrage alle 300 s.
+  *Erste echte Twitch-Meldung:* ein Abo um 16:12:55, vier Sekunden
+  später die Ziel-Meldung; in der Stream-Datei steht das Abo mit
+  16:12, auf die Minute, wie vorgesehen.
+  *OBS-Sammlung:* `Streamwerk.json` wurde beim Beenden gespeichert,
+  beide Chat-Quellen stehen dort auf `rosidev`. In der unbenutzten
+  Sammlung `Neuer_Versuch.json` steht der alte Name noch einmal.
+  *Nebenbefund:* Die Chat-Quellen schreiben bei jedem Laden Fehler
+  „unauthenticated" ins OBS-Protokoll (Twitchs Seite fragt Dinge ab,
+  die nur angemeldet gehen). Der Chat lief trotzdem, Annahme: harmlos.
+  **Nicht geprüft:** ob der Alert zum Abo im Bild und im Ton richtig
+  und nur einmal kam · die Quelle `Chat` in Zocken und Dev · die Last
+  neben dem Spiel als Zahl aus OBS' Statistik-Fenster (die drei Zahlen
+  oben sind die Summe über den ganzen Stream). Alle drei sind Isors
+  Blick aus dem Stream.
+- 2026-12-24 — **Alert zur ersten echten Twitch-Meldung: einmal, mit
+  Bild und Ton.** Isors Antwort nach dem Stream auf die Frage zum Abo
+  von 16:12. Twitchs eigene Alert-Quelle war in allen fünf Szenen
+  ausgeblendet. Der Verdacht auf einen doppelten Alert-Ton aus
+  Version 3.5 hat sich bei dieser einen Meldung nicht gezeigt.
+  **Nicht geprüft:** Follow, Cheer und Raid als echte Meldung.
+- 2026-12-26 — **Werkstatt-Monitor, erste Fassung mit der Karte.**
+  Erster Baustein des Teams-Laufs (DECISIONS dieser Schicht →
+  „2026-12-26 — Test: Agenten-Teams bauen Streamwerk, Isor schaut live
+  zu"). Neu: `SourceMap.cs`, `HubWorkshop.cs`, `werkstatt.html`,
+  `overlay\app\workshop`, `tools\werkstatt_melden.py`, Anschluss in
+  `HubHost.cs`. Prüfung ohne Korrekturrunde bestanden, Bau mit 0
+  Warnungen, rund 36 Minuten, 3 Agenten.
+- 2026-12-27 — **Werkstatt-Monitor, das Büro.** Zweiter Baustein, 12
+  Agenten, rund 2,8 Mio. Token. Neu: `WorkshopOffice.cs` und
+  `overlay\app\workshop\office`; zwei Symbole in `core.js`. Die erste
+  Prüfung hielt an: Der Benutzername kam über Pfade in anderer
+  Schreibweise ins Bild. Behoben, nach der Korrektur bestanden beide
+  Prüfer ohne sperrenden Fund. Bau mit 0 Warnungen, Dauerlauf von 12
+  Minuten mit 11 Figuren ohne Fehler. Die Zuschau-Zentrale auf Port
+  5511 zeigt das Büro seit dem Morgen, per Bildschirmfoto geprüft.
+  **Offen:** Isors Blick · nichts davon liegt in `app` oder in einem
+  Release.
+  *Kleine Funde, nicht behoben:* ein bestimmtes Sonderzeichen (U+FFFE)
+  im Namen ergibt Fehler 500 statt 400 · Namen wie „Design-0" liest die
+  Seite anders als die Zentrale · nach 100 Meldungen in 2 Sekunden
+  braucht das Bild 60 bis 90 Sekunden bis zum richtigen Stand · Schilder
+  verdecken sich im Gedränge kurz. Rund siebeneinhalb Stunden des Laufs
+  waren Stillstand (`Kern/STOERUNGEN.md`, 2026-12-26).
+- 2026-12-27 — **Eigener Chat gebaut und geprüft, Version 3.6.** Dritter
+  Baustein des Teams-Laufs, 9 Agenten, 47 Minuten, rund 2,1 Mio. Token
+  (DECISIONS dieser Schicht → „2026-12-27 — Eigener Chat statt Twitchs
+  Chat-Seite"). Neu: `HubChat.cs`, `ChatLine.cs`, `chat.html`,
+  `chat.css`, `chat.js`, im Fenster der Reiter „Chat im Bild" mit
+  Vorschau und Test-Knöpfen. Beide Prüfer ohne sperrenden Fund, keine
+  Korrekturrunde, Bau mit 0 Warnungen. Gemessen: Eine gelöschte Zeile
+  ist nach höchstens 1,6 ms an die Seite gemeldet, 300 Zeilen in 4,7 s
+  ergeben 11 Nachrichten. Mit ausgeschaltetem Rahmen sehen HUD und
+  Szenen Pixel für Pixel aus wie vorher. Zwei Bilder davon hat Claude
+  selbst angesehen, HUD und Fenster.
+  **Nicht geprüft:** echte Zeilen und echte Löschungen von Twitch ·
+  alles in OBS · ob ein eigenes Emote als Bild lädt.
+  *Kleine Funde, nicht behoben:* Eine Zeile nur aus unsichtbaren Zeichen
+  erscheint als leerer Eintrag · bei einem abgelehnten Bot-Namen wird die
+  Kopfzeile der Karte eng.
+- 2026-12-27 — **Teams-Lauf auf Isors Wunsch angehalten, Baustein 4
+  ohne Prüfung.** Isors Grund: kein Überblick mehr, und die Uni geht
+  vor. Fertig und geprüft sind drei von fünf Bausteinen (Monitor, Büro,
+  Chat). Baustein 4 „Verlässlich verbunden" (Version 3.7) ist gebaut:
+  Start ohne Netz, neu anmelden im Fenster ohne Neustart, Leitung zu
+  Twitch verbindet sich selbst wieder. Der Entwickler meldet 438 Proben
+  ohne Fehler, alle nur gegen ein nachgebautes Twitch. Angehalten wurde
+  während der Zusammenführung. Der Stand baut mit 0 Warnungen, das hat
+  Claude nach dem Anhalten selbst geprüft.
+  **Nicht geschehen:** die Zusammenführung zu Ende · beide neutralen
+  Prüfer · ein Start mit der echten Anmeldung · ein Blick ins echte
+  Programmfenster · Baustein 5.
+  *Aufgehoben:* Plan, Berichte, nachgebautes Twitch und Proben liegen in
+  den Sitzungsnotizen der App
+  (`side-session-notes\local_1e1b322f-…\streamwerk-baustein-4`).

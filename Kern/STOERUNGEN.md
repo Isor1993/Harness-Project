@@ -1859,3 +1859,27 @@ Scratchpads; jeder Befehl, der fragen könnte, wird vorher einmal im
 Beisein von Isor ausgeführt. Dazu schreibt Claude alle 30 Minuten eine
 Zeile mit Uhrzeit in seine Notizen, damit ein Stillstand am Morgen
 sofort sichtbar ist.
+
+### 2026-12-26 — Teams-Lauf stand über Nacht still, Wiederholungsfall
+
+**Was:** Im Lauf der Agenten-Teams an Streamwerk ging um 22:14 ein
+Befehl des Prüfers hinaus und kam um 05:39 zurück. Dazwischen lief
+nichts. Zwei kürzere Stillstände (38 und 19 Minuten) gab es am selben
+Abend. Am nächsten Morgen wartete ein Befehl von Claude selbst von etwa
+05:50 bis 11:30: ein Skript, das vier Harness-Dokumente beschrieb. Baustein 3
+war seit 06:29 fertig, der nächste begann deshalb fünf Stunden zu spät.
+**Ursache:** Die drei Befehle der Agenten beendeten eine Probe-Zentrale
+mit `taskkill`, alle vier liefen am Ende fehlerfrei durch. Sie haben also
+gewartet. Dass eine Rückfrage der App offen stand, ist daraus
+geschlossen und nicht beobachtet. Der Auftragstext der Agenten verlangte
+genau dieses Beenden über die Prozessnummer.
+**Regel:** Fehlt weiter. Der Vorschlag aus dem früheren Eintrag
+(Befehlsarten vorher in Isors Beisein ausprobieren) stand in Claudes
+Gedächtnis und wurde vor dem Start nicht angewendet.
+**Wiederholung:** 2026-12-24 — „Nacht-Auftrag stand sieben Stunden still".
+**Stand:** offen — für diesen Lauf geändert: Die Agenten starten Proben
+als Hintergrundaufgabe und beenden sie mit dem Werkzeug dafür. Ein
+Wächter meldet Claude, wenn 20 Minuten lang kein Agent etwas schreibt.
+Claude startet erst den nächsten Baustein und schreibt danach Doku, nur
+mit dem Bearbeiten-Werkzeug und nicht per Skript.
+Die allgemeine Regel entscheidet Isor.

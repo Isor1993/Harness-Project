@@ -1038,3 +1038,106 @@ Von Claude: jede einzelne Gestaltungs-Entscheidung.
 Verworfen: ein Schalter „Erklärungen zeigen" (noch eine Einstellung;
 stattdessen ist jede Erklärung auf eine kurze Zeile gekürzt und steht
 in der geöffneten Karte) · Seiten zusammenlegen.
+
+## 2026-12-26 — Test: Agenten-Teams bauen Streamwerk, Isor schaut live zu
+
+**Was:** Isor lässt Streamwerk von drei Teams weiterentwickeln (Design,
+Entwicklung, neutrale Prüfung). Die Teams entscheiden selbst, er sieht
+über einen Monitor zu „wie bei einem Film". Reihenfolge: zuerst der
+Monitor, danach Streamwerk selbst. Schluss nach fünf Bausteinen.
+**Warum:** Das Wochenkontingent bis zum 2026-12-30 war fast unbenutzt,
+und Isor wollte die Arbeitsweise ausprobieren.
+**Regeln für den Lauf:**
+- Ein Baustein nach dem anderen: Design, Bau, Prüfung, höchstens eine
+  Korrekturrunde. Besteht er dann nicht, hält der Lauf an.
+- Zwei Prüfer auf Fable, einer für Code und Regeln, einer für Aussehen
+  und Bedienung. Sie haben nichts davon entworfen oder gebaut.
+- Kein Commit, nichts wird gelöscht, `app` bleibt unberührt, nichts
+  löst in OBS oder bei Twitch etwas aus. Geprobt wird auf den Ports
+  5512 bis 5517; Isors Zuschau-Zentrale läuft auf 5511.
+**Abweichung von der Arbeitsteilung:** „Block für Block mit seinem Go"
+entfällt für diesen Lauf. Alles daraus ist bis zu Isors Durchgang ein
+Vorschlag.
+Von Isor: der Auftrag, die drei Teams, die Reihenfolge, fünf Bausteine,
+Fable als Prüfer, mehrere Agenten je Team. Von Claude: die Regeln.
+
+## 2026-12-26 — Werkstatt-Monitor: Büro von oben und Karte der Dateien
+
+**Was:** Eine Seite `werkstatt.html` in der Zentrale mit zwei Ansichten.
+*Büro* (öffnet zuerst): Vogelperspektive mit Räumen für Design,
+Entwicklung und Prüfung, Kaffeeküche und Regal „Fertig"; jede Figur ist
+ein echter Agent, der läuft, tippt, spricht und beschriftete Ordner
+weitergibt. *Karte*: die Quelldateien mit ihren Verbindungen, die gerade
+geänderte Datei leuchtet.
+**Warum:** Isor will beim Bauen zusehen und Veränderungen und
+Zusammenhänge erkennen, ohne Code oder Chatverlauf zu lesen.
+- **Nichts ist erfunden.** Dateiänderungen meldet ein Hook von Claude
+  Code, der `tools/werkstatt_melden.py` aufruft; Sätze, Übergaben und
+  Feierabend melden die Agenten mit demselben Skript. Gemeldet werden
+  Dateiname und Zeilenzahlen, nie der Inhalt.
+- **Die Zentrale führt Buch, die Seite spielt nur vor.** Nach dem
+  Neuladen steht das Büro sofort richtig. Verworfen: die Seite rechnet
+  den Stand aus den letzten 300 Ereignissen aus, dann gehen alte Ordner
+  und Zahlen verloren.
+- **Der Hook steht in `.claude/settings.local.json`** des Harness, nicht
+  in der ausgelieferten `settings.json`: Bis März 2027 wird der Harness
+  benutzt und nicht umgebaut.
+- **Pfade werden gekürzt**, der Windows-Benutzername dieses Rechners
+  wird ersetzt („Nichts Geheimes im Bild", `LEITPLANKEN.md`).
+**Verhältnis zum Reiter „Aufbau":** Die Karte setzt die Idee aus
+„2026-12-23 — Reiter ‚Aufbau' als lebende Karte" als eigene Seite um.
+Die Meldung, die durch die Stationen läuft, und der Platz im Fenster
+fehlen.
+Von Isor: Zuschauen als Ziel, die Firma mit Abteilungen, die
+Chibi-Figuren, die Vogelperspektive, die sichtbare Übergabe. Von den
+Teams: alle Einzelheiten.
+Verworfen: eine Seitenansicht mit drei Zimmern (Claudes erste Skizze,
+von Isor korrigiert) · eine schwebende Karte für Einzelheiten, sie
+verdeckt das Büro.
+
+## 2026-12-27 — Eigener Chat statt Twitchs Chat-Seite
+
+**Was:** Streamwerk zeichnet den Chat selbst: in den Rahmen „Chat-Log"
+von HUD, Start, Pause und Ende sowie als freie Seite `chat.html` für
+Szenen ohne Rahmen. Der Schalter für die Rahmen ist ab Werk aus, damit
+nichts doppelt steht, solange Twitchs Chat noch in OBS liegt.
+**Warum:** Im Stream vom 2026-12-24 zeigte Twitchs Seite den Chat erst
+nicht und dann abgeschnitten (alter Kanalname, Kopfzeile, Rangliste).
+Entschieden von den Teams:
+- **Die Zentrale schickt immer die ganze aktuelle Liste.** Neuladen,
+  Wiederverbinden, Löschen und Sperren sind dann derselbe Fall, und
+  nichts steht doppelt. Verworfen: einzelne Hinzufügen- und
+  Lösch-Aufträge.
+- **Fällt die Leitung aus, leert sich der Chat sofort.** Twitch liefert
+  verpasste Löschungen nicht nach. Preis: Nach einem Abriss ist der Chat
+  kurz leer.
+- **Höchstens 60 Zeilen und 10 Minuten, nur im Arbeitsspeicher**
+  („Chat nur live", `LEITPLANKEN.md`). Löschen, Sperren und Leeren
+  kommen über drei weitere Twitch-Themen, ein neues Recht ist nicht
+  nötig.
+- **Nur Emotes des eigenen Kanals sind Bilder**, alle anderen stehen als
+  Wort da. Grund ist die Leitplanke „Eigene oder lizenzierte Bilder".
+  **Offen:** ob Isor sie für den Chat lockern will.
+- **Eine Probe-Zentrale zeigt nur erfundene Zeilen.** So kann kein Bild
+  aus einer Probe einen echten Zuschauer zeigen.
+- **Versionsnummer 3.6**, weil sich Seiten in OBS nur bei neuer Nummer
+  selbst neu laden.
+Von Isor: der Baustein „Eigener Chat" steht seit Langem in der ROADMAP.
+Von Claude: dass er jetzt an der Reihe war.
+
+## 2026-12-27 — Emotes der Zuschauer erscheinen im Chat als Bild
+
+**Was:** Im Chat werden alle Emotes als Bild gezeigt, auch die fremder
+Kanäle und Twitchs eigene. Sie laden live von Twitch und werden nicht
+gespeichert; lädt eins nicht, steht das Wort da. Löst den Punkt „Nur
+Emotes des eigenen Kanals sind Bilder" aus dem vorigen Eintrag ab. Die
+Leitplanke „Eigene oder lizenzierte Bilder" hat dafür eine Ausnahme.
+**Warum:** Isor selbst benutzt keine fremden Emotes, seine Zuschauer
+aber wahrscheinlich schon, sie bringen sie aus anderen Kanälen mit. Der
+Chat zeigt nur, was sie geschrieben haben; geschmückt wird das Overlay
+damit nicht.
+**Bekannte Unsicherheit:** Laut Design-Team zählt Twitchs
+Entwickler-Vertrag die allgemeinen Emotes nicht zum ausdrücklich
+freigegebenen Material. Ein Verbot der Anzeige im Chat wurde nicht
+gefunden; Claude konnte den Vertragstext am selben Tag nicht öffnen.
+Von Isor: die Entscheidung. Von Claude: der Wortlaut der Ausnahme.
