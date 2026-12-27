@@ -3997,3 +3997,48 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   Warnung hinzunehmen. **Hilfe:** keine am Code, der Code kam ganz von
   Claude. **Stütze:** ab dem Schalter auf eigene Ansage ohne Erklärteil
   („zu müde zum Lernen"), der Lernmodus lief also nur bis Block 2.
+- 2026-12-27 · Pathmakers TD, Wiedereinstieg Block 6 nach zwei Wochen
+  Pause. **Selbst:** von sich aus Unterricht vor dem Bauen verlangt;
+  aus dem Kopf richtig erklärt, warum ein geteiltes Strategie-Asset
+  keinen Zustand halten darf und warum die Restdauer in die Instanz
+  gehört statt ins Definition-Asset. **Hilfe:** der Unterschied
+  abstract gegen virtual saß nicht mehr (nur „virtual lässt sich
+  ändern"), Erklärung über Pflicht gegen Standardwert nötig.
+- 2026-12-27 · Pathmakers TD, Slow fertig (Monster-Anbau, On-Hit-Liste,
+  DealHit). **Selbst:** die Tempo-Rechnung in `Monster.Update` in einem
+  Zug getippt, obwohl nur der erste Handgriff verlangt war; den
+  Entwurf für `ApplyStatusEffect` (Parameter, Wache, Stack-Flag)
+  selbst benannt; von sich aus erkannt, dass der Effekt nicht in die
+  Angriffs-Strategie gehört (Strategie verteilt, Turm bestimmt das
+  Was), und die Liste statt des Einzelfelds vorgeschlagen; den
+  Schleifen-Fehler in `DealHit` nach einer Zahlentabelle selbst
+  gefunden. **Hilfe:** Auftrag „drei Handgriffe" war zu dicht, erst
+  die Fassung mit Warum und Einzel-Handgriff trug; beim
+  `GetType()`-Vergleich und beim fehlenden `Add` Schreibweise bzw.
+  Hinweis nötig. **Fehlerbild:** `TakeDamage` im Schleifen-Körper
+  statt dahinter (Schaden je Effekt statt je Treffer).
+- 2026-12-27 · Pathmakers TD, Gutachten-Fehler B1/B2/B5 und die
+  Rollback-Lücke. **Selbst:** Enum `MonsterState` statt bool
+  vorgeschlagen und nach FSM und Animations-Zustand gefragt, bevor
+  getippt wurde; die Reihenfolge „Zustand zuerst, Despawn zuletzt"
+  selbst begründet; `RemoveTowerWithRefund` und
+  `RememberFirstGoodPath` ohne Fehler getippt; den Fehler „Standardweg
+  wird vor der ersten Welle nicht repariert" beim Testen selbst
+  gefunden und die Diagnose bestätigt; die Bau-Regel „Türme nur bei
+  gültigem Weg" aus dem Kopf gewusst. **Hilfe:** Der B2-Testfall war
+  erst mit einem Raster in fünf Ständen nachstellbar; eine
+  Setz-Zeile in `ReachGoal` zunächst vergessen. **Fehlerbild:**
+  Tippfehler im Methodennamen (`Witch`), von Claude korrigiert.
+- 2026-12-27 · Pathmakers TD, Turm-Abriss und Turm-Vorschau (späte
+  Stunden). **Selbst:** Einzelklick statt Fegen für Türme entschieden
+  und begründet; `TryDemolishTower` bis auf ein Zeichen selbst
+  getippt; das Zielbild für Vorschau, Markieren und Auflöse-Effekt von
+  sich aus formuliert; bemerkt, dass die zwei Geister-Materialien
+  falsch benannt sind (Rot hieß Valid). **Hilfe:**
+  MaterialPropertyBlock brauchte eine zweite Erklärung über das
+  geteilte Material; `SetDemolishMark` erst nach dem Hinweis auf das
+  fehlende if/else richtig. **Fehlerbild:** Negation an der falschen
+  Zeile gesetzt (Aufrufer statt Abfrage). **Stütze:** auf eigene Ansage
+  („nicht mehr fit zum Coden") schrieb Claude `GetTower`, `MarkTower`,
+  `BuildGhost` und die Vorschau-Verdrahtung; die Unity-Handgriffe am
+  Prefab machte Isor großteils selbst.

@@ -22,15 +22,15 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-24 gegen 01:40 — Streamwerk: Weihnachtsversion
-gebaut und von Isor abgenommen, läuft in `app\`; erster Stream am 24.12.)*
+*(überschrieben 2026-12-27 abends — Pathmakers TD: Block 6 im Code zu,
+Türme abreißen und Turm-Vorschau gebaut.)*
 
-**Typ Brainstorm/Design, dann Development · Modell Fable 5.2 · Aufwand
-hoch** (Ausnahme auf Isors Zuruf, Kontingent bis 25.12.; danach Opus,
-hoch). Streamwerk: zuerst Isor fragen, wie der Stream mit dem
-Weihnachts-Overlay lief, und die Last in OBS messen. Dann Stufe 2 der
-OBS-Fernsteuerung („Szenen schalten" samt Befehls-Eingang), Design-Runde
-zuerst. Offenes: `Projekte/Streamwerk/ROADMAP.md`.
+**Typ Development, Design-Runde zuerst · Modell Opus · Aufwand hoch**
+(Isor darf auf Fable starten). Pathmakers TD: Schritt 3, Sieg und
+Niederlage samt Endszene; Isor schlägt zuerst vor. Offen aus Block 6
+nur Gefühlsrunde und Fragerunde.
+Stand und Reihenfolge: `Projekte/Pathmakers_TD/ROADMAP.md` → Stand
+2026-12-27. Streamwerk ruht: `Projekte/Streamwerk/ROADMAP.md`.
 
 ---
 

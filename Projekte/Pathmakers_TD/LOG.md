@@ -573,3 +573,18 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   Ebenfalls angemerkt: zu viele „, und“-Satzketten (38 Stellen). Im
   Text noch nicht geändert, für künftige Texte als Schreibregel
   übernommen. Neu hochladen entscheidet Isor.
+
+- 2026-12-27 — **Wiedereinstieg, Block 6 im Code zu, Gutachten,
+  Turm-Abriss und Turm-Vorschau.** Slow fertig: Monster-Anbau,
+  On-Hit-Liste am Turm-Steckbrief, Stapelgrenze; Sichttest bestanden.
+  Neutrales Gutachten über alle 70 Skripte (Fable-Agent, nur lesend):
+  19 Befunde, Architektur tragfähig
+  (`_HARNESS_Pathmakers_Gutachten.md`); B1, B2, B5, B6 behoben. Dazu
+  die Rollback-Lücke vor der ersten Welle (Isors Fund), Türme abreißen
+  per Einzelklick, Log-Zeilen im TowerNetMessenger, Markierung am Turm,
+  `BuildGhost` mit Vorschau-Prefab im Steckbrief; die zwei
+  Geister-Materialien trugen vertauschte Namen (Isors Fund) und sind
+  richtiggestellt. Sechs DECISIONS-Einträge vom 2026-12-27. Im Spiel
+  bestätigt: Slow, Rollback mit Turm, Rollback vor der ersten Welle,
+  Abriss, Markierung, Vorschau, auch die Turm-Vorschau wartender
+  Bauaufträge. Ohne eigenen Test: B1, B5, B6. Zeit: Grindstone-Stand bei Isor, hier nicht gemessen.

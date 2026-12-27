@@ -1018,3 +1018,35 @@ auf 2 s); GameLog-Zeilen im TowerNetMessenger (alle Abweisungen
 stumm); Demolish entfernt auch Türme (Remove-Brief + Turm-Layer im
 Demolish-Frame); Fragerunde am Blockende (Wiedervorlage:
 Position-gegen-Richtung, Wächter-Kette).
+
+### Slow fertig, Abriss, Vorschau — Block 6 im Code zu (2026-12-27)
+
+**Entschieden:** sechs DECISIONS-Einträge vom 2026-12-27 (Goldmaster-
+Linie · On-Hit-Liste · Stapelgrenze · Monster-Zustand als Enum ·
+Rollback mit Turm · Abriss, Markierung, Vorschau).
+
+**Gebaut von Isor** (geführt, Kommentare und Header Claude):
+Effekt-Schleife und `ApplyStatusEffect` im `Monster` (Stapelgrenze,
+ältester weicht) · `MaxStacks` in der `StatusEffectDefinition` ·
+`OnHitEffects` in der `TowerDefinition` · `TowerBase.DealHit`, alle
+drei Strategien rufen es · `MonsterState` samt Wächtern ·
+`RemoveTowerWithRefund` · Rollback reißt Türme ab ·
+`RememberFirstGoodPath` · `TryDemolishTower` ·
+`TowerBase.SetDemolishMark`.
+
+**Gebaut von Claude** (deklariert im Datei-Kopf, auf Isors Ansage):
+Log-Zeilen der Abweisungen im `TowerNetMessenger` · `GetTower` ·
+`MarkTower` im `BuildModeController` · `TileGhost` zu `BuildGhost`
+(mehrere Renderer, Pivot-Haken, geteilte Materialien) · Vorschau-Feld
+im Steckbrief und Verdrahtung im Turm-Werkzeug · Turm-Vorschau für
+wartende Bauaufträge in der `BuildOrderQueue` · Spieler-Obergrenze 4.
+
+**Review-Befunde** (je Station behoben): `TakeDamage` in der
+Effekt-Schleife von `DealHit` · fehlendes `Add` des neuen Effekts ·
+Negation in `TryDemolishTower` an der falschen Zeile · Zustands-Zeile
+in `ReachGoal` vergessen · `SetDemolishMark` ohne if/else · zweimal
+ein verirrtes `using NUnit` im `Monster`.
+
+**Offen in Block 6:** Gefühlsrunde (Single, Area, Chain mit und ohne
+Slow), Fragerunde (Wiedervorlage: Position-gegen-Richtung,
+Wächter-Kette).

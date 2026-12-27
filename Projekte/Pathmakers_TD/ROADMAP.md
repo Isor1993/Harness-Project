@@ -437,7 +437,9 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   Kassen-Ausgleich, Gerade-Linie-Regel im WanderRouter erstmals
   implementiert (vorher schlafender Crash bei kaputtem Weg). V1 ohne
   Turm-Erstattung; benannte Lücke: vor der ersten Welle kein
-  Rückfallpunkt. Die Turm-Erstattung kommt mit P-B7.
+  Rückfallpunkt. Die Turm-Erstattung kommt mit P-B7. **Beides
+  geschlossen am 2026-12-27** (DECISIONS → „Rollback: Turm weicht mit
+  Erstattung, früher Rückfallpunkt").
 - [x] **P-B7 · Erster Wächter** — **erledigt am 2026-11-17** (Beleg:
   LOG-Eintrag 2026-11-15/17; Gebautes, Zeiten und Erkenntnisse in
   `ABGABE_NOTIZEN.md` → „P-B7"; Solo-Tests grün: Platzieren mit
@@ -664,6 +666,26 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   steht schon auf 2 s. Nach der Fragerunde kommt die Gefühlsrunde mit
   allen vier Angriffsarten (Strategie im Asset des VillageArcher
   tauschen, er ist der einzige baubare Turm).
+  **Stand 2026-12-27, Block 6 im Code zu** (`REFACTOR_LOG.md` →
+  2026-12-27): Slow fertig und im Spiel bestätigt; statt einer
+  `SlowAttackStrategy` gibt es die On-Hit-Liste am Turm-Steckbrief
+  (DECISIONS 2026-12-27). Der Hinweis zum Startindex vom 2026-12-19
+  war überholt, die Schleife stimmte. Log-Zeilen im TowerNetMessenger
+  und Abriss von Türmen gebaut. Offen: Gefühlsrunde mit drei
+  Angriffsarten (mit und ohne Slow), Fragerunde.
+  **Reihenfolge bis 04.01.** (Isor, DECISIONS 2026-12-27): 1 Fehler
+  aus dem Gutachten (erledigt) · 2 Türme abreißen, Log-Zeilen
+  (erledigt) · 3 Sieg und Niederlage samt Endszene · 4 Turm-Katalog im
+  Netzweg (Befund B4), vier Turm-Rollen, Auswahl im Panel · 5 alle
+  Monster-Typen sendbar · 6 Mine mit pendelnden Arbeitern · 7 HUD und
+  Panels funktional · 8 Turm-Stufen, Monster-Rollen · 9
+  Spielgefühl-Kanten, Lade-Timeout · 10 Vier-Spieler-Test, Build an
+  die Tester.
+  **Gutachten:** B1, B2, B5, B6 behoben; B3, B4, B7 bis B19 noch nicht
+  durchgegangen (`_HARNESS_Pathmakers_Gutachten.md`).
+  **Merkposten:** Dreimal „Screen position out of view frustum (nan)"
+  beim Start aus `Camera.ScreenPointToRay`, ohne Folgen · Frage für
+  den Tester-Fragebogen: Wirkt der Rollback fair?
 - [ ] **P-T · Cheat-Tool für Playtests** — Editor-Tool, das den
   Spielstand zum Testen beeinflusst (Runde setzen, Tiles und Gold
   geben, Ähnliches). Entschieden am 2026-11-21: wird KI-geschrieben
@@ -682,6 +704,31 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   Theater je Rechner (kein NetworkObject je Schuss), aus einem
   Objekt-Pool statt Dauer-Instantiate; host-seitig
   `OverlapSphereNonAlloc`, sobald die Turmzahl wächst.
+- [ ] **P-O1 · Monster-Pooling** — Merkposten von Isor (2026-12-27),
+  fällig mit der technischen Politur Richtung Goldmaster: Monster
+  wiederverwenden statt je Spawn neu erzeugen (in den Pool zurück,
+  Position setzen, Komponenten an- und abschalten). Zuerst messen, ob
+  das Spawnen bei vielen Monstern überhaupt bremst. Zu klären: der
+  NGO-Weg für gepoolte Netz-Objekte, und was ein Monster beim
+  Wiederverwenden zurücksetzen muss (`MonsterState` auf Alive,
+  Effekt-Liste leeren, Leben, Wegpunkt-Index).
+- [ ] **P-O2 · Effekte sichtbar machen** — Merkposten aus dem
+  Slow-Baustein (2026-12-27), fällig mit der Optik-Phase: Ein
+  verlangsamtes Monster braucht ein Zeichen, am besten mit ablesbarer
+  Stapelzahl. Die Effekt-Liste lebt nur auf dem Host; für die Anzeige
+  auf den Gästen muss eine kleine Information übers Netz (etwa die
+  Stapelzahl als NetworkVariable am Monster).
+- [ ] **P-O3 · Turm-Vorschau und Abriss-Optik** — Isors Zielbild
+  (2026-12-27). **Gebaut am 2026-12-27:** Beim Abreißen färbt sich der
+  echte Turm (`TowerBase.SetDemolishMark`, MaterialPropertyBlock).
+  Dazu die Vorschau beim Platzieren: `TileGhost` heißt jetzt
+  `BuildGhost` und dient Kacheln wie Türmen, das Vorschau-Prefab steht
+  als Feld im Turm-Steckbrief (kein switch), getestet. Die
+  Markierungen wartender Bauaufträge (`BuildOrderQueue`) zeigen bei
+  Turm-Aufträgen die Turm-Vorschau; von Isor im Spiel bestätigt
+  (2026-12-27). **Offen, Optik-Phase:**
+  Hervorheben statt Einfärben (etwa Umriss) und ein Auflöse-Effekt,
+  wenn der Turm abgerissen wird.
 
 ## Meilenstein-Plan (Fertig-Linien und Inhalte)
 

@@ -3031,3 +3031,91 @@ angefangen daliegt.
 Verworfen: die Fertig-Linie 26.12. halten; ein fester Tagesplan.
 Entschieden von Isor (Reihenfolge und Richtung), Fertig-Linie auf
 Claudes Vorschlag.
+
+## 2026-12-27 — Code immer auf Goldmaster-Niveau, Mechaniken bis 04.01.
+
+Was: Der Code wird von Anfang an vollständig gebaut, so wie er zum
+Goldmaster stehen soll. Alpha, Beta und Goldmaster unterscheiden sich
+nur in Optik und Audio. Bis zum 04.01. stehen alle Mechaniken und
+Features im Code; danach kommen nur noch Feinschliff, Spielgefühl,
+Optik, Effekte, Audio und Assets. Anfang Januar spielen Tester.
+Reihenfolge bis dahin in zehn Schritten: `ROADMAP.md` → Stand
+2026-12-27.
+Warum: Ein spielbarer, runder Stand für den Playtest Anfang Januar;
+kein zweiter Code-Durchgang zwischen den Abgaben.
+Verworfen: je Abgabe ein eigener, kleinerer Code-Stand.
+Entschieden von Isor.
+
+## 2026-12-27 — On-Hit-Effekte als Liste am Turm-Steckbrief
+
+Was: Welche Status-Effekte ein Treffer auslöst, steht als Liste in der
+`TowerDefinition` (`OnHitEffects`). `TowerBase.DealHit` wendet erst die
+Effekte an, dann den Schaden. Die Angriffs-Strategien rufen nur noch
+`DealHit` und entscheiden allein, wer getroffen wird. Eine
+`SlowAttackStrategy` gibt es nicht. Das ändert die On-Hit-Naht vom
+2026-12-13.
+Warum: Ein Effekt gehört nicht zur Verteilung der Treffer (Isor). Mit
+der Liste kann jede Strategie mit jedem Effekt kombiniert werden, und
+ein Turm kann später mehrere Effekte tragen.
+Verworfen: `SlowAttackStrategy` als vierte Strategie · ein einzelnes
+Effekt-Feld statt einer Liste.
+Entschieden von Isor.
+
+## 2026-12-27 — Stapelgrenze: Haken plus Zahl im Effekt-Steckbrief
+
+Was: Die `StatusEffectDefinition` behält den Haken „stapelbar" und
+bekommt dazu eine Höchstzahl (`_maxStacks`). Nach außen gibt es eine
+Zahl `MaxStacks`: ohne Haken 1. Ist die Grenze erreicht, weicht der
+älteste Effekt derselben Art dem neuen. Schärft die Stack-Regel vom
+2026-12-13.
+Warum: Stapelbar ohne Grenze verlangsamt ein Monster immer weiter bis
+zum Stillstand.
+Verworfen: nur die Zahl ohne Haken · stapeln ohne Grenze.
+Entschieden von Isor.
+
+## 2026-12-27 — Monster-Zustand als Enum
+
+Was: Das Monster führt `MonsterState` (`Alive`, `Gone`) statt eines
+bool. Alles, was das Monster verändert, prüft zuerst auf `Alive`;
+`Die` und `ReachGoal` setzen `Gone` als erste Zeile. Benannte Naht:
+`Dying` für die Sterbe-Animation. Animationen führt Unitys Animator,
+die Anzeige von Effekten wird aus Zustand und Effekt-Liste abgeleitet
+und bekommt keinen eigenen Zustand.
+Warum: Befund B1 des Gutachtens (Treffer und Effekte auf ein Monster,
+das im selben Frame schon weg ist). Ein Enum wächst mit, ein zweiter
+bool nicht.
+Verworfen: bool-Flag · eine volle Zustandsmaschine mit eigenen Klassen
+(für ein Monster ohne eigene Entscheidungen zu groß).
+Entschieden von Isor.
+
+## 2026-12-27 — Rollback: Turm weicht mit Erstattung, früher Rückfallpunkt
+
+Was: Steht beim Rollback ein Turm auf einer Zelle des gemerkten Wegs,
+wird er abgerissen und zu 70 % erstattet, dann kommt die Kachel
+zurück. Abriss durch den Spieler und Rollback teilen sich einen Weg
+(`TowerNetMessenger.RemoveTowerWithRefund`). Der erste Rückfallpunkt
+wird vor der ersten Kachel-Änderung eines Gebiets gemerkt, nicht erst
+beim ersten Wellenstart. Schließt die benannte Lücke aus P-B6b.
+Warum: Befund B2 des Gutachtens, und Isors Fund im Spiel: Vor der
+ersten Welle zerstörte Start-Kacheln kamen nicht zurück.
+Verworfen: 100 % Erstattung (Isor erwog es, dann 70 % wie beim
+eigenen Abriss) · Turm stehen lassen und Weg drumherum.
+Offen für den Tester-Fragebogen: Wirkt der Rollback fair?
+Entschieden von Isor.
+
+## 2026-12-27 — Turm-Abriss per Einzelklick, Markierung am Turm, Vorschau im Steckbrief
+
+Was: Das Abriss-Werkzeug entfernt Türme mit einem Klick je Turm, ohne
+Fegen. Der Turm unter der Maus färbt sich selbst
+(`TowerBase.SetDemolishMark`, MaterialPropertyBlock). Beim Platzieren
+zeigt das Werkzeug ein Vorschau-Prefab, das als Feld in der
+`TowerDefinition` steht. `TileGhost` heißt `BuildGhost` und dient
+Kacheln wie Türmen.
+Warum: Fegen über Türme ist zu riskant, sie kosten Gold (Isor). Ein
+Feld im Steckbrief braucht keinen switch je Turmtyp. Der stehende
+Turm ist seine eigene Abriss-Vorschau.
+Verworfen: Laufzeit-Kopie des Turms mit getauschtem Material · Prefab
+je Turm über switch-case · Geisterbild über dem stehenden Turm.
+Für die Optik-Phase: Hervorheben statt Einfärben, Auflöse-Effekt
+(`ROADMAP.md` → P-O3).
+Entschieden von Isor.
