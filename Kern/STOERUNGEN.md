@@ -1910,9 +1910,10 @@ Review-Gate sagt nur, dass Claude ansagt, was er sieht.
 **Regel:** Lückenhaft. Gegenmittel: die Log-Zeilen in den Satz zur
 Arbeitsteilung aufnehmen. Gesucht per Stichwort, kein früherer Eintrag
 gefunden.
-**Stand:** offen
+**Stand:** offen — Punkt in `ROADMAP.md` (Kern), „Als Nächstes" (Isors
+Ja vom 2026-12-28).
 
-### 2026-12-28 — Empfehlung gegen einen bestehenden Beschluss, ohne ihn zu kennen
+### 2026-12-28 — Empfehlung gegen einen bestehenden Beschluss, ohne ihn zu kennen, Wiederholungsfall
 **Was:** In der Design-Runde zu Sieg und Niederlage empfahl Claude,
 einen Verbindungsverlust als Ausscheiden zu werten. Isor stimmte zu,
 der Entscheid stand schon in den DECISIONS der Schicht. Erst beim
@@ -1923,9 +1924,12 @@ ist wieder offen.
 **Ursache:** Vor der Empfehlung wurde in den DECISIONS nach
 „ausgeschieden" gesucht, nicht nach „Verbindungsverlust". Die Regel
 „Gezielt lesen" lässt offen, wonach vor einer Empfehlung gesucht wird.
-**Regel:** Fehlt. Vorschlag: vor einer Empfehlung, die eine Spielregel
-ändert, die DECISIONS der Schicht nach den Stichworten des Themas
-durchsuchen und den Treffer nennen. Ob sich das als fester Schritt
-fassen lässt, ist offen. Gesucht per Stichwort, kein früherer Eintrag
-gefunden.
-**Stand:** offen
+**Regel:** Fehlt. Derselbe Fehler stand schon einmal hier, damals vor
+dem Coden, diesmal in einer Design-Runde. Als Gegenmittel kommt nur ein
+fester Schritt in Frage: vor dem Schreiben eines DECISIONS-Eintrags die
+DECISIONS der Schicht nach den Stichworten des Themas durchsuchen und
+die Treffer im Eintrag nennen. Eine Prüfung in `pruefen.py` oder ein
+Hook fasst den Fehler nicht, weil er vor dem Schreiben liegt.
+**Wiederholung:** 2026-09-01 — „Gerüst widersprach einer bestehenden
+Entscheidung".
+**Stand:** offen — Punkt in `ROADMAP.md` (Kern), „Als Nächstes".

@@ -279,6 +279,22 @@ er benutzt statt gebaut — die Testphase läuft (`PLAN.md`).
   geschrieben"). Isors Ja vom 2026-12-23; umgesetzt wird beim
   Harness-Update, nicht vorher.
 
+- [ ] **Log-Zeilen in die Arbeitsteilung aufnehmen** — Der Satz zur
+  Arbeitsteilung in `CODE_GUIDELINES.md` nennt Header, Summaries und
+  Kommentare als Claudes Aufgabe, die Log-Zeilen fehlen. Am 2026-12-28
+  bekam Isor deshalb eine `GameLog`-Zeile als TODO (`STOERUNGEN.md`).
+  Isors Ja vom 2026-12-28.
+- [ ] **Beschluss-Suche als fester Schritt vor einem DECISIONS-Eintrag**
+  — Wiederholungsfall (`STOERUNGEN.md`, 2026-12-28 nach 2026-09-01): Eine
+  Empfehlung widersprach einem bestehenden Beschluss, den Claude nicht
+  gelesen hatte. Gegenmittel ist ein fester Schritt, kein weiterer
+  Regelsatz: vor dem Schreiben eines DECISIONS-Eintrags die DECISIONS
+  der Schicht nach den Stichworten des Themas durchsuchen und die
+  Treffer im Eintrag nennen. Wo der Schritt verankert wird, ist beim
+  Harness-Update zu entscheiden. Verwandt: „Sechster Punkt fürs
+  Review-Gate" unter „Später, nur bei Bedarf", der denselben Fehler vor
+  dem Coden abdeckt.
+
 ## Harness-Ausbau — die Pakete
 
 Beschlossen am 2026-11-26 (`Kern/DECISIONS.md` → „2026-11-26 —

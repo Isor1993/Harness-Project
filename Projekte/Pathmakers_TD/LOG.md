@@ -631,4 +631,5 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   bekannte NetworkVariable-Warnung kommt weiter einmal je Monster.
   Nicht getestet: mehrere Spieler. Isors Architektur-Frage (zu viele
   Einzelstellen): Die Gutachten-Befunde B3, B10 und B11 treffen sie,
-  das Rig-Objekt ist vertagt. Gemessene Zeit steht noch aus.
+  das Rig-Objekt ist vertagt. Gemessene Zeit (Grindstone, ab 12:22):
+  2 h 26.

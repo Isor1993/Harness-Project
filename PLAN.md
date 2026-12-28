@@ -30,7 +30,9 @@ starten). Pathmakers TD, Schritt 3 weiter: im `MatchReferee` Platz und
 Runde je Feld speichern, dann Schwelle und Partie-Zustand. Vor dem
 Feld-Abbau entscheidet Isor: Rig-Objekt (B3), Verbindungsverlust.
 Stand: `Projekte/Pathmakers_TD/ROADMAP.md` → Stand 2026-12-28. Offen vom
-Ende: Tafel „Status · Pathmakers TD" nachziehen, Grindstone-Zeit im LOG.
+Ende: Tafel „Status · Pathmakers TD" nachziehen; Knowledge-Seite
+schreiben (Isors Ja vom 28.12.: Ereignis-Kette von der Liste bis zum
+Zuhörer, dazu „ableiten statt doppelt speichern" an `CountSeats`).
 
 ---
 
