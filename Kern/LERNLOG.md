@@ -4068,3 +4068,34 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   falschem Zeichen (`< 0` statt ungleich 0; laut Gesprächsmitschnitt
   auch einmal `==` statt `!=` bei `Active`); in `CountSeats` fehlte
   zuerst die Abfrage, der Parameter blieb ungenutzt.
+- 2026-12-28 · Pathmakers TD, Ergebnis-Brett im `MatchReferee`
+  (nachmittags, mit Sprachsitzung) — **Selbst:** das Schreiben des
+  Ergebnisses im Handler ohne Hilfe gebaut (Zeile anlegen, Platz und
+  Runde von der `GameClock`, an Index `rigId - 1` aufs Brett); `Equals`
+  der Struct richtig gebaut und in eigenen Worten erklärt;
+  `GetSeatResult` nach Vorlage getippt und erklärt (leere Zeile oder
+  die des Spielers); von sich aus gefragt, ob ein Sammelobjekt je
+  Spieler oder eine Datenbank der bessere Ort wäre, und an den
+  vorhandenen Statistik-Schreiber erinnert; die Schwellen-Prüfung
+  `CheckMatchEnd` nach Einzel-TODOs in einem Zug richtig getippt
+  (Solo-Test grün); danach selbst beanstandet, dass
+  `HandleLivesChanged` und `CheckMatchEnd` zu viel auf einmal tun, und
+  Hilfsmethoden vorgeschlagen. **Hilfe:** die offene Entwurfs-Frage
+  zur Schwelle war zu abstrakt („voll durcheinander"), es ging erst
+  mit sechs Einzel-Handgriffen weiter; der erste
+  Entwurf ging an der Aufgabe vorbei (Werte „übers Ressourcenboard"
+  ändern, dann `DeductLives`), erst die Stationen-Tabelle zeigte, dass
+  ein Speicherort fehlt; `NetworkSerialize` brauchte mehrere Anläufe
+  und blieb nach eigener Aussage „sehr komplex"; die Feld-Zeile der
+  `NetworkList` erst mit Vorbild-Zeile und Tausch-Tabelle („Methode
+  oder?"); das Füllen in `OnNetworkSpawn` mit fertigem Block.
+  **Fehlerbild:** `seatResult.Place = row.Place`, den Variablennamen
+  aus der Erklärung statt des eigenen eingesetzt und rechts ein Feld
+  statt des Werts. **Stütze:** ab etwa 17 Uhr auf eigene Ansage
+  umgestellt (Claude schreibt, Isor entscheidet, Block für Block mit
+  Go): Schnappschuss, Endszenen-Zeile, Ereignis `MatchFinished` und
+  `MatchExit` schrieb Claude; Isor entschied die Host-Wartezeit (bis
+  kein Gast mehr verbunden ist, höchstens 3 s, einstellbar), fragte
+  nach, warum der Schnappschuss im Menü-Panel saß, und fand die
+  fehlende Referee-Referenz im Inspector anhand der Fehlertabelle
+  selbst.

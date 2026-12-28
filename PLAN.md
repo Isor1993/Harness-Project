@@ -22,17 +22,16 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-28 — Pathmakers TD: Schritt 3 begonnen, der
-MatchReferee erkennt die Null und rechnet den Platz aus.)*
+*(überschrieben 2026-12-28, abends — Pathmakers TD: Regel-Kern und
+Ausgang von Sieg und Niederlage stehen, im Solo bestätigt.)*
 
 **Typ Development · Modell Opus · Aufwand hoch** (Isor darf auf Fable
-starten). Pathmakers TD, Schritt 3 weiter: im `MatchReferee` Platz und
-Runde je Feld speichern, dann Schwelle und Partie-Zustand. Vor dem
-Feld-Abbau entscheidet Isor: Rig-Objekt (B3), Verbindungsverlust.
-Stand: `Projekte/Pathmakers_TD/ROADMAP.md` → Stand 2026-12-28. Offen vom
-Ende: Tafel „Status · Pathmakers TD" nachziehen; Knowledge-Seite
-schreiben (Isors Ja vom 28.12.: Ereignis-Kette von der Liste bis zum
-Zuhörer, dazu „ableiten statt doppelt speichern" an `CountSeats`).
+starten). Pathmakers TD, Schritt 3 weiter: Rest der Endszene, dann das
+Popup für den Verlierer; `MatchExit` in die Testarea hängen. Vor
+Feld-Abbau und Verlassen entscheidet Isor: Rig-Objekt (B3),
+Verbindungsverlust. Mehrspieler-Test ganz am Schluss. Stand und Liste:
+`Projekte/Pathmakers_TD/ROADMAP.md` → Stand 2026-12-28 (nachmittags).
+Offen vom Ende: Gegenmittel-Frage zur Störung „Sprach-Assistent".
 
 ---
 

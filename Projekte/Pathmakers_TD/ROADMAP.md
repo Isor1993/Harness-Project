@@ -716,6 +716,35 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   Systemliste `SYSTEME.md` kennt die Ordner Towers und Diagnostic noch
   nicht; die Artifact-Seite „System · Pathmakers-Karte" steht auf dem
   Stand von Mitte November.
+  **Stand 2026-12-28 (nachmittags), Regel-Kern und Ausgang stehen**
+  (DECISIONS, zwei weitere Einträge vom 2026-12-28; LOG): Gebaut und im
+  Solo bestätigt sind das Ergebnis-Brett im `MatchReferee` (Platz und
+  Runde je Feld), Schwelle und Partie-Zustand, das Ereignis
+  `MatchFinished`, der Schnappschuss mit Ausgeschiedenen, die
+  Endszenen-Zeile mit Platz und Runde und `MatchExit` (Quit und
+  Partie-Ende, der Host geht zuletzt). Gebaut, aber nur im Mehrspieler
+  prüfbar: die Sieger-Zeile. Der Prüfpunkt von oben ist geklärt: Die
+  Testarea hat keine Bretter, der `MatchReferee` gehört nur in die
+  GameWorld. **Offen:** Rest der Endszene (Überschrift „Gewonnen",
+  Sortierung nach Platz, Endrunde) · Popup für den Verlierer, wenn die
+  Partie weiterläuft · Verlassen als Ausscheiden (wartet auf Isors
+  Entscheidung zum Verbindungsverlust) · Feld-Abbau (wartet auf Isors
+  Entscheidung zum Rig-Objekt, B3) · `MatchExit` in der Testarea ans
+  GameNetwork-Objekt hängen, bis dahin schreibt der Quit-Knopf im Gym
+  einen Fehler. Claudes Vorschlag zur Reihenfolge, von Isor nicht
+  entschieden: Endszene und Popup vor dem Feld-Abbau, weil sie an
+  keiner offenen Entscheidung hängen.
+  **Mehrspieler-Test ganz am Schluss** (Isor, 2026-12-28): Partie läuft
+  nach dem ersten Ausscheiden weiter · endet beim letzten Aktiven ·
+  Platz und Runde kommen bei den Gästen an · die Sieger-Zeile stimmt ·
+  die Gäste wechseln von selbst in die Endszene und sehen alle Plätze ·
+  der Host geht zuletzt.
+  **Merkposten für die Refactor-Liste** (Isor, 2026-12-28): Hat der
+  `MatchReferee` zu viele Aufgaben? · `MatchSnapshot.Capture` bekommt
+  fünf Dinge übergeben, Kandidat für ein Bündel-Objekt. Dazu ein
+  Befund: Im Arbeitsbaum des Unity-Repos ist `Oswald Bold SDF.asset`
+  nach den Testläufen verändert (rund 1.500 Zeilen), ohne dass jemand
+  die Schrift angefasst hat.
 - [ ] **P-T · Cheat-Tool für Playtests** — Editor-Tool, das den
   Spielstand zum Testen beeinflusst (Runde setzen, Tiles und Gold
   geben, Ähnliches). Entschieden am 2026-11-21: wird KI-geschrieben

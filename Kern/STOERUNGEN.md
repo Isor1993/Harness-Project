@@ -1933,3 +1933,91 @@ Hook fasst den Fehler nicht, weil er vor dem Schreiben liegt.
 **Wiederholung:** 2026-09-01 — „Gerüst widersprach einer bestehenden
 Entscheidung".
 **Stand:** offen — Punkt in `ROADMAP.md` (Kern), „Als Nächstes".
+
+### 2026-12-28 — Editor-Puffer überschrieb Claudes Datei-Änderungen, Wiederholungsfall
+**Was:** Nach dem Umstellen des Reglers auf „Claude schreibt" (gegen
+17 Uhr) schrieb Claude Block für Block in `MatchReferee.cs`. Isors
+Code-Editor hielt die Datei mit einem älteren Stand offen und
+speicherte ihn darüber. Verloren gingen die öffentliche Konstante
+`NOT_PLACED` und das Ereignis `MatchFinished` samt An- und Abmeldung.
+Aufgefallen ist es zwei Blöcke später als Compiler-Fehler CS0122 in
+`EndSceneController.cs` (17:27). Claude trug beides neu ein und prüfte
+die anderen vier Dateien des Tages, dort fehlte nichts.
+**Ursache:** Zwei Schreiber auf derselben Datei, der spätere gewinnt.
+Bis zum Regler-Wechsel hatte Isor in der Datei getippt, sie blieb bei
+ihm offen. Die Hinweise „Datei neu laden" standen im Chat, Isor
+arbeitete über die Sprachsitzung. Die Reload-Regel in
+`Kern/CODE_GUIDELINES.md` hat Claude in dieser Session nicht gelesen
+(Eintrag „Review-Gate vor dem Coden ausgelassen" vom selben Tag).
+**Regel:** Vorhanden seit dem 2026-12-17 (Reload-Regel bei der
+Arbeitsteilung in `Kern/CODE_GUIDELINES.md`), nicht gegriffen. Ein
+weiterer Regelsatz scheidet nach der Wiederholungsregel aus. Fassbar
+wäre der Fehler über einen Hook, der sich nach Claudes Schreiben die
+Prüfsumme der Datei merkt und meldet, wenn die Datei danach auf einen
+älteren Stand zurückfällt. Die App meldet Änderungen von außen schon
+als Hinweis, unterscheidet aber nicht zwischen Isors Tippen und einem
+zurückgeschriebenen Altstand.
+**Wiederholung:** 2026-10-07 — „VS-Puffer überschrieb Claudes
+Datei-Änderungen".
+**Stand:** offen — Punkt in `ROADMAP.md` (Kern), „Als Nächstes".
+
+### 2026-12-28 — Review-Gate vor dem Coden ausgelassen, Wiederholungsfall
+**Was:** In der Development-Session zu Sieg und Niederlage hat Claude
+`Kern/CODE_GUIDELINES.md` nicht gelesen und das Review-Gate nicht
+durchgegangen. Gebaut wurden eine Struct, ein Enum, die neue Klasse
+`MatchExit` und Umbauten in vier Dateien des Unity-Repos. Ein Verstoß
+gegen eine Code-Regel ist nicht belegt, gegen die Regel-Datei geprüft
+hat den Code aber niemand. Aufgefallen ist es Claude beim Ende-Schritt.
+**Ursache:** Die Leseordnung beim Start nennt `CODE_GUIDELINES.md`
+nicht. Der Satz „Vor dem Coden: Review-Gate" steht in `WORKFLOW.md`
+beim Typ Development und wurde nach der Typ-Frage nicht in einen
+Handgriff übersetzt. Geschrieben wurde nach den Mustern im Bestand
+(`ResourceBoard`, `LivesBoard`, `GameClock`) statt gegen die Regel-Datei.
+**Regel:** Vorhanden (`WORKFLOW.md`, Typ Development), nicht
+angewandt. Das Gegenmittel vom 2026-10-31 („Review-Gate auch vor
+Claude-geschriebenen Stücken") ist Regeltext und hat denselben Fehler
+nicht verhindert. Fassbar wäre er über einen Hook, der vor dem ersten
+Schreiben in eine Code-Datei eines Projekt-Repos prüft, ob
+`CODE_GUIDELINES.md` in der Session gelesen wurde.
+**Wiederholung:** 2026-10-31 — „Dozenten-Regel in neuem Code verletzt,
+Review-Gate ausgefallen".
+**Stand:** offen — Punkt in `ROADMAP.md` (Kern), „Als Nächstes".
+
+### 2026-12-28 — Editor-Auftrag aus einem ungeprüften Merkposten, Wiederholungsfall
+**Was:** Beim Einstieg meldete Claude, der `MatchReferee` fehle in der
+Szene Testarea, und gab Isor den Auftrag, ihn dort ans
+GameNetwork-Objekt zu hängen. Erst rund eine Stunde später, vor dem
+ersten Test, sah Claude nach: In der Testarea liegt nur `MatchSetup`,
+`LivesBoard`, `ResourceBoard` und `GameClock` gibt es dort nicht. Der
+Referee hätte ohne Leben-Brett nur Fehlerzeilen geschrieben. Claude
+nahm den Auftrag zurück, Isor hatte ihn noch nicht ausgeführt.
+**Ursache:** Der Auftrag kam aus dem ROADMAP-Merkposten der Vorsession
+(„muss am GameNetwork-Objekt beider Szenen hängen"). Geprüft wurde
+nur, ob das Skript in der Szene steckt, nicht, ob seine Voraussetzungen
+dort vorhanden sind.
+**Regel:** Vorhanden als Gegenmittel der früheren Fälle (erst
+nachsehen, sonst die Unsicherheit benennen), nicht gegriffen.
+**Wiederholung:** 2026-12-23 — „Aussagen über Bestand und
+Fremdwerkzeug ungeprüft, Wiederholungsfall" (dort mit Verweis auf den
+2026-08-28).
+**Stand:** offen — als Prüfung oder fester Schritt lässt sich der
+Fehler nicht fassen: Urteilsfrage für das Harness-Update im März 2027.
+
+### 2026-12-28 — Sprach-Assistent erklärt mit Vorstellungs-Bildern
+**Was:** In der Sprachsitzung erklärte der Sprach-Assistent
+`NetworkSerialize` mit „Stell dir ein mehradriges Kabel … vor" und den
+`MatchSnapshot` als „Foto". Beim Foto fragte Isor nach („wir machen
+doch kein wirkliches Bild"). Die Hauptsession hatte das Wort „Foto"
+davor selbst in den Chat geschrieben und später ein weiteres Sprachbild
+benutzt („sägt an dem Ast"). Quelle für die gesprochenen Sätze ist der
+Gesprächsmitschnitt, ungeprüft.
+**Ursache:** Der Sprach-Assistent ist eine eigene Stimme neben der
+Session und gibt deren Antworten gekürzt und in eigenen Worten weiter.
+Ob er `CLAUDE.md` kennt, ist nicht belegt. Die Hauptsession sieht seine
+Sätze erst im Nachhinein. Beim „Foto" hat er ein Bild der Hauptsession
+übernommen.
+**Regel:** `CLAUDE.md` („Zeigen statt vorstellen lassen") und
+`WORKFLOW.md` gelten, haben in der Sprachsitzung nicht gegriffen. Ein
+Gegenmittel ist nicht benannt: Offen ist, ob sich der Sprach-Assistent
+über die Projekt-Anweisungen steuern lässt.
+**Stand:** offen

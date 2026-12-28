@@ -203,7 +203,15 @@ Seite ←  die B1-Stand-Zeile der Its-DOT-ROADMAP nennt die URL
 ### 📍 Status · Pathmakers TD
 ```
 URL      https://claude.ai/artifact/5JZCpkKe2MVnCC9R2ScuvJ
-Stand    2026-12-19 — Sichern-Nachzug (die Seite hing seit dem
+Stand    2026-12-28 — Ende-Nachzug: Block „Gerade in Arbeit" auf
+         Sieg und Niederlage (sechs gebaute Stationen, Rest der
+         Endszene, zwei wartende Entscheidungen, Mehrspieler-Test am
+         Schluss, Turm-System als Davor-Zeile), in der Richtungs-Karte
+         Türme „im Code zu seit dem 27.12." und Sieg und Niederlage
+         auf ▸, Kennzahl 11 Tage ab dem 28.12. Nicht angefasst: die
+         Stunden-Kennzahl (99:37 h, Stand 13.12.) und der Rest der
+         Seite. Vorher
+         2026-12-19 — Sichern-Nachzug (die Seite hing seit dem
          17.11. hinterher): Wochen-Karte durch „Richtung bis zur Alpha"
          ersetzt, Block „Gerade in Arbeit" auf das Turm-System,
          Klassennamen nach dem Refactor, P-B7/P2/P4 ✓, P-B8

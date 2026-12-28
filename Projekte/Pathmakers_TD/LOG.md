@@ -633,3 +633,22 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   Einzelstellen): Die Gutachten-Befunde B3, B10 und B11 treffen sie,
   das Rig-Objekt ist vertagt. Gemessene Zeit (Grindstone, ab 12:22):
   2 h 26.
+
+- 2026-12-28 — **Sieg und Niederlage, zweiter Abschnitt (nachmittags).**
+  Gebaut (DECISIONS, zwei weitere Einträge vom 2026-12-28): im
+  `MatchReferee` das Ergebnis-Brett (Struct `SeatResult` mit Platz und
+  Runde), die Schwellen-Prüfung samt Enum `MatchState`, die
+  Sieger-Zeile und das Ereignis `MatchFinished`; der `MatchSnapshot`
+  nimmt Ausgeschiedene auf, die Endszene zeigt Platz und Runde; neue
+  Klasse `MatchExit` als Ausgang für Quit und Partie-Ende. Bis gegen
+  17 Uhr tippte Isor die Logik, danach schrieb Claude Block für Block
+  mit Isors Go. Im Solo bestätigt: „Rig 1 takes place 1 in round 1",
+  „Match finished in round 1", die Endszene kommt von selbst und zeigt
+  „Player 1 (you)   Place 1   Round 1", der Knopf führt ins Hauptmenü;
+  dasselbe über den Mehrspieler-Start mit Isor allein. Nicht getestet:
+  mehrere Spieler (auf Isors Ansage ganz am Schluss). Unterwegs
+  überschrieb der Code-Editor einmal Claudes Änderungen
+  (Kern-STOERUNGEN). In der Szene GameWorld hängen `MatchExit` und die
+  `GameClock`-Referenz am GameNetwork-Objekt; die Testarea hat keine
+  Bretter und noch kein `MatchExit`. Gemessene Zeit (Grindstone, ab
+  15:30): 2 h 14; mit dem Vormittag 4 h 40 am Tag.

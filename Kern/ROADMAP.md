@@ -295,6 +295,23 @@ er benutzt statt gebaut — die Testphase läuft (`PLAN.md`).
   Review-Gate" unter „Später, nur bei Bedarf", der denselben Fehler vor
   dem Coden abdeckt.
 
+- [ ] **Hook gegen zurückgeschriebene Altstände** — Wiederholungsfall
+  vom 2026-12-28 (`Kern/STOERUNGEN.md`, „Editor-Puffer überschrieb
+  Claudes Datei-Änderungen", erster Fall 2026-10-07). Die Reload-Regel
+  in `Kern/CODE_GUIDELINES.md` hat nicht gehalten. Gegenmittel ist ein
+  Hook, kein weiterer Regelsatz: nach Claudes Schreiben in eine
+  Projektdatei die Prüfsumme merken und melden, wenn die Datei danach
+  auf einen älteren Stand zurückfällt. Ob das mit den Hook-Ereignissen
+  der App geht, ist beim Harness-Update zu prüfen.
+- [ ] **Hook vor dem ersten Code-Schreiben: Review-Gate gelesen?** —
+  Wiederholungsfall vom 2026-12-28 (`Kern/STOERUNGEN.md`, „Review-Gate
+  vor dem Coden ausgelassen", erster Fall 2026-10-31). Das Gegenmittel
+  vom 2026-10-31 war Regeltext und hat nicht gehalten. Gegenmittel ist
+  ein Hook oder ein fester Schritt nach der Typ-Frage: Vor dem ersten
+  Schreiben in eine Code-Datei eines Projekt-Repos prüfen, ob
+  `Kern/CODE_GUIDELINES.md` in der Session gelesen wurde. Zuschnitt
+  beim Harness-Update.
+
 ## Harness-Ausbau — die Pakete
 
 Beschlossen am 2026-11-26 (`Kern/DECISIONS.md` → „2026-11-26 —

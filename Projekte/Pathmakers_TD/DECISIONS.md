@@ -3285,3 +3285,81 @@ Vorschlag).
 Offen, von Isor vertagt: ein Rig-Objekt je Spielfeld vor dem
 Feld-Abbau (Gutachten, Befund B3).
 Entschieden von Isor.
+
+## 2026-12-28 — Ergebnis-Brett im MatchReferee: Struct-Zeile, Schwelle, Sieger-Zeile
+
+Was: Platz und Runde je Feld liegen als eigenes Brett im
+`MatchReferee`: eine `NetworkList` mit der Struct-Zeile `SeatResult`
+(Platz, Runde), eine Zeile je Spieler, Index = `rigId - 1`. Solange ein
+Feld spielt, steht der Platz auf `NOT_PLACED` (0) und die Runde auf 0.
+Die Runde kommt beim Ausscheiden aus `GameClock.GetRoundNumber`. Der
+Zustand der Partie ist das Enum `MatchState` (Running, Finished) als
+synchronisierter Wert am Referee. Die Schwelle rechnet `GetEndSeats`
+aus der Zahl der gestarteten Plätze: Im Solo endet die Partie bei 0
+Aktiven, im Mehrspieler bei 1. Beim Partie-Ende bekommt der letzte
+Aktive eine eigene Zeile mit Platz 1 und der Endrunde. Das Schreiben
+einer Zeile und die Schwelle sind eigene Hilfsmethoden
+(`WriteSeatResult`, `GetEndSeats`).
+Warum: Platz und Runde gehören zur Spielregel, also zum Referee
+(Beschluss vom selben Tag). Die Struct-Zeile folgt dem Muster des
+`ResourceBoard`: Zwei Werte, die zusammengehören, reisen als eine
+Zeile mit einer Meldung. Mit der Sieger-Zeile liest die Endszene alle
+Plätze aus einer Quelle. Die Hilfsmethoden kamen auf Isors
+Beobachtung, dass `HandleLivesChanged` und `CheckMatchEnd` zu viel auf
+einmal taten; der Schreib-Block wäre mit der Sieger-Zeile zweimal
+entstanden.
+Verworfen: zwei Felder in der `ResourceRow` des `ResourceBoard` (Isors
+erster Vorschlag: Wirtschaft und Ergebnis lägen in einer Zeile, und der
+Tropf meldet in einer 3-Minuten-Runde mit vier Spielern 72
+Zeilen-Änderungen, bei denen sich am Ergebnis nichts ändert) · zwei
+einfache Zahlenlisten im Referee (zwei Schreibvorgänge und zwei
+Meldungen je Ausscheiden) · direkt in den `MatchSnapshot` schreiben
+(liegt auf jedem Rechner einzeln, und `Capture` leert die Liste) · eine
+Datenbank oder ein Sammelobjekt je Spieler (Isors Frage: Die Sicht je
+Spieler entsteht am Ende im Schnappschuss, während der Partie hat jeder
+Wert einen Besitzer).
+Offen: Der Mehrspieler-Test kommt auf Isors Ansage ganz am Schluss,
+wenn alle Stationen stehen (Liste in der ROADMAP). Isors Merkposten:
+Hat der Referee zu viele Aufgaben?
+Entschieden von Isor: der Ort des Bretts, die Hilfsmethoden, der Test
+am Schluss. Startwert, Quelle der Runde und Sieger-Zeile sind Claudes
+Vorschläge, von Isor nicht beanstandet und mitgebaut.
+
+## 2026-12-28 — Partie-Ende auf jedem Rechner: MatchExit, Ereignis, der Host geht zuletzt
+
+Was: Die Verlassen-Routine (Bühne räumen, Schnappschuss, Netz trennen,
+Endszene laden) gehört der neuen Klasse `MatchExit` am
+GameNetwork-Objekt. Der Quit-Knopf des Ingame-Menüs ruft sie nur noch
+auf; weil das Menü im Prefab `P_HUD` liegt, sucht es `MatchExit` beim
+Klick in der Szene. Der `MatchReferee` meldet das Ereignis
+`MatchFinished`, sobald der Partie-Zustand auf Finished wechselt, auf
+jedem Rechner. `MatchExit` hört zu, merkt das Verlassen nur vor und
+führt es im nächsten `Update` aus. Gäste gehen sofort. Der Host wartet,
+bis kein Gast mehr verbunden ist, höchstens aber 3 Sekunden; die Zeit
+ist ein Inspector-Wert (`_hostWaitSeconds`).
+Der Schnappschuss nimmt jetzt jeden gespielten Platz auf (nur leere
+Plätze fallen weg) samt Platz und Runde vom Brett des Referees. Die
+Endszene zeigt je Zeile Platz und Runde, bei einem Platz ohne Ergebnis
+„still playing".
+Berührt: „2026-12-04 — P4-Design-Runde: Ingame-Menü, Quit über die
+Endszene" (die Folge Schnappschuss, Netz trennen, Endszene bleibt, ihr
+Ort wechselt vom Menü zu `MatchExit`) und „2026-12-05 —
+Endszenen-Tafel V1" (weiter ein Textfeld, die Zeile ist länger).
+Warum: Quit und Partie-Ende brauchen dieselben Schritte, die Routine
+soll einen Besitzer haben (Isor fragte, warum der Schnappschuss im
+Menü-Panel saß). Trennt der Host sofort, verschwinden bei den Gästen
+die Bretter vor ihrem Schnappschuss. Das Ereignis kommt mitten aus der
+Netz-Verarbeitung, dort wird nicht getrennt; ein Update später sind
+außerdem alle Brett-Werte desselben Moments angekommen.
+Verworfen: Der Referee ruft die Quit-Methode des Menü-Panels (die
+Regel müsste ein UI-Panel kennen) · die Zeilen an eine zweite Stelle
+kopieren · eine feste Wartezeit des Hosts ohne Blick auf die Gäste ·
+5 Sekunden Obergrenze (Claudes Zahl, Isor setzte 3).
+Offen: `MatchExit` hängt erst in der GameWorld, in der Testarea fehlt
+es noch (dort schreibt der Quit-Knopf bis dahin einen Fehler). Von der
+Endszene fehlen die Überschrift „Gewonnen", die Sortierung nach Platz
+und die Endrunde als eigene Zeile.
+Entschieden von Isor: die Warte-Regel des Hosts samt den 3 Sekunden
+und dem Inspector-Wert. Eigene Klasse, Ereignis, Vormerken im Update,
+Ort am GameNetwork-Objekt und die Suche aus dem Menü sind Claudes
+Vorschläge, von Isor je Block mit Go bestätigt.
