@@ -209,6 +209,18 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   P3-Merkliste (Eintrag „Aus P4 übernommen"); der optionale Build
   V0.0.006 samt Neu-Abgabe ist mit dem Fenster (30.11.) verfallen,
   die eingereichte Fassung bleibt.
+- [ ] **KI1 · KI-Spielwiese: HUD im Gilden-Look** — Nebenschiene in
+  der Kopie (`Kern/PFADE.md` → `PROJEKT_PATHMAKERS_KI`), nie die
+  Abgabe; die Alpha im echten Projekt hat Vorrang. Anordnung und
+  Panels stehen seit dem 2026-12-27 („Update KI V 0.0003"). Offen:
+  Isors Urteil zur letzten Probe · den Look aus der Probe als Grafiken
+  in das Prefab `P_HUD` einbauen · Turm-Panels im selben Stil · freie
+  Serifenschrift. Zielbild und Verworfenes: `DECISIONS.md` →
+  „2026-12-27 — KI-Spielwiese: UI-Zielbild Gilden-Brett".
+  Aus der Bestandsaufnahme der Kopie, **betrifft auch das Original**
+  und wartet dort auf Isors Einordnung: Zifferntasten passen nicht zur
+  Slot-Reihenfolge des GDD · Phase und Timer zeigen Rohwerte · kein
+  HUD-Skript liest die Leben · Options-Knopf ohne Funktion.
 
 ## Prototyp — Bausteine
 

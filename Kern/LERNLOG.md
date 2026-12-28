@@ -4042,3 +4042,11 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   („nicht mehr fit zum Coden") schrieb Claude `GetTower`, `MarkTower`,
   `BuildGhost` und die Vorschau-Verdrahtung; die Unity-Handgriffe am
   Prefab machte Isor großteils selbst.
+- 2026-12-27 · Sparring Grundlagen und KI-Spielwiese (abends) —
+  **Selbst:** die kaputten HUD-Knöpfe der KI-Kopie im Maustest
+  gefunden, `On Click` am Zahnrad selbst nachgesehen und die Ursache
+  benannt, bevor Claude sie hatte (die Panels fehlen in `NeueHUD`).
+  **Hilfe:** Wert- und Referenztypen erst mit einem Schritt-Bild
+  greifbar („ich brauche es visuell"); das Sparring endete bei den
+  Referenztypen, die Kontrollfrage blieb offen, `Vector3` als struct
+  wäre der nächste Punkt.

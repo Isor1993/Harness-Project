@@ -1883,3 +1883,18 @@ Wächter meldet Claude, wenn 20 Minuten lang kein Agent etwas schreibt.
 Claude startet erst den nächsten Baustein und schreibt danach Doku, nur
 mit dem Bearbeiten-Werkzeug und nicht per Skript.
 Die allgemeine Regel entscheidet Isor.
+
+### 2026-12-27 — Isors Anliegen als Merkposten abgelegt statt beantwortet
+**Was:** Isor sagte nach dem Abriss-Test, das Geisterbild müsse zum
+Turm passen. Claude schrieb das als Merkposten für die Optik-Phase in
+die ROADMAP und machte mit den Log-Zeilen weiter. Isor musste
+nachfassen („du hast mich jetzt ignoriert"). Im selben Baustein zeigte
+Claude Isor die Unity-Handgriffe am Vorschau-Prefab, bevor die
+Komponente dazu geschrieben war; Isor hing an einem Schritt, der noch
+nicht ausführbar war.
+**Ursache:** Claude las den Satz als Randbemerkung zur Optik und nicht
+als Arbeitswunsch. Bei den Handgriffen stand die Liste für später im
+selben Text wie der Entwurf, ohne Trennung nach „jetzt" und „danach".
+**Regel:** Fehlt. Ein Gegenmittel ist nicht benannt; eine Prüfung oder
+ein Hook fasst diesen Fehler nicht.
+**Stand:** offen

@@ -587,4 +587,35 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   richtiggestellt. Sechs DECISIONS-Einträge vom 2026-12-27. Im Spiel
   bestätigt: Slow, Rollback mit Turm, Rollback vor der ersten Welle,
   Abriss, Markierung, Vorschau, auch die Turm-Vorschau wartender
-  Bauaufträge. Ohne eigenen Test: B1, B5, B6. Zeit: Grindstone-Stand bei Isor, hier nicht gemessen.
+  Bauaufträge. Ohne eigenen Test: B1, B5, B6. Zeit
+  (Grindstone, Slice „Semester 3_ Pathmaker TD"): 2 h 22 (ab 13:53)
+  und 2 h 34 (ab 16:24), zusammen 4 h 56.
+
+- 2026-12-27 (abends bis nachts) — **KI-Spielwiese aufgesetzt, HUD
+  dort neu gebaut, UI-Zielbild gefunden.** Nebenschiene, nicht die
+  Abgabe; am Original wurde nichts geändert. Kopie des Unity-Repos als
+  eigenes privates GitHub-Repo angelegt (`Kern/PFADE.md` →
+  `PROJEKT_PATHMAKERS_KI`), auf Unity 6.7 LTS gehoben, „MCP for Unity"
+  samt uv eingerichtet und mit einem Test-Würfel geprüft; Commits
+  macht Isor per Klick-Befehl („Update KI V 0.0001" bis „0.0003").
+  HUD-Schritt 1 in der Kopie: `P_HUD` nach dem GDD-Bild neu aufgebaut,
+  vier Zonen und fünf Werkzeug-Slots unter `NeueHUD`. Isor fand im
+  Maustest, dass Zahnrad, Escape und Senden-Slot nichts mehr öffneten;
+  die Panels hingen noch unter `AlteHUD`. Schritt 2: alle vier Panels
+  nach `NeueHUD` gezogen, das Turm-Panel ins Prefab geholt, `AlteHUD`
+  entfernt; von Isor mit echter Maus bestätigt. Funde im Bestand, die
+  auch das Original betreffen: Zifferntasten passen nicht zur
+  Slot-Reihenfolge (Laufen und Senden ohne Taste), Phase und Timer
+  zeigen Rohwerte, kein HUD-Skript liest die Leben, der Options-Knopf
+  im Ingame-Menü ist ohne Funktion. Danach die Stilsuche: rund
+  fünfzehn Probebilder, vier Symbol- und drei Rahmen-Bögen aus ChatGPT;
+  tragfähig wurde es erst mit Isors eigenen Referenzbildern. Ergebnis
+  ist ein Zielbild und eine Probe in der echten HUD-Anordnung
+  (DECISIONS → „2026-12-27 — KI-Spielwiese: UI-Zielbild Gilden-Brett").
+  In Unity ist der Look noch nicht eingebaut. Ablage: Proben,
+  Symbol-Bögen und Prompt-Texte in der Kopie unter `Docs\Reference\`,
+  Isors Referenzen im Datenbaum unter
+  `01_Uni\Semester_3\Arbeitsdateien\Pathmakers_UI_Stilvorlagen\`.
+  Ungeprüft: die Szene `Testarea.unity` der Kopie, Wellenphase und
+  andere Auflösungen im neuen HUD. Zeit nicht gemessen (kein
+  Grindstone, kein Abgabe-Projekt).

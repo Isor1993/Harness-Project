@@ -3119,3 +3119,81 @@ je Turm über switch-case · Geisterbild über dem stehenden Turm.
 Für die Optik-Phase: Hervorheben statt Einfärben, Auflöse-Effekt
 (`ROADMAP.md` → P-O3).
 Entschieden von Isor.
+
+## 2026-12-27 — KI-Spielwiese: zweites Repo, Isor als Direktor
+
+Was: Pathmakers TD bekommt eine Kopie als eigenes Repo
+(`Kern/PFADE.md` → `PROJEKT_PATHMAKERS_KI`), abgezweigt vom Stand
+Update V 0.0021, Unity-Projekt `PathmakersTD-KI`. Dort schreibt die KI
+den ganzen Code, Isor gibt nur die Richtung vor. Das echte Repo bleibt
+Isors eigene Arbeit und ist die Abgabe. Die Kopie ist die Spielwiese:
+Ideen schnell ansehen, dann entscheiden, was im echten Projekt gebaut
+wird. Sie bekommt ein eigenes privates GitHub-Repo, ist im Namen und
+in der README als KI-Arbeit gekennzeichnet und zählt ihre Commits
+selbst („Update KI V …").
+Warum: Isor will sehen, wie weit Entwicklung mit KI trägt, und
+schnelle Ergebnisse als Entscheidungshilfe für die echte Version
+haben.
+Verworfen: ein einzelnes Feature in zwei Branches vergleichen
+(Vorschlag aus dem Gespräch; Isor will das ganze Spiel als zweites
+Projekt).
+Offen: Darf Code aus der Kopie ins echte Repo wandern, und wenn ja,
+wie wird er dort deklariert? Vorschlag aus dem Gespräch, noch nicht
+entschieden: nur als Vorlage, nie direkt kopieren; die Alpha im
+echten Projekt hat Vorrang.
+Entschieden von Isor.
+
+## 2026-12-27 — KI-Spielwiese: Unity 6.7 LTS und MCP for Unity
+
+Was: Die Kopie läuft auf Unity 6.7 LTS (6000.7.1f1), das Original
+bleibt auf 6000.3.26f1. Als Schnittstelle zwischen KI und Editor dient
+„MCP for Unity" von Coplay, fest auf Version 10.4.0, eingetragen nur
+in der Paketliste der Kopie.
+Warum: Isor will in der Spielwiese die neueste Unity-Version, die es
+gibt. MCP for Unity ist frei (MIT-Lizenz) und kostet nichts; Unitys
+eigener MCP ist noch Beta und verlangt ein Trial oder Abo der
+Unity-AI-Tools mit unklaren Folgekosten.
+Verworfen: Unitys eigener MCP im AI-Assistant-Paket · 6000.5.2f1
+(schon installiert, aber kein LTS) · 6000.3.26f1 wie das Original.
+Folge: Der Versionswechsel hat die Pakete der Kopie mitgezogen, unter
+anderem Netcode for GameObjects von 2.13 auf 3.2 und das Input System.
+Szenen und Prefabs aus der Kopie lassen sich nicht mehr 1:1 ins
+Original tragen, Skripte nur, soweit sie keine neuen Schnittstellen
+nutzen.
+Entschieden von Isor.
+
+## 2026-12-27 — KI-Spielwiese: UI-Zielbild Gilden-Brett
+
+Was: Das HUD soll aussehen, als stamme es aus der Abenteurergilde der
+Spielwelt. Zielbild ist Isors Referenz „Tavern Bounty Board" (im
+Datenbaum unter
+`01_Uni\Semester_3\Arbeitsdateien\Pathmakers_UI_Stilvorlagen\`,
+Datei `Referenz_14_ZIELBILD_…`): dunkles Holz mit Eisenecken,
+eingerissenes Pergament mit Nägeln, Zahlen in dunklen Feldern,
+goldener Plus-Knopf, grüner Knopf mit Goldrand, Serifenschrift.
+Daraus die Hausregel der Probe: **Holz für alles, was dauerhaft da
+ist** (Leisten oben, Spielerprofil im Holzrahmen, große Uhr, Brett
+unten), **Papier für alles, was man anklickt oder liest**
+(Werkzeug-Zettel auf dem Brett, Phasen-Zettel unter der Uhr, der nur
+die Schrift wechselt, Info-Aushang). Der gewählte Zettel ragt aus dem
+Brett, hängt gerade und leuchtet. Das Gold-Symbol ist die Rosie Coin
+aus dem Twitch-Overlay. Das Holz kommt aus der vorhandenen
+Planken-Textur der Asset-Bibliothek, braun eingefärbt.
+Die Welt selbst bleibt beim hellen stilisierten Anime-Look des GDD;
+„Genshin" meinte die Welt, nie deren Oberfläche.
+Warum: Isor hat den Look nicht beschreiben können und erst an eigenen
+Referenzbildern festgemacht. Was vorher flach und sauber aussah, hat
+er durchgehend abgelehnt; Stofflichkeit und Tiefe waren jedes Mal das
+Bessere.
+Verworfen: flache Cartoon-Tafeln · Low-Poly-Facetten als Oberfläche ·
+feine Goldlinien auf Glas · Symbole als kleine Szenen · schwere
+Holzrahmen mit Goldnieten aus ChatGPT · blasses flaches Pergament ·
+glattes gelboranges Holz („Käse", „Tom und Jerry") · gelbliches Papier
+· rotes Wachssiegel als Auswahl-Zeichen · Holzknopf · Papierfetzen für
+Spielername und Runde · schwarze Nagelköpfe.
+Offen: Isors Urteil zur letzten Probe (`HUD_look_gilde_probe5.png`
+unter `Docs\Reference\` der Kopie) · Einbau in Unity · die Turm-Panels
+· eine freie Serifenschrift (die Proben nutzen eine Windows-Schrift,
+die nicht ins Spiel darf) · ob die Symbole mit dunkler Linie bleiben ·
+Grün oder Blau für den Knopf (Rot-Grün-Schwäche).
+Entschieden von Isor.

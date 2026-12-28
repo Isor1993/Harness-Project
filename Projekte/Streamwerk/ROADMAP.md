@@ -217,7 +217,10 @@ Zielbild: ein Programm mit eigenem Fenster".
   Funde aus demselben LOG-Eintrag · nicht in `app`.
 - [ ] **Code-Runden** — Isor geht den Bestand mit Claude durch, eine
   Runde je Station der Karte, beginnend mit `HubHost.cs`.
-- [ ] **Eigener Chat** — Chat als eigene Anzeige in den Rahmen
+- [ ] **Eigener Chat — zurückgestellt am 2026-12-27** (DECISIONS dieser
+  Schicht → „2026-12-27 — Eigener Chat zurückgestellt"): bleibt
+  ausgeschaltet im Code, auch die Emotes werden nicht gebaut. Stand
+  davor: Chat als eigene Anzeige in den Rahmen
   „Chat-Log" und als freie Seite. Gebaut und von den Prüfern bestanden am
   2026-12-27, ohne neues Leserecht (DECISIONS dieser Schicht →
   „2026-12-27 — Eigener Chat statt Twitchs Chat-Seite"; LOG, „Eigener

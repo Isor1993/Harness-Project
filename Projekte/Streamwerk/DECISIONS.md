@@ -1141,3 +1141,16 @@ Entwickler-Vertrag die allgemeinen Emotes nicht zum ausdrücklich
 freigegebenen Material. Ein Verbot der Anzeige im Chat wurde nicht
 gefunden; Claude konnte den Vertragstext am selben Tag nicht öffnen.
 Von Isor: die Entscheidung. Von Claude: der Wortlaut der Ausnahme.
+
+## 2026-12-27 — Eigener Chat zurückgestellt
+
+**Was:** Der eigene Chat bleibt ausgeschaltet im Code, der Umstieg in OBS
+und die Emotes als Bild (voriger Eintrag) werden nicht gebaut. Im Bild
+steht weiter Twitchs Chat-Seite. Als Nächstes kommt die Verbindung
+(Version 3.7).
+**Warum:** Isor liest den Chat im Popout von Twitch und sieht keinen
+Bedarf für einen eigenen. Der Auslöser vom 2026-12-24 war vor allem der
+alte Kanalname in OBS, und der ist behoben (LOG, 2026-12-24).
+**Wieder aufnehmen:** wenn Isor Twitchs Chat im Bild stört.
+Von Isor: die Frage nach dem Nutzen und das Ja. Von Claude: der
+Vorschlag, ihn zurückzustellen.
