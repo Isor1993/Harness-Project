@@ -3197,3 +3197,91 @@ unter `Docs\Reference\` der Kopie) · Einbau in Unity · die Turm-Panels
 die nicht ins Spiel darf) · ob die Symbole mit dunkler Linie bleiben ·
 Grün oder Blau für den Knopf (Rot-Grün-Schwäche).
 Entschieden von Isor.
+
+## 2026-12-28 — Sieg und Niederlage: MatchReferee, Feld-Abbau, Platzierung
+
+Was: Die Spielregel (wer ist draußen, wer hat gewonnen, läuft die
+Partie noch) bekommt einen eigenen Besitzer auf dem Host, Arbeitsname
+`MatchReferee`. Die `LivesBoard` meldet ihm die Null, den Platz-Zustand
+schreibt weiter nur `MatchSetup`.
+**Ausscheiden:** Null Leben setzt den Platz auf `Eliminated`. Ein
+aktiver Spieler, der die Partie verlässt, soll genauso behandelt
+werden; einen eigenen Wert für „gegangen" gibt es nicht. **Noch nicht
+entschieden ist der Verbindungsverlust:** Isors Ja dazu fiel, ohne
+dass der Beschluss „2026-10-29 — Verbindungsverlust: Gebiet friert
+ein" auf dem Tisch lag (Claude hatte ihn nicht gelesen). Dort bleibt
+der Platz `Active` und das Gebiet stehen, als Vorsorge für den Rejoin.
+Welcher Beschluss gilt, entscheidet Isor vor der Station „Verlassen
+und Verbindungsverlust".
+**Folgen des Ausscheidens:** Das Feld wird abgebaut (Kacheln, Türme,
+Figur). Monster auf seinem Feld despawnen ohne Kopfgeld und ohne
+Statistik. Die laufende Kolonne auf sein Feld stoppt, ihr noch nicht
+gespawnter Rest wird bei der `GameClock` abgemeldet. Seine Sends für
+die nächste Welle verfallen; neue Bau- und Sende-Anfragen lehnt der
+Host ab. Monster, die er in der laufenden Welle schon losgeschickt
+hat, laufen beim Nachbarn normal weiter. Der Ausgeschiedene sieht
+weiter alles und behält das Ingame-Menü.
+**Platzierung:** Platz = Zahl der Aktiven nach dem Ausscheiden plus
+eins. Der Host hält Platz und Runde des Ausscheidens fest.
+**Partie-Ende:** Nach jedem Ausscheiden werden die aktiven Plätze
+gezählt. Im Mehrspieler endet die Partie bei einem Aktiven, er
+gewinnt; im Solo bei null. Es ist dieselbe Regel, nur die Schwelle
+hängt an der Startgröße. Läuft die Partie weiter, bekommt der
+Verlierer ein Popup (Keep watching oder Exit). Endet sie, wechseln
+alle ohne Popup direkt in die Endszene.
+**Endszene:** Sie zeigt „Gewonnen" und die Plätze. Wer früh per Exit
+geht, sieht die Werte der anderen zum Zeitpunkt seines Gehens und
+statt eines Platzes „noch im Spiel".
+**Rundenzähler:** Die `GameClock` bekommt einen Rundenzähler als
+Brett-Wert; er steigt bei jedem Wellenstart, auch bei leerer Welle.
+Die Solo-Endszene zeigt die erreichte Runde, im Mehrspieler stehen die
+Endrunde und je Ausgeschiedenem seine Runde.
+**Technik des Endes:** Das Partie-Ende ist ein Brett-Zustand am
+`MatchReferee`. Jeder Rechner reagiert in fester Folge: Schnappschuss,
+Netz trennen, Endszene laden. Der Host trennt zuletzt.
+Warum: Die Regel hat eine eigene Aufgabe und soll einen Ort haben
+(Isor); Bretter und Uhr bleiben, wie sie sind. Der Abbau macht sofort
+sichtbar, wer draußen ist. Die `GameClock` zählt die ganze Welle schon
+beim Wellenstart: Bei 10 gemeldeten und 4 gespawnten Monstern bliebe
+der Zähler ohne Abmeldung auf 6 stehen, und die Kampfphase endete für
+niemanden. Ein Platz, der nach einem Abgang auf `Active` bliebe,
+würde das Partie-Ende blockieren. Der Schnappschuss liest die Bretter,
+und die verschwinden bei den Gästen, sobald der Host trennt.
+Verworfen: die Regel in der `LivesBoard` oder in der `GameClock` · ein
+großer GameManager für alles · nur die laufenden Monster entfernen ·
+ein Sieg-Moment in der Spielwelt vor dem Szenenwechsel (seine Stelle
+läge zwischen Partie-Ende und Szenenwechsel, ohne Umbau nachrüstbar).
+Merkposten von Isor: die Endwerte der anderen für Früh-Gegangene
+nachtragen. Dafür müsste der Spieler bis zum Partie-Ende verbunden
+bleiben, das wäre ein Umbau am Exit-Weg.
+Offen: wie die `LivesBoard` dem `MatchReferee` Bescheid gibt · wie die
+Monster eines Feldes gefunden werden (heute führt niemand eine Liste
+je Feld) · die Runde im HUD (Schritt 7). Der Abgang des Hosts bleibt
+die bekannte Kante vom 2026-12-04 (Gutachten, Befund B7).
+Entschieden von Isor. Die Abmeldung der Kolonne, das Verlassen als
+Ausscheiden und die Technik des Endes sind Claudes Vorschläge, von
+Isor bestätigt.
+
+## 2026-12-28 — MatchReferee: Ereignis statt Nachsehen, gezählt wird vom Brett
+
+Was: Die `LivesBoard` bekommt das Ereignis `LivesChanged`, das die
+Feld-Nummer trägt, gebaut nach dem Muster von `RowChanged` im
+`ResourceBoard`. Der `MatchReferee` hört zu, liest die Leben selbst
+und lässt bei null den Platz über `MatchSetup.TryEliminateSeat`
+ausscheiden. Wie viele Plätze aktiv sind und wie viele gestartet,
+zählt er jedes Mal über `MatchSetup.CountSeats` vom Brett (gestartet =
+Active plus Eliminated). Selbst merkt er nur, was sonst niemand weiß:
+Platz je Feld, Runde des Ausscheidens je Feld und den Zustand der
+Partie, alle als Brett-Werte. Die Platz-Zählung beginnt bei der
+Konstante `FIRST_PLACE`.
+Warum: Mit dem Ereignis muss das Leben-Brett die Spielregel nicht
+kennen, und das Leben-HUD braucht dasselbe Ereignis (Isor). Ein
+eigener Zähler im Referee wäre eine zweite Wahrheit neben dem Brett
+(Beschluss vom 2026-11-08).
+Verworfen: in `Update` durchgehend auslesen (Isors erster Gedanke, von
+ihm selbst verworfen) · direkter Aufruf des Referee aus der
+`LivesBoard` · eigener Zähler der Aktiven im Referee (Isors
+Vorschlag).
+Offen, von Isor vertagt: ein Rig-Objekt je Spielfeld vor dem
+Feld-Abbau (Gutachten, Befund B3).
+Entschieden von Isor.

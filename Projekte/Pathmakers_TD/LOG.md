@@ -619,3 +619,16 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   Ungeprüft: die Szene `Testarea.unity` der Kopie, Wellenphase und
   andere Auflösungen im neuen HUD. Zeit nicht gemessen (kein
   Grindstone, kein Abgabe-Projekt).
+
+- 2026-12-28 — **Sieg und Niederlage begonnen (Schritt 3).**
+  Design-Runde zum Ablauf durch (DECISIONS, zwei Einträge vom
+  2026-12-28). Gebaut, Isor tippt die Logik: Rundenzähler in der
+  `GameClock`, `TryEliminateSeat` und `CountSeats` im `MatchSetup`,
+  Ereignis `LivesChanged` in der `LivesBoard`, neue Klasse
+  `MatchReferee`. Im Solo-Test mit einem Start-Leben bestätigt:
+  „Round 2 started", „Seat eliminated: rig 1" und „Rig 1 takes
+  place 1", die letzten zwei je einmal trotz mehrerer Monster. Die
+  bekannte NetworkVariable-Warnung kommt weiter einmal je Monster.
+  Nicht getestet: mehrere Spieler. Isors Architektur-Frage (zu viele
+  Einzelstellen): Die Gutachten-Befunde B3, B10 und B11 treffen sie,
+  das Rig-Objekt ist vertagt. Gemessene Zeit steht noch aus.

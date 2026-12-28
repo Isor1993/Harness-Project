@@ -4050,3 +4050,21 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   greifbar („ich brauche es visuell"); das Sparring endete bei den
   Referenztypen, die Kontrollfrage blieb offen, `Vector3` als struct
   wäre der nächste Punkt.
+- 2026-12-28 · Pathmakers TD, Sieg und Niederlage (Design-Runde und
+  Bau bis zum `MatchReferee`, mit Sprachsitzung) — **Selbst:** den
+  Ablauf des Ausscheidens selbst vorgeschlagen (Popup, Feld-Abbau, Solo
+  direkt zur Endszene); beim Rundenzähler von sich aus vom Nachsehen in
+  `Update` auf `StartWave` korrigiert; „mit Invoke arbeiten" statt
+  durchgehend auslesen selbst genannt; `TryEliminateSeat`, das Ereignis
+  `LivesChanged` (vier Stellen nach Vorlage) und `CountSeats` getippt;
+  die Kette von `DeductLives` bis zum ausgeschiedenen Platz am Ende in
+  eigenen Worten erklärt; das nackte „+ 1" als Literal beanstandet; die
+  Architektur-Frage (zu viele Einzelstellen ohne Bündelung) von sich
+  aus gestellt. **Hilfe:** die Invoke-Zeile brauchte eine
+  Stück-für-Stück-Erklärung (was trägt das Ereignis); das Datenmodell
+  des `MatchReferee` wurde erst mit einer Beispiel-Partie zum
+  Durchklicken greifbar; im Handler zuerst das falsche Brett gefragt
+  (Leben bei `MatchSetup` gesucht). **Fehlerbild:** Bedingung mit
+  falschem Zeichen (`< 0` statt ungleich 0; laut Gesprächsmitschnitt
+  auch einmal `==` statt `!=` bei `Active`); in `CountSeats` fehlte
+  zuerst die Abfrage, der Parameter blieb ungenutzt.

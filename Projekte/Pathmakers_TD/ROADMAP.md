@@ -698,6 +698,24 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   **Merkposten:** Dreimal „Screen position out of view frustum (nan)"
   beim Start aus `Camera.ScreenPointToRay`, ohne Folgen · Frage für
   den Tester-Fragebogen: Wirkt der Rollback fair?
+  **Stand 2026-12-28, Schritt 3 begonnen** (DECISIONS, zwei Einträge
+  vom 2026-12-28): Design-Runde durch. Gebaut und im Solo-Test
+  bestätigt: Rundenzähler in der `GameClock`, `TryEliminateSeat` und
+  `CountSeats` im `MatchSetup`, Ereignis `LivesChanged` an der
+  `LivesBoard`, `MatchReferee` (Null erkennen, Platz ausscheiden
+  lassen, Platz ausrechnen und loggen). Zu prüfen: Der `MatchReferee`
+  muss am GameNetwork-Objekt beider Szenen hängen (GameWorld und
+  Testarea). Offen, in dieser Reihenfolge: Platz und Runde je Feld als
+  Brett-Werte speichern · Schwelle prüfen, Partie-Zustand „beendet" ·
+  Feld-Abbau (Monster, Kolonne, Sends, Kacheln, Türme, Figur,
+  Türsteher am Host) · Partie-Ende auf jedem Rechner samt
+  Schnappschuss mit Ausgeschiedenen · Popup und Endszene mit Platz und
+  Runde · Verlassen als Ausscheiden. **Zwei Entscheidungen von Isor
+  stehen aus:** Rig-Objekt vor dem Feld-Abbau (B3) · Verbindungsverlust:
+  Beschluss vom 2026-10-29 behalten oder ablösen. Merkposten: Die
+  Systemliste `SYSTEME.md` kennt die Ordner Towers und Diagnostic noch
+  nicht; die Artifact-Seite „System · Pathmakers-Karte" steht auf dem
+  Stand von Mitte November.
 - [ ] **P-T · Cheat-Tool für Playtests** — Editor-Tool, das den
   Spielstand zum Testen beeinflusst (Runde setzen, Tiles und Gold
   geben, Ähnliches). Entschieden am 2026-11-21: wird KI-geschrieben

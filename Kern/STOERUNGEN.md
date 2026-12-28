@@ -1898,3 +1898,34 @@ selben Text wie der Entwurf, ohne Trennung nach „jetzt" und „danach".
 **Regel:** Fehlt. Ein Gegenmittel ist nicht benannt; eine Prüfung oder
 ein Hook fasst diesen Fehler nicht.
 **Stand:** offen
+
+### 2026-12-28 — Log-Zeile als Aufgabe an Isor gegeben
+**Was:** Claude legte in der `GameClock` von Pathmakers TD ein TODO an,
+das auch die `GameLog`-Zeile verlangte, und meldete sie beim Gegenlesen
+als fehlend. Isor: „das ist doch deine Aufgabe, die Game Logs zu
+schreiben, haben wir gesagt".
+**Ursache:** Die Arbeitsteilung in `CODE_GUIDELINES.md` nennt Header,
+Summaries und Kommentare, die Log-Zeilen nicht. Der Log-Check im
+Review-Gate sagt nur, dass Claude ansagt, was er sieht.
+**Regel:** Lückenhaft. Gegenmittel: die Log-Zeilen in den Satz zur
+Arbeitsteilung aufnehmen. Gesucht per Stichwort, kein früherer Eintrag
+gefunden.
+**Stand:** offen
+
+### 2026-12-28 — Empfehlung gegen einen bestehenden Beschluss, ohne ihn zu kennen
+**Was:** In der Design-Runde zu Sieg und Niederlage empfahl Claude,
+einen Verbindungsverlust als Ausscheiden zu werten. Isor stimmte zu,
+der Entscheid stand schon in den DECISIONS der Schicht. Erst beim
+Nachtragen eines Kommentars in `SeatState.cs` fiel der Beschluss vom
+2026-10-29 auf (Platz bleibt Active, Gebiet friert ein, Rejoin
+vorbereitet). Der Eintrag wurde am selben Tag korrigiert, der Punkt
+ist wieder offen.
+**Ursache:** Vor der Empfehlung wurde in den DECISIONS nach
+„ausgeschieden" gesucht, nicht nach „Verbindungsverlust". Die Regel
+„Gezielt lesen" lässt offen, wonach vor einer Empfehlung gesucht wird.
+**Regel:** Fehlt. Vorschlag: vor einer Empfehlung, die eine Spielregel
+ändert, die DECISIONS der Schicht nach den Stichworten des Themas
+durchsuchen und den Treffer nennen. Ob sich das als fester Schritt
+fassen lässt, ist offen. Gesucht per Stichwort, kein früherer Eintrag
+gefunden.
+**Stand:** offen

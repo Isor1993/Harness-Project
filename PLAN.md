@@ -22,15 +22,15 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-27 abends — Pathmakers TD: Block 6 im Code zu,
-Türme abreißen und Turm-Vorschau gebaut.)*
+*(überschrieben 2026-12-28 — Pathmakers TD: Schritt 3 begonnen, der
+MatchReferee erkennt die Null und rechnet den Platz aus.)*
 
-**Typ Development, Design-Runde zuerst · Modell Opus · Aufwand hoch**
-(Isor darf auf Fable starten). Pathmakers TD: Schritt 3, Sieg und
-Niederlage samt Endszene; Isor schlägt zuerst vor. Offen aus Block 6
-nur Gefühlsrunde und Fragerunde.
-Stand und Reihenfolge: `Projekte/Pathmakers_TD/ROADMAP.md` → Stand
-2026-12-27. Streamwerk ruht: `Projekte/Streamwerk/ROADMAP.md`.
+**Typ Development · Modell Opus · Aufwand hoch** (Isor darf auf Fable
+starten). Pathmakers TD, Schritt 3 weiter: im `MatchReferee` Platz und
+Runde je Feld speichern, dann Schwelle und Partie-Zustand. Vor dem
+Feld-Abbau entscheidet Isor: Rig-Objekt (B3), Verbindungsverlust.
+Stand: `Projekte/Pathmakers_TD/ROADMAP.md` → Stand 2026-12-28. Offen vom
+Ende: Tafel „Status · Pathmakers TD" nachziehen, Grindstone-Zeit im LOG.
 
 ---
 
