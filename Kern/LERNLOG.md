@@ -4099,3 +4099,23 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   nach, warum der Schnappschuss im Menü-Panel saß, und fand die
   fehlende Referee-Referenz im Inspector anhand der Fehlertabelle
   selbst.
+- 2026-12-29 · Pathmakers TD, `StatsBoard` und Meldestellen — **Selbst:**
+  `StatsRow` samt `Equals` und `NetworkSerialize` nach dem Vorbild von
+  gestern getippt, diesmal ohne fertigen Block; `OnNetworkSpawn` aus
+  eigener Herleitung (nur Server, je Client eine Zeile), dabei `ulong`
+  statt `var` gewählt, „damit ich sehe, dass es eine Id ist";
+  `AddMonsterKilled` allein fertig gebaut („nicht verraten"); die
+  Wiederholung in den sechs Methoden selbst erkannt und ungefragt eine
+  Hilfsmethode mit `out` gebaut; `i + 1` im Income-Tick und
+  `_definition.Bounty` selbst gefunden; nachgefragt, ob wirklich am
+  Anfang der Kette begonnen wird; bemerkt, dass acht Parameter zu viele
+  sind und dass `gameId` gegen den Beschluss `rigId` steht. **Hilfe:**
+  die Kopfzeile von `NetworkSerialize<T>` blieb nach mehreren
+  Erklärungen unverstanden („ich weiß nicht, wie man sowas verstehen
+  soll"), getippt wurde nach Muster; `rigId` gegen Listenplatz brauchte
+  die Regel „einmal oben umrechnen"; das Try-Muster mit `bool` erst
+  nach Gegenüberstellung. **Fehlerbild:** Methoden zunächst außerhalb
+  der Struct-Klammern; beim Auslagern ging die Schutzprüfung verloren,
+  danach stand im Fehlerfall ein Schreibzugriff statt `return`
+  (sechsmal); `row.Gold` statt `row.Income` gezählt; die
+  Kopfgeld-Zeile zunächst vergessen; drei Feldnamen in der Einzahl.

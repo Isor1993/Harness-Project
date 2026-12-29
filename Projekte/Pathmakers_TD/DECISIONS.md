@@ -3363,3 +3363,87 @@ Entschieden von Isor: die Warte-Regel des Hosts samt den 3 Sekunden
 und dem Inspector-Wert. Eigene Klasse, Ereignis, Vormerken im Update,
 Ort am GameNetwork-Objekt und die Suche aus dem Menü sind Claudes
 Vorschläge, von Isor je Block mit Go bestätigt.
+
+## 2026-12-29 — Verbindungsverlust zählt als Ausscheiden, Rejoin wird ein späteres Feature
+
+Was: Verliert ein Spieler mitten in der Partie die Verbindung, scheidet
+er aus: Platz auf `Eliminated`, Feld-Abbau wie bei null Leben, kein
+Wiedereinstieg. Der Rejoin ist ein späteres, eigenes Feature. Gebaut
+wird so, dass es sich anknüpfen lässt („modular", Isor).
+Löst ab: „2026-10-29 — Verbindungsverlust: Gebiet friert ein, Rejoin
+als vorbereitete Erweiterung". Schließt die offene Stelle aus
+„2026-12-28 — Sieg und Niederlage".
+Warum: Bleibt der Platz nach einem Abgang aktiv, zählt der
+`MatchReferee` ihn weiter mit. Beispiel mit drei Spielern: Spieler 2
+fliegt mit 14 Leben raus, niemand sendet mehr auf ihn, Spieler 3
+scheidet aus, es bleiben zwei Aktive und die Partie endet nie. Auf dem
+Host hört heute in der GameWorld niemand auf einen Abgang. Die
+Rejoin-Vorsorge vom 29.10. trägt außerdem weniger als damals
+angenommen: Kacheln und Türme leben nur als Ereignisse, ein Rückkehrer
+hätte Bretter, aber leere Felder (Gutachten, Befund B8).
+Verworfen: Einfrieren behalten (bräuchte einen dritten Platz-Zustand,
+den der Beschluss vom 28.12. nicht wollte) · Einfrieren mit Frist
+(nur mit gebautem Rejoin sinnvoll).
+Rohmaterial für die spätere Rejoin-Runde (Isor, im Gespräch): eine
+Abstimmung der Verbliebenen „warten oder kicken" mit Wartezeit, danach
+Ausscheiden · oder der Abwesende fällt aus dem Sende-Ring, sein Income
+läuft weiter, bei der Rückkehr wird der Ring neu gezogen. Offene Sorge
+dabei: Er käme mit sehr viel Income zurück.
+Entschieden von Isor. Claudes Vorschlag zur Umsetzung, von Isor nicht
+ausdrücklich bestätigt: Der Host meldet nur „Platz X hat keinen
+Spieler mehr", und genau eine Methode im `MatchReferee` entscheidet,
+was dann passiert. Dort hängt später die Abstimmung oder der Rejoin.
+
+## 2026-12-29 — Rig-Objekt: schmal zuerst, vor dem Feld-Abbau
+
+Was: Vor dem Feld-Abbau entsteht eine Komponente `Rig` an der Wurzel
+jedes Feldes. Sie hält die Szenen-Verweise (Grid, View, Wegprüfung,
+Routenplaner, Spawnpunkt), `MatchSetup` hält die Rig-Liste. Die drei
+Dinge, die der Abbau neu braucht (Monster auf dem Feld, laufende
+Kolonne, Figur), wohnen von Anfang an am Rig. Türme, Send-Pool und der
+letzte gute Weg bleiben vorerst in ihren Klassen; ihr Umzug ist die
+benannte spätere Stufe (der breite Weg). Im selben Zug wird `gameId`
+in `LivesBoard` und `ResourceBoard` zu `rigId`.
+Warum: Gezählt am Code: 7 Inspector-Listen in 5 Klassen, die
+Wegprüfung dreimal eingetragen. Ohne Rig kämen mit dem Abbau drei
+weitere Listen je Feld dazu. Isors Zielbild, dass sich das Feld später
+in Partikel auflöst, braucht auf jedem Rechner die Antwort auf „was
+gehört zu Feld 3". Performance ist kein Grund, bei vier Feldern macht
+es keinen Unterschied.
+Verworfen: Abbau auf dem heutigen Stand · der breite Weg sofort (fasst
+den Netzcode von Türmen und Sends an).
+Gutachten: Befund B3.
+Entschieden von Isor, auf Claudes Vorschlag.
+
+## 2026-12-29 — StatsBoard: eine Klasse führt Buch, der Schnappschuss bündelt
+
+Was: Neue Klasse `StatsBoard` am GameNetwork-Objekt. Sie zählt je Feld
+sechs Dinge: Monster getötet, gesendet, durchgelassen, Gold verdient,
+Türme gebaut, Kacheln gelegt. Nur der Server schreibt; die Zeilen
+liegen in einer Netz-Liste (`StatsRow`), damit jeder Gast vor dem
+Trennen seinen eigenen Schnappschuss machen kann. Der `MatchSnapshot`
+holt am Partie-Ende die Momentwerte von den Brettern und die Zähler
+vom `StatsBoard` und ist das eine Paket für die Endszene. Speichern
+und Laden bekommt später ein eigenes Datenpaket, das am Rig ansetzt.
+Die Systeme erreichen das Board über ein Inspector-Feld, das Monster
+bekommt es über `InitializeMonster` gereicht.
+Endszene: Überschrift „Game Results", darunter eine Tabelle, Platz 1
+oben, eine Zeile je Spieler. Bewusst simpel; das Aussehen kommt in die
+UI-Design-Runde. Die Testarea ruht: Gearbeitet wird nur in MainMenu,
+GameWorld und Endszene, das Gym wird bei Bedarf später mit KI
+nachgezogen.
+Warum: Der Schnappschuss hielt nur Momentwerte, nichts zählte über die
+Partie. Isor wollte nichts doppelt bauen: eine Quelle, ein Paket.
+Gezählt wird an den Quellen: Gold nicht in `AddGold` (die Methode
+zahlt auch die Abriss-Erstattung aus), Kacheln nicht in der Durchsage
+(der Rollback legt darüber zurück).
+Verworfen: die Zähler in `ResourceBoard` oder `LivesBoard` · eine
+dritte Klasse zwischen Statistik und Schnappschuss · der Schnappschuss
+als Grundlage des Speichersystems (ein Spielstand braucht den ganzen
+Zustand, nicht die Zusammenfassung) · ein statischer Zeiger
+`StatsBoard.Instance` (Gutachten, Befund B10).
+Entschieden von Isor: die Klasse, die sechs Zähler, der Bau in
+Schritt 3, „Game Results" als Tabelle, die Testarea. Name, Netz-Liste,
+die Zählstellen und das Inspector-Feld sind Claudes Vorschläge; den
+Weg über das Inspector-Feld hat Isor bestätigt, die Details von
+Endrunde, „playing"-Zeilen und Spielername noch nicht.

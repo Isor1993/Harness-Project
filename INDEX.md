@@ -85,6 +85,7 @@ muss (`Kern/DOC_RULES.md`, Abschnitt 8).
 
 | Dokument | Zuständigkeit |
 |---|---|
+| `IsorBackup/ASSET_KATALOG.md` | Nur das Verzeichnis der wiederverwendbaren Fremd-, KI- und Eigen-Assets — was es gibt, wie es aussieht, was man damit darf und wo es schon steckt. |
 | `IsorBackup/DECISIONS.md` | Nur Entscheidungen zum Datenbaum (`Kern/PFADE.md` → `DATENBAUM`) — was entschieden wurde, warum, und welche Alternativen verworfen wurden. |
 | `IsorBackup/LOG.md` | (geplant) Chronik des Datenbaums — fällig, sobald der erste Aufräum-Durchgang läuft |
 | `IsorBackup/ROADMAP.md` | Nur die offenen Aufräum-Punkte des Datenbaums (`Kern/PFADE.md` → `DATENBAUM`). |

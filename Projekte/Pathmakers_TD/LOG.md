@@ -652,3 +652,18 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   `GameClock`-Referenz am GameNetwork-Objekt; die Testarea hat keine
   Bretter und noch kein `MatchExit`. Gemessene Zeit (Grindstone, ab
   15:30): 2 h 14; mit dem Vormittag 4 h 40 am Tag.
+
+- 2026-12-29 — **Sieg und Niederlage, dritter Abschnitt: StatsBoard.**
+  Drei Entscheidungen (DECISIONS, Einträge vom 2026-12-29):
+  Verbindungsverlust zählt als Ausscheiden, Rig-Objekt schmal vor dem
+  Feld-Abbau, Statistik-Klasse samt „Game Results"-Tabelle. Gebaut,
+  Isor tippt die Logik: neue Klasse `StatsBoard` (Zeile `StatsRow`,
+  sechs Melde-Methoden, `TryGetRow`, `GetRow`) und sieben Meldestellen
+  in `Monster`, `MonsterSpawner`, `ResourceBoard`,
+  `TowerNetMessenger` und `BuildGridNetMessenger`; in der GameWorld
+  hängt das Board am GameNetwork-Objekt, vier Felder verdrahtet. Im
+  Spiel gesehen (Isor): ein Monster stirbt, die Log-Zeile „Monster
+  killed: rig 1 earns 20 gold bounty" kommt, die Konsole bleibt ohne
+  Fehler. Nicht geprüft: ob die Zähler stimmen, sie werden noch
+  nirgends angezeigt. Die Testarea ruht ab heute. Gemessene Zeit
+  (Grindstone): von Isor noch nicht genannt.

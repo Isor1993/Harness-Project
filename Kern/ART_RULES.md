@@ -139,8 +139,8 @@ Unterschied" und „ist es gleich groß" mit Zahlen statt mit Meinung.
 
 ## Ablage
 
-- **Assets** in die Asset-Library nach ihrer Herkunft
-  (`IsorBackup/RULES.md`, Abschnitt „Baum") — Eigenes unter `Eigene\`.
+- **Assets** in die Asset-Library nach ihrer Art
+  (`IsorBackup/RULES.md`, Abschnitt „Asset-Library") — Eigenes unter `Eigene\`.
 - **Generatoren und Messwerkzeuge** zu den Werkzeugen, siehe oben.
 - **Abgelöste Fassungen** wandern nach `99_Archiv\_Zu_Loeschen\<Datum>_<Anlass>\`.
   Gelöscht wird nur von Isor (`IsorBackup/RULES.md`).

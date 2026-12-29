@@ -27,7 +27,7 @@ Woche falsch.
 00_Eingang\        alles Neue landet hier — wird geleert, nicht bewohnt
 01_Uni\            je Semester ein Ordner, aufgebaut nach _Vorlagen\Semester_Vorlage
 02_Projekte\       Projektdaten, die nicht ins Repo gehören (Builds, Messungen, Media)
-03_AssetLibrary\   Eigene\ · Extern_Gekauft\ · Extern_Frei\ · KI_Generiert\ · _Lizenzen\
+03_AssetLibrary\   nach Art: 3D_Figuren\ · 3D_Umgebung\ · Texturen\ · Effekte\ · Audio\ · Eigene\
 04_Lernen\         Tutorials, Kurse, gespeicherte Artikel
 05_Werkzeuge\      Installer, Layouts, Vorlagen, Presets, Harness-Auslieferungen
 06_Stream\         Stream-Aufbau: Setup, Gewerbe- und Steuer-Unterlagen — bleibt lokal, geht nie in ein Repo
@@ -60,6 +60,37 @@ verloren gehen — sie ist der Lizenznachweis. Deshalb **pro Fremd-Paket
 eine `_Quelle.txt`** mit Quelle, URL, Original-ID, Lizenz und Ladedatum.
 
 ## Asset-Library
+
+**Erst nach Art, dann nach Lizenz.** Der Ordner sagt, was es ist, das
+Kürzel hinten am Paketnamen sagt, was man damit darf:
+
+| Kürzel | Bedeutung |
+|---|---|
+| keins | CC0 oder gleichwertig, keine Pflichten |
+| `_CC-BY` | frei, der Autor muss genannt werden |
+| `_STORE` | Store-Lizenz: im Spiel erlaubt, die Dateien selbst nicht weitergeben |
+| `_SONDER` | eigene Bedingungen, sie stehen in der `_Quelle.txt` |
+| `_KI` | mit KI erzeugt, in Uni-Abgaben kennzeichnen |
+
+`Eigene\` nimmt Selbstgebautes auf und trägt keine Kürzel. Innerhalb von
+`Audio\` gilt der dortige `_Katalog.md`.
+
+**Was es gibt, steht in `ASSET_KATALOG.md` dieser Schicht** — dort zuerst
+suchen, bevor etwas Neues geladen wird.
+
+**Nach jedem Download sofort, im selben Arbeitsgang:**
+
+1. Lizenz auf der Herkunftsseite prüfen. Ist sie unklar, bleibt das Paket
+   in `00_Eingang\` und wird nicht benutzt.
+2. Paket nach Art einsortieren, Kürzel an den Ordnernamen, `_Quelle.txt`
+   dazu (Abschnitt „Benennung").
+3. Zeile in `ASSET_KATALOG.md` ergänzen.
+4. Erst danach ins Projekt kopieren und dort in der `ASSETS.md` der
+   Projekt-Schicht eintragen, falls es eine gibt.
+
+Pakete aus dem Unity Asset Store werden nicht in die Library kopiert: Sie
+sind groß und über das Konto jederzeit neu ladbar. Sie bekommen nur ihre
+Katalogzeile.
 
 Unity-Assets gehören als **`.unitypackage`** in die Library, nicht als
 lose Datei: Rechtsklick im Projekt → *Export Package* mit „Include

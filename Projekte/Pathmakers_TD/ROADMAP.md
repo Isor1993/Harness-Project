@@ -221,6 +221,55 @@ wird mit Beleg (LOG-Eintrag oder Datei).
   und wartet dort auf Isors Einordnung: Zifferntasten passen nicht zur
   Slot-Reihenfolge des GDD · Phase und Timer zeigen Rohwerte · kein
   HUD-Skript liest die Leben · Options-Knopf ohne Funktion.
+  **Stand 2026-12-28:** Der Look ist eingebaut und solo im laufenden
+  Spiel geprüft (alle Slots, Senden-Panel, Menü, Kachelkauf; Konsole
+  ohne Fehler). Beleg: `Tools/build_hud_sprites.py` und
+  `Assets/Editor/Tool_GuildHudLook.cs` im KI-Repo, Bilder dort unter
+  `Docs/Reference/HUD_unity_*.png`. Schrift ist Gentium Book Basic (OFL),
+  Phase und Timer sind in der Kopie lesbar („Build Phase", `0:09`). Offen:
+  Isors Abnahme · Runde, Leben und Spielername sind weiter Platzhalter
+  (kommen mit KI3).
+
+  *KI2 bis KI7 stammen aus dem Senior-Gutachten der Kopie vom
+  2026-12-28, von Claude eingetragen. Die Reihenfolge ist
+  Claudes Vorschlag, entschieden ist sie nicht. Alle gelten nur der
+  Kopie; ob ein Befund auch im Original angefasst wird, entscheidet Isor
+  dort.*
+- [ ] **KI2 · Zwei-Spieler-Test der Kopie** — Netcode 3.2 unter Unity 6.7
+  lief noch nie zu zweit. Lobby, Laden, Bauen, Senden, Quit, zweite
+  Partie. Verdachtsstelle: `ResourceHudUI` holt die Feldnummer nur
+  einmal in `Start`.
+- [ ] **KI3 · Sieg und Niederlage mit Rundenzähler** — null Leben haben
+  keine Folge, `SeatState.Eliminated` wird nie geschrieben. Schiedsrichter
+  auf dem Host; Runde und Leben ins HUD. Offen: aus dem Original
+  übernehmen oder neu schreiben.
+- [ ] **KI4 · Sauberer Ausgang** — Host-Abgang erreicht in der GameWorld
+  niemanden (`SessionEnded` hört nur das Hauptmenü) · Sitzung beim Start
+  sperren und bei jedem Ausgang verlassen · Schnappschuss vor dem
+  Aufnehmen leeren · Ladebildschirm bleibt nach der Partie liegen.
+- [ ] **KI5 · Rig-Objekt und Turm-Katalog** — parallele Listen je Feld
+  durch eine Komponente `Rig` ersetzen, den fest verdrahteten Archer
+  durch einen Katalog; danach Villager und vier Klassen.
+- [ ] **KI6 · Senden komplett und ehrliche Rückmeldung** — Auswahl der 16
+  Typen (15 liegen ungenutzt als Daten da) · Abriss in der Welle sperren ·
+  Weg-Gültigkeit in die Turm-Vorschau · Ablehnungsgrund als HUD-Text ·
+  Testwerte zurücksetzen (Startgold 1000). Isor entscheidet das
+  Kopfgeld: Assets 80 %, GDD rund ein Fünftel.
+- [ ] **KI7 · Mine mit Arbeitern** — ersetzt den Diamanten-Tropf.
+- [ ] **KI8 · HUD-Leistung** *(Isors Zuruf im Anruf, 2026-12-28)* —
+  Zähler und Uhr auf einen eigenen Unter-Canvas, damit das feste Holz
+  nicht bei jeder Änderung neu berechnet wird · Raycast Target nur bei
+  Anklickbarem (das Umbau-Werkzeug schaltet es bei den Zierteilen schon
+  ab, der Rest ist gegenzuprüfen) · Vorschlag dazu: Sprite-Atlas für die
+  HUD-Grafiken. Vorher und nachher messen (Profiler, Frame Debugger).
+- [ ] **KI9 · Eigene Rollen-Dateien für die Studio-Agenten** *(Isors Zuruf
+  im Anruf, 2026-12-29 — für später)* — heute starten die Agenten der
+  Kopie jedes Mal frisch und bekommen ihre Rolle nur über den Auftrag.
+  Idee: je Rolle (Designer, Entwickler, Tester) eine Datei unter
+  `.claude/agents` im KI-Repo mit Rolle, Arbeitsweise, erlaubten
+  Werkzeugen und Leseliste. Das Projektwissen bleibt allein in `Docs/`
+  der Kopie. Claudes Vorschlag für den Anfang: eine Rolle ausprobieren,
+  den Tester ohne Schreibrecht auf Spieldateien.
 
 ## Prototyp — Bausteine
 
@@ -745,6 +794,26 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   Befund: Im Arbeitsbaum des Unity-Repos ist `Oswald Bold SDF.asset`
   nach den Testläufen verändert (rund 1.500 Zeilen), ohne dass jemand
   die Schrift angefasst hat.
+  **Stand 2026-12-29, StatsBoard steht, beide Entscheidungen gefallen**
+  (DECISIONS, drei Einträge vom 2026-12-29; LOG): Verbindungsverlust
+  zählt als Ausscheiden, das Rig-Objekt kommt schmal vor dem
+  Feld-Abbau. Gebaut: `StatsBoard` samt sieben Meldestellen, in der
+  GameWorld verdrahtet, ein Kill läuft ohne Fehler durch. **Die
+  Testarea ruht** (Isor): `MatchExit` wird dort nicht mehr angehängt,
+  der Quit-Fehler im Gym bleibt als bekannte Kante. **Offen, in dieser
+  Reihenfolge:** `MatchSnapshot` holt die sechs Zähler und die
+  Endrunde ab · Endszene mit „Game Results" und Tabelle, nach Platz
+  sortiert (Details zu Endrunde, „playing"-Zeilen und Spielername von
+  Isor noch zu bestätigen) · Popup für den Verlierer · Komponente
+  `Rig`, dabei `gameId` zu `rigId` in `LivesBoard` und `ResourceBoard`
+  · Feld-Abbau mit einer benannten Stelle für den späteren
+  Partikel-Effekt · Abgang und Verbindungsverlust als Ausscheiden ·
+  Mehrspieler-Test. **Merkposten für die Refactor-Liste:**
+  `InitializeMonster` hat acht Parameter, Kandidat für ein
+  Bündel-Objekt · der breite Rig-Weg (Türme, Send-Pool und letzter
+  guter Weg ziehen ans Rig) · der Name `rigId` selbst, falls Isor ein
+  besseres Wort findet. Befund: `Oswald Bold SDF.asset` ist im
+  Arbeitsbaum erneut verändert.
 - [ ] **P-T · Cheat-Tool für Playtests** — Editor-Tool, das den
   Spielstand zum Testen beeinflusst (Runde setzen, Tiles und Gold
   geben, Ähnliches). Entschieden am 2026-11-21: wird KI-geschrieben

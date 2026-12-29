@@ -60,3 +60,17 @@ Verworfen: Eigenes lokales Repo ohne Remote (Historie, aber ein vierter
 Pflegefall) und ein gitignorierter Ordner im Harness-Repo (Leak-Risiko
 bei Git-Fehlgriffen; INDEX und `pruefen.py` sähen Dateien, die nur auf
 einem Rechner existieren).
+
+## 2026-12-29 — Asset-Library nach Art statt nach Herkunft, mit Katalog
+Was: `03_AssetLibrary\` ist oben nach Art sortiert (Figuren, Umgebung,
+Texturen, Effekte, Audio, Eigene), die Lizenz steht als Kürzel am
+Paketnamen. Was vorhanden ist, führt `ASSET_KATALOG.md` dieser Schicht;
+jeder Download wird sofort einsortiert und eingetragen (`RULES.md` →
+„Asset-Library").
+Warum: Gesucht wird beim Bauen „eine Figur", nicht „etwas mit CC0". Isor
+wollte beides sehen, Art und Lizenz, und dass der Harness selbst
+nachschlagen kann, was zum aktuellen Spiel passt. Der Katalog liegt im
+Harness, weil der Datenbaum keine Versionsgeschichte hat.
+Verworfen: Oben nach Lizenz sortieren (dieselbe Art läge an mehreren
+Stellen) · Store-Pakete mit in die Library kopieren (rund 3 GB, über das
+Konto neu ladbar).
