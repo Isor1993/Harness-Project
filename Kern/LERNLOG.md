@@ -4119,3 +4119,23 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   danach stand im Fehlerfall ein Schreibzugriff statt `return`
   (sechsmal); `row.Gold` statt `row.Income` gezählt; die
   Kopfgeld-Zeile zunächst vergessen; drei Feldnamen in der Einzahl.
+- 2026-12-29 · Pathmakers TD, Schnappschuss, Endszene, Feld-Abbau —
+  **Selbst:** im `MatchSnapshot` TODO 1 bis 7 getippt (sechs Zähler im
+  `PlayerResult`, `FinalRound`, `Capture` um zwei Parameter erweitert),
+  in `MatchExit` die Abfrage von `StatsBoard` und `GameClock` samt
+  Null-Prüfung allein ergänzt; die Sortier-Schleife mündlich richtig
+  hergeleitet (`for` über die Plätze, darin `foreach` über die
+  Ergebnisse, Bedingung, `Add`); beim Rig nachgefragt, bis das Bild
+  stimmte, und die vier Prefab-Instanzen selbst wiedererkannt; gegen
+  Ende von sich aus gesagt, dass der Kopf nichts mehr aufnimmt, und
+  den gemeinsamen Durchgang für den Folgetag verlangt. **Hilfe:** die
+  zurückgegebene Struct in eine Variable legen (TODO 3) · Liste gegen
+  Eintrag (`Results.Place` statt `result.Place`) · dass der Referee
+  dem letzten Sitz Platz 1 schon gibt und Platz 0 nur beim Abbruch
+  mitten in der Partie vorkommt. **Fehlerbild:** Interpolation und
+  Verkettung in einer Zeichenkette gemischt (`$"... + { ... }"`).
+  **Stütze:** die Zeichenketten der Endszene auf eigene Ansage an
+  Claude gegeben („Stringarbeit"), ab dem Popup schrieb Claude alles,
+  Block für Block mit Go: `DefeatPanelUI`, `Rig`, die Umbenennung, die
+  sechs Abbau-Stationen, den Abgang. Nachvollzogen ist davon nach
+  eigener Aussage noch nicht alles.

@@ -203,7 +203,13 @@ Seite ←  die B1-Stand-Zeile der Its-DOT-ROADMAP nennt die URL
 ### 📍 Status · Pathmakers TD
 ```
 URL      https://claude.ai/artifact/5JZCpkKe2MVnCC9R2ScuvJ
-Stand    2026-12-29 — Ende-Nachzug: beide Stand-Stempel, Kennzahl
+Stand    2026-12-29 (abends) — Ende-Nachzug: im Block „Gerade in
+         Arbeit" Endszene, Rig-Objekt und Feld-Abbau als gebaut, eine
+         Zeile für das nur im Mehrspieler Prüfbare, der Durchgang als
+         erster Punkt, die neu zu bauenden HUD-Anzeigen; Zeile der
+         Richtungs-Karte entsprechend. Nicht angefasst: Stempel,
+         Kennzahlen und der Rest der Seite. Vorher
+         2026-12-29 — Ende-Nachzug: beide Stand-Stempel, Kennzahl
          10 Tage ab dem 29.12., im Block „Gerade in Arbeit" das
          Statistik-Brett, die Endszene als Tabelle „Game Results" und
          die zwei Entscheidungen als gefallen (Rig-Objekt,

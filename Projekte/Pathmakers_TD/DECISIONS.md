@@ -3447,3 +3447,103 @@ Schritt 3, „Game Results" als Tabelle, die Testarea. Name, Netz-Liste,
 die Zählstellen und das Inspector-Feld sind Claudes Vorschläge; den
 Weg über das Inspector-Feld hat Isor bestätigt, die Details von
 Endrunde, „playing"-Zeilen und Spielername noch nicht.
+
+## 2026-12-29 — Endszene: Endrunde als ein Wert, sortiert wird im Schnappschuss
+
+Was: Der `MatchSnapshot` hält die Endrunde als einen Wert für die
+ganze Partie (`FinalRound`), geholt aus der `GameClock`. Die sechs
+Zähler liegen flach im `PlayerResult`. `Capture` sortiert am Ende
+selbst nach Platz, Platz 1 oben. Wer beim Schnappschuss noch keinen
+Platz hat, steht unten und zeigt „still playing". Die Zeile der
+Endszene: Platz, Name, dann die Werte. Die Überschrift kommt aus der
+Szene, der Text darunter beginnt mit „Round N".
+Warum: Die Runde je Feld steht schon im Ergebnis-Brett, eine zweite
+Stelle wäre doppelt. Sortiert wird dort, wo die Liste entsteht, dann
+muss keine Anzeige es wiederholen.
+Verworfen: die Runde im `StatsBoard` mitführen (Isors erster Gedanke,
+von ihm selbst verworfen) · Sortieren in der Endszene.
+Offen: der Profilname des Spielers im Schnappschuss (er liegt als
+`LobbyPlayer.PlayerName` vor) · die echte Tabelle mit einem Feld je
+Wert.
+Entschieden von Isor: Endrunde als ein Wert, die Zähler im
+`PlayerResult`, die Reihenfolge der Zeile, „still playing". Der Ort
+der Sortierung ist Claudes Wahl auf Isors „sag du, wie wir es
+machen".
+
+## 2026-12-29 — Popup für den Verlierer: eigene Klasse, und nur noch eine HUD
+
+Was: Neue Klasse `DefeatPanelUI`. `MatchSetup` meldet Sitz-Änderungen
+über das Ereignis `SeatStateChanged`; das Panel zeigt sich einen Frame
+später, wenn der eigene Sitz ausgeschieden ist und die Partie
+weiterläuft. Texte: „Defeated", „Keep Watching", „Quit Game". Das
+Panel nimmt die Bühne, sperrt aber nichts: Der Ausgeschiedene behält
+die Kamera. Es liegt in der Szene unter `HUD`.
+Dazu Isors Ansage zur Oberfläche: Es gibt nur noch eine HUD. Die
+Anzeigen für Gold, Diamanten, Kacheln, Income, Phase und Runde werden
+neu gebaut; die alten sind im Prefab abgeschaltet, nicht gelöscht.
+Folge: Bis die neuen Anzeigen stehen, fehlt auch der Knopf zum
+Kachel-Kauf.
+Warum: Das Ingame-Menü hat eine andere Aufgabe und einen anderen
+Auslöser. Das Ereignis am `MatchSetup` folgt dem Muster der
+`LivesBoard`.
+Verworfen: das Ingame-Menü um einen Niederlage-Zustand erweitern.
+Entschieden von Isor: Panel an der Stelle des Ingame-Menüs mit zwei
+Knöpfen, die eine HUD. Klasse, Ereignis und die zwei Knopf-Texte sind
+Claudes Vorschläge.
+
+## 2026-12-29 — Rig gebaut: Komponente am Feld-Prefab, Umzug per Werkzeug
+
+Was: Die Komponente `Rig` sitzt am Wurzelobjekt jeder der vier
+Prefab-Instanzen `PathBuildingRig_1` bis `_4` und hält Raster,
+Kachel-Ansicht, Weg-Prüfung, Routenplaner und Spawnpunkt. `MatchSetup`
+führt die eine Liste und gibt mit `GetRig(rigId)` heraus. Sieben
+Einzellisten in fünf Klassen sind weg. Auf dem Host führt das Rig
+zusätzlich seine Monster und seine Spielfigur. Die Umrechnung von
+Rig-Nummer auf Listenplatz steht nur noch in `GetRig`.
+Der Umzug lief über ein Einmal-Werkzeug, das die alten Listen las und
+die Rigs füllte. Die Komponente ist ein Zusatz an den Instanzen in der
+Szene, nicht im Prefab.
+Bekannte Kanten: Die Testarea hat keine Rigs und läuft so nicht mehr;
+sie ruht. `SendBuilding` trägt weiter das Inspector-Feld `_gameId`,
+die Umbenennung dort ist ein eigener Punkt, weil sonst die Werte im
+Inspector verloren gehen.
+Warum: Beschluss „Rig-Objekt: schmal zuerst" vom selben Tag.
+Entschieden von Isor (Go), Bauweise und Werkzeug von Claude.
+
+## 2026-12-29 — Feld-Abbau und Abgang: sechs Stationen, ein Weg zum Ausscheiden
+
+Was: Scheidet ein Sitz aus, läuft im `MatchReferee` eine Methode
+`EliminateSeat`: Sitz-Zustand, Platz und Runde, Abbau, Prüfung auf
+Partie-Ende. Zwei Auslöser rufen sie: null Leben und ein Client, der
+die Verbindung trennt. Der Abbau (`TearDownRig`) in fester Folge:
+Einzahlungen für die nächste Welle verfallen · Monster auf dem Feld
+verschwinden ohne Kopfgeld, Lebensabzug und Statistik · Türme weg ·
+Kacheln weg · Figur weg. Danach steht im Code die benannte Stelle für
+den späteren Auflöse-Effekt. Der Abbau läuft immer, auch wenn das
+Ausscheiden die Partie beendet. Ein Türsteher in den drei
+Anfrage-Methoden (Kachel, Turm, Senden) lehnt Anfragen eines
+ausgeschiedenen Sitzes ab.
+Einzelheiten: Kein Rückgeld für Türme und Kacheln. Gesperrte Zellen
+bleiben stehen. Der Rollback beim Wellenstart überspringt
+ausgeschiedene Felder, sonst kämen die Kacheln zurück. Nach dem
+Partie-Ende zählt ein Abgang nicht mehr, sonst verlöre der Sieger
+seinen Platz, wenn die Gäste gehen. Geht der Host, wird nichts
+gewertet.
+**Abweichung vom Beschluss vom selben Tag:** Dort sollte die laufende
+Kolonne am Rig wohnen. Gebaut ist: Die Kolonne prüft vor jedem Spawn
+selbst, ob ihr Zielfeld noch aktiv ist, und meldet ihren Rest bei der
+`GameClock` ab. Sie merkt das Ausscheiden so nach höchstens einem
+Takt.
+Warum: Die Uhr muss von jedem Monster erfahren, das nicht mehr kommt,
+sonst endet die Kampfphase nie. Rückgeld würde das Konto in der
+Endszene nachträglich erhöhen. Die selbst prüfende Kolonne braucht
+keine Liste laufender Kolonnen und niemanden, der sie anhält.
+Verworfen: die Kolonne am Rig führen · Rückgeld beim Abbau · Abbau
+nur, wenn die Partie weiterläuft.
+Offen: Beim Abbau verschwindet auch die gerade Startreihe, gesperrt
+sind nur ihre Enden. Ob sie stehen bleiben soll, hat Isor noch nicht
+entschieden. Der Host-Abgang mitten in der Partie bleibt die bekannte
+Kante.
+Entschieden von Isor: je Station ein Go, bei der Kolonne „mach das,
+was besser ist". Rückgeld, Reihenfolge, die Sicherungen und die
+Rollback-Ausnahme sind Claudes Vorschläge.

@@ -433,3 +433,11 @@ aufgegangen und bleibt unbesetzt.
   (`Kern/STOERUNGEN.md`). Gefunden hat es Isor, nicht die Prüfliste. Der
   Punkt trifft die Lücke, weil die DECISIONS die einzige Stelle sind, an
   der **verworfene** Wege festgehalten werden.
+- [ ] **Grindstone anbinden** — Isors Zuruf vom 2026-12-29: prüfen, ob
+  sich Grindstone mit Claude verbinden lässt, damit Timer-Start,
+  Slice-Notiz und die gemessene Zeit fürs LOG ohne Handarbeit laufen.
+  Heute erinnert Claude an den Timer, Isor fügt die Notiz ein und
+  schickt die Zeit als Bildschirmfoto. Zuerst klären, was Grindstone
+  von außen hergibt (Schnittstelle, Export-Datei, Datenbank); davon
+  hängt ab, ob ein Anbau möglich ist. Kandidat für das Harness-Update
+  im März 2027.

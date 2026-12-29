@@ -666,4 +666,37 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   killed: rig 1 earns 20 gold bounty" kommt, die Konsole bleibt ohne
   Fehler. Nicht geprüft: ob die Zähler stimmen, sie werden noch
   nirgends angezeigt. Die Testarea ruht ab heute. Gemessene Zeit
-  (Grindstone): von Isor noch nicht genannt.
+  (Grindstone, ab 14:15): 2 h 27.
+
+- 2026-12-29 — **Sieg und Niederlage, vierter Abschnitt (abends): die
+  Kette bis zum Abgang ist geschrieben.** Vier Entscheidungen
+  (DECISIONS, vier weitere Einträge vom 2026-12-29). Gebaut: Der
+  `MatchSnapshot` holt die sechs Zähler und die Endrunde und sortiert
+  nach Platz; die Endszene zeigt „Round N" und je Spieler Platz, Name
+  und alle Werte; neue Klasse `DefeatPanelUI` samt Panel in der Szene;
+  neue Komponente `Rig` an den vier Feld-Prefabs, `MatchSetup` führt
+  eine Rig-Liste statt sieben Einzellisten in fünf Klassen; `gameId`
+  heißt in vier Dateien `rigId`; Feld-Abbau in sechs Stationen
+  (Türsteher, Monster, Kolonne, Türme und Kacheln, Figur, Auslöser im
+  `MatchReferee`); ein Client, der geht, scheidet aus. Im `P_HUD` sind
+  `ResourceStrip`, `WaveClock` und `IncomeClock` abgeschaltet, nicht
+  gelöscht. **Wer schrieb:** Isor tippte den Schnappschuss (TODO 1
+  bis 7) und die StatsBoard- und GameClock-Abfrage in `MatchExit` und
+  diktierte die Sortier-Schleife; ab dem Text der Endszene schrieb
+  Claude, ab dem Popup auf Isors Ansage alles, Block für Block mit Go.
+  Zwei Einmal-Werkzeuge im Editor-Ordner sind KI-geschrieben und so
+  deklariert (`Tool_BuildDefeatPanel`, `Tool_BuildRigs`). **Im Solo
+  bestätigt:** Endszene mit „Round 2" und den Werten eines Laufs
+  (Bildschirmfoto); nach dem Rig-Umbau ein Lauf ohne Fehler (Isor);
+  der Feld-Abbau in zwei Läufen (23:42 und 23:54) per `game.log`:
+  „Seat eliminated", Platz, 33 Kacheln abgebaut, „Rig 1 torn down",
+  dann „Match finished", keine Warnung aus dem Spielcode; Türme,
+  Monster und Figur weg nach Isors Beobachtung. **Nicht getestet,
+  braucht zwei oder drei Spieler:** Sortierung und „still playing",
+  das Popup, der Türsteher, der Kolonnen-Stopp, der Abgang als
+  Ausscheiden. Nicht gelesen: 40 Warnungen in der Unity-Konsole, sie
+  kommen nicht aus dem GameLog. Unterwegs belegte die KI-Kopie den
+  Port 7777, der Start im Original schlug so lange fehl. Isor will
+  die Stationen am nächsten Tag gemeinsam durchgehen. Gemessene Zeit
+  (Grindstone, ab 16:46): 7 h 09, nach Isor nicht ganz genau; mit dem
+  Nachmittag 9 h 36 am Tag.

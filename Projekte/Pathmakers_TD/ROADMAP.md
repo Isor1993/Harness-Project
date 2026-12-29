@@ -814,6 +814,32 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   guter Weg ziehen ans Rig) · der Name `rigId` selbst, falls Isor ein
   besseres Wort findet. Befund: `Oswald Bold SDF.asset` ist im
   Arbeitsbaum erneut verändert.
+  **Stand 2026-12-29 (abends), die Kette ist geschrieben, der
+  Mehrspieler-Test fehlt** (DECISIONS, vier weitere Einträge vom
+  2026-12-29; LOG): Gebaut und im Solo bestätigt sind Schnappschuss
+  mit Zählern und Endrunde, die Endszenen-Zeile, die Komponente `Rig`
+  samt der einen Liste im `MatchSetup`, `gameId` zu `rigId` und der
+  Feld-Abbau (Kacheln per `game.log`, Türme, Monster und Figur nach
+  Isors Beobachtung). Gebaut, aber nur mit zwei oder drei Spielern
+  prüfbar: Sortierung nach Platz und „still playing" · Popup
+  `DefeatPanelUI` · Türsteher · Kolonnen-Stopp · Abgang und
+  Verbindungsverlust als Ausscheiden. **Zuerst, vor allem Neuen**
+  (Isor, 2026-12-29): gemeinsamer Durchgang durch alles, was Claude an
+  diesem Abend schrieb; jede Änderung trägt eine Kopfzeile vom 29.12.
+  in ihrer Datei. **Offen:** Mehrspieler-Test (die Liste von oben,
+  dazu die fünf Punkte dieses Stands) · die 40 Warnungen der
+  Unity-Konsole lesen · Startreihe beim Abbau stehen lassen oder
+  nicht (Isor) · neue HUD-Anzeigen für Gold, Diamanten, Kacheln,
+  Income, Phase und Runde samt Knopf zum Kachel-Kauf, die alten sind
+  abgeschaltet · `SendBuilding._gameId` zu `rigId` mit
+  `FormerlySerializedAs` · Profilname im Schnappschuss · echte
+  Tabelle in der Endszene · die Namen `AlteHUD` und `NeueHUD` (Isor).
+  Bekannte Kanten: Der Host-Abgang mitten in der Partie wertet
+  nichts · die Testarea läuft ohne Rigs nicht mehr · die zwei
+  Einmal-Werkzeuge `Tool_BuildDefeatPanel` und `Tool_BuildRigs` haben
+  ihren Dienst getan und können ins Archiv · die KI-Kopie und das
+  Original teilen sich Port 7777, es kann nur eines hosten. Der
+  Abgabe-Abschnitt zu Sieg und Niederlage ist nicht geschrieben.
 - [ ] **P-T · Cheat-Tool für Playtests** — Editor-Tool, das den
   Spielstand zum Testen beeinflusst (Runde setzen, Tiles und Gold
   geben, Ähnliches). Entschieden am 2026-11-21: wird KI-geschrieben

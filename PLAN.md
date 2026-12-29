@@ -22,16 +22,16 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-29 — Pathmakers TD: `StatsBoard` samt
-Meldestellen steht, Rig-Objekt und Verbindungsverlust sind entschieden.)*
+*(überschrieben 2026-12-29, abends — Pathmakers TD: Die Kette von
+Schritt 3 ist geschrieben und solo geprüft, der Mehrspieler-Test fehlt.)*
 
 **Typ Development · Modell Opus · Aufwand hoch** (Isor darf auf Fable
-starten). Pathmakers TD, Schritt 3 weiter, Isor tippt: `MatchSnapshot`
-holt Zähler und Endrunde → Endszene „Game Results" als Tabelle → Popup
-→ Komponente `Rig` → Feld-Abbau → Abgang als Ausscheiden. Die Testarea
-ruht. Stand und Liste: `Projekte/Pathmakers_TD/ROADMAP.md` → Stand
-2026-12-29. Offen vom Ende: Grindstone-Zeit vom 29.12. fürs LOG ·
-Knowledge- und Störungs-Frage · Gegenmittel „Sprach-Assistent".
+starten). Pathmakers TD. **Zuerst, vor allem Neuen:** gemeinsamer
+Durchgang durch alles, was Claude am 29.12. abends schrieb (Popup,
+`Rig`, Feld-Abbau, Abgang; Kopfzeilen vom 29.12. in den Dateien).
+Danach Mehrspieler-Test. Stand und Offenes:
+`Projekte/Pathmakers_TD/ROADMAP.md` → Stand 2026-12-29 (abends). Offen
+vom Ende: Knowledge- und Störungs-Frage · Gegenmittel „Sprach-Assistent".
 
 ---
 
