@@ -203,7 +203,11 @@ Seite ←  die B1-Stand-Zeile der Its-DOT-ROADMAP nennt die URL
 ### 📍 Status · Pathmakers TD
 ```
 URL      https://claude.ai/artifact/5JZCpkKe2MVnCC9R2ScuvJ
-Stand    2026-12-30 (zweite Session) — Sichern-Nachzug: im Block
+Stand    2026-12-30 (dritte Session) — Ende-Nachzug: im Block
+         „Gerade in Arbeit" die Zeile zum Sende-Panel auf erledigt
+         (alle sechs Etappen, im Solo bestätigt). Nicht angefasst:
+         Stempel, Kennzahlen und der Rest der Seite. Vorher
+         2026-12-30 (zweite Session) — Sichern-Nachzug: im Block
          „Gerade in Arbeit" das Sende-Panel auf Etappe 3 von 6 und
          eine neue Zeile für den gemeinsamen Panel-Blocker. Nicht
          angefasst: Stempel, Kennzahlen und der Rest der Seite. Vorher

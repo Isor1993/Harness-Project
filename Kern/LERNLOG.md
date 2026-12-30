@@ -4212,3 +4212,38 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   Zuweisungsrichtung vertauscht (die Default-Felder geleert statt die
   Anzeige gefüllt) · `ToString` auf Texten · Objektnamen anders
   geschrieben als angesagt (`valueRole`).
+- 2026-12-30 · Pathmakers TD, Monsterbild und Sende-Panel Etappe 5 —
+  **Selbst:** nachgefragt, warum das Feld ein `Image` ist und kein
+  `Sprite` · die Bild-Zeile in `Setup` allein aus dem TODO · im
+  Entwurf den Schalter am Button als Mittel genannt · Karten-Liste
+  samt `using` und die `Add`-Zeile ohne Korrektur · `foreach` über
+  die Karten allein · `HandleRowChanged` mit frühem `return` allein ·
+  von sich aus nach dem Abmelden gefragt und `OnDestroy` angelegt,
+  bevor es dran war, die Abmelde-Zeile richtig angesagt · auf die
+  Denkfrage zum Startzustand selbst `RefreshCards` genannt.
+  **Hilfe:** `interactable` war unbekannt, die Zeile kam mit Ansage ·
+  dass `RowChanged` schon existiert und nichts Neues gebaut werden
+  muss („mir fehlt doch eine Action") · Auslöser im Entwurf beim
+  Button statt beim Brett gesucht. **Fehlerbild:** Vergleich im
+  Entwurf andersherum und Income statt Gold genannt · Anmeldung mit
+  Klammern hinter dem Methodennamen · Unterstrich und Semikolon
+  vergessen · einmal ohne Speichern gemeldet.
+- 2026-12-30 · Pathmakers TD, Sende-Panel Etappe 6 (Vorrat) —
+  **Selbst:** Grundidee im Entwurf: Typen-Zahl abfragen und je Typ
+  einen Vorrat anlegen · die Form der Platz-Rechnung richtig getippt ·
+  zwei Namen selbst beanstandet (`GetIndex`, `TryTake`) und bessere
+  verlangt · gefragt, ob für den Vorrat ein eigener RPC nötig ist ·
+  Komponente angehängt und ihre Felder ohne Ansage gefüllt · die
+  Vorrats-Schranke im `MonsterSpawner` nach der Gold-Schranke gebaut ·
+  Felder in Spawner, Karte und Panel ohne Korrektur · Text-Zeile der
+  Karte allein · die zweite An- und Abmeldung als Paar allein ·
+  Design-Einwand: bei leerem Vorrat nicht ausgrauen · gefragt, ob die
+  Panels später ein gemeinsames Prefab bekommen. **Hilfe:** die vier
+  Logik-Blöcke von `SendStockBoard` schrieb Claude auf Zuruf, danach
+  Block für Block durchgegangen · Fachnummer gegen Inhalt des Fachs
+  (`_stock[index]`) brauchte mehrere Anläufe · der Umbau von `foreach`
+  zu `for` kam mit Ansage · dass `_ownRigId` schon vorliegt und `i`
+  die Typ-Nummer ist. **Fehlerbild:** mit `_stock.Count` statt der
+  Typen-Zahl malgenommen · Preis statt Typ-Nummer an `TryTakeFromStock`
+  gegeben · Rückgabewert von `GetStock` nicht aufgefangen · Komponente
+  zuerst am falschen Objekt angehängt.

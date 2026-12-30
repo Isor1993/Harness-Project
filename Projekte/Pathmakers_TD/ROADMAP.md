@@ -882,6 +882,29 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   Einmal-Werkzeug `Tool_BuildHudSkeleton` hat seinen Dienst getan und
   kann ins Archiv. Nicht eingeordnet: Stream-Notiz vom 2026-12-28
   (Silvester- und Geburtstags-Layouts).
+  **Stand 2026-12-30 (abends), das Sende-Panel ist fertig: alle
+  sechs Etappen gebaut und im Solo bestätigt** (LOG; DECISIONS, zwei
+  Einträge vom 2026-12-30 zu Ausgrauen und Sende-Vorrat). Neu sind
+  das Monsterbild auf der Karte, Etappe 5 und Etappe 6 mit der Klasse
+  `SendStockBoard`. Nur am Host geprüft; ob Vorrat und Ausgrauen bei
+  einem Gast ankommen, gehört in den Mehrspieler-Test.
+  **Reste am Sende-Panel:** Namen, Texte und Bilder für die 16
+  Monster-Assets (nur `SO_Monster_04` trägt ein Bild) und ein Bild
+  des Sendegebäudes · Effekt-Zeile der Infobox · `SendGruntOnClick`
+  samt dem ausgeschalteten `Button_Send` entfernen · Münz-Sprite ins
+  `CoinIcon` · `TileBar` zu `TitleBar` · `SendBuildingPanelUI` von
+  der `P_HUD`-Wurzel aufs Panel · `Tool_BuildSendInfoBox` ins Archiv.
+  **Merkposten:** Bei leerem Vorrat graut die Karte nicht aus, im
+  Spieltest noch einmal ansehen (Isor) · sollen Bosse langsamer
+  nachfüllen (Isor) · der Nachfüll-Takt steht in der Szene als
+  Testwert auf 3 statt 5 Sekunden, vor dem Tester-Build
+  zurückstellen · wenn Turm- und Minen-Panel denselben Aufbau
+  bekommen (Titel, großes Bild, Beschreibung, Karten), ein
+  gemeinsames Basis-Prefab mit Varianten prüfen, entschieden wird am
+  zweiten Panel (Isors Frage) · der Abgabe-Abschnitt zum Sende-Panel
+  ist nicht geschrieben.
+  **Danach** (Isors Tagesplan, unverändert): Mine mit pendelnden
+  Arbeitern · Turm-Katalog · die HUD-Anzeigen.
 - [ ] **P-T · Cheat-Tool für Playtests** — Editor-Tool, das den
   Spielstand zum Testen beeinflusst (Runde setzen, Tiles und Gold
   geben, Ähnliches). Entschieden am 2026-11-21: wird KI-geschrieben

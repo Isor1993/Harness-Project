@@ -766,3 +766,26 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   Hover, Standard beim Verlassen. Vier Monster-Assets tragen
   Testtexte. Gemessene Zeit danach (Grindstone, ab 17:21): 0 h 57;
   die Session zusammen 2 h 43, der Tag 5 h 54.
+- 2026-12-30 — Sende-Panel fertig: Monsterbild, Etappe 5 und Etappe 6
+  (dritte Session des Tages, abends, im Sprach-Anruf).
+  **Monsterbild:** Feld `_monsterIcon` und die Zeile in `Setup`
+  (Isor), im Prefab verdrahtet; nur `SO_Monster_04` trägt ein Bild,
+  die anderen Karten zeigen eine weiße Fläche.
+  **Etappe 5 (Ausgrauen):** `RefreshDisplay` an der Karte setzt
+  `interactable` nach Gold gegen Preis; das Panel merkt sich die
+  Karten in einer Liste, hört auf `RowChanged` und prüft einmal beim
+  Start (alles Isor, einzelne Zeilen mit Ansage). Im Solo bestätigt:
+  grau beim Öffnen, live beim Senden.
+  **Etappe 6 (Vorrat):** neue Klasse `SendStockBoard` am
+  `GameNetwork`-Objekt der GameWorld (Gerüst und, auf Isors Zuruf,
+  die vier Logik-Blöcke von Claude, danach Block für Block
+  durchgegangen). Im `MonsterSpawner` die Vorrats-Schranke vor der
+  Gold-Schranke und das Abziehen danach (Isor). Karte zeigt die Zahl
+  im `StockText`, das Panel hört zusätzlich auf `StockChanged` (Isor).
+  Im Solo bestätigt: 10 je Karte, sinkt beim Klick, füllt im Takt
+  nach, die Konsole meldet „out of stock". Der Takt steht in der
+  Szene als Testwert auf 3 Sekunden. Zum Schluss Aufräumen durch
+  Claude: überholte Kommentare, `RefreshAffordable` zu
+  `RefreshDisplay`, `HandleRowChanged` zu `HandleBoardChanged`. Ein
+  alter TODO-Kommentar im `BuildGridNetMessenger` ist gelöscht (Isor).
+  Eine Grindstone-Zeit wurde nicht genannt.

@@ -2116,3 +2116,30 @@ ist zu schnell, Wiederholungsfall" (dort mit Verweis auf den
 Fehler nicht fassen: Urteilsfrage für das Harness-Update im März 2027.
 Ab der Mitte der Sitzung kam je Nachricht ein Handgriff, danach
 bremste Isor nicht mehr.
+
+### 2026-12-30 — Mehrere Schritte auf einmal in der Sprachsitzung, Wiederholungsfall
+**Was:** Dritte Sprachsitzung des Tages zu Pathmakers TD. Isor bremste
+zweimal („Boah, das war zu schnell", „Und du glaubst, ich könnte mir
+das jetzt alles sofort merken und sofort machen?"). Anlass waren zwei
+Unity-Handgriffe der Hauptsession, die je drei bis vier Klicks in
+einer Nachricht trugen (Prefab öffnen, Wurzel wählen, Objekt ziehen,
+speichern). Dazu drei Dinge der Stimme: Sie nannte einen Merkposten
+„steht in der Roadmap", bevor er geschrieben war. Sie sagte „erst das
+Bild" und „So kannst du dir das vorstellen", obwohl nie ein inneres
+Bild verlangt werden soll. Sie beantwortete eine Design-Frage
+(Basis-Prefab mit Varianten), bevor die Hauptsession dran war. Am
+Rand: Typ und Modus wurden aus dem Auftrag in `PLAN.md` übernommen und
+genannt, nicht erfragt, und die Klammer im Session-Titel blieb die
+ganze Sitzung auf dem geerbten `zu`. Quelle für die Sätze der Stimme
+ist der Gesprächsmitschnitt, ungeprüft.
+**Ursache:** Die Hauptsession zählte einen Unity-Handgriff als einen
+Schritt, auch wenn er aus mehreren Klicks bestand. Die Stimme ist eine
+eigene Instanz, deren Sätze die Hauptsession erst im Nachhinein sieht.
+**Regel:** Für die Hauptsession vorhanden (ein Handgriff je Nachricht),
+zu grob gelesen. Für die Stimme keine, die sie erreicht.
+**Wiederholung:** 2026-12-30 — „Mehrere Schritte auf einmal in der
+Sprachsitzung, Wiederholungsfall".
+**Stand:** offen — als Prüfung, Hook oder fester Befehls-Schritt lässt
+sich der Fehler nicht fassen: Urteilsfrage für das Harness-Update im
+März 2027. Bei den Code-Schritten mit je einem TODO in der Datei
+bremste Isor nicht.

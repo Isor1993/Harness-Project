@@ -3689,3 +3689,46 @@ die Form, nicht über Grün.
 Entschieden von Isor: Icons, Effekt-Zeile, ein Skill, kein
 Boss-Kennzeichen. Interfaces und Besitz bei der Fähigkeit sind Claudes
 Vorschläge.
+
+## 2026-12-30 — Ausgrauen im Sende-Panel: das Panel hört einmal zu
+
+Was: Die Karte schaltet ihren Button über `interactable` ab, solange
+das Gold den Preis nicht deckt. Das Panel merkt sich seine Karten in
+einer Liste, hört auf `RowChanged` des `ResourceBoard`, filtert auf
+die eigene Rig-Nummer und sagt jeder Karte das Gold. Einmal beim
+Start wird ohne Ereignis geprüft.
+Warum: Eine Anmeldung statt 16, und die Karte braucht weder das Brett
+noch die Rig-Nummer. Der Button meldet sich nur beim Klick, die Karte
+muss aber schon vorher grau sein.
+Verworfen: jede Karte hört selbst zu · Prüfung erst beim Klick über
+das Ereignis des Buttons (Isors erster Entwurf).
+Entschieden von Isor: der Schalter am Button als Mittel, das Panel
+als Zuhörer (Claudes Empfehlung übernommen).
+
+## 2026-12-30 — Sende-Vorrat: eigenes Brett, flache Liste, gemeinsamer Takt
+
+Was: Der Vorrat je Spieler und Monstertyp lebt im Vorrats-Brett, der
+neuen Klasse `SendStockBoard` am `GameNetwork`-Objekt. Eine flache `NetworkList`
+hält je Spieler einen Block mit einem Platz je Typ; der Platz ist
+(Rig − 1) × Anzahl Typen + Typ, gerechnet an genau einer Stelle
+(`GetStockIndex`). Die Typen-Zahl kommt aus dem Katalog des
+`MonsterSpawner`. Startwert und Maximum 10 (Inspector). Ein
+gemeinsamer Takt gibt jedem Platz unter dem Maximum ein Stück dazu;
+Richtwert 5 Sekunden, in der Szene zum Testen 3. Reihenfolge beim
+Senden am Host: Vorrat lesen, Gold zahlen, Vorrat abziehen. Die Karte
+zeigt die Zahl und graut bei leerem Vorrat nicht aus.
+Warum: Ein neuer Typ im Katalog bekommt seinen Vorrat ohne
+Code-Änderung. Die Reihenfolge verhindert, dass ein Stück verloren
+geht, wenn das Gold fehlt. Kein Ausgrauen bei 0, weil die Karte im
+Nachfüll-Takt sonst grau und hell wechselt; die Zahl sagt dasselbe.
+Verworfen: eine Zeile je Spieler mit festen Feldern wie im
+`ResourceBoard` · eine Liste je Spieler am Spieler-Objekt · eine Uhr
+je Platz (genauer, aber bis zu 64 Uhren) · der Vorrat in der Karte
+selbst (Isors erster Entwurf; die Karte ist nur Anzeige) ·
+Typen-Zahl aus den Karten statt aus dem Katalog.
+Offen: ob Bosse langsamer nachfüllen · Ausgrauen bei leerem Vorrat
+im Spieltest noch einmal ansehen.
+Entschieden von Isor: gemeinsamer Takt, kein Ausgrauen bei leerem
+Vorrat, die Namen `GetStockIndex` und `TryTakeFromStock` auf seinen
+Einwand. Flache Liste und Reihenfolge sind Claudes Vorschläge, von
+Isor übernommen („lass uns einfach machen").
