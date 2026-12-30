@@ -3547,3 +3547,71 @@ Kante.
 Entschieden von Isor: je Station ein Go, bei der Kolonne „mach das,
 was besser ist". Rückgeld, Reihenfolge, die Sicherungen und die
 Rollback-Ausnahme sind Claudes Vorschläge.
+
+## 2026-12-30 — HUD-Gerüst: Zonen, Panels, Overlays mit eigenem Unter-Canvas
+
+Was: Die HUD im `P_HUD`-Prefab bekommt ein festes Gerüst unter
+`NeueHUD`: vier Zonen (`Zone_TopLeft`, `Zone_TopCenter`,
+`Zone_TopRight`, `Zone_Bottom`) nach der GDD-Skizze, dazu `Panels`
+und `Overlays`. Jede Zone und jedes Panel trägt einen eigenen
+Unter-Canvas samt `GraphicRaycaster` und hängt an seiner
+Bildschirmkante. Hausregeln dazu: ein HUD-Teil ist ein Skript auf
+seinem eigenen Objekt, und ein Skript kennt nur die Elemente, die es
+befüllt (Texte, Bilder, Knöpfe), nicht die Anordnung. Gebaut hat das
+Gerüst ein Einmal-Werkzeug von Claude; es bleibt nicht im Projekt.
+Warum: Isor will viele HUD-Teile nachrüsten und später frei gestalten
+können, ohne Code anzufassen. Der Unter-Canvas begrenzt den Neuaufbau
+auf den Teil, der sich ändert (Sub-Canvas).
+Verworfen: erst das Sende-Panel fertig bauen und die HUD später
+ordnen · alles auf einem Canvas lassen.
+Offen: `TileInfoPanelUI`, `SendBuildingPanelUI` und `GameClockUI`
+sitzen noch auf der Wurzel von `P_HUD`. Zonen und Panels als eigene
+Prefabs sind benannt, nicht gebaut.
+Entschieden von Isor: Gerüst vor dem Sende-Panel, Aufteilung nach der
+Skizze, Platzhalter statt Icons, Bau durch Claude. Unter-Canvas und
+die zwei Hausregeln sind Claudes Vorschläge.
+
+## 2026-12-30 — Sende-Panel: Karten aus dem Katalog, Hover zeigt, Klick sendet
+
+Was: Das Sende-Panel wird vollständig gebaut. Die 16 Karten entstehen
+zur Laufzeit aus dem Katalog des `MonsterSpawner`: ein Karten-Prefab
+(`SendMonsterCard` mit `SendMonsterCardUI`), das Panel erzeugt je
+Katalog-Eintrag eine Kopie und gibt ihr in `Setup` die Typ-Nummer und
+das Datenblatt. Die Karte merkt sich das Datenblatt und liest den
+Preis dort ab, eine eigene Gold-Zahl hat sie nicht. Verhalten: Maus
+über einer Karte zeigt Bild, Name, Text und Werte dieses Monsters in
+der Infobox · ohne Hover stehen dort Standardtext und Bild des
+Sendegebäudes · Klick auf die Karte sendet eines · Klick neben das
+Panel oder auf X schließt, sonst öffnet sich nichts · fehlt das Gold,
+ist die Karte ausgegraut (nur Anzeige, der Host prüft ohnehin) ·
+Vorrat je Typ mit Nachfüllen gehört dazu. Dasselbe Monsterbild steht
+groß in der Infobox und klein auf der Karte. Alle Karten sehen gleich
+aus; Bosse werden über das Datenblatt markiert. Das Panel sitzt
+vorerst rechts, Maße beim Bau 850 × 750; die genaue Lage ist offen.
+Sechs Etappen: Katalog · Karten mit Preis · Klick sendet ·
+Hover-Infobox · Ausgrauen · Vorrat.
+Warum: Ein Prefab und eine Schleife statt 16 von Hand verdrahteter
+Knöpfe; ein neuer Typ im Katalog erscheint ohne weiteren Handgriff.
+Der Preis hat eine Quelle.
+Verworfen: 16 Karten von Hand im Editor · Preis als eigenes Feld der
+Karte · Münz-Bild als Feld im Skript (es liegt im Prefab) · nur das
+Senden bauen und den Rest später.
+Offen: Das Datenblatt braucht Name, Beschreibung, Bild und
+Boss-Kennzeichen. Bildfläche später vielleicht als Live-Kamera.
+Aussehen in einer späteren UI-Session.
+Entschieden von Isor: komplett bauen, das Verhalten, Ausgrauen,
+gleiche Karten, rechts, die Maße. Karten zur Laufzeit hat er nach
+einem Bild im Chat gewählt („lass uns mal automatisch machen"). Der
+Zuschnitt der Karte und die Etappen sind Claudes Vorschläge.
+
+## 2026-12-30 — Die Typ-Nummer heißt `monsterTypeId`
+
+Was: Die Nummer eines Monster-Typs im Katalog trägt überall einen
+Namen: `monsterTypeId`, als Feld `_monsterTypeId`. Umbenannt in
+`MonsterSpawner`, `Monster` und `SendMonsterCardUI`.
+Warum: Drei Namen für dieselbe Zahl (`monsterTypeIndex`, `_typeIndex`,
+`_catalogId`) waren Isor zu viel: „wir müssen uns für eins
+entscheiden".
+Verworfen: `monsterId` (klingt nach dem einzelnen Monster, gemeint ist
+die Sorte) · `monsterTypeIndex` behalten (Claudes Empfehlung).
+Entschieden von Isor.

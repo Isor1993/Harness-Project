@@ -22,16 +22,15 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-29, abends — Pathmakers TD: Die Kette von
-Schritt 3 ist geschrieben und solo geprüft, der Mehrspieler-Test fehlt.)*
+*(überschrieben 2026-12-30 — Pathmakers TD: Durchgang erledigt,
+HUD-Gerüst steht, das Sende-Panel ist bei Etappe 2 von 6.)*
 
-**Typ Development · Modell Opus · Aufwand hoch** (Isor darf auf Fable
-starten). Pathmakers TD. **Zuerst, vor allem Neuen:** gemeinsamer
-Durchgang durch alles, was Claude am 29.12. abends schrieb (Popup,
-`Rig`, Feld-Abbau, Abgang; Kopfzeilen vom 29.12. in den Dateien).
-Danach Mehrspieler-Test. Stand und Offenes:
-`Projekte/Pathmakers_TD/ROADMAP.md` → Stand 2026-12-29 (abends). Offen
-vom Ende: Knowledge- und Störungs-Frage · Gegenmittel „Sprach-Assistent".
+**Typ Development · Lernmodus, Isor tippt · Modell Opus · Aufwand hoch**
+(Isor darf auf Fable starten). Pathmakers TD, Sende-Panel weiter:
+erst das Layout Panel für Panel (`CardGrid` auf Breite 850, dann
+`Picture` und `InfoBox`), danach Etappe 3, der Klick auf die Karte.
+Stand und Offenes: `Projekte/Pathmakers_TD/ROADMAP.md` → Stand
+2026-12-30. Der Mehrspieler-Test wartet, bis alles für die Alpha steht.
 
 ---
 

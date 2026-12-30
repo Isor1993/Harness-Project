@@ -2021,3 +2021,71 @@ Sätze erst im Nachhinein. Beim „Foto" hat er ein Bild der Hauptsession
 Gegenmittel ist nicht benannt: Offen ist, ob sich der Sprach-Assistent
 über die Projekt-Anweisungen steuern lässt.
 **Stand:** offen
+
+### 2026-12-30 — Sprach-Assistent sagt Falsches an und ist zu schnell, Wiederholungsfall
+**Was:** In der Sprachsitzung zu Pathmakers TD sagte der
+Sprach-Assistent beim X-Knopf des Sende-Panels, als Kind der
+`TitleBar` werde der Knopf von ihr überdeckt und sei nicht klickbar.
+Das stimmt nicht, ein Kind wird über seinem Elternteil gezeichnet.
+Isor hängte den Knopf deshalb zweimal um. Dazu gab der Assistent
+mehrfach mehrere Werte in einem Satz an; Isor bremste dreimal
+(„du bist zu schnell", „gib mir Zeit, die Aktion auszuführen").
+Maße für das Panel nannte er aus eigener Rechnung, bevor die
+Hauptsession geantwortet hatte. Quelle ist der Gesprächsmitschnitt,
+ungeprüft.
+**Ursache:** Wie am 2026-12-28: eine eigene Stimme neben der Session,
+deren Sätze die Hauptsession erst im Nachhinein sieht.
+**Regel:** Keine, die den Sprach-Assistenten erreicht.
+**Wiederholung:** 2026-12-28 — „Sprach-Assistent erklärt mit
+Vorstellungs-Bildern".
+**Stand:** offen — als Prüfung oder fester Schritt lässt sich der
+Fehler nicht fassen, solange offen ist, ob der Assistent die
+Projekt-Anweisungen liest: Urteilsfrage für das Harness-Update im
+März 2027.
+
+### 2026-12-30 — Editor-Ansage ohne den Wert gelesen zu haben, Wiederholungsfall
+**Was:** Claude sagte Isor an, die Child Alignment der
+Schnellplatz-Leiste auf „Middle Center" zu stellen. Der Wert stand
+schon so. Isor: „Ne, das ist im Mittelcenter schon." Die wirkliche
+Ursache (Leiste 100 breit, Inhalt 368) fand Claude erst nach dem
+Lesen des Prefabs.
+**Ursache:** Die Ansage kam aus der Vermutung, nicht aus der Datei,
+obwohl das Prefab lesbar vorlag.
+**Regel:** Vorhanden als Gegenmittel der früheren Fälle (erst
+nachsehen, sonst die Unsicherheit benennen), nicht gegriffen.
+**Wiederholung:** 2026-12-28 — „Editor-Auftrag aus einem ungeprüften
+Merkposten, Wiederholungsfall" (dort mit Verweis auf den 2026-12-23).
+**Stand:** offen — als Prüfung oder fester Schritt lässt sich der
+Fehler nicht fassen: Urteilsfrage für das Harness-Update im März 2027.
+
+### 2026-12-30 — Einmal-Werkzeug brauchte zwei Anläufe und eine Reparatur
+**Was:** `Tool_BuildHudSkeleton` (von Claude geschrieben) brach beim
+ersten Lauf mit einer `MissingReferenceException` ab und hinterließ
+ein leeres Objekt in der Szene. Der zweite Lauf baute das Gerüst,
+aber alle umgezogenen Teile hatten Maßstab 0; die Schnellplätze waren
+unsichtbar. Ein Reparatur-Menüpunkt behob es. Isor hat jeden Lauf
+selbst ausgelöst und die Fehler per Bildschirmfoto gemeldet.
+**Ursache:** Zwei Annahmen ohne Probe: dass der alte `Transform` nach
+`AddComponent<RectTransform>()` weiter gilt, und dass der
+Wurzel-Canvas im Prefab Maßstab 1 trägt (gespeichert ist 0). Das
+Werkzeug lief ungetestet zum ersten Mal bei Isor.
+**Regel:** Keine eigene. Die Werkzeug-Politik sagt, wer Werkzeuge
+schreibt, nicht, wie sie vor der Übergabe geprüft werden.
+**Stand:** offen — Gegenmittel nicht benannt.
+
+### 2026-12-30 — Typ und Modus nicht erfragt, Wiederholungsfall
+**Was:** Isor stieg mit „wir machen hier weiter" und einem Tagesplan
+ein. Typ und Modus wurden nicht erfragt. Beim Sichern nahm Claude
+Development im Lernmodus an, gestützt auf den Auftrag in der `PLAN.md`
+und auf Isors Satz „ich schreibe heute".
+**Wiederholung:** 2026-12-21, 2026-12-19, 2026-12-17, 2026-09-06,
+2026-08-23.
+**Ursache:** Wie zuvor: Die Frage hängt an keinem Schritt, der sie
+erzwingt. Isors Hinweis dazu beim Ende: Die Session lief über den
+Sprach-Anruf, dadurch arbeite manches nicht so sauber. Belegt ist
+davon, dass der Einstieg gesprochen kam und die Antworten gekürzt
+vorgelesen werden.
+**Regel:** Vorhanden (`Kern/WORKFLOW.md` → „Typ, Modus und Regler"),
+übergangen.
+**Stand:** offen — dieselben ROADMAP-Punkte wie am 2026-12-17
+(`Kern/ROADMAP.md`).

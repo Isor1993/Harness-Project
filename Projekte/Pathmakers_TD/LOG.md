@@ -700,3 +700,28 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   die Stationen am nächsten Tag gemeinsam durchgehen. Gemessene Zeit
   (Grindstone, ab 16:46): 7 h 09, nach Isor nicht ganz genau; mit dem
   Nachmittag 9 h 36 am Tag.
+- 2026-12-30 — Durchgang, HUD-Gerüst und Sende-Panel bis zu den Karten
+  mit Preis (Sprachsitzung, Isor tippt die Logik). **Durchgang** durch
+  alles vom 29.12. abends in sieben Stationen, gemessen 1 h 00
+  (Grindstone, ab 12:13); dabei `SendBuilding._gameId` von Isor von
+  Hand zu `_rigId` umbenannt und die vier Szenenwerte neu eingetragen,
+  Solo-Spawn läuft. **Der Mehrspieler-Test ist vertagt** (Isor): erst,
+  wenn alles für die Alpha steht. **HUD-Gerüst** per Einmal-Werkzeug
+  `Tool_BuildHudSkeleton` (Claude) im `P_HUD`-Prefab: vier Zonen,
+  `Panels`, `Overlays`, je eigener Unter-Canvas, Bestand aus `AlteHUD`
+  umgezogen. Zwei Fehler des Werkzeugs unterwegs (zerstörter Transform
+  beim ersten Lauf, Maßstab 0 nach dem Umzug), behoben mit einem
+  Reparatur-Lauf; Schnellplätze sichtbar, mittig und klickbar nach
+  Isors Prüfung im Solo. **Sende-Panel:** Katalog im `MonsterSpawner`
+  mit 16 Einträgen gefüllt; neu `SendMonsterCardUI` und das Prefab
+  `SendMonsterCard`, `GetDefinitionCount`, die Schleife in
+  `SendBuildingPanelUI.Start` (alles von Isor getippt). Im Spiel
+  bestätigt: 16 Karten unter `CardGrid`, vier je Reihe, mit
+  unterschiedlichen Preisen. Die Typ-Nummer heißt überall
+  `monsterTypeId` (28 Stellen in drei Dateien, von Claude umbenannt).
+  Danach Layout des Panels begonnen: 850 × 750 rechts, `TitleBar`,
+  `Picture` 250 × 250, `InfoBox`, `CardGrid`; Stand beim Sichern: der
+  X-Knopf wird in die `TitleBar` gesetzt, das Raster ist noch nicht
+  auf die neue Breite eingestellt. Startleben stehen als Testwert
+  auf 3. Gemessene Zeit für HUD-Gerüst und Sende-Panel zusammen
+  (Grindstone, ab 13:15): 2 h 11; mit dem Durchgang 3 h 11 am Tag.

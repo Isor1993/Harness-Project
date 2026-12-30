@@ -4139,3 +4139,37 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   Block für Block mit Go: `DefeatPanelUI`, `Rig`, die Umbenennung, die
   sechs Abbau-Stationen, den Abgang. Nachvollzogen ist davon nach
   eigener Aussage noch nicht alles.
+- 2026-12-30 · Pathmakers TD, Durchgang durch den Code vom 29.12. —
+  **Selbst:** `Rig` beim ersten Lesen richtig in Felder, Getter und
+  Methoden zerlegt; den Hin-und-Rück-Weg `RemoveAllMonsters` →
+  `RemoveWithoutReward` → `UnregisterMonster` eigenständig durch beide
+  Dateien verfolgt; von sich aus gefragt, ob nach dem Abbau noch ein
+  Monster spawnen kann, und ob die automatische Weg-Korrektur ein
+  leeres Rig wieder füllt (beides echte Prüfpunkte); `rigId - 1` und
+  den Null-Wächter in `GetRig` richtig begründet; Vorbuchen der
+  Kolonne in der `GameClock` richtig begründet („Count wäre wieder
+  auf null"); `_gameId` in `SendBuilding` selbst zu `_rigId`
+  umbenannt, Szenenwerte von Hand neu gesetzt, im Solo geprüft.
+  **Hilfe:** dass `_monsters.Remove` die Methode der Liste ist und
+  nicht der Monster-Klasse · Folge ohne Kopie ist eine Exception,
+  kein Datenverlust · Platz = aktive Sitze plus 1 (zunächst als
+  Index-Ausgleich gelesen) · der Merker `_isShowPending` und warum
+  `Update` entscheidet, erst nach einer Zeitachse im Chat klar ·
+  `FormerlySerializedAs` nicht verstanden, bewusst den Handweg
+  gewählt. **Fehlerbild:** `LobbyPlayerSpawner` statt `PlayerSpawner`
+  geöffnet.
+- 2026-12-30 · Pathmakers TD, Sende-Panel Etappe 2 — **Selbst:**
+  Entwurf der Karte traf alle sichtbaren Teile · `Setup` in
+  `SendMonsterCardUI` beim ersten Versuch richtig, Preis aus dem
+  Datenblatt samt `ToString` · `GetDefinitionCount` selbst
+  hergeleitet („nur return … Length") · den Namensstreit um die
+  Typ-Nummer selbst entschieden und die dritte Stelle in der Karte
+  selbst bemerkt · Vertauscher 565 statt 556 beim Vorlesen der Werte
+  gefunden · gesehen, dass der X-Knopf über zwei Hintergründen
+  liegt. **Hilfe:** Identität der Karte (Nummer und Datenblatt)
+  fehlte im Entwurf · Schleifenbedingung zuerst mit „größer gleich",
+  dann „kleiner gleich" angesetzt · `Instantiate` mit Rückgabe in
+  eine lokale Variable nur mit Diktat, verstanden erst beim Sehen der
+  16 Karten · Pivot als Anteil von 0 bis 1 erst über den blauen Kreis
+  in der Szene klar. **Fehlerbild:** Feld für die Vorlage zuerst wie
+  die Klasse benannt.

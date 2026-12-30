@@ -840,6 +840,32 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   ihren Dienst getan und können ins Archiv · die KI-Kopie und das
   Original teilen sich Port 7777, es kann nur eines hosten. Der
   Abgabe-Abschnitt zu Sieg und Niederlage ist nicht geschrieben.
+  **Stand 2026-12-30, Durchgang erledigt, HUD-Gerüst steht, das
+  Sende-Panel ist bei Etappe 2 von 6** (DECISIONS, drei Einträge vom
+  2026-12-30; LOG): Erledigt sind der Durchgang durch den 29.12. und
+  `SendBuilding._gameId` zu `_rigId` (von Hand, ohne
+  `FormerlySerializedAs`). **Der Mehrspieler-Test ist vertagt, bis
+  alles für die Alpha steht** (Isor). Er umfasst dann drei Läufe (zwei
+  Spieler · drei Spieler mit Ausscheiden mitten in der Welle · Abgang
+  und Quit samt „still playing", Türsteher, Sende-Ziel, Sortierung)
+  und vier Prüfpunkte aus dem Durchgang: spätes Monster nach dem
+  Abbau · Kacheln kommen zurück · die Uhr hängt · das Popup blitzt.
+  **Sende-Panel, offen in dieser Reihenfolge:** Layout fertig (X-Knopf
+  in die `TitleBar`, `CardGrid` auf die Breite 850 einstellen, alten
+  `Button_Send` ausschalten) · Etappe 3 Klick sendet · Datenblatt um
+  Name, Beschreibung, Bild und Boss-Kennzeichen erweitern · Etappe 4
+  Hover-Infobox mit Standardtext · Etappe 5 Ausgrauen · Etappe 6
+  Vorrat als eigenes Brett am Host · Schließen per Klick daneben ·
+  `SendBuildingPanelUI` von der `P_HUD`-Wurzel aufs Panel.
+  **Danach** (Isors Tagesplan): Mine mit pendelnden Arbeitern ·
+  Turm-Katalog · die HUD-Anzeigen, neu dabei Profilname und Leben.
+  **Vor dem Tester-Build zurückstellen:** Startleben im `LivesBoard`
+  stehen als Testwert auf 3. **Merkposten für die Refactor-Liste:**
+  `MatchReferee` mischt Inspector-Felder und `Instance` ·
+  `LobbyPlayerSpawner` und `PlayerSpawner` auf Dopplung prüfen. Das
+  Einmal-Werkzeug `Tool_BuildHudSkeleton` hat seinen Dienst getan und
+  kann ins Archiv. Nicht eingeordnet: Stream-Notiz vom 2026-12-28
+  (Silvester- und Geburtstags-Layouts).
 - [ ] **P-T · Cheat-Tool für Playtests** — Editor-Tool, das den
   Spielstand zum Testen beeinflusst (Runde setzen, Tiles und Gold
   geben, Ähnliches). Entschieden am 2026-11-21: wird KI-geschrieben
