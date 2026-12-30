@@ -3732,3 +3732,204 @@ Entschieden von Isor: gemeinsamer Takt, kein Ausgrauen bei leerem
 Vorrat, die Namen `GetStockIndex` und `TryTakeFromStock` auf seinen
 Einwand. Flache Liste und Reihenfolge sind Claudes Vorschläge, von
 Isor übernommen („lass uns einfach machen").
+
+## 2026-12-30 — Alpha-Zuschnitt: Spielwelt komplett, Rest darf Platzhalter sein
+
+Was: Die Alpha trägt die komplette Spielwelt. Vom Code her
+funktioniert alles: Modi, Senden, die Mine mit pendelnden
+Minenarbeitern, die Kamera. Alle HUD-Teile und Panels stehen auf dem
+Stand des Sende-Panels (Aufteilung klar, Funktion da, Look später).
+Platzhalter-Assets für alle Monster, alle Türme und die Spielfigur,
+dazu Gras und Umgebung. Menü und Endszene müssen nicht fertig sein.
+Audio: nur der Code-Anschluss (eine zentrale Audio-Stelle, Aufrufe an
+Bau, Klick, Senden, Treffer), echte Dateien Richtung Beta. Die
+Tab-Statistik ist Streichkandidat für die Uni, Entscheid am
+Beta-Stand. Gearbeitet wird auch am 31.12. und 01.01.
+Warum: Nach der Alpha soll nur noch an Gefühl, Optik und Ton
+gearbeitet werden („vom Code her ein fertiges Spiel"). Damit liegen
+Beta-Inhalte des GDD schon in der Alpha: die Oberfläche, alle
+Klassen mit Stufen, Modelle als Platzhalter.
+Offen: Das GDD verlangt für die Alpha „erstes Audio-Feedback". Ein
+Platzhalter-Ton am Audio-Anschluss würde den Satz erfüllen; Isor hält
+das für unwichtig und im Notfall schnell nachgezogen.
+Entschieden von Isor.
+
+## 2026-12-30 — Mine: Pendel aus der Host-Uhr, Arbeiter als lokale Figur
+
+Was: Der Host rechnet je Arbeiter mit einer Uhr. Gutgeschrieben wird
+beim Ereignis „abgeliefert", also bei Ankunft am Sendegebäude. Die
+Figur ist lokale Darstellung, ihre Position kommt aus derselben Uhr
+(zeitbasierte Interpolation): kein NetworkObject je Arbeiter, kein
+Collider-Trigger. Der Zustand ist ein Enum, aus der Uhr berechnet:
+im Bau · läuft zum Sendegebäude · liefert ab · läuft zurück · baut
+ab. Der Arbeiter kommt beladen aus der Mine, liefert ab, dreht sofort
+um, geht zurück und baut 1 Sekunde ab. In der Mine ist er unsichtbar
+(das Sichtbare als Kind-Objekt aus und an, das Skript am
+Eltern-Objekt), dazu ein Ton-Aufruf. Tempo fest und für alle gleich.
+Die Traglast ist ein Wert für alle Arbeiter, per Upgrade steigerbar.
+Start mit 1 Arbeiter, höchstens 6, Kauf in Diamanten; Arbeiter im
+Bau zählen zum Maximum. Gekauft wird in eine Warteschlange mit
+Ladebalken, einer nach dem anderen. Die Strecke Mine–Sendegebäude
+wird einmal passend eingestellt (Beispiel 11 m bei 2 m/s, Umlauf
+12 Sekunden: 5,5 s hin, 5,5 s zurück, 1 s abbauen).
+Warum: Der Spieler soll die Lieferung sehen und spüren („live"), der
+Host bleibt Buchhalter. Die Uhr statt einer Netz-Figur folgt der
+Regel „Geschosse sind lokales Theater". Das Maximum und die
+Warteschlange verhindern, dass Arbeiter übereinander laufen.
+Verworfen: Gutschrift per Timer ohne Bezug zur Figur (Isors erste
+Vermutung) · eine Abbau-Animation · Arbeiter mit eigenem Tempo.
+Offen: sechs feste Startplätze im Umlauf, Start am nächsten freien
+Platz (Claudes Vorschlag, bei 12 s Umlauf alle 2 s; nicht
+widersprochen) · `StatsBoard` zählt beim Ereignis „abgeliefert" mit
+(Claudes Vorschlag; Isor: Einkommen gehört später in die Statistik).
+Entschieden von Isor: Ereignis bei Ankunft, Traglast als gemeinsamer
+Wert, Maximum 6, Warteschlange, 1 Sekunde Abbau, unsichtbar in der
+Mine, beladen aus der Mine. Die Uhr am Host und der Zustand als Enum
+sind Claudes Vorschläge, von Isor übernommen.
+
+## 2026-12-30 — Minen-Panel: Raster 2 × 4, Kacheln nur hier
+
+Was: Aufbau wie das Sende-Panel. Felder: Arbeiter kaufen · Traglast
+upgraden · Kachel kaufen · 1 Feld „Coming soon" · 4 neutrale Felder
+(abgedunkelter Rahmen ohne Text). Ladebalken und die Zahl „im Bau"
+liegen auf dem Feld „Arbeiter kaufen", bei 6 steht „Max". Wertezeile:
+Arbeiter „1 / 6", Traglast, Kacheln im Vorrat, mit ▲ beim
+Drüberfahren. Preise immer mit Diamant-Symbol. Keine Fußzeile. Kein
+„Diamanten je Minute". Kacheln kauft man nur im Minen-Panel.
+Warum: „Coming soon" verpflichtet, deshalb nur ein solches Feld. Das
+Einkommen je Zeit soll der Spieler selbst merken; als Zahl gehört es
+später in die Statistik, sonst wird das Panel zu voll.
+Verworfen: „Diamanten je Minute" im Panel (Claudes Einfügung) · ein
+Plus-Knopf für Kacheln im HUD (Isors Lösung ist der Mine-Slot in der
+Leiste).
+Entschieden von Isor.
+
+## 2026-12-30 — Turm-Panel: ein Panel, Ansichten Villager und Klasse
+
+Was: Ein Panel mit den Ansichten Villager und Klasse, der Wechsel
+nach dem Ausbilden geschieht ohne Schließen. Die Auskunft steht immer
+oben neben dem Bild und wechselt mit dem, worauf die Maus liegt
+(Klassen-Karte, Upgrade, Skill-Slot). Werte als Bauteil: Symbol, Zahl
+und Platz für den Zuwachs (in der Alpha ein Wort statt des Symbols),
+Grundwerte Schaden, Reichweite, Angriffstempo, dazu eine Skill-Zeile
+aus dem Skill-Steckbrief. Änderungen zeigt ▲ in Grün für besser und
+▼ in kräftigem Rot für schlechter; je Wert steht im Steckbrief,
+welche Richtung gut ist. Villager: die Klassen-Karten Warrior 50,
+Mage 75, Druid 100, Archer 150 in voller Breite; der Klick wählt nur
+aus, der Train-Knopf unten links bildet aus (Schloss und „Need X more
+gold" wie beim Upgrade). Klasse: Skill-Slots (einer belegt, die
+anderen gestrichelt), unten links Upgrade, 5 Stufen, in der Alpha
+echt, Anzeige „Level N" im Titel; beim Drüberfahren über Upgrade
+zeigt die Wertezeile den neuen Wert. Sell liegt in beiden Ansichten
+gleich groß unten rechts, große Bombe, 70 % vom gesamten Turmwert.
+Hover für alle Karten in allen Panels: Rand in Orange und leichtes
+Anheben, gesperrte Karten reagieren nicht. Kauf-Regel: wiederholbare
+Käufe mit einem Klick (Monster, Arbeiter, Kachel, Upgrade), die
+einmalige Klassenwahl mit Auswählen und Bestätigen. Das
+Villager-Panel darf größer sein als das Klassen-Panel, bei gleicher
+Breite.
+Warum: Der Skill-Slot hat keinen eigenen Hover-Platz, also wechselt
+die Auskunft oben. Auswählen und Bestätigen schützt vor einem
+Fehlklick bei einer Wahl, die sich nicht zurücknehmen lässt, und
+füllt die Fläche ohne leeren Bereich. Rot und Grün bleiben, weil Rot
+Signalfarbe ist; die Dreiecke tragen die Bedeutung als Form.
+Verworfen: flache Fußzeile mit kleiner Bombe · schmalere Karten ·
+Sell als fünfte Karte · große leere Fläche „Pick a class" ·
+schwebende Infobox am Skill-Slot · Blau und Orange statt Grün und
+Rot.
+Offen: Stufenwerte als Tabelle oder Formel (am Steckbrief beim
+Bauen) · Spezialklassen nach der Uni kämen als Kartenreihe in die
+Mitte des Klassen-Panels.
+Entschieden von Isor („Ja, so gefällt's mir viel besser"). Auswählen
+plus Train-Knopf ist Isors Vorschlag.
+
+## 2026-12-30 — HUD: Belegung der Zonen
+
+Was: Oben links das Spieler-Bild mit Name (später Steam-Bild und
+Steam-Name, jetzt der Name vom Beitreten) und den Leben, daneben ein
+Zahnrad, das dasselbe öffnet wie Escape. Oben Mitte Symbol, Timer und
+„Round N", darunter als eigenes Feld der Wellen-Balken: der
+Lebens-Pool der ganzen Welle des eigenen Felds mit Zahl, in der
+Bauphase „Build phase"; das Symbol am Timer wechselt mit der Phase
+(Hammer, Schwert). Der Host summiert dafür je Spieler aktuell und
+Startwert übers Netz. Oben rechts reine Anzeige, je Wert eine eigene
+Kapsel: Kacheln · Gold · Einkommen (Betrag mit eigenem Symbol) ·
+Diamanten · Arbeiter „1 / 6". Einkommen und Diamanten tragen einen
+Ladebalken als volle Füllung über die ganze Kapsel (30-Sekunden-Uhr
+und Zeit bis zur nächsten Lieferung), ohne Zucken. Unten die Leiste
+mit den Modi 1 Laufen, 2 Kacheln legen, 3 Turm bauen, 4 Abreißen,
+einem Trennstrich und den Gebäuden 5 Senden und 6 Mine; die
+Gebäude-Slots öffnen das Panel ohne Kamerafahrt. Jede Anzeige meldet
+ihre Wertänderung, Ton und Effekt hängen sich später an.
+Warum: Oben nur lesen, gekauft wird in den Panels; der Mine-Slot
+ersetzt den Kachel-Kauf im HUD. Die volle Füllung wirkt ruhiger als
+ein schmaler Strich (Isors Urteil am Entwurf).
+Verworfen: Einkommens-Timer als Zahl · schmaler Strich unter der
+Kapsel (Claudes Empfehlung) · Zucken der Kapsel bei Auszahlung ·
+Leben in der Mitte.
+Offen: Bei 6 Arbeitern startet die Diamanten-Füllung alle 2 Sekunden
+neu (Prüfpunkt und Fragebogen) · Form und Größen werden in Unity am
+echten Bildschirm beurteilt · Reihenfolge der Slots ist Claudes
+Vorschlag, nicht widersprochen · Effekte für die Optik-Phase
+(ROADMAP, P-O4).
+Entschieden von Isor.
+
+## 2026-12-30 — Kamera: Zoom-Fahrt auf die Spielfigur
+
+Was: Isors Entwurf, in der KI-Spielwiese probehalber gebaut und für
+gut befunden. Die Kamera schaut schräg von oben auf die Spielfigur
+und bleibt hinter ihr, mit Mindestabstand. Ein Zoom-Wert von 0 bis 1
+fährt bis etwa 70 bis 80 % gerade hinein bei gleichem steilem Winkel,
+erst der Rest ist die Kurve in die Sicht hinter der Figur mit
+Horizont; die Fahrt ist umkehrbar. Zwei `AnimationCurve` (Höhe,
+Abstand), die Neigung ergibt sich aus dem Hinschauen, am Ende etwas
+über den Kopf. Weiches Nachziehen zwischen Ziel-Zoom und aktuellem
+Zoom, dazu Zoom-Grenzen. Kommt in die Alpha, nach dem HUD.
+Warum: Der Spieler soll vom Überblick bis in die Welt hineinfahren
+können. Zwei Kurven lassen sich im Inspector nach Gefühl einstellen.
+Offen: Wo die Kurve beginnt, entscheidet das Gefühl im Spiel ·
+Kamera-Kollision gegen Clipping, Rand der Welt und Himmel,
+Zeichenlast (später).
+Entschieden von Isor. Herleitung und Formeln liefert Claude, den
+Code tippt Isor.
+
+## 2026-12-30 — Panels und HUD aus Basis-Prefabs
+
+Was: Die Panels entstehen aus Basis-Prefabs, die je Panel nur
+angepasst werden (Prefab Variant). Bausteine: Panel-Basis
+(Titelleiste, Auskunfts-Zone, Inhaltsfläche, untere Reihe) · Karte ·
+Wert · HUD-Kapsel · Leisten-Slot. Zuerst wird die Basis aus dem
+fertigen Sende-Panel gewonnen, das Sende-Panel wird die erste
+Variante. Was alle Panels im Skript gleich machen, kommt an eine
+gemeinsame Stelle.
+Warum: Die Logik ist größtenteils gleich; mit einer Basis lassen sich
+weitere Panels schneller aufbauen und anpassen, und eine Änderung an
+der Basis zieht überall mit. Der Merkposten „entschieden wird am
+zweiten Panel" ist damit beantwortet.
+Offen: Wie viel sich deckt und wie die gemeinsame Skript-Stelle
+aussieht, entscheidet sich am offenen Prefab und am Code von
+`SendBuildingPanelUI`. Die Liste der Bausteine ist Claudes Vorschlag.
+Entschieden von Isor.
+
+## 2026-12-30 — Startwerte, Platzhalter-Assets, Steam-Anmeldung
+
+Was: Die Balancing-Werte werden einmal aus der KI-Spielwiese
+übernommen, im Original gefühlt und nach den Alpha-Tests angepasst.
+Sonst kommt aus der Spielwiese nur ins Original, was Isor nennt; was
+er von dort zeigt, sind seine eigenen Entwürfe, probehalber gebaut.
+Platzhalter für die Alpha sind freie Assets mit geprüfter Lizenz;
+der einheitliche Look folgt in der Politur, Monster und Figuren für
+das fertige Spiel voraussichtlich selbst modelliert oder vom
+Grafiker. Vor dem Einbau wird die Spielwiese gefragt, welche Assets
+sie geladen hat (Name, Quelle, Lizenz, Ablageort), und die kommen in
+die Bibliothek. Steam: Die Anmeldung bekommt eine eigene Session,
+voraussichtlich am 01.01.; der Umbau des Beitritts auf Steam ist ein
+eigener Baustein, der Zeitpunkt wird entschieden, sobald die
+App-Nummer da ist. Die Uni-Abgaben laufen weiter über Relay.
+Warum: Die Wartezeit bei Steam soll laufen, während gebaut wird. Die
+Abgabe muss ohne Steam-Konto starten.
+Offen: Fristen und Formulare bei Steam sind nicht nachgeprüft, das
+geschieht in der Extra-Session · Aufwand des Umbaus grob 4 bis 7
+Arbeitstage (Claudes Schätzung; Beleg nur eine Zählung der Stellen
+an der Naht `ISessionService`).
+Entschieden von Isor.

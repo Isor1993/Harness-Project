@@ -2143,3 +2143,21 @@ Sprachsitzung, Wiederholungsfall".
 sich der Fehler nicht fassen: Urteilsfrage für das Harness-Update im
 März 2027. Bei den Code-Schritten mit je einem TODO in der Datei
 bremste Isor nicht.
+
+### 2026-12-30 — Aus Spielwiese-Bildern Ungefragtes abgefragt
+
+**Was:** In der Design-Runde zeigte Isor Bildschirmfotos aus der
+KI-Spielwiese, um die Kamera-Fahrt zu belegen. Claude griff daraus
+weitere Elemente auf („Wave!"-Text, Schlösser an den Slots, das Feld
+„Next wave to") und fragte, ob sie ins Original sollen. Isor: „Das
+sind alles Sachen von der KI. Wenn Sachen reinkommen, sage ich dir
+das schon." Dazu nannte Claude die gezeigten Entwürfe „aus der
+Spielwiese", obwohl sie Isors eigene sind und dort nur probehalber
+gebaut wurden.
+**Ursache:** Ein Bild wurde als Vorlage für alles gelesen, was darauf
+zu sehen ist, statt als Beleg für den einen genannten Punkt.
+**Regel:** Vorhanden, zu eng gelesen: „nichts ungefragt ins Original"
+(Zielbild vom 2026-12-28) deckte nach Claudes Lesart nur das
+Übernehmen, nicht das Abfragen.
+**Stand:** offen — die Lesart ist seit dem 2026-12-30 im
+Sitzungs-Gedächtnis ergänzt, im Harness steht dazu nichts Neues.

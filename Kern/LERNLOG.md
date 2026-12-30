@@ -4247,3 +4247,16 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   Typen-Zahl malgenommen · Preis statt Typ-Nummer an `TryTakeFromStock`
   gegeben · Rückgabewert von `GetStock` nicht aufgefangen · Komponente
   zuerst am falschen Objekt angehängt.
+- 2026-12-30 · Pathmakers TD, Design-Runde Mine, Panels, HUD, Kamera —
+  **Selbst:** Ereignis bei Ankunft statt Timer verlangt, gegen den
+  ersten Entwurf · Maximum 6 und die Warteschlange als Antwort auf
+  überlappende Arbeiter · „beladen aus der Mine" als Lösung für den
+  Startpunkt · Auswählen plus Train-Knopf selbst gefunden, nachdem
+  drei Vorschläge durchfielen · Mine-Slot in der Leiste statt
+  Plus-Knopf im HUD · volle Füllung gegen Claudes Empfehlung gewählt
+  und begründet · Kamera-Fahrt als eigener Entwurf, drei falsche
+  Zeichnungen korrigiert, bis die Kurve stimmte · gemeinsame
+  Basis-Prefabs für alle Panels von sich aus genannt. **Hilfe:** die
+  Uhr am Host und der Zustand als Enum kamen von Claude · der
+  Vergleich der 137,5 h gegen den Plan (Gesamtzahl statt Stand bis
+  zur Alpha).

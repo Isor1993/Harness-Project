@@ -203,7 +203,15 @@ Seite ←  die B1-Stand-Zeile der Its-DOT-ROADMAP nennt die URL
 ### 📍 Status · Pathmakers TD
 ```
 URL      https://claude.ai/artifact/5JZCpkKe2MVnCC9R2ScuvJ
-Stand    2026-12-30 (dritte Session) — Ende-Nachzug: im Block
+Stand    2026-12-30 (vierte Session, nachts) — Ende-Nachzug nach der
+         Design-Runde: Richtungs-Karte (Mine und UI als entworfen,
+         Tester-Build eher 05. oder 06.01., neue Zeile
+         Steam-Anmeldung, 31.12. und 01.01. als Bautage), im Block
+         „Gerade in Arbeit" eine Zeile zur Design-Runde und die
+         HUD-Zeile auf den neuen Entwurf, Stunden-Kennzahl auf
+         137:30 h, fünf neue Entschieden-Zeilen. Nicht angefasst:
+         Stempel (Datum gleich) und der Rest der Seite. Vorher
+         2026-12-30 (dritte Session) — Ende-Nachzug: im Block
          „Gerade in Arbeit" die Zeile zum Sende-Panel auf erledigt
          (alle sechs Etappen, im Solo bestätigt). Nicht angefasst:
          Stempel, Kennzahlen und der Rest der Seite. Vorher

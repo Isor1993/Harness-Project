@@ -22,15 +22,15 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-30, spät — Pathmakers TD: das Sende-Panel
-ist mit allen sechs Etappen fertig und im Solo bestätigt.)*
+*(überschrieben 2026-12-30, nachts — Pathmakers TD: Design-Runde zu
+Mine, Panels, HUD und Kamera ist durch, gebaut wurde nichts.)*
 
-**Typ Brainstorm/Design, danach Development · Lernmodus, Isor tippt ·
-Modell Opus · Aufwand hoch** (Isor darf auf Fable starten). Pathmakers
-TD, nächster Baustein: die Mine mit pendelnden Arbeitern, zuerst die
-Design-Runde (Isor schlägt vor). Stand, Reste am Sende-Panel und
-Merkposten: `Projekte/Pathmakers_TD/ROADMAP.md` → Stand 2026-12-30
-(abends). In Unity je Nachricht ein Klick (`Kern/STOERUNGEN.md`).
+**Typ Development · Lernmodus, Isor tippt · Modell Opus · Aufwand
+hoch** (Isor darf auf Fable starten). Pathmakers TD, Bautag: zuerst
+die Basis-Prefabs aus dem Sende-Panel, dann die Mine. Reihenfolge,
+Nachlese-Liste und Schätzung: `Projekte/Pathmakers_TD/ROADMAP.md` →
+P-A1; Entwürfe: DECISIONS vom 2026-12-30. In Unity je Nachricht ein
+Klick (`Kern/STOERUNGEN.md`).
 
 ---
 
@@ -44,11 +44,17 @@ Reihenfolge von Isor, Tage als Orientierung. Termine:
 
 - [ ] Türme und Monster fertig: Turm-System samt Spielgefühl (~23.12.).
 - [ ] Sieg und Niederlage (~27./28.12.).
-- [ ] Mine mit pendelnden Arbeitern (~29./30.12.).
-- [ ] UI, dann Assets und Audio nach und nach (ab ~02.01.).
-- [ ] Vier-Spieler-Test und Build an die Tester (~03.01.).
+- [ ] Mine mit pendelnden Arbeitern (~29./30.12.) — Design fertig am
+      30.12., Bau ab dem 31.12.
+- [ ] UI, dann Assets und Audio nach und nach (ab ~02.01.) — Design
+      für Panels, HUD und Kamera fertig am 30.12.; Audio in der Alpha
+      nur als Code-Anschluss.
+- [ ] Vier-Spieler-Test und Build an die Tester (~03.01.) — nach der
+      Schätzung vom 30.12. eher 05. oder 06.01.
 - [ ] Fehler, GDD-Update, Präsentation; fertig ~Mi 06.01.
-- Ohne Projektarbeit gedacht: 24.–26.12. (Stream), 31.12. und 01.01.
+- [ ] Steam-Anmeldung in eigener Session, voraussichtlich 01.01.
+- Ohne Projektarbeit gedacht: 24.–26.12. (Stream). Der 31.12. und der
+  01.01. sind seit dem 30.12. Bautage (Isor).
 
 ### Die Testphase läuft — seit 2026-08-27
 

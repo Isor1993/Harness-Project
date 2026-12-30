@@ -948,6 +948,64 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   (2026-12-27). **Offen, Optik-Phase:**
   Hervorheben statt Einfärben (etwa Umriss) und ein Auflöse-Effekt,
   wenn der Turm abgerissen wird.
+- [ ] **P-O4 · Effekte an den HUD-Anzeigen** — Isors Liste aus der
+  Design-Runde vom 2026-12-30, fällig mit der Optik-Phase: Katsching
+  und Münz-Partikel bei der Einkommens-Auszahlung · ein Herz, das
+  bricht und fällt, bei Lebensverlust · Flüssigkeit im Wellen-Balken.
+  Voraussetzung aus der Alpha: Jede Anzeige meldet ihre Wertänderung,
+  Ton und Effekt hängen sich nur an (DECISIONS → „2026-12-30 — HUD:
+  Belegung der Zonen").
+- [ ] **P-A1 · Alpha-Bau ab dem 31.12.** — Auftrag aus der
+  Design-Runde vom 2026-12-30 (spät), in der nichts gebaut und nichts
+  im Projekt geändert wurde; alle Entwürfe stehen in DECISIONS, acht
+  Einträge vom 2026-12-30 ab „Alpha-Zuschnitt". **Reihenfolge
+  (Isor):**
+  0 Basis-Prefabs aus dem Sende-Panel gewinnen, das Sende-Panel wird
+  die erste Variante ·
+  1 Mine komplett: Uhr am Host, Ereignis „abgeliefert" mit
+  Gutschrift, pendelnde Figur, Warteschlange und Maximum, Minen-Panel,
+  Traglast, Kachel-Kauf, Arbeiter-Kapsel ·
+  2 Turm-Katalog (Befund B4), alle Klassen mit ihren Stufen,
+  Turm-Panel ·
+  3 HUD: Kapseln, Wellen-Balken samt Summe übers Netz, Leiste mit den
+  Gebäude-Slots ·
+  4 Kamera-Fahrt ·
+  danach Audio-Anschluss, Platzhalter-Assets, Mehrspieler-Test,
+  Tester-Build, GDD-Update und Präsentation.
+  **Zuerst im Original-Code nachlesen** (nur dort, nicht in der
+  KI-Kopie): wie Turm und Steckbrief zusammenhängen und welche
+  Klassen es gibt · wo der Kachel-Kauf sitzt · ob das Escape-Menü ein
+  eigenes Fenster ist · woher der Spielername kommt · die
+  Canvas-Scaler-Einstellung in `P_HUD` · ob das Kamera-Skript mit
+  einem Zielpunkt arbeitet.
+  **Schätzung (Claude, geeicht am Sende-Panel mit rund einem Tag):**
+  Basis und Mine 9 h · Turm-Katalog und Turm-Panel 10 bis 12 h · HUD
+  6 bis 8 h · Kamera 3 h · Audio-Anschluss 2 h · Platzhalter 6 bis
+  8 h · Mehrspieler-Test samt Fehlern 6 bis 8 h · Tester-Build und
+  Fragebogen 2 h; zusammen 44 bis 52 h, dazu GDD-Update und
+  Präsentation 6 bis 8 h. Dagegen stehen bis zum 06.01. rund 52 h
+  (31.12. bis 03.01. und 06.01. je etwa 8 h, 04. und 05.01. je etwa
+  6 h wegen Unterricht ab 19:00). Der Tester-Build liegt damit eher
+  am 05. oder 06.01. als am 03.01.
+  **Gemessen (Grindstone, Isors Angabe am 2026-12-30):** 137,5 h
+  gesamt, der 30.12. allein 11:00 h in sechs Slices. Das GDD plant
+  bis einschließlich Alpha 200 h ohne Reserve.
+  **Fragebogen-Merkposten:** Sell sofort gefunden · Sterne statt
+  „Level" · Auswählen und Train richtig oder lieber ein Klick · hilft
+  oder stört die Füllung an den Diamanten · Balancing (Klassen zu
+  stark oder zu schwach, Preise).
+  **GDD-Update-Merkposten:** Sell beim Villager · Train-Knopf · Leben
+  nach links · Wellen-Balken statt Phasen-Feld samt neuem Wert
+  Wellen-Leben · Einkommen mit Ladebalken · sechs Slots statt fünf ·
+  Arbeiter-Anzeige · Tab-Statistik (gegebenenfalls zu den
+  Erweiterungen) · HUD-Abbildung neu · Audio in der Alpha nur als
+  Code-Anschluss · „Plan gegen Wirklichkeit" mit den gemessenen
+  Stunden.
+  **Vorarbeit Assets:** die KI-Spielwiese nach ihren geladenen
+  Assets fragen (Name, Quelle, Lizenz, Ablageort), Einträge in
+  `ASSETS.md`.
+  **Eigene Session, voraussichtlich 01.01.:** Steam-Anmeldung; zuerst
+  die aktuellen Steam-Seiten lesen, die Daten trägt Isor selbst ein.
 
 ## Meilenstein-Plan (Fertig-Linien und Inhalte)
 
