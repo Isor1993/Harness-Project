@@ -4173,3 +4173,42 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   16 Karten · Pivot als Anteil von 0 bis 1 erst über den blauen Kreis
   in der Szene klar. **Fehlerbild:** Feld für die Vorlage zuerst wie
   die Klasse benannt.
+- 2026-12-30 · Pathmakers TD, Sende-Panel Etappe 3 und Panel-Blocker —
+  **Selbst:** erkannt, dass das Zuweisen je Knopf im Editor bei
+  Laufzeit-Karten nicht mehr geht · Kernidee selbst gefunden: eine
+  Methode für alle Klicks, die Typ-Nummer kommt als Parameter ·
+  begründet, warum nur das Panel den Spawner kennen soll („nicht so
+  verkettet") · die Panel-Methode selbst `RequestSendMonster` genannt
+  (treffender als der Vorschlag) · den Aufruf in `SendOnClick` nach
+  einem Hinweis selbst korrigiert (Name und Argument) · bemerkt, dass
+  der Karte ein Text für den Vorrat und ein Bild für die Münze fehlen
+  · `CoinIcon` passend zu `MonsterIcon` benannt · beim X-Knopf zwei
+  eigene Hypothesen (Raycast an der Leiste, Dauer-Anzeige), die zweite
+  selbst getestet und widerlegt · Architektur-Einwand: Schließen per
+  Klick daneben gilt für jedes Panel, dazu die Verknüpfung mit der
+  Bühne selbst vorgeschlagen · Blocker-TODOs 3 und 4 allein aus dem
+  Kommentar, die Zeile richtig nach dem `Claim`. **Hilfe:** die zwei
+  Wege von der Karte zum Spawner erst nach einer konkreten
+  Gegenüberstellung klar · Signaturen und Aufrufe überwiegend mit
+  Ansage getippt (Feld, `Setup`-Parameter, `RequestSendMonster`,
+  `OnBlockerClicked`) · `this` gegen Ereignis nicht greifbar, die
+  Empfehlung übernommen · Anker-Voreinstellung (Bottom gegen Stretch)
+  nachgefragt · Messweg über „Selected" am EventSystem kam von
+  Claude. **Fehlerbild:** Aufruf mit dem alten Methodennamen und ohne
+  Argument · Tippfehler `monsterTypId`.
+- 2026-12-30 · Pathmakers TD, Sende-Panel Etappe 4 — **Selbst:** Typen
+  der Datenblatt-Felder richtig (zweimal string, Sprite) · Felder und
+  Getter in `MonsterDefinition` ohne Korrektur, die Getter unangesagt
+  · gefragt, wozu das Boss-Kennzeichen gut ist (es hatte keinen
+  Abnehmer) · Icons statt Wörter und die Effekt-Zeile selbst
+  eingebracht, dazu die Frage nach mehreren Skills · „kommt die Info
+  nicht übers EventSystem?" · `ShowMonsterInfo` mit sechs richtigen
+  Zuweisungen · den Aufruf in `Start` · beide Pointer-Methoden ohne
+  Korrektur, dem Editor-Gerüst voraus. **Hilfe:** wer die Infobox
+  füllt, erst nach dem Hinweis auf den Klick-Weg · Wert im Datenblatt
+  gegen Anzeige im Panel (TextMeshPro als Feldtyp, Sprite fürs
+  Kennzeichen) · `ShowDefaultInfo` schrieb Claude auf Zuruf · der
+  Aufbau der Infobox kam auf Zuruf aus einem Werkzeug. **Fehlerbild:**
+  Zuweisungsrichtung vertauscht (die Default-Felder geleert statt die
+  Anzeige gefüllt) · `ToString` auf Texten · Objektnamen anders
+  geschrieben als angesagt (`valueRole`).

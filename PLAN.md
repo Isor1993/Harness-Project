@@ -22,15 +22,15 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-30 — Pathmakers TD: Durchgang erledigt,
-HUD-Gerüst steht, das Sende-Panel ist bei Etappe 2 von 6.)*
+*(überschrieben 2026-12-30, abends — Pathmakers TD: das Sende-Panel
+ist bei Etappe 4 von 6, die Hover-Infobox läuft.)*
 
 **Typ Development · Lernmodus, Isor tippt · Modell Opus · Aufwand hoch**
 (Isor darf auf Fable starten). Pathmakers TD, Sende-Panel weiter:
-erst das Layout Panel für Panel (`CardGrid` auf Breite 850, dann
-`Picture` und `InfoBox`), danach Etappe 3, der Klick auf die Karte.
-Stand und Offenes: `Projekte/Pathmakers_TD/ROADMAP.md` → Stand
-2026-12-30. Der Mehrspieler-Test wartet, bis alles für die Alpha steht.
+zuerst das kleine Monsterbild auf der Karte aus `Icon` füllen, dann
+Etappe 5 (Ausgrauen, wenn das Gold nicht reicht), danach Etappe 6
+(Vorrat). Stand und Reihenfolge: `Projekte/Pathmakers_TD/ROADMAP.md`
+→ Stand 2026-12-30. Ein Handgriff je Nachricht (`Kern/STOERUNGEN.md`).
 
 ---
 

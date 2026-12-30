@@ -725,3 +725,44 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   auf die neue Breite eingestellt. Startleben stehen als Testwert
   auf 3. Gemessene Zeit für HUD-Gerüst und Sende-Panel zusammen
   (Grindstone, ab 13:15): 2 h 11; mit dem Durchgang 3 h 11 am Tag.
+- 2026-12-30 — Sende-Panel: Layout fertig, Etappe 3 (Klick sendet),
+  X-Knopf und gemeinsamer Panel-Blocker (zweite Session des Tages,
+  Sprachsitzung, Isor tippt die Logik). **Layout:** `CardGrid`
+  818 × 388 mit Zelle 194 × 87, Abstand 8, vier Spalten; die Karte
+  trägt `MonsterIcon` 71 × 71 links, `StockText` oben rechts (fester
+  Platzhalter 10 bis Etappe 6), `PriceText` und `CoinIcon` unten
+  rechts (Münze noch ohne Sprite). Vorlage für die Aufteilung war ein
+  Bild aus der KI-Spielwiese; die Fußzeile daraus ist gestrichen, der
+  alte `Button_Send` ist aus. **Etappe 3:** Die Karte bekommt in
+  `Setup` das Panel mit, `SendOnClick` ruft
+  `SendBuildingPanelUI.RequestSendMonster`, das Panel ruft
+  `RequestSendMonsterRpc`; der Knopf ist im Karten-Prefab verdrahtet.
+  Im Solo bestätigt, ohne Fehler. **X-Knopf:** schloss nicht, obwohl
+  Verdrahtung und `_panelRoot` stimmten. Isors Hypothese
+  „Dauer-Anzeige" im Test widerlegt; Ursache war der Titeltext, der
+  als Raycast Target vor dem Knopf lag. Behoben: `Button_X` hinter
+  den Titel in der Reihenfolge, Raycast Target am Text aus.
+  **Klick daneben:** neu `PanelBlockerUI` und das Objekt
+  `PanelBlocker` als erstes Kind von `Panels`; `InfoPanelUI` schaltet
+  ihn in `ShowPanel` an und in `ExitMode` aus. Im Spiel bestätigt für
+  Sende-, Tile- und Turm-Panel: Der erste Klick daneben schließt nur.
+  Der alte `Blocker` des Ingame-Menüs heißt jetzt `MenuDimmer`. Ein
+  Fehler von Claude unterwegs: die Zeile `pointerEnter` gibt es in der
+  Vorschau des `InputSystemUIInputModule` nicht, gemessen wurde über
+  „Selected". Gemessene Zeit bis zum Sichern (Grindstone, ab 15:25):
+  1 h 46; mit der ersten Session 4 h 57 am Tag.
+  **Nach dem Sichern, Etappe 4 (Hover-Infobox):** `MonsterDefinition`
+  um `DisplayName`, `Description` und `Icon` erweitert (Isor); das
+  Boss-Kennzeichen entfällt vorerst. Der Inhalt der `InfoBox`
+  (`NameText`, `DescriptionText`, `ValueRow` mit drei Paaren aus Icon
+  und Zahl) kam nach Isors Zuruf aus dem Editor-Werkzeug
+  `Tool_BuildSendInfoBox` (Claude), das auch die sechs Felder des
+  Panel-Skripts verdrahtet. Beim ersten Lauf lagen Isors von Hand
+  angelegte Objekte (`nameText`, `descriptionText`, `valueRole`)
+  doppelt darunter, von Isor gelöscht. Code: `ShowMonsterInfo` (Isor),
+  `ShowDefaultInfo` (Claude auf Zuruf, nach vertauschter
+  Zuweisungsrichtung), `OnPointerEnter` und `OnPointerExit` an der
+  Karte (Isor). Im Solo bestätigt: Standard beim Öffnen, Werte beim
+  Hover, Standard beim Verlassen. Vier Monster-Assets tragen
+  Testtexte. Gemessene Zeit danach (Grindstone, ab 17:21): 0 h 57;
+  die Session zusammen 2 h 43, der Tag 5 h 54.

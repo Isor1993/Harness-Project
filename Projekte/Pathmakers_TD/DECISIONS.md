@@ -3615,3 +3615,77 @@ entscheiden".
 Verworfen: `monsterId` (klingt nach dem einzelnen Monster, gemeint ist
 die Sorte) · `monsterTypeIndex` behalten (Claudes Empfehlung).
 Entschieden von Isor.
+
+## 2026-12-30 — Sende-Panel: die Karte meldet den Klick ans Panel
+
+Was: Beim Klick ruft die Karte (`SendMonsterCardUI.SendOnClick`) das
+Panel, das sie erzeugt hat (`SendBuildingPanelUI.RequestSendMonster`
+mit ihrer `monsterTypeId`); nur das Panel ruft den `MonsterSpawner`.
+Das Panel gibt sich der Karte in `Setup` selbst mit (`this`). Die
+Aufteilung folgt einem Bild aus der KI-Spielwiese: Leiste mit Titel
+und X, darunter Bild links und Infobox rechts, darunter 16 flache
+Karten in 4 × 4 (Bildplatz links, Vorrat oben rechts, Preis und Münze
+unten rechts). Kronen und die Fußzeile aus dem Bild entfallen.
+Warum: Nur eine Stelle kennt den Spawner, die Karten bleiben frei von
+Netz-Referenzen (Isor: „nicht so verkettet"). Beim Hover meldet die
+Karte später auf demselben Weg.
+Verworfen: der Karte den Spawner in `Setup` mitgeben · ein Ereignis
+an der Karte, das das Panel abonniert (Observer, C#-`event`): loser
+gekoppelt, aber mehr Neues auf einmal · 8 × 2 hochkante Karten
+(Claudes erste Empfehlung, von Isor abgelehnt) · der Hinweistext
+„Sends to …" im Panel (später vielleicht Tutorial-Tipp im Solospiel).
+Offen: Die Aufteilung ist eine Startfassung. Isor ist unsicher, ob sie
+bleibt; der Look ist nicht gefunden.
+Entschieden von Isor: Meldung übers Panel, die Aufteilung nach dem
+Bild, keine Fußzeile, keine Kronen. `this` statt Ereignis ist Claudes
+Empfehlung, von Isor übernommen.
+
+## 2026-12-30 — Klick daneben leert nur die Bühne: ein Panel-Blocker für alle
+
+Was: Ist ein Info-Panel offen, schließt ein Klick daneben nur dieses
+Panel. Erst der nächste Klick entscheidet, was neu geöffnet wird. Das
+gilt für jedes Panel, das von `InfoPanelUI` erbt (Sende-, Tile-,
+Turm-Panel). Gebaut als eine unsichtbare, bildschirmfüllende Fläche
+`PanelBlocker` (erstes Kind von `Panels`, modaler Blocker): Ihr Knopf
+ruft `PanelBlockerUI.OnBlockerClicked`, das die Bühne räumt
+(`ActiveUiMode.CloseCurrent`). `InfoPanelUI` schaltet die Fläche in
+`ShowPanel` an und in `ExitMode` aus. Die Welt sieht den Klick nicht,
+weil `ClickCommandInput` Klicks über UI ignoriert.
+Warum: Isor: „Ich will erst, dass die Bühne leer wird", ein Klick
+neben das Panel darf nicht gleich das nächste öffnen. Ein Blocker
+statt einem je Panel, weil das Verhalten für alle gleich sein soll.
+Verworfen: ein Blocker im Sende-Panel allein · ein Container um
+Blocker und Panel je Panel · Prüfung in den Klick-Skripten · die
+Bühne selbst schaltet den Blocker (er läge dann auch im Bau-Modus
+über der Welt, `BuildModeController` steht auf derselben Bühne).
+Folge: Bei offenem Panel schließt auch ein Klick auf die Bauleiste
+oder eine andere Kachel zuerst nur.
+Entschieden von Isor: gilt für alle Panels, Verknüpfung mit der
+Bühne. Der Zuschnitt (Fläche unter `Panels`, Schalten in der
+Basisklasse) ist Claudes Vorschlag.
+
+## 2026-12-30 — Infobox des Sende-Panels: Icons statt Wörter, ein Skill je Monster
+
+Was: Die Infobox zeigt Bild, Name, Beschreibung und die drei Werte
+Health, Cost und Income, jeden als Icon mit Zahl (Herz, Rosie Coin,
+Income-Icon), ohne ausgeschriebene Wörter. Die Icons liegen im Prefab,
+das Skript füllt nur die Texte. Unten bleibt Platz für eine
+Effekt-Zeile: Icon und ein Satz, nur bei Monstern mit Fähigkeit. Icon
+und Satz gehören der Fähigkeit (`MonsterSkill`), nicht dem Monster.
+Vorerst trägt ein Monster höchstens einen Skill. Die Karte empfängt
+den Hover über `IPointerEnterHandler` und `IPointerExitHandler` und
+meldet ans Panel, wie beim Klick. Das Boss-Kennzeichen im Datenblatt
+entfällt, solange nichts es anzeigt.
+Warum: Der Platz ist knapp, Icons lesen sich schneller (Isor). Von der
+KI-Spielwiese kommt nur die Aufteilung, Icons und Effekt-Zeile sind
+Isors eigener Weg.
+Verworfen: Wörter vor den Zahlen · den Effekt in die Beschreibung des
+Monsters schreiben (derselbe Text je Monster neu) · Event Trigger im
+Inspector statt der Interfaces · der Vorrat in der Infobox (kommt mit
+Etappe 6).
+Offen: mehrere Skills je Monster (dann Liste und mehrere Icons) · das
+Income-Icon, Kandidat Rosie Coin mit Pfeil nach oben, Bedeutung über
+die Form, nicht über Grün.
+Entschieden von Isor: Icons, Effekt-Zeile, ein Skill, kein
+Boss-Kennzeichen. Interfaces und Besitz bei der Fähigkeit sind Claudes
+Vorschläge.

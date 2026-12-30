@@ -2089,3 +2089,30 @@ vorgelesen werden.
 übergangen.
 **Stand:** offen — dieselben ROADMAP-Punkte wie am 2026-12-17
 (`Kern/ROADMAP.md`).
+
+### 2026-12-30 — Mehrere Schritte auf einmal in der Sprachsitzung, Wiederholungsfall
+**Was:** Zweite Sprachsitzung des Tages zu Pathmakers TD. Isor
+bremste dreimal („Halt, stopp, du bist zu schnell. Wir machen Step
+für Step", „Zu schnell, ich komme nicht hinterher mit dem Klicken").
+Anlass waren Antworten der Hauptsession mit einer ganzen Wertetabelle
+oder mehreren Handgriffen in einer Nachricht, die der Sprach-Assistent
+in einem Zug vorlas. Beim Panel-Blocker sagte der Assistent außerdem
+einen eigenen Umbau an (Container um Blocker und Panel), bevor die
+Hauptsession geantwortet hatte. Dazu nannte Claude eine Anzeige am
+EventSystem (`pointerEnter`), die es beim `InputSystemUIInputModule`
+nicht gibt. Quelle ist teils der Gesprächsmitschnitt, ungeprüft.
+**Ursache:** Zwei Teile. Die Hauptsession schrieb mehrschrittige
+Nachrichten, obwohl bei Editor-Arbeit ein Schritt je Nachricht gilt.
+Der Sprach-Assistent ist eine eigene Stimme, deren Sätze die
+Hauptsession erst im Nachhinein sieht. Die falsche Anzeige kam aus
+dem Gedächtnis statt aus der Probe.
+**Regel:** Für die Hauptsession vorhanden (Step für Step, Block für
+Block mit Go), nicht gegriffen. Für den Sprach-Assistenten keine, die
+ihn erreicht.
+**Wiederholung:** 2026-12-30 — „Sprach-Assistent sagt Falsches an und
+ist zu schnell, Wiederholungsfall" (dort mit Verweis auf den
+2026-12-28).
+**Stand:** offen — als Prüfung oder fester Schritt lässt sich der
+Fehler nicht fassen: Urteilsfrage für das Harness-Update im März 2027.
+Ab der Mitte der Sitzung kam je Nachricht ein Handgriff, danach
+bremste Isor nicht mehr.

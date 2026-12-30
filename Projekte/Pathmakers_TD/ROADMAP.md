@@ -841,7 +841,7 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   Original teilen sich Port 7777, es kann nur eines hosten. Der
   Abgabe-Abschnitt zu Sieg und Niederlage ist nicht geschrieben.
   **Stand 2026-12-30, Durchgang erledigt, HUD-Gerüst steht, das
-  Sende-Panel ist bei Etappe 2 von 6** (DECISIONS, drei Einträge vom
+  Sende-Panel ist bei Etappe 4 von 6** (DECISIONS, drei Einträge vom
   2026-12-30; LOG): Erledigt sind der Durchgang durch den 29.12. und
   `SendBuilding._gameId` zu `_rigId` (von Hand, ohne
   `FormerlySerializedAs`). **Der Mehrspieler-Test ist vertagt, bis
@@ -850,13 +850,29 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   und Quit samt „still playing", Türsteher, Sende-Ziel, Sortierung)
   und vier Prüfpunkte aus dem Durchgang: spätes Monster nach dem
   Abbau · Kacheln kommen zurück · die Uhr hängt · das Popup blitzt.
-  **Sende-Panel, offen in dieser Reihenfolge:** Layout fertig (X-Knopf
-  in die `TitleBar`, `CardGrid` auf die Breite 850 einstellen, alten
-  `Button_Send` ausschalten) · Etappe 3 Klick sendet · Datenblatt um
-  Name, Beschreibung, Bild und Boss-Kennzeichen erweitern · Etappe 4
-  Hover-Infobox mit Standardtext · Etappe 5 Ausgrauen · Etappe 6
-  Vorrat als eigenes Brett am Host · Schließen per Klick daneben ·
-  `SendBuildingPanelUI` von der `P_HUD`-Wurzel aufs Panel.
+  **Sende-Panel, zweite Session am 2026-12-30: Etappe 3 von 6
+  fertig** (LOG; DECISIONS, zwei weitere Einträge vom 2026-12-30).
+  Erledigt: Layout (Raster 4 × 4, Karte mit Bildplatz,
+  Vorrat-Platzhalter, Preis und Münze) · Etappe 3 Klick sendet · der
+  X-Knopf · Schließen per Klick daneben, als gemeinsamer
+  `PanelBlocker` für alle Info-Panels.
+  **Seit dem Abend des 2026-12-30 auch fertig: Etappe 4 von 6**, die
+  Hover-Infobox samt Datenblatt-Feldern (DECISIONS, „Infobox des
+  Sende-Panels").
+  **Offen in dieser Reihenfolge:** kleines Monsterbild auf der Karte
+  aus `Icon` füllen (`MonsterIcon`, Feld und eine Zeile in `Setup`) ·
+  Etappe 5 Ausgrauen · Etappe 6
+  Vorrat als eigenes Brett am Host · Namen, Texte und Bilder für die
+  16 Monster-Assets und ein Bild des Sendegebäudes · Effekt-Zeile der
+  Infobox, sobald es die erste Fähigkeit gibt · das Einmal-Werkzeug
+  `Tool_BuildSendInfoBox` nach dem Feinschliff ins Archiv ·
+  `SendBuildingPanelUI` von der `P_HUD`-Wurzel aufs Panel · die alte
+  Methode `SendGruntOnClick` entfernen (hängt nur noch am
+  ausgeschalteten `Button_Send`) · Münz-Sprite ins `CoinIcon`.
+  **Merkposten Sende-Panel:** Die Aufteilung ist eine Startfassung
+  (Isor unsicher, Look offen) · der Hinweistext „Sends to …" später
+  vielleicht als Tutorial-Tipp im Solospiel · das Objekt `TileBar` im
+  Prefab ist die Titelleiste und sollte `TitleBar` heißen.
   **Danach** (Isors Tagesplan): Mine mit pendelnden Arbeitern ·
   Turm-Katalog · die HUD-Anzeigen, neu dabei Profilname und Leben.
   **Vor dem Tester-Build zurückstellen:** Startleben im `LivesBoard`
