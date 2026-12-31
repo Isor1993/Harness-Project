@@ -907,3 +907,11 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   dazu und ist dann ebenfalls bestätigt (V 0.0040).
   Gemessene Zeit seit 20:50 (Grindstone, bis 23:57, V 0.0035 bis
   V 0.0040): 3 h 07; am Tag 8 h 26 in drei Slices.
+- 2027-01-01 — Klick auf Gebäude (P-A1; dieselbe Session, nach
+  Mitternacht, V 0.0041). `SendBuildingSelector` ist jetzt
+  `BuildingSelector` (Umbau Claude, Block für die Mine Isor). Auf Isors
+  Einwand auch das Sende-Gebäude ins Spielfeld-Prefab gezogen
+  (`Tool_SetUpRigBuildings`, einmal gelaufen); der erste Lauf brach ab,
+  weil Claude das `Rig` ungeprüft im Prefab vermutet hatte. Im Solo
+  bestätigt: eigene Mine und eigenes Sende-Gebäude öffnen ihr Panel,
+  die Minen der anderen Felder nicht. Zeit wird nachgetragen.

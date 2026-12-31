@@ -4354,3 +4354,10 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   Sprach-Assistenten; zwei TODOs auf einmal waren zu viel. **Fehlerbild:**
   `?.` andersherum gedeutet (führt auch bei null aus) · die letzte Zeile
   `OpenForMine();` fehlte in der Datei.
+- 2027-01-01 · Pathmakers TD, Klick auf Gebäude — **Selbst:** Block für
+  die Mine nach dem Vorbild geschrieben · gefragt, warum zwei gleiche
+  Gebäude verschieden gelöst sind (Nummer gegen `Rig`), und die
+  Vereinheitlichung durchgesetzt · Name `MineBuilding` passend zu
+  `SendBuilding` · Methodenüberladung bekannt. **Hilfe:** woher das
+  `Rig` kommt. **Fehlerbild:** Kopier-Rest `_sendPanel` im Minen-Block,
+  selbst bemerkt und behoben.

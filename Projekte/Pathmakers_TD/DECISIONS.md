@@ -4145,3 +4145,24 @@ Direktes Umschalten von Isor entschieden; Schließen über dasselbe
 Symbol und über „Move" ist Claudes Vorschlag, von Isor gebaut. Ersetzt
 in „2026-12-30 — Klick daneben leert nur die Bühne" den Satz unter
 „Folge", soweit er die Bauleiste betrifft; für Kacheln gilt er weiter.
+
+## 2027-01-01 — Klick auf Gebäude: eine Klasse, Gebäude gehören zum Spielfeld
+
+Was: `BuildingSelector` (vorher `SendBuildingSelector`) prüft den Klick
+einmal und fragt dann, ob es das Sende-Gebäude oder die Mine ist
+(`SendBuilding`, `MineBuilding`). Beide Gebäude stehen im
+Spielfeld-Prefab und suchen sich ihr `Rig` beim Start selbst
+(`GetComponentInParent`). Die von Hand eingetragene `rigId` am
+Sende-Gebäude entfällt. Das Objekt der Mine heißt `MineBuilding`, wie
+`SendBuilding`.
+Warum: Der Klick steht so nur an einer Stelle; eine falsch
+eingetippte Nummer kann es nicht mehr geben. Isor wollte nicht, dass
+zwei gleiche Gebäude verschieden gelöst sind.
+Verworfen: eine zweite Klasse nur für die Mine (Klickprüfung doppelt) ·
+das Sende-Gebäude erst nach dem Mehrspieler-Test umstellen (Vorschlag
+des Sprach-Assistenten) · das `Rig` im Prefab verknüpfen (die
+Komponente sitzt an den Spielfeldern in der Szene, nicht im Prefab).
+Folge: In der Testarea haben die Spielfelder kein `Rig`, die Gebäude
+melden dort beim Start einen Fehler.
+Eine Klasse, Umstellung des Sende-Gebäudes und Name: von Isor
+entschieden. Die Suche nach oben ist Claudes Lösung.

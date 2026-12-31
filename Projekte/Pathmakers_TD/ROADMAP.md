@@ -991,10 +991,16 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   **Minen-Panel:** gebaut und im Solo bestätigt (V 0.0039).
   **Leiste:** schaltet Panels direkt um, dasselbe Symbol schließt, im
   Solo bestätigt (V 0.0040).
-  **Als Nächstes:** Klick auf das Minen-Gebäude öffnet das Panel (wie
-  `SendBuildingSelector`) · Test-Einträge am `MineNetMessenger`
-  entfernen · Mehrspieler-Test für Umbau, Mine und Panel. Später: ▲ beim
-  Drüberfahren (DECISIONS 2026-12-30), Bilder und Symbole.
+  **Klick auf Gebäude:** `BuildingSelector` für Sende-Gebäude und Mine,
+  beide im Spielfeld-Prefab, im Solo bestätigt (V 0.0041).
+  **Damit ist Schritt 1 gebaut.** Offen daran: Test-Einträge am
+  `MineNetMessenger` entfernen („Add 500 Diamonds" bleibt bis nach dem
+  Mehrspieler-Test) · Mehrspieler-Test für Umbau, Mine und Panel mit
+  Isors Freundin am nächsten Abend (Isor, 2027-01-01, nachts; Isor
+  bündelt solche Tests sonst ans Ende) · ▲ beim Drüberfahren
+  (DECISIONS 2026-12-30) · Bilder und Symbole.
+  **Als Nächstes:** Schritt 2, Turm-Katalog, zuerst die Liste „Zuerst
+  im Original-Code nachlesen" unten.
   **Idee (Isor):** Kacheln mit Shift im Fünferblock kaufen; die Anfrage
   bekäme dann eine Anzahl, die der Host prüfen muss.
   **Für den Animations-Schritt:** Tempo und Abstand der Mine
