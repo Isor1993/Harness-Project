@@ -132,6 +132,7 @@ muss (`Kern/DOC_RULES.md`, Abschnitt 8).
 | `Projekte/Model_Viewer/LOG.md` | Nur was wann passiert ist — datierte Ereignisse, älteste oben. |
 | `Projekte/Model_Viewer/ROADMAP.md` | Nur was am 3D-Model-Viewer als Nächstes gebaut wird — Bausteine und offene Aufgaben. |
 | `Projekte/Pathmakers_TD/ABGABE_NOTIZEN.md` | Nur das Roh-Material für die Abgabe-Doku des Spieleprototyps von Pathmakers TD — je Baustein Zeiten, Gebautes und Erkenntnisse, festgehalten direkt nach dem Baustein. |
+| `Projekte/Pathmakers_TD/ALPHA_PRUEFLISTE.md` | Nur die Prüfpunkte, die Isor im Durchgang durch `_HARNESS_Pathmakers_Architektur_Pruefung.md` auf den Test vor der Alpha-Freigabe vertagt hat — je Punkt, was zu prüfen ist und woran man das Ergebnis erkennt. |
 | `Projekte/Pathmakers_TD/ASSETS.md` | Nur die Asset-Quellliste des Unity-Projekts (`Kern/PFADE.md` → `PROJEKT_PATHMAKERS`) — welche Fremd- und Eigen-Assets im Spiel stecken, woher sie kommen und unter welcher Lizenz: das Rohmaterial für das Quellenverzeichnis des GDD. |
 | `Projekte/Pathmakers_TD/DECISIONS.md` | Nur Entscheidungen zum Spielkonzept Pathmakers TD (Arbeitstitel; Weg-Bau-Tower-Defense, seit dem 2026-10-20 das Semester-Spiel des Moduls 5FSC0XD101_P) — was entschieden wurde, warum, und welche Alternativen verworfen wurden. |
 | `Projekte/Pathmakers_TD/ERKENNTNIS.md` | Das Erkenntnis-Dokument der Spieleprototyp-Abgabe (Modul 5FSC0XD101_P, Abgabe 27.11.2026) — ursprüngliche Idee und Prototyp-Erkenntnisse, als Markdown-Manuskript, aus dem `Kern/Werkzeuge/abgabe_bauen.py` die .docx-Abgabefassung baut (Formatvorlage und Titelteil im Datenbaum, `Kern/PFADE.md` → `DATENBAUM`; den Umgang mit der .docx regelt `Uni/DOCX_RULES.md`). |
@@ -152,6 +153,7 @@ muss (`Kern/DOC_RULES.md`, Abschnitt 8).
 
 | Dokument | Zuständigkeit |
 |---|---|
+| `_HARNESS_Pathmakers_Architektur_Pruefung.md` | Nur die Befunde der unabhängigen Architektur-Prüfung vom 2026-12-30 über Code, Szenen und Prefabs von Pathmakers TD. |
 | `_HARNESS_Pathmakers_Gutachten.md` | Nur die Befunde des neutralen Gutachtens vom 2026-12-27 über den Code von Pathmakers TD — temporäre Befundliste, bis jeder Punkt entschieden ist und als Aufgabe in `Projekte/Pathmakers_TD/ROADMAP.md` steht oder verworfen wurde. |
 | `_HARNESS_Streamwerk_Gutachten.md` | Nur die Befunde des neutralen Gutachtens vom 2026-12-23 über den Streamwerk-Code — temporäre Befundliste, bis jeder Punkt entschieden ist und als Aufgabe in `Projekte/Streamwerk/ROADMAP.md` steht oder verworfen wurde. |
 

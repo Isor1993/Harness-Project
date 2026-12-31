@@ -972,6 +972,19 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   4 Kamera-Fahrt ·
   danach Audio-Anschluss, Platzhalter-Assets, Mehrspieler-Test,
   Tester-Build, GDD-Update und Präsentation.
+  **Stand 2026-12-31:** Schritt 0 ist fertig, im Solo bestätigt
+  (LOG-Eintrag 2026-12-31; DECISIONS → „2026-12-31 — Panel-Basis:
+  `P_PanelBase` samt `DetailsView`"). Karte, Wert, Kapsel und Slot als
+  Bausteine entstehen, wenn das erste Teil sie braucht. Als Nächstes
+  Schritt 1, die Mine.
+  **Kleine Reste aus Schritt 0:** Titel des Sende-Panels steht noch als
+  „SendBuilding" in der Basis, und `Default Name` am `SendPanel` steht
+  seit dem Umbau ebenfalls ohne Leerzeichen (Prefab und Szene) ·
+  Feldnamen `_tileInfoPanelUI`, `_towerInfoPanelUI` und
+  `_sendBuildingPanelUI` tragen noch die alten Namen (Verweise in der
+  Szene, deshalb gesondert) · `TilePanel` und `TowerPanel` stehen noch
+  nicht auf der Basis · die Einmal-Werkzeuge `Tool_BuildHudSkeleton`
+  und `Tool_BuildSendInfoBox` suchen Namen, die es nicht mehr gibt.
   **Zuerst im Original-Code nachlesen** (nur dort, nicht in der
   KI-Kopie): wie Turm und Steckbrief zusammenhängen und welche
   Klassen es gibt · wo der Kachel-Kauf sitzt · ob das Escape-Menü ein

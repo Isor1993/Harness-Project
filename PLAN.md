@@ -22,15 +22,14 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-30, nachts — Pathmakers TD: Design-Runde zu
-Mine, Panels, HUD und Kamera ist durch, gebaut wurde nichts.)*
+*(überschrieben 2026-12-31, nachmittags — Pathmakers TD: Panel-Basis
+`P_PanelBase` ist gebaut und im Solo bestätigt.)*
 
 **Typ Development · Lernmodus, Isor tippt · Modell Opus · Aufwand
-hoch** (Isor darf auf Fable starten). Pathmakers TD, Bautag: zuerst
-die Basis-Prefabs aus dem Sende-Panel, dann die Mine. Reihenfolge,
-Nachlese-Liste und Schätzung: `Projekte/Pathmakers_TD/ROADMAP.md` →
-P-A1; Entwürfe: DECISIONS vom 2026-12-30. In Unity je Nachricht ein
-Klick (`Kern/STOERUNGEN.md`).
+hoch.** Pathmakers TD, P-A1 Schritt 1: die Mine. Stand, kleine Reste
+und Nachlese-Liste: `Projekte/Pathmakers_TD/ROADMAP.md` → P-A1;
+Entwürfe: DECISIONS vom 2026-12-30 (Mine, Minen-Panel), Panel-Aufbau
+vom 2026-12-31. In Unity je Nachricht ein Handgriff.
 
 ---
 

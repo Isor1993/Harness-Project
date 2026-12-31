@@ -3933,3 +3933,46 @@ geschieht in der Extra-Session · Aufwand des Umbaus grob 4 bis 7
 Arbeitstage (Claudes Schätzung; Beleg nur eine Zählung der Stellen
 an der Naht `ISessionService`).
 Entschieden von Isor.
+
+## 2026-12-31 — Namen: Endung nach Job, Rolle vor Art
+
+Was: Im HUD verrät die Endung einer Klasse ihren Job. `…Panel` ist ein
+Fenster mit Logik, das Skript sitzt oben auf `P_HUD`. `…View` zeigt nur
+an, was man ihm gibt, und sitzt am Teil selbst (wie `TileView`).
+Umbenannt: `InfoPanelUI` → `PanelBase`, `SendBuildingPanelUI` →
+`SendPanel`, `TileInfoPanelUI` → `TilePanel`, `TowerInfoPanelUI` →
+`TowerPanel`. In der Hierarchie gilt: erst die Rolle, dann die Art
+(`CloseButton`, `NameText`, `TopLeftZone`), kein Unterstrich, und ein
+Objekt mit passendem Skript heißt wie das Skript. `NeueHUD` ist
+aufgelöst, die sechs Kinder hängen direkt unter `P_HUD`.
+Warum: Im HUD-Ordner endete alles auf `UI`, im Menü-Ordner nichts;
+„UI" sagt nichts, was „Panel" nicht schon sagt (Befund N10 des
+Prüfberichts). Isor will Namen, die im Code flüssig lesbar sind.
+Verworfen: `PanelDetailsUI` (liest sich neben dem Panel-Namen holprig) ·
+`Button_X` (beschreibt das Aussehen, nicht die Aufgabe) ·
+`HealthValue` für ein Textfeld.
+Offen: `SendMonsterCardUI` (zeigt an und meldet Klicks), `BuildBarUI`
+und die übrigen `…UI`-Klassen werden umbenannt, wenn sie drankommen.
+Entschieden von Isor; die Regel ist Claudes Vorschlag.
+
+## 2026-12-31 — Panel-Basis: `P_PanelBase` samt `DetailsView`
+
+Was: `P_PanelBase` trägt Titelleiste mit X und den Bereich `Details`
+(Bild, Name, Beschreibung, leere `ValueRow`). Auf `Details` sitzt
+`DetailsView` mit einer Methode `Show(Bild, Name, Beschreibung)`; das
+Panel-Skript ruft sie auf. Die Panel-Skripte bleiben oben auf `P_HUD`.
+Ein Panel ist eine Instanz der Basis innerhalb von `P_HUD` und ergänzt
+dort seine eigenen Teile; eine eigene Variant-Datei je Panel gibt es
+nicht. Das präzisiert „2026-12-30 — Panels und HUD aus Basis-Prefabs".
+Die `ValueRow` ist aus, solange keine Karte unter der Maus liegt.
+Warum: Das HUD soll ein Prefab sein, das fertig für die Szene ist
+(Isor). Bild, Name und Beschreibung füllte das Sende-Panel an zwei
+Stellen selbst; Mine und Turm hätten es wiederholt.
+Verworfen: Panel-Skript im Panel-Prefab mit immer aktiver Hülle (weil
+`PanelBase` abstrakt ist, erbt eine Variante die Verweise ohnehin
+nicht) · leere Platzhalter für Inhalt und untere Reihe (nur der Turm
+braucht eine untere Reihe) · Umfärben der Icons statt Abschalten.
+Vorgemerkt fürs Turm-Panel: ein `TowerPanel` schaltet zwischen
+`VillagerView` und `TowerClassView` um, Sell gehört zum Panel
+(Claudes Vorschlag, von Isor nicht ausdrücklich bestätigt).
+Entschieden von Isor; `DetailsView` ist Claudes Vorschlag.

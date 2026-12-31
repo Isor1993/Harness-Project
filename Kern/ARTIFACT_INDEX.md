@@ -203,7 +203,12 @@ Seite ←  die B1-Stand-Zeile der Its-DOT-ROADMAP nennt die URL
 ### 📍 Status · Pathmakers TD
 ```
 URL      https://claude.ai/artifact/5JZCpkKe2MVnCC9R2ScuvJ
-Stand    2026-12-30 (vierte Session, nachts) — Ende-Nachzug nach der
+Stand    2026-12-31 — Ende-Nachzug: beide Stand-Stempel, Kennzahl
+         8 Tage ab dem 31.12., im Block „Gerade in Arbeit" eine Zeile
+         zur Panel-Basis, die Mine-Zeile der Richtungs-Karte, zwei
+         neue Entschieden-Zeilen. Nicht angefasst: Stunden-Kennzahl
+         (keine neue Messung genannt) und der Rest der Seite. Vorher
+         2026-12-30 (vierte Session, nachts) — Ende-Nachzug nach der
          Design-Runde: Richtungs-Karte (Mine und UI als entworfen,
          Tester-Build eher 05. oder 06.01., neue Zeile
          Steam-Anmeldung, 31.12. und 01.01. als Bautage), im Block
@@ -384,7 +389,49 @@ Seite ←  📍 Status · Pathmakers TD (Fußzeile, seit 2026-11-04)
 ### ⚙️ System · Code-Lageplan
 ```
 URL      https://claude.ai/artifact/PnkSwSQjVTAWKasSZtB493
-Stand    2026-11-17 — P-B7-Nachzug nach dem Bau des Dorfschützen:
+Stand    2026-12-31 — Umbau zur Systemkarte nach Isors Rückmeldung
+         (die Fassung vom Vortag war ihm zu trocken und zu voll).
+         Systeme heißen jetzt wie die Ordner unter Assets/Scripts, nur
+         echte Namen aus dem Code. Tafel 1 Systemkarte: zwölf Systeme
+         in fünf Bändern mit beschrifteten Hauptwegen, fünf kleine
+         Ordner als Chips; ein Tipp öffnet Tafel 2, das System von
+         innen (Aufbau, wer hier anruft, wen es anruft, „So holst du
+         Daten" mit echten Methoden, „Passt der Name?"). Tafel 3 vier
+         Ablaufpläne zum Umschalten (Bauen, Senden, Welle und Kampf,
+         Match-Ende) als Kästen mit Methoden am Pfeil. Abschnitt
+         „Passen die Namen?" (Claudes Lesart, kein Beschluss).
+         Eingeklappt unter „Nachschlagen": Befunde B1–B9 (B2, B5, B6,
+         B8 nach dem Prüfbericht
+         _HARNESS_Pathmakers_Architektur_Pruefung.md berichtigt, B9
+         daraus übernommen), Zahlen
+         (Tafel 4–7: Schichtbild, Knoten, Ordner-Matrix, Paare), alle
+         Skripte, KI-Tabelle plus JSON-Block. Code-Stand unverändert
+         768a70c. **Offen (Isors Rückmeldung am 2026-12-31, bewusst
+         noch nicht umgesetzt):** Die Darstellung trifft sein Ziel
+         noch nicht. Gewünscht ist eine Systemkarte als echtes
+         Diagramm, UML-artig: Kästen mit Linien verbunden, Besitz
+         sichtbar, Ablaufpläne ebenso. Der Hausstil darf bleiben, das
+         Seiten-Schema muss für diese Spezialseite nicht gelten. Vorher
+         2026-12-30 — Neubau als Architektur-Karte des ganzen Codes
+         (Isors Zuruf per Sprach-Anruf: Systeme, Gruppen und
+         Abhängigkeiten sichtbar machen, für ihn und für KI-Sessions).
+         Alle 85 Skripte unter Assets/Scripts und Assets/Editor frisch
+         gelesen (Code-Stand 768a70c, Update V 0.0028). Inhalt: fünf
+         Kennzahl-Kacheln; Tafel 1 Schichtbild mit Verweis-Zahlen (Hand
+         und Figur, HUD, Briefkästen und Regel, Bretter, Welt je Rig,
+         Daten und Verträge — 77 nach unten, 21 nach oben, 8
+         seitwärts); Tafel 2 jeder Verweis gegen die Schicht; Tafel 3
+         die zehn größten Knoten je Richtung; Tafel 4 Zwei-Wege-Paare;
+         Tafel 5 Ordner-Matrix; alle Skripte als Karten mit Laufwelt-
+         Marke und „kennt / wird gekannt von"; Tafel 6 und 7 die zwei
+         Abläufe (Kachel bauen, Welle bis Match-Ende) mit den heutigen
+         Namen; acht Befunde B1–B8 (Beobachtung, kein Auftrag); volle
+         Tabelle plus JSON-Block im Quelltext für KI-Sessions. Die
+         Laufwelt-Marken tragen jetzt Blau/Orange plus Form statt der
+         vier Kategorie-Farben (Rot-Grün-Schwäche). Die Schicht-
+         Zuordnung ist Claudes Lesart, kein Beschluss. Nicht geprüft:
+         Szenen, Prefabs, Inspector-Verdrahtung. Vorher
+         2026-11-17 — P-B7-Nachzug nach dem Bau des Dorfschützen:
          Besitzkarte um die Gruppe „Türme" (VillageArcher,
          TowerDefinition) und TowerNet am GameNetwork-Objekt ergänzt,
          TowerInfoPanelUI im HUD, Jobs von BuildModeController/
@@ -401,16 +448,17 @@ Stand    2026-11-17 — P-B7-Nachzug nach dem Bau des Dorfschützen:
          Alle Skripte dafür frisch gelesen (Stand nach P-B6b).
 Quelle   der Code selbst (Repo Pathmakers-TD, Assets/Scripts);
          Beschlüsse: Projekte/Pathmakers_TD/DECISIONS.md
-Skripte  ClickCommandInput, BuildModeController, SendBuildingSelector,
-         StrategyCamera, PlayerMotor, BuildOrderQueue, ClickMarker,
-         ResourceHudUI, GameClockUI, BuildBarUI, TileInfoPanelUI,
-         TowerInfoPanelUI, SendBuildingPanelUI, InfoPanelUI,
-         ActiveUiMode, PathGridNet, TowerNet, ResourceBoard,
-         LivesBoard, MatchSetup, GameClock, MonsterSpawner,
-         PlayerSpawner, PathGrid, PathTileView, PathConnectivity,
-         WanderRouter, DefaultPathBuilder, TileGhost, Monster,
-         MonsterDefinition, SendBuilding, VillageArcher,
-         TowerDefinition
+Skripte  alle 85 unter Assets/Scripts und Assets/Editor (Stand
+         2026-12-30) — die Seite veraltet mit jedem neuen, umbenannten
+         oder verschobenen Skript und mit jeder neuen Abhängigkeit.
+         Ordner: Building 9, Diagnostic 1, Editor 5, Enums 7,
+         GameFlow 6, GameState 7, HUD 11, Interfaces 2, Monsters 8,
+         Networking 5, Player 4, Rig 1, Sending 2, Tools 1, Towers 7,
+         UI 8, UiMode 1. Umbenannt seit dem 17.11.: PathGridNet →
+         BuildGridNetMessenger, TowerNet → TowerNetMessenger, PathGrid
+         → BuildGrid, PathTileView → TileView, WanderRouter →
+         RoutePlanner, TileGhost → BuildGhost, VillageArcher →
+         TowerBase samt TowerAttackStrategy-Familie
 Seite →  📍 Status · Pathmakers TD (Fußzeile) · ⚙️ System ·
          Pathmakers-Projektübersicht (Fußzeile) · ⚙️ System ·
          Pathmakers-Karte (Fußzeile)

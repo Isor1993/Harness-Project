@@ -789,3 +789,14 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   `RefreshDisplay`, `HandleRowChanged` zu `HandleBoardChanged`. Ein
   alter TODO-Kommentar im `BuildGridNetMessenger` ist gelöscht (Isor).
   Eine Grindstone-Zeit wurde nicht genannt.
+- 2026-12-31 — Panel-Basis gebaut (P-A1, Schritt 0; Session ab 15:14,
+  im Sprach-Anruf). Vier Panel-Klassen umbenannt (Claude, samt
+  Meta-Dateien), `NeueHUD` aufgelöst und die HUD-Objekte nach der neuen
+  Namensregel umbenannt (Isor). Neue Klasse `DetailsView` (Isor),
+  `SendPanel` darauf umgestellt, `ValueRow` ohne Hover aus (Isor). Der
+  alte `Button_Send` samt `SendGruntOnClick` ist weg. Aus dem
+  Sende-Panel entstand `P_PanelBase`; Karten, Icons und Zahlen wurden
+  dafür kurz unter `Panels` geparkt und danach zurückgeholt. Im Solo
+  bestätigt: Öffnen, Hover, Senden, Schließen. In `TowerBase` ist der
+  Editor-Namensraum entfernt (Befund F1), das Projekt kompiliert damit;
+  ein Build wurde nicht gemacht.

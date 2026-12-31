@@ -4260,3 +4260,17 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   Uhr am Host und der Zustand als Enum kamen von Claude · der
   Vergleich der 137,5 h gegen den Plan (Gesamtzahl statt Stand bis
   zur Alpha).
+- 2026-12-31 · Pathmakers TD, Panel-Basis — **Selbst:** alle Skripte auf
+  dem HUD-Root und ein fertiges HUD-Prefab als eigenen Entwurf
+  begründet · die holprige Benennung beanstandet und eine
+  Namensrunde verlangt · auf zwei Turm-Panels hingewiesen · `Show` in
+  einem Zug samt Rumpf getippt und den gleichen Aufbau wie beim
+  Konstruktor erkannt · `SendPanel` auf `DetailsView` umgestellt und
+  `ValueRow` geschaltet, beides ohne Korrektur · Abschalten statt
+  Umfärben selbst vorgeschlagen · `NeueHUD` als überflüssig erkannt ·
+  `Details` nach dem Fehlgriff selbst im Prefab gestreckt. **Hilfe:**
+  der Zweck von `DetailsView` wurde erst mit Zeichnung und beim Bauen
+  klar („Ich muss das bauen, damit ich das verstehe") · die
+  Reihenfolge beim Gewinnen des Basis-Prefabs kam von Claude.
+  **Fehlerbild:** `Details` in der Szene statt im Prefab gestreckt ·
+  alte Felder löschen wollen, bevor die Methoden umgestellt waren.

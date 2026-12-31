@@ -2161,3 +2161,22 @@ zu sehen ist, statt als Beleg für den einen genannten Punkt.
 Übernehmen, nicht das Abfragen.
 **Stand:** offen — die Lesart ist seit dem 2026-12-30 im
 Sitzungs-Gedächtnis ergänzt, im Harness steht dazu nichts Neues.
+
+### 2026-12-31 — Mehrere Schritte auf einmal in der Sprachsitzung, Wiederholungsfall
+
+**Was:** In der Namensrunde am HUD stand Isor noch bei vier
+Umbenennungen, als Claude eine Liste mit elf Namen und einem
+Löschvorschlag nachschob. Isor: „wir gehen grad zu schnell durch,
+bitte." Kurz danach kam ein Apply-Weg über das Kontextmenü samt
+Warnung vor „Apply All"; Isor: „jetzt bin ich 'n bisschen
+überfordert."
+**Ursache:** „Alle hier durchgehen einmal" wurde als Wunsch nach der
+ganzen Liste gelesen, statt das laufende Viererpaket abzuschließen.
+**Regel:** Vorhanden, nicht gegriffen: „Entscheidungen in
+Viererpaketen", nie zwei Pakete auf einmal (`WORKFLOW.md`).
+**Wiederholung:** 2026-12-30 — „Mehrere Schritte auf einmal in der
+Sprachsitzung, Wiederholungsfall"
+**Stand:** offen — als Prüfung, Hook oder fester Befehls-Schritt lässt
+sich der Fehler nicht fassen: Urteilsfrage für das Harness-Update im
+März 2027. Ein Handgriff je Nachricht trug beim Basis-Prefab danach
+ohne Bremse.
