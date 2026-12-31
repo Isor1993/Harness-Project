@@ -879,3 +879,19 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   (dieselbe Session, V 0.0038; Logik Isor). Damit ist sein Befund vom
   selben Abend behoben. Im Solo nach Isors Augenmaß bestätigt, nicht
   gemessen und nicht mit einem Gast geprüft.
+- 2026-12-31 — Minen-Panel gebaut (P-A1; dieselbe Session, nachts,
+  geplant als V 0.0039). `MinePanel` und `MineCard` nach dem Vorbild
+  des Sende-Panels (Hüllen Claude); was jede Karte zeigt, welcher Wert
+  beim Drüberfahren steht und die Rechnung für den Ladebalken hat Isor
+  getippt. `MineBoard` meldet Änderungen mit `MineChanged`. Panel und
+  Slot „Mine" baut `Tool_BuildMinePanel` in `P_HUD`. Nach Isors
+  Rückmeldung zweimal umgebaut (DECISIONS → „2026-12-31 —
+  Minen-Panel: dieselbe Karte wie beim Senden"). Im Solo bestätigt: alle drei
+  Käufe über die Knöpfe, „Miner ready" im Log, Balken. Behoben: eine
+  NullReferenceException beim Match-Ende. Offen: Bilder und Symbole
+  sind Platzhalter, Klick auf das Minen-Gebäude öffnet noch nichts, die
+  Test-Einträge sind noch da, alles nur ohne Gast geprüft.
+  Danach Befund Isor: Beide Panels flackern in den Lücken zwischen den
+  Karten. Behoben im Code (Claude, `CardGrid`), **im Spiel noch nicht
+  geprüft**; dafür muss „Rebuild Mine Panel" noch einmal laufen. Der
+  Commit V 0.0039 steht aus.

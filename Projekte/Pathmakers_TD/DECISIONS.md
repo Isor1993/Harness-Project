@@ -4091,3 +4091,39 @@ nicht: Es sind nur gespeicherte Zeitpunkte, das Muster der
 Miner-Warteschlange.
 Verworfen: gemeinsamer Takt.
 Entschieden von Isor.
+
+## 2026-12-31 — Minen-Panel: dieselbe Karte wie beim Senden
+
+Was: Das Minen-Panel nutzt die Karte des Sende-Panels in gleicher
+Größe: links das Bild, rechts unten der Preis, kein Name und keine
+Bestandszahl. Alles, was erklärt oder zählt, steht oben in der
+Infobox (Miner 1 / 6, Traglast, Kacheln), mit Symbolen statt Wörtern.
+Ohne Maus auf einer Karte stehen dort alle drei Werte, auf einer
+Karte nur der, den sie verändert.
+Das Panel hat zwei Reihen und ist kürzer als das Sende-Panel. Der
+Ladebalken sitzt auf der Miner-Karte unter dem Bild, die Zahl „+2"
+(Miner im Bau) in der rechten oberen Ecke des Bildes. In die Leiste
+unten kommt der Slot „Mine".
+Warum: Alles soll gleich aussehen (Isor). Namen auf den Karten sind
+überflüssig, weil die Infobox sie beim Drüberfahren zeigt.
+Verworfen: hohe Karten mit Namen und Bild in der Mitte (Claudes erster
+Bau) · 16 Felder, davon 13 leer · Balken und Zahl rechts oben auf der
+Karte (Claudes Empfehlung; steht irgendwo mittendrin und verwirrt,
+Isor) · Zahl mittig auf dem Bild.
+Offen: Balken als Abdunkeln über dem Bild, sobald es Bilder gibt ·
+Symbole sind farbige Platzhalter.
+Entschieden von Isor. Präzisiert „2026-12-30 — Minen-Panel: Raster
+2 × 4, Kacheln nur hier".
+
+## 2026-12-31 — Infobox wechselt erst, wenn die Maus alle Karten verlässt
+
+Was: Eine Karte meldet nur noch, dass die Maus auf ihr liegt. Das
+Verlassen meldet die Fläche hinter den Karten (`CardGrid`, für Sende-
+und Minen-Panel dieselbe Klasse). In den Lücken bleibt die letzte
+Karte in der Infobox stehen, erst außerhalb der Fläche kommt die
+Standard-Info. Beim Öffnen steht immer die Standard-Info.
+Warum: Vorher kam in jeder Lücke kurz die Standard-Info, die Infobox
+flackerte (Befund Isor).
+Verworfen: nichts, keine Alternative besprochen.
+Befund von Isor, Lösung von Claude; Isors Bestätigung im Spiel steht
+aus.

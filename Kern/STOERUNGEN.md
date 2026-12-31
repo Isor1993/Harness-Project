@@ -2213,3 +2213,22 @@ nannte sie auch; beim Schreiben des TODOs wurde sie nicht geprüft.
 **Stand:** offen — Gegenmittel als Prüfung in `ROADMAP.md` (Kern), beim
 Punkt vom 2026-12-28: TODO-Kommentare melden, die eine Log-Zeile
 verlangen.
+
+### 2026-12-31 — Panel gegen die eigene Entscheidung gebaut, Zusage falsch gelesen
+
+**Was:** Das Minen-Panel von Pathmakers TD war als „Aufbau wie das
+Sende-Panel" entschieden. Claude baute hohe Karten mit Namen und
+Wörtern statt Symbolen, ohne die Abweichung vorher zu nennen; Isor fiel
+sie erst im Spiel auf. Kurz danach nahm Claude „Na ja, 1, 1, 1" aus dem
+Sprach-Anruf als Zusage für eine Variante und trug sie als entschieden
+ein. Isor: „hör mir bitte zu. Ich habe nicht gesagt, dass wir eins
+machen."
+**Ursache:** Fehlende Bilder als Grund für einen anderen Aufbau
+genommen, statt nachzufragen. Eine mehrdeutige gesprochene Antwort
+nicht zurückgespiegelt.
+**Regel:** Vorhanden für den Aufbau (DECISIONS lesen), nicht gegriffen.
+Für mehrdeutige gesprochene Zusagen: keine.
+**Wiederholung:** nicht geprüft
+**Stand:** offen — Vorschlag für das Harness-Update im März 2027: Im
+Sprach-Anruf gilt eine Wahl erst, wenn Claude sie in einem Satz
+wiederholt hat und kein Widerspruch kam.

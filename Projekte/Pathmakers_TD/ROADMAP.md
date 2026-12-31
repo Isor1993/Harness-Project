@@ -988,8 +988,15 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   **Kachel-Kauf:** in den `MineNetMessenger` umgezogen, Tropf weg, im
   Solo bestätigt (V 0.0037).
   **Sende-Vorrat:** eigene Nachfüll-Zeit je Platz (V 0.0038).
-  **Als Nächstes:** das Minen-Panel (Ladebalken aus `NextMinerTime`), danach die Test-Einträge
-  entfernen. Der Mehrspieler-Test muss Umbau und Mine mit prüfen.
+  **Minen-Panel:** gebaut und im Solo bestätigt (V 0.0039, Commit steht
+  aus). **Zuerst zu tun:** ohne laufendes Match „Pathmakers → Rebuild
+  Mine Panel", Strg+S, dann in beiden Panels langsam über die Karten
+  und Lücken fahren (kein Flackern mehr?) und beim Match-Ende auf Rotes
+  achten. Danach Commit.
+  **Als Nächstes:** Klick auf das Minen-Gebäude öffnet das Panel (wie
+  `SendBuildingSelector`) · Test-Einträge am `MineNetMessenger`
+  entfernen · Mehrspieler-Test für Umbau, Mine und Panel. Später: ▲ beim
+  Drüberfahren (DECISIONS 2026-12-30), Bilder und Symbole.
   **Idee (Isor):** Kacheln mit Shift im Fünferblock kaufen; die Anfrage
   bekäme dann eine Anzahl, die der Host prüfen muss.
   **Für den Animations-Schritt:** Tempo und Abstand der Mine

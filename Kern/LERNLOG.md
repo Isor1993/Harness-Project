@@ -4329,3 +4329,20 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   Sprach-Assistenten. **Fehlerbild:** `TryPayTiles` statt
   `TryPayDiamonds` · `!` vor `Try…` einmal vergessen · Dauer
   (`_refillSeconds`) und Zeitpunkt (`_nextRefillTimes`) verwechselt.
+- 2026-12-31 · Standort-Runde auf eigenen Wunsch („Fakten, kein
+  Zusprechen") — Eigene Einschätzung Isor: versteht mehr, wo was
+  hingehört, und fühlt sich beim Coden sicherer, seit Step für Step
+  gearbeitet wird. Schwer bleibt nach eigener Aussage die reine
+  Zahlen-Logik (`rigId`, Formeln), dafür braucht er Bilder. Eine
+  Methode ohne TODOs hat er abgelehnt, die Arbeitsweise bleibt.
+- 2026-12-31 · Pathmakers TD, Minen-Panel — **Selbst:** Kachel-Karte
+  und Traglast-Karte richtig, die Rechnung für den Ladebalken nach
+  Tabelle auf Anhieb · die Wert-Zuordnung mündlich richtig · Einwände
+  zum Aufbau: gleiche Karten wie beim Senden, Zahlen gehören in die
+  Infobox, beim Drüberfahren nur der betroffene Wert · das Flackern in
+  den Lücken gefunden und die Ursache benannt. **Hilfe:** wo welcher
+  Wert herkommt (fünf Klassen), erst mit einer Übersicht klar; Zeilen
+  der Karten mit dem Sprach-Assistenten. **Fehlerbild:**
+  `TryPayDiamonds` als Frage nehmen wollen (es bezahlt) · beim Miner
+  zuerst `!` und `else` vergessen, danach die Kachel-Zeile kopiert ·
+  `_tileValue` statt `_tileCard`.
