@@ -203,7 +203,14 @@ Seite ←  die B1-Stand-Zeile der Its-DOT-ROADMAP nennt die URL
 ### 📍 Status · Pathmakers TD
 ```
 URL      https://claude.ai/artifact/5JZCpkKe2MVnCC9R2ScuvJ
-Stand    2026-12-31 — Ende-Nachzug: beide Stand-Stempel, Kennzahl
+Stand    2026-12-31 (zweite Session) — vier Nachzüge: im Block
+         „Gerade in Arbeit" der Umbau vor der Mine als erledigt und
+         eine Zeile zur Mine, dazu eine neue Entschieden-Zeile
+         (Rollenregel); zuletzt der Miner-Kauf, im Solo
+         bestätigt. Nicht angefasst:
+         Stempel (Datum gleich), Kennzahlen und der Rest der Seite,
+         ältere Zeilen nennen noch `MatchSetup`. Vorher
+         2026-12-31 — Ende-Nachzug: beide Stand-Stempel, Kennzahl
          8 Tage ab dem 31.12., im Block „Gerade in Arbeit" eine Zeile
          zur Panel-Basis, die Mine-Zeile der Richtungs-Karte, zwei
          neue Entschieden-Zeilen. Nicht angefasst: Stunden-Kennzahl
@@ -406,7 +413,8 @@ Stand    2026-12-31 — Umbau zur Systemkarte nach Isors Rückmeldung
          daraus übernommen), Zahlen
          (Tafel 4–7: Schichtbild, Knoten, Ordner-Matrix, Paare), alle
          Skripte, KI-Tabelle plus JSON-Block. Code-Stand unverändert
-         768a70c. **Offen (Isors Rückmeldung am 2026-12-31, bewusst
+         768a70c, also noch mit `MatchSetup` statt `PlayerSeatBoard`
+         und mit den alten Panel-Namen. **Offen (Isors Rückmeldung am 2026-12-31, bewusst
          noch nicht umgesetzt):** Die Darstellung trifft sein Ziel
          noch nicht. Gewünscht ist eine Systemkarte als echtes
          Diagramm, UML-artig: Kästen mit Linien verbunden, Besitz

@@ -674,11 +674,13 @@ Nach Typ zusätzlich:
 - **Commit-Vorschlag:** Titel im Schema `Update V <nächste Nummer>`
   (vierstellig hochgezählt; die nächste Nummer wird per `git log`
   nachgeschlagen, nicht geschätzt). Titel und Beschreibung auf Englisch.
-  Isor committet selbst über **GitHub Desktop** — der Vorschlag kommt
-  deshalb als Datei zum Kopieren, nie als `git commit`-Befehl: je
-  berührtem Repo eine Datei `COMMIT_<Repo>_V<Nummer>.txt`, abgelegt
-  **außerhalb** der Repos im Session-Ordner von Claude und im Chat als
-  Datei angehängt. In einer Repo-Wurzel hat sie nichts zu suchen, sonst
-  landet sie im nächsten Commit *(seit 2026-12-17, Isors Ja vom
-  2026-10-07)*. Claude committet und pusht nicht.
+  Je berührtem Repo schreibt Claude eine Datei
+  `COMMIT_<Repo>_V<Nummer>.txt`, abgelegt **außerhalb** der Repos im
+  Session-Ordner von Claude. In einer Repo-Wurzel hat sie nichts zu
+  suchen, sonst landet sie im nächsten Commit *(seit 2026-12-17, Isors
+  Ja vom 2026-10-07)*. Dazu kommt im Chat je Repo **ein einzeiliger
+  PowerShell-Befehl zum Anklicken** (add, `commit -F <Datei>`, push)
+  *(seit 2026-12-31, Isors Zuruf; bis dahin nur die Datei zum Kopieren
+  für GitHub Desktop)*. Keine Co-Autor- oder KI-Zeile im Text. Isor
+  klickt, Claude committet und pusht nicht.
   Die Bedeutung der Nummer steht in `VERSIONIERUNG.md`.

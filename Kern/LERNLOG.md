@@ -4274,3 +4274,43 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   Reihenfolge beim Gewinnen des Basis-Prefabs kam von Claude.
   **Fehlerbild:** `Details` in der Szene statt im Prefab gestreckt ·
   alte Felder löschen wollen, bevor die Methoden umgestellt waren.
+- 2026-12-31 · Pathmakers TD, Umbau vor der Mine — **Selbst:** das
+  Strukturproblem von sich aus benannt und die Prüfung verlangt · die
+  Zeit je Arbeiter als nötigen Wert gefunden · `OwnRigId` als Property
+  vorgeschlagen · `TryGetActiveRigId` mit `out` nach TODOs richtig
+  getippt (nur eine Klammer fehlte) · sechs Klassen umgestellt, das
+  `!` vor `IsOwnRig` jedes Mal richtig. **Hilfe:** Umlauf-Rechnung mit
+  Modulo erst mit Grafik und Vorrechnen („wird mir gerade zu
+  kompliziert") · wessen Nummer in `IsOwnRig` gehört · Unterschied
+  `private set` und nur `get` · Expression Body.
+  **Fehlerbild:** im `SendPanel` blieb eine Stelle am alten Feld, das
+  dann still 0 war · einzelne Dateien nicht gespeichert.
+- 2026-12-31 · Pathmakers TD, Host-Anfragen und Mine — **Selbst:** die
+  letzten vier Anfragen nach dem Muster umgestellt, zuletzt beide `!`
+  auf Anhieb · `senderClientId` und `senderRigId` vorgeschlagen und den
+  `out`-Wert richtig gedeutet · beim ersten Kauf und beim dritten
+  Umbau selbst gespürt, dass etwas nicht stimmt · neues Board,
+  Autorität des Hosts und „angezeigt wird lokal" selbst hergeleitet ·
+  `AddMiner` ohne Korrektur · Schleife der `MineClock` und zwei der drei
+  Abschnitte im `MinerView` richtig · `Miner` statt Worker und klarere
+  Namen im `Rig` verlangt · nach Kind-Objekten am `GameNetwork` und
+  nach dem Upgrade-Fall der Schleife gefragt · `CreateFigure` in
+  eigenen Worten durchgegangen. **Hilfe:** Rückweg
+  (`secondsInTrip - _walkSeconds`), die Grenzen in `GetCarryLoad` und
+  die Schleife im `MinerSpawner` wurden am Ende vorgesagt; mehrmals
+  „ich blicke nichts mehr" oder Faden verloren, einmal nach zwei
+  Fehlern in einer Erklärung.
+  **Fehlerbild:** `!` vor `Try…` zweimal vergessen · `OwnRigId` in einer
+  Host-Anfrage · Schleifen- und Listengrenzen (`<` gegen `<=`, `>`
+  gegen `>=`, Start bei 0 statt bei `Count`) · in eine leere Liste mit
+  Index geschrieben statt mit `Add`.
+- 2026-12-31 · Pathmakers TD, Miner kaufen — **Selbst:** „wie viele noch
+  gebaut werden und wann der nächste fertig ist" aus der Tabelle
+  hergeleitet · die ganze Kauf-Anfrage ohne Korrektur getippt, alle
+  drei `!` richtig · den Preis im Messenger als falsch platziert
+  erkannt und die Definition als Muster genannt · nach dem Unterschied
+  von Kaufen und Einreihen gefragt. **Hilfe:** was `mineRow` ist, und
+  die Zeilen in `QueueMiner`, `FinishMiner` und `MineClock` einzeln
+  mit dem Sprach-Assistenten erarbeitet („das ist so schwer").
+  **Fehlerbild:** alte Zeit statt der Uhr als Startpunkt genommen
+  (`=` und `+=` bei Zeitpunkten).

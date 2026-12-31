@@ -37,7 +37,7 @@ Kurzform; die Regeln besitzt `Kern/CODE_GUIDELINES.md`.
 | HUD | 5 | 2026-11-08 | Ingame-Anzeigen: Bau-Leiste und die Info-Panels (Basis + Kachel + Senden) |
 | Interfaces | 2 | 2026-11-04 | Alle Verträge, zentral: lose = allgemein (ISessionService), Unterordner je System (UiMode/IUiMode) |
 | Monsters | 3 | 2026-11-08 | Gegner: Läufer-Skript, Steckbrief-SOs, Host-Spawner |
-| Networking | 5 | 2026-11-08 | Match-Infrastruktur: MatchSetup (Brett), Spawner, Lobby, Relay |
+| Networking | 5 | 2026-11-08 | Match-Infrastruktur: PlayerSeatBoard (Brett), Spawner, Lobby, Relay |
 | Player | 4 | 2026-11-03 | Der Avatar selbst: Motor, Kamera, Klick-Eingabe, Marker |
 | Sending | 2 | 2026-11-03 | Senden-System: Sendegebäude und Welt-Klick; der Sende-Ring selbst wohnt seit P-B5 beim Brett (Networking) und Spawner (Monsters) |
 | Tools | 1 | 2026-10-30 | Werkzeug-Komponenten in der Szene (Map-Layout-Gizmo), Editor-Teil hinter #if-Zaun |

@@ -283,7 +283,9 @@ er benutzt statt gebaut — die Testphase läuft (`PLAN.md`).
   Arbeitsteilung in `CODE_GUIDELINES.md` nennt Header, Summaries und
   Kommentare als Claudes Aufgabe, die Log-Zeilen fehlen. Am 2026-12-28
   bekam Isor deshalb eine `GameLog`-Zeile als TODO (`STOERUNGEN.md`).
-  Isors Ja vom 2026-12-28.
+  Isors Ja vom 2026-12-28. **Wiederholungsfall am 2026-12-31:** Dazu
+  kommt eine Prüfung in `pruefen.py`, die in den Projekt-Skripten
+  TODO-Kommentare meldet, die eine Log-Zeile verlangen.
 - [ ] **Beschluss-Suche als fester Schritt vor einem DECISIONS-Eintrag**
   — Wiederholungsfall (`STOERUNGEN.md`, 2026-12-28 nach 2026-09-01): Eine
   Empfehlung widersprach einem bestehenden Beschluss, den Claude nicht

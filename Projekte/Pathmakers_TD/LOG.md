@@ -800,3 +800,58 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   bestätigt: Öffnen, Hover, Senden, Schließen. In `TowerBase` ist der
   Editor-Namensraum entfernt (Befund F1), das Projekt kompiliert damit;
   ein Build wurde nicht gemacht.
+  Gemessene Zeit (Grindstone, ab 15:14): 1 h 56.
+- 2026-12-31 — Umbau vor der Mine, Schritte 1 und 2 sowie die Hälfte
+  von 3 (P-A1; zweite Session des Tages, im Sprach-Anruf). Anlass war
+  Isors Einwand, er wisse beim Programmieren oft nicht, wohin er
+  greifen muss; ein neutrales Gutachten (Agent) riet zu einer
+  Rollenregel statt einer Player-Klasse (DECISIONS vom selben Tag).
+  **V 0.0030:** `MatchSetup` heißt `PlayerSeatBoard`, samt Datei,
+  Feldern und den 14 Stellen in `GameWorld`, `Testarea` und `P_HUD`
+  (Claude, bei geschlossenem Unity). Im Solo bestätigt. **V 0.0031:**
+  `OwnRigId`, `IsOwnRig` und `TryGetActiveRigId` am `PlayerSeatBoard`;
+  sechs Klassen fragen dort, statt selbst umzurechnen
+  (`ResourceHudUI`, `DefeatPanel`, `SendPanel`, `MatchExit`,
+  `SendBuildingSelector`, `BuildModeController`; alles Isor).
+  `DefeatPanelUI` heißt `DefeatPanel` (Claude). Im Solo läuft das Spiel,
+  das Spiel-Log zeigt Rig-Zuteilung und eine gesendete Welle. Nicht
+  geprüft: die Zahlen der abgeschalteten Ressourcen-Leiste, das
+  Defeat-Fenster und alles mit einem Gast. `TryGetActiveRigId` wird
+  noch nirgends benutzt. An der Mine wurde nur der Entwurf begonnen.
+  Die Zeit steht im nächsten Eintrag.
+- 2026-12-31 — Umbau vor der Mine abgeschlossen, Mine bis zur laufenden
+  Figur (P-A1; dieselbe Session, abends, im Sprach-Anruf).
+  **V 0.0032:** Alle sechs Host-Anfragen fragen mit `TryGetActiveRigId`
+  nach dem Absender (Logik Isor); damit sind die Lücken bei
+  Kachel-Kauf, Kachel-Abriss und Turm-Abriss zu. Die vier Bau-Anfragen
+  tragen keine rigId mehr, `TilePanel` und `TowerPanel` merken sie sich
+  nicht mehr (Claude). **V 0.0033:** `MineBoard` (Miner mit Startzeit,
+  Traglast je Spieler) und `MineClock` (Gutschrift bei Ankunft), Kern
+  je von Isor. Im Solo-Log lagen die zweite und dritte Lieferung 12,0 s
+  auseinander, die erste kam sofort (ROADMAP, Lade-Timeout).
+  **V 0.0034:** `MinerView` bewegt eine Figur, `MinerSpawner` stellt je
+  Miner eine hin (Kern Isor); `Tool_BuildMine` (Claude) baut Mine,
+  Punkte und Platzhalter-Kapsel. Worker heißt überall Miner, sieben
+  Methoden im `Rig` heißen nach dem, was sie herausgeben, `GetRigGrid`
+  und `GetRigView` sind weg. Dabei gefunden und behoben: Die
+  Sendegebäude 3 und 4 standen am Feld des jeweils anderen. Im Solo
+  bestätigt: Bauen, Senden, Liefern, laufende Figur. Nicht geprüft:
+  alles mit einem Gast, der Kachel-Kauf (Knopf abgeschaltet), die
+  Abweisung eines Ausgeschiedenen. Der Diamanten-Tropf läuft noch
+  neben der Mine her. Gemessene Zeit für diesen und den vorigen
+  Eintrag (Grindstone, 17:24 bis 20:48): 3 h 24; mit der Panel-Basis
+  5 h 20 am Tag.
+- 2026-12-31 — Miner kaufen, Host-Seite geschrieben (P-A1; dieselbe
+  Session, neuer Timer nach 20:48). `MineBoard` führt je Spieler eine
+  Zeile mit Traglast, Minern im Bau und Zeitpunkt des nächsten;
+  `QueueMiner`, `FinishMiner`, das Fertigwerden in der `MineClock` und
+  `RequestBuyMinerRpc` im neuen `MineNetMessenger` sind von Isor
+  getippt. Neue `MineDefinition` (`SO_Mine`) mit allen festen Werten der
+  Mine, auf Isors Einwand (Umbau Claude). `Tool_BuildMine` verknüpft
+  alles, die Szene ist geprüft. Zum Testen liegen am `MineNetMessenger`
+  zwei Einträge im Kontextmenü. Im Solo bestätigt (Log 21:30 bis
+  21:33): fünf Käufe angenommen, der sechste abgelehnt, alle 10 s ein
+  Miner, sechs liefern, 0 Fehlerzeilen. Danach ergänzt und noch nicht
+  im Lauf gesehen: die Log-Zeile „Miner ready". Nicht geprüft: Kauf
+  durch einen Gast, Abweisung bei zu wenig Diamanten. Commit-Text für
+  V 0.0035 liegt bereit.

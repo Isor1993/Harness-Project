@@ -133,7 +133,10 @@ den Code).
 Zuerst ansehen (Einordnung „hoch" im Bericht): **H4 und S4** (das Rig
 ist nur halb ein Objekt, `rigId` steht an zwei Stellen) und **P3**
 (`MatchSetup` hat vier Aufgaben und drei Zugangswege).
-- **Stand:** alle offen.
+- **Stand:** offen bis auf N1, F11, P6 und P7, erledigt am 2026-12-31 mit V
+  0.0030 bis V 0.0032 (LOG vom selben Tag). `MatchSetup` heißt seither
+  `PlayerSeatBoard`; von P3 ist der dritte Zugangsweg weg, die Suche.
+  P6 und P7 sind mit V 0.0032 erledigt, der Test mit Gast steht aus.
 
 ### Mögliche Fehler (F)
 
@@ -143,7 +146,7 @@ ist nur halb ein Objekt, `rigId` steht an zwei Stellen) und **P3**
 | F4 | Ein übersprungener Snapshot zeigt das vorige Match | niedrig |
 | F7 | `TileView` legt Material-Kopien an und räumt sie nicht ab | niedrig |
 | F9 | Kasse und Vorrat eines ausgeschiedenen Sitzes laufen weiter | mittel |
-| F11 | HUD löst die eigene rigId in `Start` auf | mittel |
+| F11 | HUD löst die eigene rigId in `Start` auf — **erledigt 2026-12-31**, Test mit Gast steht aus | mittel |
 | F12 | Lautstärke wird in `Awake` gesetzt; Maus-Regler ohne Abnehmer | niedrig |
 | F14 | `TowerNetMessenger.Instance` wird ungeprüft benutzt | niedrig |
 
@@ -153,8 +156,8 @@ ist nur halb ein Objekt, `rigId` steht an zwei Stellen) und **P3**
 |---|---|---|
 | P3 | `MatchSetup` hat vier Aufgaben und drei Zugangswege | hoch |
 | P5 | Die Zellen-Tabelle hat drei Schreiber | mittel |
-| P6 | Zwei Muster für „eigene rigId auflösen", eines mit Zeit-Annahme | mittel |
-| P7 | Ausscheiden wird nur am Host-Tor geprüft, und nur an drei von sechs Toren | mittel |
+| P6 | Zwei Muster für „eigene rigId auflösen", eines mit Zeit-Annahme — **erledigt 2026-12-31** | mittel |
+| P7 | Ausscheiden wird nur am Host-Tor geprüft, und nur an drei von sechs Toren — **erledigt 2026-12-31** | mittel |
 | P8 | Drei Bauarten für Panels, zwei Mechanismen für „Eingabe gesperrt" | mittel |
 | P9 | Verdeckte Kopplung durch Szenen-Suche und Statik auf demselben Objekt | mittel |
 | P10 | Zwei-Wege-Paare im Host-Kern | mittel |
@@ -189,7 +192,7 @@ ist nur halb ein Objekt, `rigId` steht an zwei Stellen) und **P3**
 | H7 | Leeres Objekt `MonsterSpawner`, Trenner ohne Regel | niedrig |
 | H8 | Alte und umgangene Knopf-Verdrahtung im HUD | mittel |
 | H9 | `Testarea` ist auf altem Stand | niedrig |
-| H10 | `GameNetwork` trägt zwölf Komponenten, darunter eine Nicht-Netz-Klasse | niedrig |
+| H10 | `GameNetwork` trägt zwölf Komponenten, darunter eine Nicht-Netz-Klasse — **am Ende der Alpha** nach Thema auf Kind-Objekte verteilen (Isor, 2026-12-31; seit der Mine 14 ohne Transform) | niedrig |
 | H11 | Editor-Ordner: vier Einmal-Werkzeuge, drei Kopien derselben Helfer | niedrig |
 | H13 | Ebenen im HUD gemischt | niedrig |
 
@@ -197,7 +200,7 @@ ist nur halb ein Objekt, `rigId` steht an zwei Stellen) und **P3**
 
 | Kürzel | Befund | Einordnung im Bericht |
 |---|---|---|
-| N1 | `MatchSetup` heißt Aufbau, ist aber die Sitz-Tafel des ganzen Matches | mittel |
+| N1 | `MatchSetup` heißt Aufbau, ist aber die Sitz-Tafel des ganzen Matches — **erledigt 2026-12-31** | mittel |
 | N2 | `_pathGridNet` in `GameClock` | niedrig |
 | N3 | Vier Namen für denselben Briefkasten, `_tileGhost` für drei Zwecke | niedrig |
 | N4 | „Archer" im allgemeinen Turm-Code | niedrig |

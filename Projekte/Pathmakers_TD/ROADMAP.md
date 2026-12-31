@@ -977,6 +977,38 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   `P_PanelBase` samt `DetailsView`"). Karte, Wert, Kapsel und Slot als
   Bausteine entstehen, wenn das erste Teil sie braucht. Als Nächstes
   Schritt 1, die Mine.
+  **Stand 2026-12-31, abends (V 0.0034):** Der Umbau vor der Mine ist
+  fertig, alle sechs Host-Anfragen prüfen den Absender. Von der Mine
+  stehen `MineBoard`, `MineClock`, `MinerSpawner` und `MinerView`: Der
+  erste Miner läuft und liefert (DECISIONS → „2026-12-31 — Mine: vier
+  Klassen, `Miner` statt Worker"). **Kaufen, Host-Seite:**
+  fertig und im Solo bestätigt (V 0.0035).
+  **Als Nächstes:** Traglast steigern (Kauf im `MineNetMessenger`, Preis in
+  der `MineDefinition`) · Kachel-Kauf aus dem `ResourceBoard` dorthin
+  umziehen, dort fallen der Diamanten-Tropf und die wiederholte
+  Index-Prüfung weg · Minen-Panel (Ladebalken aus `NextMinerTime`),
+  dann die Test-Einträge entfernen. Der Mehrspieler-Test muss Umbau
+  und Mine mit prüfen.
+  **Für den Animations-Schritt:** Tempo und Abstand der Mine
+  feinstellen. Dort auch beurteilen, ob sich überlappende Miner stören:
+  Im Test am 2026-12-31 lief Miner 2 fast genau in Miner 1 (0,3 s
+  Abstand), und beim Entgegenkommen laufen sie durcheinander durch.
+  Isor will das erst mit echten Figuren entscheiden, nicht an Kapseln.
+  Der Vorschlag mit festen Startplätzen steht in DECISIONS →
+  „2026-12-30 — Mine: Pendel aus der Host-Uhr".
+  **Zum Lade-Timeout dazu (gemessen 2026-12-31, Solo im Editor):** Alle
+  Uhren stellen sich beim Spawn, und die Server-Zeit springt danach um
+  rund 6 s nach vorn. Die erste Bauphase dauerte 4 statt 10 s, der
+  erste Miner lieferte sofort statt nach 5,5 s; danach stimmen alle
+  Takte. Vermutlich die Ladezeit der Szene, nicht belegt. Betrifft
+  `GameClock`, `ResourceBoard`, `SendStockBoard` und `MineBoard`. Zu
+  lösen an einer Stelle: Uhren erst starten, wenn alle geladen haben.
+  **Beim Anfassen mitnehmen:** `MatchExit` sucht fünf Boards in der
+  Szene statt per Inspector-Feld · der Name `rigId` stört Isor,
+  Vorschlag `seatId`, Entscheid offen · die Variable `now` in
+  `GameClock`, `ResourceBoard` und `SendStockBoard` wird
+  `currentServerTime` (Isor) · ein ausgeschiedener Sitz bekommt weiter
+  Lieferungen (gehört zu Befund F9).
   **Kleine Reste aus Schritt 0:** Titel des Sende-Panels steht noch als
   „SendBuilding" in der Basis, und `Default Name` am `SendPanel` steht
   seit dem Umbau ebenfalls ohne Leerzeichen (Prefab und Szene) ·

@@ -2180,3 +2180,36 @@ Sprachsitzung, Wiederholungsfall"
 sich der Fehler nicht fassen: Urteilsfrage für das Harness-Update im
 März 2027. Ein Handgriff je Nachricht trug beim Basis-Prefab danach
 ohne Bremse.
+
+### 2026-12-31 — Sprach-Assistent rät am Code vorbei, Wiederholungsfall
+
+**Was:** In der Sprachsitzung zum Umbau vor der Mine beantwortete der
+Sprach-Assistent zwei Code-Fragen, ohne die Klasse gelesen zu haben.
+`OwnRigId` sollte mit `private set` einmal beim Start gefüllt werden,
+obwohl die Platzliste dort beim Host noch leer ist. Für `Instance`
+schlug er einen Schutz mit `Destroy` in `Awake` vor, der hier nicht
+gebraucht wird. Isor: „könntest du einfach diese Klasse angucken und
+mir darauf die Antwort geben und nicht vermuten?" Beides berichtigte
+die Hauptsession, bevor es im Code stand. Quelle für die Sätze des
+Assistenten ist der Gesprächsmitschnitt, ungeprüft.
+**Ursache:** Wie am 2026-12-28 und 2026-12-30: eine eigene Stimme
+neben der Session, die schneller antwortet, als nachgesehen wird.
+**Regel:** Keine, die den Sprach-Assistenten erreicht.
+**Wiederholung:** 2026-12-30 — „Sprach-Assistent sagt Falsches an und
+ist zu schnell, Wiederholungsfall"
+**Stand:** offen — als Prüfung oder fester Schritt lässt sich der
+Fehler nicht fassen: Urteilsfrage für das Harness-Update im März 2027.
+
+### 2026-12-31 — Log-Zeile wieder als Aufgabe an Isor gegeben, Wiederholungsfall
+
+**Was:** Beim Umstellen der Sende-Anfrage in Pathmakers TD verlangte
+Claudes TODO, eine Log-Zeile stehen zu lassen, und der Chat gab sie zum
+Abtippen vor. Isor: „Dafür bist du verantwortlich, den auszufüllen.
+Und richtig zu setzen."
+**Ursache:** Die Regel stand im Sitzungs-Gedächtnis, der Index-Eintrag
+nannte sie auch; beim Schreiben des TODOs wurde sie nicht geprüft.
+**Regel:** Vorhanden, nicht gegriffen.
+**Wiederholung:** 2026-12-28 — „Log-Zeile als Aufgabe an Isor gegeben"
+**Stand:** offen — Gegenmittel als Prüfung in `ROADMAP.md` (Kern), beim
+Punkt vom 2026-12-28: TODO-Kommentare melden, die eine Log-Zeile
+verlangen.

@@ -3976,3 +3976,87 @@ Vorgemerkt fürs Turm-Panel: ein `TowerPanel` schaltet zwischen
 `VillagerView` und `TowerClassView` um, Sell gehört zum Panel
 (Claudes Vorschlag, von Isor nicht ausdrücklich bestätigt).
 Entschieden von Isor; `DetailsView` ist Claudes Vorschlag.
+
+## 2026-12-31 — Rollenregel für Klassen, `MatchSetup` wird `PlayerSeatBoard`
+
+Was: Die Art der Klasse sagt, wofür sie da ist. *Board* hält Zahlen ·
+*NetMessenger* nimmt Anfragen an den Host an, prüft und bucht ·
+*Panel* und *View* zeigen an und fragen · *Clock* und *Referee* halten
+Ablauf und Regeln · *Rig* hält, was auf einem Feld steht. Umgebaut wird
+vor der Mine in drei Schritten, je mit Test und Commit:
+1. `MatchSetup` heißt `PlayerSeatBoard` (wer sitzt auf welchem Platz,
+   spielt er noch), die Felder dazu `_playerSeatBoard`.
+2. Es beantwortet drei Fragen an einer Stelle: Wer ist der Absender
+   und spielt er noch · welche rigId habe ich · ist das meine.
+3. Die Anfragen an den Host und die Klassen mit eigener Auflösung der
+   rigId stellen darauf um. Damit bekommen Kachel-Kauf, Kachel-Abriss
+   und Turm-Abriss die fehlende Prüfung auf Ausgeschiedene.
+Mit der Mine folgen: `MineNetMessenger` übernimmt den Kachel-Kauf aus
+dem `ResourceBoard`, dort entfallen der Diamanten-Tropf und die
+wiederholte Index-Prüfung (`TryGetRow` wie im `StatsBoard`). In jeder
+geöffneten Klasse werden Namen und Aufbau mitgeprüft.
+Warum: Isor weiß beim Programmieren oft nicht, wohin er greifen muss,
+und rechnet ständig zwischen Client-ID und rigId um. Belegt am Code:
+15 Aufrufe von `GetRigId`, drei von sechs Host-Anfragen ohne
+Sitz-Prüfung. Mine, Turm-Panel und HUD würden das Muster kopieren.
+Verworfen: eine Player-Klasse, die an die Boards weiterreicht (Isors
+Idee, von Claude als `MatchPlayer` vorgeschlagen; ein neutrales
+Gutachten vom selben Tag hielt dagegen: eine Station mehr, rund 22
+Durchreicher, keiner der langen Wege wird kürzer) · ein Netz-Objekt je
+Spieler mit eigenen Werten (Boards, HUD und Snapshot neu) · `SeatBoard`
+als Name (sagt Isor nichts).
+Offen: Die Player-Klasse kommt wieder auf den Tisch, wenn nach dem HUD
+fünf oder mehr Klassen „eigenes Rig, abonnieren, filtern" wiederholen ·
+das Senden steckt im `MonsterSpawner` und bricht die Rollenregel ·
+Verlosung und Sende-Ziel im `PlayerSeatBoard` sind eher Regeln.
+Entschieden von Isor auf Empfehlung („wir bauen jetzt einfach um, wie
+du es empfiehlst"); `Player Seat` ist sein Namensteil, `Board` Claudes.
+
+## 2026-12-31 — Mine: vier Klassen, `Miner` statt Worker
+
+Was: Die Mine folgt der Rollenregel vom selben Tag. `MineBoard` hält
+die Zahlen (je Miner eine Zeile mit rigId und Startzeit, je Spieler
+eine Traglast) · `MineClock` schaut auf dem Host auf die Uhr und ruft
+`AddDiamonds` · `MinerSpawner` stellt auf jedem Rechner je Miner eine
+lokale Figur hin · `MinerView` rechnet deren Ort aus der Server-Uhr.
+Der Kauf folgt als `MineNetMessenger`. Start- und Abgabepunkt gehören
+dem `Rig`. Die Mine steht links vom Sendegebäude, 11 m Weg.
+Die Zeit ist die Spielregel (5,5 s je Weg), der Abstand nur Optik:
+Wirkt das Tempo falsch, wird die Mine verschoben, nicht die Zeit.
+Das Feintuning kommt mit der Animation; Animation und Audio kommen in
+eigenen Schritten nach der Logik, als eigene Komponenten am Prefab.
+Im Code heißt der Arbeiter `Miner`, weil auch die Spielfigur arbeitet.
+Methoden im `Rig` heißen nach dem, was sie herausgeben
+(`GetBuildGrid`). An Rig-Dinge führt nur ein Weg: `GetRig(rigId)`,
+dann das Rig fragen.
+Warum: Eine Clock hält den Ablauf, das Board bleibt bei Zahlen, wie
+bei der `GameClock`. Der eine Weg zum Rig erspart die Frage, welchen
+man nimmt.
+Verworfen: Gutschrift im `MineBoard` (dann hätte es zwei Aufgaben) ·
+`MineView` als Name des Spawners (ein Buchstabe neben `MinerView`).
+Offen: Der Name `rigId` (Vorschlag `seatId`).
+Entschieden von Isor: Miner, Mine links, Benennung nach dem
+Herausgegebenen, eigene Schritte für Audio und Animation. Die
+`MineClock` und die Klassennamen sind Vorschläge von Claude, von Isor
+übernommen.
+
+## 2026-12-31 — Feste Werte der Mine in einer `MineDefinition`
+
+Was: Preis, Maximum, Bauzeit, Traglast am Anfang, Laufzeit und
+Abbauzeit stehen in einem Asset (`SO_Mine`), wie bei
+`MonsterDefinition` und `TowerDefinition`. Die Definition hält, was
+fest eingestellt ist; das Board hält, was sich im Match ändert.
+Je Spieler merkt sich das `MineBoard`, wie viele Miner im Bau sind und
+wann der nächste fertig ist. Gebaut wird einer nach dem anderen; ist
+die Schlange leer, zählt die Bauzeit ab dem Kauf, sonst ab dem
+vorigen Miner. Beim Kauf wird zuletzt bezahlt, nach Sitz und Platz.
+Warum: Isor fand es falsch, dass der Preis im `MineNetMessenger`
+stand, wo Monster ihre eigene Klasse haben. Balancen geht jetzt an
+einer Stelle.
+Verworfen: Werte verteilt auf Board, Clock und Messenger (Claudes
+erster Zuschnitt).
+Offen: Die Werte sind Platzhalter, die Balancing-Werte kommen aus der
+Spielwiese (Eintrag vom 2026-12-30) · der Kachel-Preis zieht mit dem
+Kachel-Kauf um.
+Entschieden von Isor; die zwei Werte je Spieler hat er selbst
+hergeleitet.
