@@ -988,11 +988,9 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   **Kachel-Kauf:** in den `MineNetMessenger` umgezogen, Tropf weg, im
   Solo bestätigt (V 0.0037).
   **Sende-Vorrat:** eigene Nachfüll-Zeit je Platz (V 0.0038).
-  **Minen-Panel:** gebaut und im Solo bestätigt (V 0.0039, Commit steht
-  aus). **Zuerst zu tun:** ohne laufendes Match „Pathmakers → Rebuild
-  Mine Panel", Strg+S, dann in beiden Panels langsam über die Karten
-  und Lücken fahren (kein Flackern mehr?) und beim Match-Ende auf Rotes
-  achten. Danach Commit.
+  **Minen-Panel:** gebaut und im Solo bestätigt (V 0.0039).
+  **Leiste:** schaltet Panels direkt um, dasselbe Symbol schließt, im
+  Solo bestätigt (V 0.0040).
   **Als Nächstes:** Klick auf das Minen-Gebäude öffnet das Panel (wie
   `SendBuildingSelector`) · Test-Einträge am `MineNetMessenger`
   entfernen · Mehrspieler-Test für Umbau, Mine und Panel. Später: ▲ beim
@@ -1043,7 +1041,8 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   6 h wegen Unterricht ab 19:00). Der Tester-Build liegt damit eher
   am 05. oder 06.01. als am 03.01.
   **Gemessen (Grindstone, Isors Angabe am 2026-12-30):** 137,5 h
-  gesamt, der 30.12. allein 11:00 h in sechs Slices. Das GDD plant
+  gesamt, der 30.12. allein 11:00 h in sechs Slices. Am 31.12.
+  kamen 8 h 26 dazu, zusammen rund 146 h. Das GDD plant
   bis einschließlich Alpha 200 h ohne Reserve.
   **Fragebogen-Merkposten:** Sell sofort gefunden · Sterne statt
   „Level" · Auswählen und Train richtig oder lieber ein Klick · hilft

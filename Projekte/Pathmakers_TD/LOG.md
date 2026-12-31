@@ -895,3 +895,15 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   Karten. Behoben im Code (Claude, `CardGrid`), **im Spiel noch nicht
   geprüft**; dafür muss „Rebuild Mine Panel" noch einmal laufen. Der
   Commit V 0.0039 steht aus.
+- 2026-12-31 — Leiste schaltet Panels direkt um (P-A1; dieselbe
+  Session, V 0.0039 committet, dies geplant als V 0.0040). Flackern
+  weg, von Isor im Spiel bestätigt. Der `PanelBlocker` liegt jetzt
+  unter der Leiste (Isor, im Prefab); Umschalter `ToggleForMine` und
+  „Move" schließt Panels (Isor, letzte Zeile des Umschalters von
+  Claude ergänzt), Übertrag ins Sende-Panel (Claude). Das direkte
+  Umschalten hat Isor im Spiel bestätigt. Der Umschalter hing dabei noch
+  nicht an den Knöpfen (`P_HUD` rief weiter `OpenForMine`), „nochmal
+  klicken schließt" kam erst nach einem weiteren „Rebuild Mine Panel"
+  dazu und ist dann ebenfalls bestätigt (V 0.0040).
+  Gemessene Zeit seit 20:50 (Grindstone, bis 23:57, V 0.0035 bis
+  V 0.0040): 3 h 07; am Tag 8 h 26 in drei Slices.

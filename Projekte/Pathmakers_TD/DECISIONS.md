@@ -4127,3 +4127,21 @@ flackerte (Befund Isor).
 Verworfen: nichts, keine Alternative besprochen.
 Befund von Isor, Lösung von Claude; Isors Bestätigung im Spiel steht
 aus.
+
+## 2026-12-31 — Die Leiste schaltet Panels direkt um
+
+Was: Ist ein Panel offen, wirkt ein Klick auf die Leiste unten sofort:
+Send offen und Klick auf „Mine" schließt Send und öffnet Mine. Ein
+Klick auf dasselbe Symbol schließt das Panel wieder
+(`ToggleForMine`, `ToggleForBuilding`), „Move" schließt jedes offene
+Panel. Ein Klick irgendwo sonst schließt weiterhin nur. Gebaut, indem
+der `PanelBlocker` unter die Leiste gerückt ist (direkt vor
+`BottomZone` statt in `Panels`).
+Warum: Der Blocker lag auch über der Leiste und verschluckte den
+Klick; man musste zweimal klicken (Befund Isor).
+Verworfen: eigene Öffnen-Methoden für Knopf und Taste (Isors
+Vermutung) — `ActiveUiMode.Claim` schließt das alte Panel schon.
+Direktes Umschalten von Isor entschieden; Schließen über dasselbe
+Symbol und über „Move" ist Claudes Vorschlag, von Isor gebaut. Ersetzt
+in „2026-12-30 — Klick daneben leert nur die Bühne" den Satz unter
+„Folge", soweit er die Bauleiste betrifft; für Kacheln gilt er weiter.

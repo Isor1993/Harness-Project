@@ -4346,3 +4346,11 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   `TryPayDiamonds` als Frage nehmen wollen (es bezahlt) · beim Miner
   zuerst `!` und `else` vergessen, danach die Kachel-Zeile kopiert ·
   `_tileValue` statt `_tileCard`.
+- 2026-12-31 · Pathmakers TD, Leiste schaltet um — **Selbst:** das
+  doppelte Klicken gefunden und auf den Blocker vom 30.12.
+  zurückgeführt · Vererbung an `IsOpen` erkannt („weil ich ein Erbe
+  bin, habe ich Zugriff") · Event-Anmeldung mit `+=` in eigenen Worten
+  richtig erklärt. **Hilfe:** Umschalter Zeile für Zeile mit dem
+  Sprach-Assistenten; zwei TODOs auf einmal waren zu viel. **Fehlerbild:**
+  `?.` andersherum gedeutet (führt auch bei null aus) · die letzte Zeile
+  `OpenForMine();` fehlte in der Datei.
