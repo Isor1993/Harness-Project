@@ -4314,3 +4314,18 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   mit dem Sprach-Assistenten erarbeitet („das ist so schwer").
   **Fehlerbild:** alte Zeit statt der Uhr als Startpunkt genommen
   (`=` und `+=` bei Zeitpunkten).
+- 2026-12-31 · Pathmakers TD, Traglast-Upgrade — **Selbst:** die
+  Preis-Formel ohne Hilfe geschrieben · die Upgrade-Anfrage mit fünf
+  TODOs ohne Korrektur · erkannt, dass `TryGetRow` den Platz schon
+  herausgibt. Eigene Einschätzung: verstehe langsam besser, wo was
+  steht. **Hilfe:** Zurückschreiben der Zeile, erst `Add`, dann
+  `rigId` statt `index`. **Fehlerbild:** `rigId` und Listenplatz.
+- 2026-12-31 · Pathmakers TD, Kachel-Kauf und Sende-Vorrat —
+  **Selbst:** im eigenen Spieltest gemerkt, dass sich der Vorrat
+  ungleich nachfüllt, und die Ursache richtig benannt (Uhr läuft bei
+  vollem Vorrat weiter) · nach dem Literal 1 bei `AddTiles` gefragt
+  und selbst begründet, warum es bleibt · die Nachfüll-Logik ohne
+  Korrektur. **Hilfe:** beim Nachfüllen Zeile für Zeile mit dem
+  Sprach-Assistenten. **Fehlerbild:** `TryPayTiles` statt
+  `TryPayDiamonds` · `!` vor `Try…` einmal vergessen · Dauer
+  (`_refillSeconds`) und Zeitpunkt (`_nextRefillTimes`) verwechselt.

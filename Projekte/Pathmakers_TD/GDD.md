@@ -988,6 +988,18 @@ Unity Technologies, 2026b. *Netcode for GameObjects* (2.13.3). [Computerprogramm
   Musik", entscheidet der Spieltest).
 - Ob Mehrspieler-Partien nach dem Release speicherbar werden („Ziel
   und Umfang" → „Nach dem Release").
+- Wofür Diamanten außer Kacheln, Arbeitern und Minen-Upgrades noch
+  gut sind, damit die Mine auch spät im Spiel attraktiv bleibt
+  *(Isor, 2026-12-31; steht vorerst nur hier, das Kapitel „Zwei
+  Währungen" ist unverändert)*. Isors Idee,
+  nicht entschieden und für viel später: Der Wechsel in eine andere
+  Klasse kostet Diamanten (Villager zu Mage, später Mage zu Fire
+  Mage), die Upgrades innerhalb der Klasse kosten weiter Gold. So
+  wären beide Währungen verknüpft. Bis dahin gilt der Stand vom
+  2026-12-30, dort kostet die Klassenwahl Gold.
+  Verwandt sind die Spezialklassen nach der Uni (DECISIONS →
+  „2026-12-30 — Turm-Panel: ein Panel, Ansichten Villager und
+  Klasse").
 
 # Entwurf
 

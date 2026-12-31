@@ -983,12 +983,15 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   erste Miner läuft und liefert (DECISIONS → „2026-12-31 — Mine: vier
   Klassen, `Miner` statt Worker"). **Kaufen, Host-Seite:**
   fertig und im Solo bestätigt (V 0.0035).
-  **Als Nächstes:** Traglast steigern (Kauf im `MineNetMessenger`, Preis in
-  der `MineDefinition`) · Kachel-Kauf aus dem `ResourceBoard` dorthin
-  umziehen, dort fallen der Diamanten-Tropf und die wiederholte
-  Index-Prüfung weg · Minen-Panel (Ladebalken aus `NextMinerTime`),
-  dann die Test-Einträge entfernen. Der Mehrspieler-Test muss Umbau
-  und Mine mit prüfen.
+  **Traglast-Upgrade, Host-Seite:** fertig und im Solo bestätigt
+  (V 0.0036).
+  **Kachel-Kauf:** in den `MineNetMessenger` umgezogen, Tropf weg, im
+  Solo bestätigt (V 0.0037).
+  **Sende-Vorrat:** eigene Nachfüll-Zeit je Platz (V 0.0038).
+  **Als Nächstes:** das Minen-Panel (Ladebalken aus `NextMinerTime`), danach die Test-Einträge
+  entfernen. Der Mehrspieler-Test muss Umbau und Mine mit prüfen.
+  **Idee (Isor):** Kacheln mit Shift im Fünferblock kaufen; die Anfrage
+  bekäme dann eine Anzahl, die der Host prüfen muss.
   **Für den Animations-Schritt:** Tempo und Abstand der Mine
   feinstellen. Dort auch beurteilen, ob sich überlappende Miner stören:
   Im Test am 2026-12-31 lief Miner 2 fast genau in Miner 1 (0,3 s

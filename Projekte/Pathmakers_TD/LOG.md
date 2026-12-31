@@ -855,3 +855,27 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   im Lauf gesehen: die Log-Zeile „Miner ready". Nicht geprüft: Kauf
   durch einen Gast, Abweisung bei zu wenig Diamanten. Commit-Text für
   V 0.0035 liegt bereit.
+- 2026-12-31 — Traglast-Upgrade, Host-Seite fertig (P-A1; dieselbe
+  Session, V 0.0036). `UpgradeCarryLoad` im `MineBoard`, die
+  Preis-Formel in der `MineDefinition` und `RequestUpgradeCarryLoadRpc`
+  im `MineNetMessenger` hat Isor getippt. Die Mine rechnet jetzt in
+  großen Zahlen (Miner trägt 10, kostet 50). Im Solo bestätigt (Log
+  21:54): acht Upgrades für 30 bis 100 Diamanten, das neunte mangels
+  Diamanten abgelehnt, die Lieferung stieg von 10 auf 18, 0 Fehler-
+  und Warnzeilen. Nicht geprüft: das Maximum von 20, ein Gast.
+- 2026-12-31 — Kachel-Kauf in die Mine umgezogen (P-A1; dieselbe
+  Session, V 0.0037). `RequestBuyTileRpc` liegt jetzt im
+  `MineNetMessenger` (Logik Isor), der Preis von 50 in der
+  `MineDefinition`. Im `ResourceBoard` sind Kauf und Diamanten-Tropf
+  weg, die siebenfache Index-Prüfung steht einmal in `TryGetRow`; der
+  Kauf-Knopf ist aus `ResourceHudUI` entfernt (Claude). Im Solo
+  bestätigt (Log 22:05 bis 22:07): Abweisung ohne Diamanten, zwei
+  Kacheln gekauft, Bauen, Abreißen, Senden, Kopfgeld, 0 Fehlerzeilen.
+  Vier Warnungen des `RoutePlanner`, als eine Kachel bei laufender Welle
+  abgerissen wurde. Befund Isor: Der Sende-Vorrat füllt sich nach dem
+  Senden unterschiedlich schnell nach, weil der gemeinsame Takt
+  durchläuft.
+- 2026-12-31 — Sende-Vorrat mit eigener Nachfüll-Zeit je Platz
+  (dieselbe Session, V 0.0038; Logik Isor). Damit ist sein Befund vom
+  selben Abend behoben. Im Solo nach Isors Augenmaß bestätigt, nicht
+  gemessen und nicht mit einem Gast geprüft.

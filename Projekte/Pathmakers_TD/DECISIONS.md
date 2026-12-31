@@ -4060,3 +4060,34 @@ Spielwiese (Eintrag vom 2026-12-30) · der Kachel-Preis zieht mit dem
 Kachel-Kauf um.
 Entschieden von Isor; die zwei Werte je Spieler hat er selbst
 hergeleitet.
+
+## 2026-12-31 — Mine in großen Zahlen, Traglast steigt je Upgrade um eins
+
+Was: Ein Miner trägt am Anfang 10 Diamanten und kostet 50. Jedes
+Upgrade hebt die Traglast aller Miner eines Spielers um 1. Vorläufig
+endet das bei 20, das erste Upgrade kostet 30, jedes weitere 10 mehr;
+mit Steigerung 0 wäre der Preis gleich. Alles steht in `SO_Mine`.
+Warum: Isor wollte 50 je Miner. Bei Traglast 1 hätte man darauf 10
+Minuten gespart, bei 10 ist es eine Minute. Mit großen Zahlen sind
+Upgrades fein abstufbar (10 auf 11 statt 1 auf 2).
+Verworfen: kleine Zahlen (trägt 1, kostet 5), gleich schnell, aber
+jedes Upgrade verdoppelt.
+Offen: Maximum und Upgrade-Preise sind Claudes Platzhalter, Isor
+schaut später darauf · der Kachel-Preis steht noch auf 5 und soll beim
+Umzug des Kachel-Kaufs auf 50, damit das Verhältnis stimmt.
+Große Zahlen und Schrittweite entschieden von Isor („für den Anfang").
+
+## 2026-12-31 — Sende-Vorrat: eigene Nachfüll-Zeit je Platz
+
+Was: Jeder Platz im `SendStockBoard` hat seine eigene Zeit für das
+nächste Stück. Sie startet, wenn ein voller Platz ein Stück verliert,
+und läuft weiter, bis er wieder voll ist. Die Zeiten kennt nur der
+Host. Das ersetzt den gemeinsamen Takt aus „2026-12-30 — Sende-Vorrat:
+eigenes Brett, flache Liste, gemeinsamer Takt"; der Rest dort gilt.
+Warum: Der gemeinsame Takt lief auch bei vollem Vorrat durch. Das
+erste Stück kam deshalb mal sofort, mal erst nach der vollen Zeit
+(Isor im Spieltest). Der Grund gegen einzelne Uhren (bis zu 64) trägt
+nicht: Es sind nur gespeicherte Zeitpunkte, das Muster der
+Miner-Warteschlange.
+Verworfen: gemeinsamer Takt.
+Entschieden von Isor.
