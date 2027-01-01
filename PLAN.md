@@ -22,15 +22,15 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2027-01-01, nachts — Pathmakers TD: Die Mine ist
-gebaut und im Solo bestätigt, V 0.0041.)*
+*(überschrieben 2027-01-01, abends — Pathmakers TD: Das HUD ist mit
+allen vier Zonen gebaut, dazu die Kachel-Sperre, V 0.0045.)*
 
 **Typ Development · Lernmodus, Isor tippt · Modell Opus · Aufwand
-hoch.** Pathmakers TD, P-A1: **das HUD komplett** (Top Right, Bottom,
-Top Left, Top Center), bei Luft danach die Türme. Stand, Termine und
-was an Türmen und Monstern schon da ist: `Projekte/Pathmakers_TD/ROADMAP.md`
-→ P-A1; Entwurf: DECISIONS → „2026-12-30 — HUD: Belegung der Zonen".
-Zuerst die drei alten Test-Einträge am `MineNetMessenger` entfernen.
+hoch.** Pathmakers TD, P-A1: **erst die Türme, dann die Monster fertig
+machen, danach neu schauen** (Isor). Anfang: Katalog und fünf
+Steckbriefe; offene Frage an Isor: Wo liegt die Liste? Stand und Reste:
+`Projekte/Pathmakers_TD/ROADMAP.md` → P-A1; Entwurf: DECISIONS →
+„2026-12-30 — Turm-Panel".
 
 ---
 
@@ -42,18 +42,21 @@ Reihenfolge von Isor, Tage als Orientierung. Termine:
 `Uni/Semester_3/STUNDENPLAN.md`, Zuschnitt:
 `Projekte/Pathmakers_TD/ROADMAP.md` → M3.
 
-- [ ] Türme und Monster fertig: Turm-System samt Spielgefühl (~23.12.).
+- [ ] Türme und Monster fertig — das Nächste, in dieser Reihenfolge
+      (Isor, 2027-01-01); was danach kommt, wird dann neu geschaut.
 - [ ] Sieg und Niederlage (~27./28.12.).
 - [ ] Mine mit pendelnden Arbeitern — gebaut am 31.12./01.01. und im
       Solo bestätigt; offen ist der Test zu zweit.
-- [ ] UI, dann Assets und Audio nach und nach (ab ~02.01.) — Design
-      für Panels, HUD und Kamera fertig am 30.12.; Audio in der Alpha
-      nur als Code-Anschluss.
+- [ ] UI, dann Assets und Audio nach und nach (ab ~02.01.) — HUD
+      gebaut am 01.01. und im Solo bestätigt; offen sind Turm-Panel
+      und Kamera. Audio in der Alpha nur als Code-Anschluss.
 - [ ] Mehrspieler-Test und Build an die Tester — Ziel seit dem
       01.01.: HUD Fr 01.01., Türme Sa 02.01., Build So 03.01. abends,
-      verschicken Mo 04.01. (Isor).
+      verschicken Mo 04.01. Test zu zweit mit Isors Freundin am
+      So 03.01. vor dem Build (Isor).
 - [ ] Fehler, GDD-Update, Präsentation; fertig ~Mi 06.01.
-- [ ] Steam-Anmeldung in eigener Session, voraussichtlich 01.01.
+- [ ] Steam-Anmeldung in eigener Session, nach der Alpha, ab Sa 09.01.
+      (Isor, 2027-01-01).
 - Ohne Projektarbeit gedacht: 24.–26.12. (Stream). Der 31.12. und der
   01.01. sind seit dem 30.12. Bautage (Isor).
 

@@ -1019,8 +1019,11 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   bestätigt). Entwürfe: DECISIONS, Einträge vom 2027-01-01.
   **Damit ist Schritt 3 gebaut.** Dazu die Kachel-Sperre während der
   Welle (V 0.0045, im Spiel bestätigt; DECISIONS 2027-01-01).
-  **Als Nächstes:** Schritt 2, die Türme. Vorschlag Claude, von Isor
-  noch nicht bestätigt: Katalog und fünf Steckbriefe · Ausbilden am
+  **Als Nächstes:** Schritt 2, die Türme, dann die Monster (Merkposten
+  unten), danach neu schauen (Isor, 2027-01-01). Kamera-Fahrt und
+  Audio-Anschluss erst nach dem Tester-Build ist Claudes Vorschlag,
+  nicht entschieden. Reihenfolge an den Türmen, Vorschlag Claude, von
+  Isor noch nicht bestätigt: Katalog und fünf Steckbriefe · Ausbilden am
   Host · Stufen und Sell vom gesamten Wert · Turm-Panel. Offene erste
   Frage an Isor: Wo liegt die Liste der Turm-Steckbriefe (bei den
   Monstern liegt sie im `MonsterSpawner`)?
@@ -1034,7 +1037,8 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   Alpha aber nicht eingeplant.
   Ziel Fr 01.01.; Türme bis Sa 02.01.; So 03.01. Kleinigkeiten,
   Kamera-Fahrt und Audio-Anschluss, abends Tester-Build; Mo 04.01.
-  verschicken. Test zu zweit spontan vor dem Build. Ab Montag offen:
+  verschicken. Test zu zweit mit Isors Freundin am
+  So 03.01. vor dem Build (Isor, 2027-01-01). Ab Montag offen:
   Platzhalter, Refactor-Runde oder gemischt.
   Feste Termine dazwischen: Mo 04.01. und Di 05.01. Unterricht von
   16:00 bis 18:30 im englischen Kurs (Isor). Do 07.01. ist frei (Isor, Kalender).
@@ -1125,7 +1129,8 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   **Vorarbeit Assets:** die KI-Spielwiese nach ihren geladenen
   Assets fragen (Name, Quelle, Lizenz, Ablageort), Einträge in
   `ASSETS.md`.
-  **Eigene Session, voraussichtlich 01.01.:** Steam-Anmeldung; zuerst
+  **Eigene Session, nach der Alpha, ab 09.01. (Isor,
+  2027-01-01):** Steam-Anmeldung; zuerst
   die aktuellen Steam-Seiten lesen, die Daten trägt Isor selbst ein.
 
 ## Meilenstein-Plan (Fertig-Linien und Inhalte)
