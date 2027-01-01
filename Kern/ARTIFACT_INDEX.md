@@ -205,7 +205,7 @@ Seite ←  die B1-Stand-Zeile der Its-DOT-ROADMAP nennt die URL
 URL      https://claude.ai/artifact/5JZCpkKe2MVnCC9R2ScuvJ
 Stand    2027-01-01 (abends) — Sichern-Nachzug: im Block „Gerade in
          Arbeit" unten und oben links als gebaut, oben Mitte als
-         gebaut, aber ungetestet; UI-Zeile der Richtungs-Karte. Nicht
+         bestätigt, dazu die Kachel-Sperre; UI-Zeile der Richtungs-Karte. Nicht
          angefasst: Stempel, Kennzahlen, Rest der Seite. Vorher
          2027-01-01 (nachmittags) — Sichern-Nachzug: im Block „Gerade in
          Arbeit" das HUD oben rechts als gebaut und der Rest des HUD in

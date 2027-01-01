@@ -947,12 +947,11 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   bestätigt: `PlayerPanel`, Zahnrad-Methode und der Umzug von
   `FindOwnLobbyPlayer` in den `LobbyPlayer` von Isor, Zone per Werkzeug
   von Claude. Oben Mitte ist gebaut, committet (V 0.0044) und
-  **von Isor im Spiel bestätigt**; mit Gast ist sie ungeprüft: `WaveBoard`, das Zählen im
-  `MonsterSpawner` und in `Monster` sowie die erste Hälfte des
+  **von Isor im Spiel bestätigt**; mit Gast ist sie ungeprüft:
+  `WaveBoard`, das Zählen im `MonsterSpawner` und in `Monster` sowie die erste Hälfte des
   `WavePanel` (vorher `GameClockUI`) von Isor; Timer und Balken im
   `WavePanel` auf Isors Zuruf von Claude („mach du das kurz fertig").
   Das Testfenster meldet seine Test-Monster jetzt auch beim `WaveBoard`.
-  Eine Zeit nach 18:13 wurde noch nicht genannt.
 - 2027-01-01 — Kachel-Sperre während der Welle gebaut (V 0.0045). Beim
   Testen fiel Isor auf, dass sich Wege in der Welle noch bauen ließen;
   entschieden war die Regel seit dem 2026-10-17, eingebaut nie. Host-
@@ -962,3 +961,5 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   durchgekommene Monster ohne Fehler. Mit Gast ungeprüft. Rest: Der
   Abriss-Knopf im `TilePanel` bleibt in der Welle anklickbar, der Host
   lehnt dann ab.
+  Gemessene Zeit seit 18:30 (Grindstone, bis 20:11, oben links, oben
+  Mitte und Kachel-Sperre): 1 h 40; am Tag bisher 5 h 52 in drei Slices.

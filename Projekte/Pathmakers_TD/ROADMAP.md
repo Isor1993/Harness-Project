@@ -1017,10 +1017,18 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   bestätigt) · Bottom und Top Left (**gebaut am 01.01.**, V 0.0043, im
   Solo bestätigt) · Top Center (**gebaut am 01.01.**, V 0.0044, im Spiel
   bestätigt). Entwürfe: DECISIONS, Einträge vom 2027-01-01.
-  **Als Nächstes:** die Türme.
+  **Damit ist Schritt 3 gebaut.** Dazu die Kachel-Sperre während der
+  Welle (V 0.0045, im Spiel bestätigt; DECISIONS 2027-01-01).
+  **Als Nächstes:** Schritt 2, die Türme. Vorschlag Claude, von Isor
+  noch nicht bestätigt: Katalog und fünf Steckbriefe · Ausbilden am
+  Host · Stufen und Sell vom gesamten Wert · Turm-Panel. Offene erste
+  Frage an Isor: Wo liegt die Liste der Turm-Steckbriefe (bei den
+  Monstern liegt sie im `MonsterSpawner`)?
   Offen am HUD: echte Symbole und Look · Match-Ende mit dem neuen HUD
   prüfen · mit Gast prüfen: Kaufen, Abbrechen, Income, Name, Leben,
-  Warten ohne Timer, Balken auf dem richtigen Feld · GDD-Update: Die
+  Warten ohne Timer, Balken auf dem richtigen Feld, Kachel-Sperre je
+  Feld · schönere Anzeige der Kachel-Sperre, falls Isor eine Idee hat ·
+  Abriss-Knopf im `TilePanel` während der Welle sperren · GDD-Update: Die
   Leiste hat keinen Laufbefehl mehr, dafür Mine; Kapitel „HUD" und
   „Steuerung" · Statistik auf der Tab-Taste steht im GDD, ist für die
   Alpha aber nicht eingeplant.
@@ -1100,8 +1108,8 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   am 05. oder 06.01. als am 03.01.
   **Gemessen (Grindstone, Isors Angabe am 2026-12-30):** 137,5 h
   gesamt, der 30.12. allein 11:00 h in sechs Slices. Am 31.12.
-  kamen 8 h 26 dazu, zusammen rund 146 h. Das GDD plant
-  bis einschließlich Alpha 200 h ohne Reserve.
+  kamen 8 h 26 dazu, zusammen rund 146 h; mit dem 01.01. bis
+  20:11 (5 h 52) rund 152 h. Das GDD plant bis einschließlich Alpha 200 h ohne Reserve.
   **Fragebogen-Merkposten:** Sell sofort gefunden · Sterne statt
   „Level" · Auswählen und Train richtig oder lieber ein Klick · fehlt
   an den Diamanten eine Füllung bis zur nächsten Lieferung, wie beim

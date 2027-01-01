@@ -4391,3 +4391,11 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   nicht zurückgeschrieben · `rigId` statt Listenplatz, wie am
   2026-12-31 · Sender statt Ziel · ganzes Leben statt Differenz
   abgezogen.
+- 2027-01-01 · Pathmakers TD, Kachel-Sperre — **Selbst:** beim Testen
+  die fehlende Regel bemerkt, an deren Entscheidung er sich erinnerte ·
+  beide Host-Abfragen, Vorschau, Abriss und grauen Slot nach Ansage
+  richtig · zum Zurücksetzen der Slot-Farbe gefragt und die Antwort
+  („passiert im nächsten Frame") selbst gefunden. **Hilfe:** Gerüst und
+  Reihenfolge der Stellen. **Fehlerbild:** Antwort von `IsCleared`
+  abgefragt, aber nicht zurückgegeben (`return false` blieb stehen), wie
+  am selben Tag bei `return 0f`.
