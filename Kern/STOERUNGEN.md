@@ -2252,3 +2252,16 @@ Bestand weitergetragen.
 Merkposten, Wiederholungsfall"
 **Stand:** offen — als Prüfung oder fester Schritt lässt sich der
 Fehler nicht fassen: Urteilsfrage für das Harness-Update im März 2027.
+
+### 2027-01-01 — Log-Zeile wieder als Aufgabe an Isor gegeben, Wiederholungsfall
+
+**Was:** Beim Abbrechen eines Miners in Pathmakers TD verlangten
+Claudes TODOs und die Schritte im Chat zwei Log-Zeilen. Isor setzte
+leere `GameLog.Info("")` ein; Claude füllte sie beim Review.
+**Ursache:** Wie am 2026-12-31: Die Regel stand im
+Sitzungs-Gedächtnis und wurde beim Schreiben des TODOs nicht geprüft.
+**Regel:** Vorhanden, nicht gegriffen.
+**Wiederholung:** 2026-12-31 — „Log-Zeile wieder als Aufgabe an Isor
+gegeben, Wiederholungsfall"
+**Stand:** offen — Gegenmittel steht als Prüfung in `ROADMAP.md`
+(Kern), beim Punkt vom 2026-12-28; dritter Beleg.

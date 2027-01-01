@@ -916,3 +916,18 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   bestätigt: eigene Mine und eigenes Sende-Gebäude öffnen ihr Panel,
   die Minen der anderen Felder nicht. Gemessene Zeit (Grindstone, ab
   00:29): 0 h 19.
+- 2027-01-01 — HUD oben rechts gebaut (P-A1, geplant als V 0.0042).
+  `HudValueView`, `IncomeClock` und `ResourcePanel` (vorher
+  `ResourceHudUI`) hat Isor getippt, dazu `GetReadyMinerCount` und das
+  Abbrechen per Rechtsklick durch vier Klassen; Claude: Gerüste, letzte
+  Fassung der `IncomeClock`, das Ausräumen der `GameClock`, das Werkzeug
+  `Tool_BuildResourceRow` (baut die Reihe und passt den Rahmen an).
+  Drei alte Test-Einträge am `MineNetMessenger` sind weg.
+  Im Solo bestätigt (Isor: „das funktioniert alles"). Im GameLog belegt:
+  Kaufen, Abbrechen mit 50 Diamanten zurück, das Ablehnen ohne Miner im
+  Bau, drei gekauft und drei abgebrochen. Nicht im Log zu sehen, weil
+  dort keine Zeile steht: die Income-Auszahlung. Nicht geprüft: mit
+  Gast, und das Match-Ende mit dem neuen HUD.
+- 2027-01-01 — Testfenster `Tool_TestWindow` eingebaut (Agent auf Opus,
+  rund 5 Minuten, kompiliert). Die Änderungs-Knöpfe sind noch nicht
+  belegt: Im GameLog des Tests steht keine Zeile mit „Test:".

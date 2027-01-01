@@ -4183,3 +4183,76 @@ vorgeschlagen).
 Offen: Ab Montag Platzhalter einsetzen, Refactor-Runde oder gemischt.
 Entschieden von Isor. Ersetzt in ROADMAP → P-A1 die Reihenfolge der
 Schritte 2 und 3.
+
+## 2027-01-01 — HUD oben: Leben neben dem Banner, fünf Werte rechts
+
+Was: Oben links steht das Spieler-Banner (Bild, Name, Zahnrad) und
+daneben ein eigenes Feld für die Leben. Oben rechts stehen fünf Werte
+in einer Reihe: Tiles, Gold, Income, Diamanten, Miner. Nur das Income
+bekommt eine Füllung als Timer, die Diamanten nicht. Jeder Wert ist ein
+eigenes kleines Feld mit Hintergrund, Symbol und Zahl (`HudValueView`,
+Prefab `P_HudValue`), die Reihe hat einen Rahmen dahinter. „Kapsel"
+heißt ab jetzt Werte-Feld; Form und Look sind offen.
+Warum: Im Banner gefielen die Leben Isor nicht, rechts wirkte die
+Reihe mit sechs Feldern zu voll. Der Hintergrund je Feld und der
+Rahmen sind für den späteren Holz-Look da. Ohne Diamanten-Füllung
+entfällt die Rechnung bis zur nächsten Lieferung; die Tester sollen
+sagen, ob sie fehlt.
+Verworfen: Leben im Banner · Leben rechts in der Reihe · Werte als
+Liste untereinander (ungewohnt am PC) · Leben unter dem Banner ·
+Income-Timer als Zahl (bleibt bei der Entscheidung vom 2026-12-30).
+Offen: ob die Miner besser links bei den Leben stehen (Isors Idee:
+rechts Ressourcen, links Zustände), zu beurteilen im Spiel.
+Entschieden von Isor. Ersetzt im Eintrag „2026-12-30 — HUD: Belegung
+der Zonen" den Platz der Leben und die Diamanten-Füllung.
+
+## 2027-01-01 — Income bekommt eine eigene Uhr, `IncomeClock`
+
+Was: Der Income-Takt ist aus der `GameClock` heraus und liegt in einer
+eigenen Klasse auf `GameNetwork`. Sie zahlt am Host und gibt jedem
+Rechner Restzeit und Fortschritt von 0 bis 1; das HUD kennt den Takt
+von 30 Sekunden nicht.
+Warum: Das Income hängt nicht an den Runden, in der `GameClock` hatte
+es nichts zu suchen (Isor). Die `GameClock` brauchte das
+`ResourceBoard` nur dafür.
+Verworfen: in der `GameClock` lassen und erst nach der Alpha umbauen
+(Vorschlag des Sprach-Assistenten).
+Entschieden von Isor.
+
+## 2027-01-01 — Miner: Anzeige zählt fertige, Rechtsklick bricht ab
+
+Was: HUD und Minen-Panel zeigen nur die fertigen Miner
+(`GetReadyMinerCount`). Das Kauf-Limit zählt weiter die im Bau mit. Ein
+Rechtsklick auf die Miner-Karte nimmt den letzten aus dem Bau und gibt
+den vollen Preis zurück.
+Warum: Ein Miner im Bau soll nicht aussehen, als würde er schon
+arbeiten. Abbrechen ist keine Strafe, nur ein Zurücknehmen (Isor).
+Verworfen: den Rechtsklick auf nach der Alpha schieben (Vorschlag des
+Sprach-Assistenten).
+Entschieden von Isor.
+
+## 2027-01-01 — „Row" heißt auf jedem Board: die Werte eines Spielers
+
+Was: `MinerRow` heißt jetzt `PlacedMiner`, die Liste `_placedMiners`.
+`MineRow`, `ResourceRow` und `StatsRow` bleiben: Eine Row ist immer
+eine Zeile je Spieler.
+Warum: `MinerRow` und `MineRow` unterschied nur ein Buchstabe, und die
+eine war ein einzelner Miner, die andere ein Spieler. Isor will, dass
+ähnliche Systeme gleich heißen.
+Verworfen: auch `MineRow` umbenennen (`PlayerMineState`).
+Entschieden von Isor; der Name ist ein Vorschlag des
+Sprach-Assistenten.
+
+## 2027-01-01 — Testfenster für Spieltests, von der KI geschrieben
+
+Was: `Tool_TestWindow` (Menü „Pathmakers/Test Window") ändert im
+laufenden Match am Host Ressourcen, Leben, Mine und Monster und zeigt
+den Stand aller Sitze. Gebaut von einem Agenten, als KI-Werkzeug im
+Datei-Kopf deklariert. Es ruft nur öffentliche Methoden des Spiels.
+Warum: Isor will Zustände schnell erreichen, ohne sie zu erspielen,
+und dafür keine eigene Zeit aufwenden.
+Verworfen: Zeitraffer (die Uhren laufen auf der Server-Zeit weiter, die
+Balance wäre verfälscht).
+Offen: zwei Methoden in der `GameClock`, „Bauphase überspringen" und
+„Runde setzen"; Claude rät nur zum Überspringen.
+Idee und Auftrag von Isor.

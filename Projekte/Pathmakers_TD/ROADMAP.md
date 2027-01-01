@@ -905,7 +905,11 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   ist nicht geschrieben.
   **Danach** (Isors Tagesplan, unverändert): Mine mit pendelnden
   Arbeitern · Turm-Katalog · die HUD-Anzeigen.
-- [ ] **P-T · Cheat-Tool für Playtests** — Editor-Tool, das den
+- [ ] **P-T · Cheat-Tool für Playtests** — **Version 1 gebaut am
+  2027-01-01** (`Tool_TestWindow`, DECISIONS → „2027-01-01 —
+  Testfenster für Spieltests, von der KI geschrieben"). Offen: die
+  Änderungs-Knöpfe im Spiel prüfen · Entscheid, ob `GameClock` ein
+  „Bauphase überspringen" bekommt. Ursprünglicher Auftrag: Editor-Tool, das den
   Spielstand zum Testen beeinflusst (Runde setzen, Tiles und Gold
   geben, Ähnliches). Entschieden am 2026-11-21: wird KI-geschrieben
   (deklariert, Werkzeug-Politik); bewusst **ohne Termin** — nichts
@@ -993,9 +997,10 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   Solo bestätigt (V 0.0040).
   **Klick auf Gebäude:** `BuildingSelector` für Sende-Gebäude und Mine,
   beide im Spielfeld-Prefab, im Solo bestätigt (V 0.0041).
-  **Damit ist Schritt 1 gebaut.** Offen daran: Test-Einträge am
-  `MineNetMessenger` entfernen („Add 500 Diamonds" bleibt bis nach dem
-  Mehrspieler-Test) · Mehrspieler-Test für Umbau, Mine und Panel mit
+  **Damit ist Schritt 1 gebaut.** Offen daran: „Add 500
+  Diamonds" am `MineNetMessenger` entfernen, sobald das Testfenster
+  geprüft ist (die drei anderen Test-Einträge sind seit dem 01.01.
+  weg) · Mehrspieler-Test für Umbau, Mine und Panel mit
   Isors Freundin am nächsten Abend (Isor, 2027-01-01, nachts; Isor
   bündelt solche Tests sonst ans Ende) · ▲ beim Drüberfahren
   (DECISIONS 2026-12-30) · Bilder und Symbole.
@@ -1003,7 +1008,12 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   `ABGABE_NOTIZEN.md` (Zeiten und Entscheidungen stehen in LOG und
   DECISIONS), nach dem Mehrspieler-Test.
   **Als Nächstes:** Schritt 3, das HUD, **vor** Schritt 2 (Isor,
-  DECISIONS 2027-01-01): Top Right · Bottom · Top Left · Top Center.
+  DECISIONS 2027-01-01): Top Right (**gebaut am 01.01.**, im Solo
+  bestätigt) · Bottom · Top Left · Top Center. Entwurf oben: DECISIONS →
+  „2027-01-01 — HUD oben: Leben neben dem Banner, fünf Werte rechts".
+  Das Leben-Feld nutzt dasselbe Prefab `P_HudValue`. Offen an Top
+  Right: echte Symbole, Rahmen und Look · Match-Ende mit dem neuen HUD
+  prüfen · mit Gast prüfen, auch Kaufen, Abbrechen und Income.
   Ziel Fr 01.01.; Türme bis Sa 02.01.; So 03.01. Kleinigkeiten,
   Kamera-Fahrt und Audio-Anschluss, abends Tester-Build; Mo 04.01.
   verschicken. Test zu zweit spontan vor dem Build. Ab Montag offen:
@@ -1083,8 +1093,9 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   kamen 8 h 26 dazu, zusammen rund 146 h. Das GDD plant
   bis einschließlich Alpha 200 h ohne Reserve.
   **Fragebogen-Merkposten:** Sell sofort gefunden · Sterne statt
-  „Level" · Auswählen und Train richtig oder lieber ein Klick · hilft
-  oder stört die Füllung an den Diamanten · Balancing (Klassen zu
+  „Level" · Auswählen und Train richtig oder lieber ein Klick · fehlt
+  an den Diamanten eine Füllung bis zur nächsten Lieferung, wie beim
+  Income (in der Alpha weggelassen, Isor 2027-01-01) · Balancing (Klassen zu
   stark oder zu schwach, Preise).
   **GDD-Update-Merkposten:** Sell beim Villager · Train-Knopf · Leben
   nach links · Wellen-Balken statt Phasen-Feld samt neuem Wert

@@ -4361,3 +4361,17 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   `SendBuilding` · Methodenüberladung bekannt. **Hilfe:** woher das
   `Rig` kommt. **Fehlerbild:** Kopier-Rest `_sendPanel` im Minen-Block,
   selbst bemerkt und behoben.
+- 2027-01-01 · Pathmakers TD, HUD oben rechts — **Selbst:**
+  `IncomeClock` nach kurzem Blick in die `GameClock` selbst
+  geschrieben, samt Fortschritts-Rechnung · gesehen, dass das Income
+  nicht an den Runden hängt, und die eigene Klasse durchgesetzt ·
+  `ResourcePanel` ohne Korrektur am Ablauf (zwei Boards, ein Handler,
+  An- und Abmelden) · erkannt, dass das Panel kein Netz-Objekt ist und
+  deshalb die Uhr nach `IsSpawned` gefragt wird · selbst nach der Last
+  im `Update` und nach dem Canvas-Neuaufbau gefragt. **Hilfe:** Cast
+  vor dem `Clamp` · `GetReadyMinerCount` Methode für Methode, nachdem
+  mehrere Erklärungen gleichzeitig verwirrt hatten. **Fehlerbild:**
+  nächsten Zeitpunkt nicht weitergestellt · ausgerechneten Wert nicht
+  zurückgegeben (`return 0f`) · Methode ruft sich selbst auf ·
+  Bedingung verkehrt herum (`!= 0` statt `== 0`) · Liste einzelner
+  Miner und Zeile je Spieler verwechselt, Ursache waren die Namen.
