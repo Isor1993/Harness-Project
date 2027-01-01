@@ -931,3 +931,25 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
 - 2027-01-01 — Testfenster `Tool_TestWindow` eingebaut (Agent auf Opus,
   rund 5 Minuten, kompiliert). Die Änderungs-Knöpfe sind noch nicht
   belegt: Im GameLog des Tests steht keine Zeile mit „Test:".
+- 2027-01-01 — HUD unten gebaut (P-A1, noch nicht committet). Die
+  Leiste hat fünf Slots auf einem Hintergrund: 1 Tiles, 2 Tower,
+  3 Destroy, 4 Mine, 5 Send, alle aus `P_BarSlot`. Die Slot-Tasten hat
+  Isor aus dem `BuildModeController` in die `BuildBarUI` umgezogen, dazu
+  Slot4 und Slot5 in den Input-Actions und das Leuchten bei offenem
+  Panel; Claude: Werkzeuge (`Tool_BuildBottomBar`,
+  `Tool_ApplyPanelLook`), Gerüst, das Entfernen von Move. Im Solo
+  bestätigt (Isor: „es hat alles funktioniert"). Oben links angefangen:
+  Werkzeug und `PlayerPanel` stehen, die Zone ist noch nicht gebaut.
+  Gemessene Zeit seit 14:20 (Grindstone, bis 18:13, oben rechts, unten
+  und Anfang oben links): 3 h 53; am Tag bisher 4 h 12 in zwei Slices.
+- 2027-01-01 — HUD oben links und oben Mitte (P-A1). Oben links ist
+  committet (V 0.0043, zusammen mit der Leiste unten) und im Solo
+  bestätigt: `PlayerPanel`, Zahnrad-Methode und der Umzug von
+  `FindOwnLobbyPlayer` in den `LobbyPlayer` von Isor, Zone per Werkzeug
+  von Claude. Oben Mitte ist gebaut, committet (V 0.0044) und
+  **von Isor im Spiel bestätigt**; mit Gast ist sie ungeprüft: `WaveBoard`, das Zählen im
+  `MonsterSpawner` und in `Monster` sowie die erste Hälfte des
+  `WavePanel` (vorher `GameClockUI`) von Isor; Timer und Balken im
+  `WavePanel` auf Isors Zuruf von Claude („mach du das kurz fertig").
+  Das Testfenster meldet seine Test-Monster jetzt auch beim `WaveBoard`.
+  Eine Zeit nach 18:13 wurde noch nicht genannt.

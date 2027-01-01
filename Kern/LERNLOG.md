@@ -4375,3 +4375,19 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   zurückgegeben (`return 0f`) · Methode ruft sich selbst auf ·
   Bedingung verkehrt herum (`!= 0` statt `== 0`) · Liste einzelner
   Miner und Zeile je Spieler verwechselt, Ursache waren die Namen.
+- 2027-01-01 · Pathmakers TD, HUD unten, oben links, oben Mitte —
+  **Selbst:** Slot4 und Slot5 in den Input-Actions angelegt, ohne
+  Auftrag · Tasten sauber in die Leiste umgezogen · Aufteilung in
+  eigenen Worten beschrieben (Controller baut, Leiste schaltet) ·
+  Leucht-Zeilen nach Muster auf Anhieb · gefragt, warum `IsOpen` static
+  geht und was bei mehreren Panels passiert, und selbst erkannt, dass
+  nichts ein zweites Panel verhindert · `GetColumnHealth` nach
+  Schritt-für-Schritt-Ansage richtig · feste Texte als Inspector-Felder
+  verlangt. **Hilfe:** Rückgabewert von `CloseCurrent()` als Frage
+  nutzen · wie man über die Typ-Nummer an die Definition kommt ·
+  `GetColumnHealth` für den Rest einer Kolonne. **Fehlerbild:**
+  `!` beim Wechsel von `!=` auf `IsOwnRig` verloren (auf Claudes Tipp
+  hin) · `RefreshLives()` nach dem Anmelden vergessen · geänderte Row
+  nicht zurückgeschrieben · `rigId` statt Listenplatz, wie am
+  2026-12-31 · Sender statt Ziel · ganzes Leben statt Differenz
+  abgezogen.

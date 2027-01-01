@@ -4256,3 +4256,58 @@ Balance wäre verfälscht).
 Offen: zwei Methoden in der `GameClock`, „Bauphase überspringen" und
 „Runde setzen"; Claude rät nur zum Überspringen.
 Idee und Auftrag von Isor.
+
+## 2027-01-01 — Leiste unten: fünf Slots ohne Move, Tasten in der Leiste
+
+Was: Die Leiste ist ein Hintergrund mit fünf Buttons aus Symbol, Text
+und Tastenzahl: 1 Tiles, 2 Tower, 3 Destroy, 4 Mine, 5 Send. Move ist
+raus. Alle fünf Tasten liegen in der `BuildBarUI` und rufen dasselbe auf
+wie der Klick; der `BuildModeController` baut nur noch. Ein Slot
+leuchtet, solange sein Werkzeug in der Hand oder sein Panel offen ist.
+Warum: Laufen geht immer per Rechtsklick, als Button sähe Move wie ein
+Pflicht-Modus aus. Send wird öfter gebraucht als die Mine und gehört
+auf den auffälligsten Platz ganz rechts (Isor). Mine und Send sind
+keine Bau-Werkzeuge, der `BuildModeController` soll ihre Panels nicht
+kennen.
+Verworfen: Mine ganz rechts (Claudes Vorschlag) · Tasten im
+`BuildModeController`.
+Offen: Trennstrich zwischen Werkzeugen und Gebäuden, erst beim Look ·
+Send zusätzlich auf E, falls die 5 stört · ob Tester „kein Slot leuchtet"
+verstehen.
+Entschieden von Isor. Ersetzt „2026-12-16 — Laufbefehl-Slot: fünfter
+Quick-Slot statt offener Frage" und im Eintrag „2026-12-30 — HUD:
+Belegung der Zonen" die Slots der Leiste.
+
+## 2027-01-01 — Alle HUD-Zonen tragen den Look der Panels
+
+Was: Rahmen wie der Panel-Hintergrund, Felder und Buttons wie die
+Karten in Mine und Send. `Tool_ApplyPanelLook` kopiert Sprite und Farbe
+aus `P_PanelBase` und der Monster-Karte in alle vier Zonen und läuft
+nach jeder Änderung am Panel-Look erneut.
+Warum: Das HUD soll einheitlich aussehen (Isor).
+Verworfen: eigene dunkle Felder (erste Fassung).
+Entschieden von Isor.
+
+## 2027-01-01 — Oben links: Zahnrad ist ein eigenes Feld
+
+Was: Reihenfolge Banner mit Bild und Name, Zahnrad, Leben; drei
+getrennte Felder. Das Zahnrad macht dasselbe wie Escape: schließen, was
+offen ist, sonst das Menü öffnen. Der Name kommt vom eigenen
+`LobbyPlayer`.
+Warum: Das Zahnrad gehört nicht zum Spieler (Isor).
+Verworfen: Zahnrad im Banner.
+Entschieden von Isor.
+
+## 2027-01-01 — Wellen-Balken: `WaveBoard`, eigenes Feld leer zeigt Bauphase
+
+Was: Ein neues Board hält je Spieler das Leben der Welle am Anfang und
+was davon übrig ist. Abgezogen wird der wirkliche Schaden eines
+Treffers und das restliche Leben eines Monsters, das durchkommt oder
+entfernt wird. Ist das eigene Feld leer, während andere noch kämpfen,
+zeigt die Mitte wieder die Bauphase (Hammer, „Build phase"), aber keinen
+Timer. Der kommt erst, wenn alle fertig sind.
+Warum: Der Balken soll zeigen, was noch auf dem eigenen Feld ist. Ein
+Timer wäre beim Warten falsch, weil die Uhr erst startet, wenn alle
+Felder leer sind (Isor).
+Verworfen: „Wave cleared" im Balken beim Warten (Claudes Vorschlag).
+Entschieden von Isor.

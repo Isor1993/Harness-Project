@@ -905,6 +905,11 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   ist nicht geschrieben.
   **Danach** (Isors Tagesplan, unverändert): Mine mit pendelnden
   Arbeitern · Turm-Katalog · die HUD-Anzeigen.
+  **Neu beim HUD-Bau (Isor, 2027-01-01):** `IngameMenuPanelUI.IsOpen`
+  ist static und damit ein Wert für die ganze Klasse, aber nichts
+  stellt sicher, dass es nur ein Menü-Panel in der Szene gibt. Prüfung
+  in `Awake` nachrüsten: Ein zweites Panel meldet sich im GameLog. Ob
+  es sich dabei auch selbst entfernt, ist offen.
 - [ ] **P-T · Cheat-Tool für Playtests** — **Version 1 gebaut am
   2027-01-01** (`Tool_TestWindow`, DECISIONS → „2027-01-01 —
   Testfenster für Spieltests, von der KI geschrieben"). Offen: die
@@ -1007,13 +1012,18 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   Für „fertig" fehlt außerdem der Mine-Abschnitt in
   `ABGABE_NOTIZEN.md` (Zeiten und Entscheidungen stehen in LOG und
   DECISIONS), nach dem Mehrspieler-Test.
-  **Als Nächstes:** Schritt 3, das HUD, **vor** Schritt 2 (Isor,
+  **Schritt 3, das HUD,** kam vor Schritt 2 (Isor,
   DECISIONS 2027-01-01): Top Right (**gebaut am 01.01.**, im Solo
-  bestätigt) · Bottom · Top Left · Top Center. Entwurf oben: DECISIONS →
-  „2027-01-01 — HUD oben: Leben neben dem Banner, fünf Werte rechts".
-  Das Leben-Feld nutzt dasselbe Prefab `P_HudValue`. Offen an Top
-  Right: echte Symbole, Rahmen und Look · Match-Ende mit dem neuen HUD
-  prüfen · mit Gast prüfen, auch Kaufen, Abbrechen und Income.
+  bestätigt) · Bottom und Top Left (**gebaut am 01.01.**, V 0.0043, im
+  Solo bestätigt) · Top Center (**gebaut am 01.01.**, V 0.0044, im Spiel
+  bestätigt). Entwürfe: DECISIONS, Einträge vom 2027-01-01.
+  **Als Nächstes:** die Türme.
+  Offen am HUD: echte Symbole und Look · Match-Ende mit dem neuen HUD
+  prüfen · mit Gast prüfen: Kaufen, Abbrechen, Income, Name, Leben,
+  Warten ohne Timer, Balken auf dem richtigen Feld · GDD-Update: Die
+  Leiste hat keinen Laufbefehl mehr, dafür Mine; Kapitel „HUD" und
+  „Steuerung" · Statistik auf der Tab-Taste steht im GDD, ist für die
+  Alpha aber nicht eingeplant.
   Ziel Fr 01.01.; Türme bis Sa 02.01.; So 03.01. Kleinigkeiten,
   Kamera-Fahrt und Audio-Anschluss, abends Tester-Build; Mo 04.01.
   verschicken. Test zu zweit spontan vor dem Build. Ab Montag offen:
