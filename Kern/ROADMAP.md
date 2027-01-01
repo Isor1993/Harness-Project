@@ -92,6 +92,12 @@ nicht und wurden zum 2026-08-25 nachgetragen (`Kern/LOG.md`, Vermerk
   `ARTIFACT_INDEX.md` ist. Beides steht in Dateien; den veröffentlichten
   Bestand selbst sieht das Skript weiterhin nicht, der bleibt Sache des
   Pflegetags.
+  **Ergänzt am 2027-01-01** (Störung „Status-Seiten beim Sichern nur halb
+  nachgezogen", zweiter Beleg): ein Hinweis je `📍 Status`-Seite eines
+  laufenden Projekts, deren jüngstes Datum in der Zeile `Stand` im
+  `ARTIFACT_INDEX.md` mehr als sieben Tage hinter dem jüngsten Eintrag im
+  LOG des Projekts liegt. Das trifft die Semester-Seite, die keine Zusage
+  „bei jedem Sichern" trägt. Kandidat für das Harness-Update im März 2027.
 - [x] **Lern-Log einführen** — eine laufend geführte Aufzeichnung
   darüber, was Isor selbst geschafft hat, wo Gerüste oder Hilfe nötig
   waren und welche Fehler auftraten; die Zeugnisse

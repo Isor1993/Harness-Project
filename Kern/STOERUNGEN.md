@@ -2265,3 +2265,21 @@ Sitzungs-Gedächtnis und wurde beim Schreiben des TODOs nicht geprüft.
 gegeben, Wiederholungsfall"
 **Stand:** offen — Gegenmittel steht als Prüfung in `ROADMAP.md`
 (Kern), beim Punkt vom 2026-12-28; dritter Beleg.
+
+### 2027-01-01 — Status-Seiten beim Sichern nur halb nachgezogen, Wiederholungsfall
+
+**Was:** Isor fiel nach dem Sichern auf, dass die Status-Seiten nicht
+stimmen. „📍 Status · Semester 3" stand noch auf dem 2026-11-08, drei
+Abgaben zurück. Auf „📍 Status · Pathmakers TD" zog Claude nur einen
+Block nach; Überschrift, Stunden-Kennzahl und Rückblick waren alt, und
+die Meldung lautete trotzdem „die Status-Seite ist aktualisiert".
+**Ursache:** Die Semester-Seite trägt im `ARTIFACT_INDEX.md` keine
+Zusage „bei jedem Sichern", also prüft sie niemand. Bei der
+Pathmakers-Seite stand „nicht angefasst: Rest der Seite" nur im
+Verzeichnis, nicht in der Meldung an Isor.
+**Regel:** Tafel-Nachzug vorhanden, deckt die Semester-Seite nicht ab.
+**Wiederholung:** 2026-10-30 — „Tafel-Nachzug beim Sichern zweimal
+ausgefallen"
+**Stand:** offen — beide Seiten am selben Abend nachgezogen; das
+Gegenmittel steht als Prüfung in `ROADMAP.md` (Kern), „Pflege-Fälligkeiten
+als Hinweis in `pruefen.py`".

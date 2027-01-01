@@ -51,7 +51,11 @@ Zeilen je Eintrag:
 ### 📍 Status · Semester 3
 ```
 URL      https://claude.ai/code/artifact/990b0be5-f2ec-42e2-affe-858d1cc92208
-Stand    2026-11-08 — nachgezogen auf Isors Zuruf (Reflexionsrunde nach
+Stand    2027-01-01 — nachgezogen auf Isors Zuruf: Stempel, drei
+         Kennzahlen, Modulcode, Prototyp, Pitch und Projektplanung als
+         abgegeben, Phase 3 und 4 erledigt, Phase 5 (Alpha) läuft,
+         07.01. ohne Termin. Vorher
+         2026-11-08 — nachgezogen auf Isors Zuruf (Reflexionsrunde nach
          P-B4): Kopf-Stempel und Kacheln auf den Tagesstand (19 Tage
          bis zur Doppelabgabe, vier Bausteine fertig, 51:40 h),
          November-Karte und Phase 3 auf „P-B1 bis P-B4 fertig, Routing
@@ -203,10 +207,14 @@ Seite ←  die B1-Stand-Zeile der Its-DOT-ROADMAP nennt die URL
 ### 📍 Status · Pathmakers TD
 ```
 URL      https://claude.ai/artifact/5JZCpkKe2MVnCC9R2ScuvJ
-Stand    2027-01-01 (abends) — Sichern-Nachzug: im Block „Gerade in
-         Arbeit" unten und oben links als gebaut, oben Mitte als
-         bestätigt, dazu die Kachel-Sperre; UI-Zeile der Richtungs-Karte. Nicht
-         angefasst: Stempel, Kennzahlen, Rest der Seite. Vorher
+Stand    2027-01-01 (abends) — auf Isors Zuruf ganz durchgesehen:
+         Block „Gerade in Arbeit" heißt jetzt „der Alpha-Bau" und
+         beginnt mit den Türmen, der Rückblick zeigt die Tage vom
+         27.12. bis 01.01. (vorher die Woche bis zum 15.11.),
+         Stunden-Kennzahl, Alpha- und Beta-Karte im Meilenstein-Plan,
+         HUD und Kachel-Sperre. Die Besitz-Kette und die
+         Entschieden-Liste sind nicht gegen den Code geprüft; dort
+         steht einmal noch `MatchSetup`. Vorher
          2027-01-01 (nachmittags) — Sichern-Nachzug: im Block „Gerade in
          Arbeit" das HUD oben rechts als gebaut und der Rest des HUD in
          seiner Reihenfolge, dazu die UI-Zeile der Richtungs-Karte.
