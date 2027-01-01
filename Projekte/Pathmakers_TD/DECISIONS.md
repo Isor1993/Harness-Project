@@ -4311,3 +4311,19 @@ Timer wäre beim Warten falsch, weil die Uhr erst startet, wenn alle
 Felder leer sind (Isor).
 Verworfen: „Wave cleared" im Balken beim Warten (Claudes Vorschlag).
 Entschieden von Isor.
+
+## 2027-01-01 — Kachel-Sperre gebaut: Vorschau ungültig, Slot grau
+
+Was: Die Regel vom 2026-10-17 (Kacheln nur bei leerem eigenen Feld) ist
+jetzt im Code. Der Host lehnt Legen und Abreißen ab, solange das
+`WaveBoard` für den Absender noch Leben führt. Beim Spieler wird die
+Vorschau ungültig und der Slot „Tiles" grau; das Werkzeug bleibt in der
+Hand. Türme bauen und abreißen geht weiter, „Destroy" wird deshalb nicht
+grau.
+Warum: Der graue Slot zeigt die Sperre schon vor dem Klick, und nach der
+Welle baut man ohne neue Auswahl weiter.
+Verworfen: nur die Vorschau (sagt nicht, warum) · das Werkzeug aus der
+Hand nehmen (reißt mitten aus dem Bauen).
+Offen: Isor findet die Anzeige noch nicht schön und ersetzt sie, wenn
+eine bessere Idee kommt.
+Entschieden von Isor.

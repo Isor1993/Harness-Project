@@ -953,3 +953,12 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   `WavePanel` auf Isors Zuruf von Claude („mach du das kurz fertig").
   Das Testfenster meldet seine Test-Monster jetzt auch beim `WaveBoard`.
   Eine Zeit nach 18:13 wurde noch nicht genannt.
+- 2027-01-01 — Kachel-Sperre während der Welle gebaut (V 0.0045). Beim
+  Testen fiel Isor auf, dass sich Wege in der Welle noch bauen ließen;
+  entschieden war die Regel seit dem 2026-10-17, eingebaut nie. Host-
+  Abfragen, `IsPathLocked`, Vorschau und grauer Slot von Isor, Gerüst
+  und Verdrahtung von Claude. Von Isor zweimal im Spiel bestätigt, auch
+  der Balken bei durchgekommenen Monstern; das Log zeigt Ablehnungen und
+  durchgekommene Monster ohne Fehler. Mit Gast ungeprüft. Rest: Der
+  Abriss-Knopf im `TilePanel` bleibt in der Welle anklickbar, der Host
+  lehnt dann ab.
