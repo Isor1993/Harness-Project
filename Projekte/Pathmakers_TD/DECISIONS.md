@@ -4166,3 +4166,20 @@ Folge: In der Testarea haben die Spielfelder kein `Rig`, die Gebäude
 melden dort beim Start einen Fehler.
 Eine Klasse, Umstellung des Sende-Gebäudes und Name: von Isor
 entschieden. Die Suche nach oben ist Claudes Lösung.
+
+## 2027-01-01 — HUD vor den Türmen, Tester-Build am Sonntagabend
+
+Was: Die Reihenfolge im Alpha-Bau dreht sich: erst das HUD (Top
+Right, Bottom, Top Left, Top Center), dann Turm-Katalog, Klassen und
+Turm-Panel. Freitag, 01.01.: HUD komplett, bei Luft schon Türme.
+Samstag, 02.01.: Türme fertig. Sonntag, 03.01.: Kleinigkeiten und
+Verbesserungen, abends der Tester-Build. Montag, 04.01.: verschicken.
+Der Test zu zweit liegt spontan davor.
+Warum: Mit fertigem HUD lässt sich an den Türmen mehr sehen (Isor),
+und die Werte der Mine sind für Top Right frisch. Die Türme sind der
+letzte große Brocken.
+Verworfen: Türme zuerst (Reihenfolge vom 2026-12-30, von Claude so
+vorgeschlagen).
+Offen: Ab Montag Platzhalter einsetzen, Refactor-Runde oder gemischt.
+Entschieden von Isor. Ersetzt in ROADMAP → P-A1 die Reihenfolge der
+Schritte 2 und 3.

@@ -203,7 +203,13 @@ Seite ←  die B1-Stand-Zeile der Its-DOT-ROADMAP nennt die URL
 ### 📍 Status · Pathmakers TD
 ```
 URL      https://claude.ai/artifact/5JZCpkKe2MVnCC9R2ScuvJ
-Stand    2026-12-31 (zweite Session) — fünf Nachzüge: im Block
+Stand    2027-01-01 (nachts) — Ende-Nachzug: beide Stand-Stempel,
+         drei Kennzahlen (Stunden, Tage, 07.01. als Puffer), in der
+         Richtungs-Karte Mine, UI und Tester-Build, die Mine-Zeile und
+         drei neue Entschieden-Zeilen. Nicht angefasst: die Überschrift
+         des Blocks „Gerade in Arbeit" (nennt noch Sieg und
+         Niederlage) und der Rest der Seite. Vorher
+         2026-12-31 (zweite Session) — fünf Nachzüge: im Block
          „Gerade in Arbeit" der Umbau vor der Mine als erledigt und
          eine Zeile zur Mine, dazu eine neue Entschieden-Zeile
          (Rollenregel); zuletzt die drei Käufe und das

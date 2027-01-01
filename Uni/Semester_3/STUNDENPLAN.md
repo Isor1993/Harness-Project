@@ -19,6 +19,8 @@ exportiert.
 Do 15:30–17:00 **vor Ort** (Raum Aventurien). Abweichungen stehen
 dabei. Der englische Parallel-Track (`…B101 … en`, 16:00–18:30) läuft
 inhaltsgleich einen Tick voraus und ist nicht Isors Kurs.
+**Ausnahme (Isor, 2027-01-01):** Am 04., 05., 11. und 12.01. fällt der
+deutsche Kurs aus; Isor geht in den englischen, 16:00–18:30.
 
 ## Die Abgabetermine (Canvas-Kursübersicht, alle Fr 23:59)
 
@@ -87,3 +89,6 @@ nicht wie im Vorjahr eine Woche nach dem Pitch.
 
 2027-01-07 · 2027-01-21 · 2027-01-28 · 2027-02-11 · 2027-02-25
 (letzter Termin liegt **nach** dem Goldmaster).
+
+**Nachtrag 2027-01-01 (Isor, Blick in den Kalender):** Am 07.01. steht
+dort kein Termin, der nächste vor Ort ist der 14.01.

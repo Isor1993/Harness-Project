@@ -999,8 +999,40 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   Isors Freundin am nächsten Abend (Isor, 2027-01-01, nachts; Isor
   bündelt solche Tests sonst ans Ende) · ▲ beim Drüberfahren
   (DECISIONS 2026-12-30) · Bilder und Symbole.
-  **Als Nächstes:** Schritt 2, Turm-Katalog, zuerst die Liste „Zuerst
-  im Original-Code nachlesen" unten.
+  Für „fertig" fehlt außerdem der Mine-Abschnitt in
+  `ABGABE_NOTIZEN.md` (Zeiten und Entscheidungen stehen in LOG und
+  DECISIONS), nach dem Mehrspieler-Test.
+  **Als Nächstes:** Schritt 3, das HUD, **vor** Schritt 2 (Isor,
+  DECISIONS 2027-01-01): Top Right · Bottom · Top Left · Top Center.
+  Ziel Fr 01.01.; Türme bis Sa 02.01.; So 03.01. Kleinigkeiten,
+  Kamera-Fahrt und Audio-Anschluss, abends Tester-Build; Mo 04.01.
+  verschicken. Test zu zweit spontan vor dem Build. Ab Montag offen:
+  Platzhalter, Refactor-Runde oder gemischt.
+  Feste Termine dazwischen: Mo 04.01. und Di 05.01. Unterricht von
+  16:00 bis 18:30 im englischen Kurs (Isor). Do 07.01. ist frei (Isor, Kalender).
+  Präsentation: gehalten Do 14.01., 15:30 vor Ort. Zu klären (Isor,
+  Canvas): ob das PDF schon zur Abgabe am 08.01. gehört, wie im
+  Vorjahr (`Uni/Semester_3/VORJAHR_AUFGABEN.md`).
+  **Türme, im Code nachgelesen am 2027-01-01 (Claude, auf Isors
+  Zuruf):** Da sind Bauen, Abreißen mit 70 %, Zielwahl, Feuertakt und
+  das Verhalten aller vier Klassen: Krieger `SingleTarget`, Magier
+  `AreaTarget`, Druide `SingleTarget` mit `SlowEffect`, Archer `Chain`.
+  Es fehlen: Turm-Katalog (`TowerNetMessenger`, `BuildModeController`
+  und `BuildOrderQueue` kennen nur die eine `_archerDefinition`) ·
+  Steckbriefe der vier Klassen und des Villagers · Ausbilden am Host ·
+  Stufen 1 bis 5 (auch für Fläche, Verlangsamung und Kette, deren Werte
+  heute in gemeinsamen Assets liegen) · Sell vom gesamten Turmwert statt
+  vom Kaufpreis · das Panel mit beiden Ansichten (`TowerPanel` kann nur
+  abreißen). Neue Schätzung 7 bis 9 h statt 10 bis 12 h, geeicht an den
+  Käufen und am Panel der Mine.
+  **Monster ausarbeiten (Merkposten Isor, 2027-01-01):** Alle 16
+  Steckbriefe sind da und sendbar, mit Leben, Preis, Einkommen und
+  Kopfgeld nach Formel. Es fehlen: Namen und Beschreibungen (vier Namen,
+  nur Testtexte) · Bilder (eines da) · die Unterschiede, denn alle
+  laufen mit Tempo 2, die Rollen-Frage soll laut DECISIONS 2026-11-22
+  die Alpha entscheiden · die vier Boss-Skills (`MonsterSkill` ist nur
+  die Naht, keine Umsetzung). Zuerst das Design mit Isor, dann Werte
+  eintragen, dann die Skills.
   **Idee (Isor):** Kacheln mit Shift im Fünferblock kaufen; die Anfrage
   bekäme dann eine Anzahl, die der Host prüfen muss.
   **Für den Animations-Schritt:** Tempo und Abstand der Mine

@@ -2232,3 +2232,23 @@ Für mehrdeutige gesprochene Zusagen: keine.
 **Stand:** offen — Vorschlag für das Harness-Update im März 2027: Im
 Sprach-Anruf gilt eine Wahl erst, wenn Claude sie in einem Satz
 wiederholt hat und kein Widerspruch kam.
+
+### 2027-01-01 — Werkzeug auf einer ungeprüften Annahme gebaut, Wiederholungsfall
+
+**Was:** Ein Editor-Werkzeug in Pathmakers TD sollte Mine und
+Sende-Gebäude ihr `Rig` im Spielfeld-Prefab eintragen. Die Komponente
+sitzt dort gar nicht, sondern an den vier Spielfeldern in der Szene.
+Isor klickte und bekam eine rote Meldung. Geändert war nichts, das
+Werkzeug hatte vorher abgebrochen; der zweite Lauf ging durch. Dieselbe
+Nacht: Claude schätzte die Türme auf 10 bis 12 h, ohne den Code gelesen
+zu haben. Erst auf Isors Einwand las Claude nach und korrigierte auf
+7 bis 9 h.
+**Ursache:** Aus dem Namen „Rig" auf den Ort der Komponente
+geschlossen; die Liste der Prefab-Objekte war gelesen, ihre
+Komponenten nicht. Die Schätzung vom 30.12. wurde ohne Blick auf den
+Bestand weitergetragen.
+**Regel:** Vorhanden (erst nachsehen), nicht gegriffen.
+**Wiederholung:** 2026-12-28 — „Editor-Auftrag aus einem ungeprüften
+Merkposten, Wiederholungsfall"
+**Stand:** offen — als Prüfung oder fester Schritt lässt sich der
+Fehler nicht fassen: Urteilsfrage für das Harness-Update im März 2027.

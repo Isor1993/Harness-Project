@@ -22,14 +22,15 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2026-12-31, nachmittags — Pathmakers TD: Panel-Basis
-`P_PanelBase` ist gebaut und im Solo bestätigt.)*
+*(überschrieben 2027-01-01, nachts — Pathmakers TD: Die Mine ist
+gebaut und im Solo bestätigt, V 0.0041.)*
 
 **Typ Development · Lernmodus, Isor tippt · Modell Opus · Aufwand
-hoch.** Pathmakers TD, P-A1 Schritt 1: die Mine. Stand, kleine Reste
-und Nachlese-Liste: `Projekte/Pathmakers_TD/ROADMAP.md` → P-A1;
-Entwürfe: DECISIONS vom 2026-12-30 (Mine, Minen-Panel), Panel-Aufbau
-vom 2026-12-31. In Unity je Nachricht ein Handgriff.
+hoch.** Pathmakers TD, P-A1: **das HUD komplett** (Top Right, Bottom,
+Top Left, Top Center), bei Luft danach die Türme. Stand, Termine und
+was an Türmen und Monstern schon da ist: `Projekte/Pathmakers_TD/ROADMAP.md`
+→ P-A1; Entwurf: DECISIONS → „2026-12-30 — HUD: Belegung der Zonen".
+Zuerst die drei alten Test-Einträge am `MineNetMessenger` entfernen.
 
 ---
 
@@ -43,13 +44,14 @@ Reihenfolge von Isor, Tage als Orientierung. Termine:
 
 - [ ] Türme und Monster fertig: Turm-System samt Spielgefühl (~23.12.).
 - [ ] Sieg und Niederlage (~27./28.12.).
-- [ ] Mine mit pendelnden Arbeitern (~29./30.12.) — Design fertig am
-      30.12., Bau ab dem 31.12.
+- [ ] Mine mit pendelnden Arbeitern — gebaut am 31.12./01.01. und im
+      Solo bestätigt; offen ist der Test zu zweit.
 - [ ] UI, dann Assets und Audio nach und nach (ab ~02.01.) — Design
       für Panels, HUD und Kamera fertig am 30.12.; Audio in der Alpha
       nur als Code-Anschluss.
-- [ ] Vier-Spieler-Test und Build an die Tester (~03.01.) — nach der
-      Schätzung vom 30.12. eher 05. oder 06.01.
+- [ ] Mehrspieler-Test und Build an die Tester — Ziel seit dem
+      01.01.: HUD Fr 01.01., Türme Sa 02.01., Build So 03.01. abends,
+      verschicken Mo 04.01. (Isor).
 - [ ] Fehler, GDD-Update, Präsentation; fertig ~Mi 06.01.
 - [ ] Steam-Anmeldung in eigener Session, voraussichtlich 01.01.
 - Ohne Projektarbeit gedacht: 24.–26.12. (Stream). Der 31.12. und der

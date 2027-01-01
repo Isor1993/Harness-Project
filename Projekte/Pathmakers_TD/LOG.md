@@ -914,4 +914,5 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   (`Tool_SetUpRigBuildings`, einmal gelaufen); der erste Lauf brach ab,
   weil Claude das `Rig` ungeprüft im Prefab vermutet hatte. Im Solo
   bestätigt: eigene Mine und eigenes Sende-Gebäude öffnen ihr Panel,
-  die Minen der anderen Felder nicht. Zeit wird nachgetragen.
+  die Minen der anderen Felder nicht. Gemessene Zeit (Grindstone, ab
+  00:29): 0 h 19.
