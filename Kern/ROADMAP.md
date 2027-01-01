@@ -279,6 +279,13 @@ er benutzt statt gebaut — die Testphase läuft (`PLAN.md`).
   geschrieben"). Isors Ja vom 2026-12-23; umgesetzt wird beim
   Harness-Update, nicht vorher.
 
+- [ ] **Wahl im Sprach-Anruf erst nach Rückspiegeln** — In
+  `Kern/WORKFLOW.md` nachtragen: Eine gesprochene Wahl zwischen Varianten
+  gilt erst, wenn Claude sie in einem Satz wiederholt hat und kein
+  Widerspruch kam (`Kern/STOERUNGEN.md`, „Panel gegen die eigene
+  Entscheidung gebaut, Zusage falsch gelesen"). Isors Ja vom 2027-01-01;
+  umgesetzt wird beim Harness-Update im März, nicht vorher.
+
 - [ ] **Log-Zeilen in die Arbeitsteilung aufnehmen** — Der Satz zur
   Arbeitsteilung in `CODE_GUIDELINES.md` nennt Header, Summaries und
   Kommentare als Claudes Aufgabe, die Log-Zeilen fehlen. Am 2026-12-28
