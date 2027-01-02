@@ -4415,3 +4415,16 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   fehlte · Dictionary ohne `new` · `Destroy` auf die Komponente statt
   aufs `gameObject` · Null-Prüfung und Grid-Zelle vergessen · aus einer
   Nachricht an alle heraus wieder Nachrichten verschickt.
+- 2027-01-02 · Pathmakers TD, Türme ausbilden, Stufen, Verkaufen —
+  **Selbst:** Tabelle statt Formel entschieden und begründet · das
+  TryGet-Muster vorgeschlagen und gemerkt, dass `GetRig` dasselbe
+  Problem hat · den Fall „Stufe gibt es nicht" in `SetLevel` erkannt ·
+  schlechte Namen (`Level` für die Werte) bemängelt · viele Ifs in der
+  Ansage an alle als Geruch erkannt · drei vergessene Ausrufezeichen
+  selbst gefunden · in der Rückerstattung den Villager-Vergleich auf
+  Anhieb richtig. **Hilfe:** wo geprüft wird und wo nur ausgeführt ·
+  die Zählschleife in `GetTotalCost` in zwei Schritten. **Fehlerbild:**
+  Bedingung der for-Schleife als „bis" statt „solange" gelesen und beim
+  Index der letzten Zeile gestartet · obere Grenze · `!` vor TryGet
+  vergessen · Antwort von `TryPayGold` nicht abgefragt · Feld vor der
+  Prüfung überschrieben.

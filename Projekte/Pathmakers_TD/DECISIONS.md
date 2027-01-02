@@ -4355,3 +4355,23 @@ das Objekt `Towers` leeren (das Grid hielte die Zellen für belegt).
 Entschieden von Isor. Der `TowerSpawner`, Türme aufs Rig zu stellen und
 der `MonsterCatalog` sind seine Vorschläge; das Katalog-Asset, das
 Dictionary im `Rig` und das Räumen mit einer Nachricht kommen von Claude.
+
+## 2027-01-02 — Turm-Stufen als Tabelle, Nachschlagen mit TryGet
+
+Was: Jeder Turm-Steckbrief trägt eine Tabelle, eine Zeile je Stufe:
+Preis, Schaden, Reichweite, Takt, Angriff, Effekte. Zeile 1 ist Bauen
+oder Ausbilden, ab Zeile 2 Hochstufen; der Villager hat nur eine Zeile.
+Fläche, Kette und Verlangsamung wachsen über eigene Assets, die in der
+Zeile stehen. Im Code heißt die Nummer `Level` und die Werte heißen
+`LevelData`. Übers Netz geht nur die Stufennummer.
+Dazu eine Regel fürs Nachschlagen: Kann etwas fehlen, heißt die Methode
+`TryGet…` und steht beim Aufrufer in einem If. `GetRig` gibt es nicht
+mehr, es heißt überall `TryGetRig`.
+Warum: Einzelne Werte lassen sich in einer Tabelle feinjustieren, eine
+Formel ist schwer zu balancen (Isor). Ein `Get…`, das `null` liefern
+kann, sieht man dem Aufruf nicht an; drei Aufrufer hatten die Prüfung
+vergessen (Claude, beim Nachlesen).
+Verworfen: Formel mit Faktor je Stufe, seit dem 2026-11-18 der Kandidat
+(„Turm-Stufen: Anzahl offen, Formel-Skalierung als Kandidat") · `Get…` mit Null-Prüfung beim
+Aufrufer.
+Entschieden von Isor; das TryGet-Muster ist sein Vorschlag.

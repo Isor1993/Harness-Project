@@ -22,13 +22,13 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2027-01-01, abends — Pathmakers TD: Das HUD ist mit
-allen vier Zonen gebaut, dazu die Kachel-Sperre, V 0.0045.)*
+*(überschrieben 2027-01-02, abends — Pathmakers TD: Ausbilden, Stufen
+und Verkaufen der Türme gebaut, V 0.0047; Turm-Panel im Bau.)*
 
 **Typ Development · Lernmodus, Isor tippt · Modell Opus · Aufwand
 hoch.** Pathmakers TD, P-A1: **erst die Türme, dann die Monster fertig
-machen, danach neu schauen** (Isor). Anfang: Katalog und fünf
-Steckbriefe; offene Frage an Isor: Wo liegt die Liste? Stand und Reste:
+machen, danach neu schauen** (Isor). Anfang: Turm-Panel, TODO 1 in
+`TowerClassCard.cs`, je Nachricht ein TODO. Stand und Reste:
 `Projekte/Pathmakers_TD/ROADMAP.md` → P-A1; Entwurf: DECISIONS →
 „2026-12-30 — Turm-Panel".
 
@@ -44,7 +44,8 @@ Reihenfolge von Isor, Tage als Orientierung. Termine:
 
 - [ ] Türme und Monster fertig, in dieser Reihenfolge (Isor,
       2027-01-01). Turm-Umbau am 02.01. gebaut und im Solo bestätigt;
-      offen: Ausbilden, Stufen, Sell, Turm-Panel, danach die Monster.
+      Ausbilden, Stufen und Sell ebenso; offen: Turm-Panel, danach
+      die Monster.
 - [ ] Sieg und Niederlage (~27./28.12.).
 - [ ] Mine mit pendelnden Arbeitern — gebaut am 31.12./01.01. und im
       Solo bestätigt; offen ist der Test zu zweit.

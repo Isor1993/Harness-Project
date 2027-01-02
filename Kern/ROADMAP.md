@@ -306,7 +306,9 @@ er benutzt statt gebaut — die Testphase läuft (`PLAN.md`).
   154.000, Doku-Pflicht samt Status-Seite rund 45.000, Code-Lageplan
   samt Vorbereitung des nächsten Schritts rund 50.000. Ab sofort ohne
   Umbau: Lageplan und Status-Seite zieht ein Agent nach, gelesen wird
-  nur, was fortgeschrieben wird. Fürs Harness-Update im März: was beim
+  nur, was fortgeschrieben wird. Zweite Messung am selben Abend, mit
+  Agent: 163.000 auf 178.000, also rund 15.000 fürs Schreiben und
+  Prüfen; dazu das Lesen davor, geschätzt 13.000. Fürs Harness-Update im März: was beim
   Start immer geladen wird, und ob der Lageplan bei jedem Sichern oder
   nur beim Ende dran ist (Urteil Isor).
 - [ ] **Beschluss-Suche als fester Schritt vor einem DECISIONS-Eintrag**

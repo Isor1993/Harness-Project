@@ -9,7 +9,7 @@ BILDER    was auf welchem Bild steht (Kurzschrift, siehe README.md)
 SYSTEME = '''
 geld    | Geld                 | ResourceBoard IncomeClock ResourcePanel
 bauen   | Bauen                | BuildModeController BuildOrderQueue BuildGhost BuildGridNetMessenger BuildGrid TileView DefaultPathBuilder PathConnectivity RoutePlanner TilePanel BuildBarUI BuildOrderKind BuildTool CellContent
-tuerme  | Türme                | TowerNetMessenger TowerSpawner TowerCatalog TowerBase TowerDefinition TowerAttackStrategy AreaTargetAttackStrategy ChainAttackStrategy SingleTargetAttackStrategy TowerPanel
+tuerme  | Türme                | TowerNetMessenger TowerSpawner TowerCatalog TowerBase TowerDefinition TowerLevelData TowerAttackStrategy AreaTargetAttackStrategy ChainAttackStrategy SingleTargetAttackStrategy TowerPanel TowerClassCard
 senden  | Senden               | SendPanel SendMonsterCardUI SendStockBoard SendBuilding
 mine    | Mine                 | MineBoard MineBuilding MineClock MineDefinition MineNetMessenger MinerSpawner MinerView MinePanel MineCard
 welle   | Welle                | GameClock MonsterSpawner Monster WaveBoard WavePanel MonsterDefinition MonsterSkill MonsterStatusEffect SlowEffect SlowEffectDefinition StatusEffectDefinition MonsterState RoundPhase
@@ -43,12 +43,14 @@ TowerNetMessenger | prüft Turm-Anfragen | Nimmt Anfragen für Türme an, prüft
 TowerSpawner | stellt Türme hin | Stellt Türme auf jedem PC hin, tauscht sie und nimmt sie weg.
 TowerCatalog | Liste der Turmtypen (Asset) | Alle Turm-Steckbriefe in fester Reihenfolge. Übers Netz geht nur die Nummer.
 TowerBase | ein stehender Turm | Sucht ein Ziel in Reichweite und schießt im Takt.
-TowerDefinition | Steckbrief (Asset) | Kosten, Reichweite, Schaden und Takt eines Turmtyps.
+TowerDefinition | Steckbrief (Asset) | Name, Bild, Prefab und Stufentabelle eines Turmtyps.
+TowerLevelData | Werte einer Stufe | Eine Zeile der Stufentabelle: Preis, Reichweite, Schaden, Takt und Angriff.
 TowerAttackStrategy | Angriff (abstrakt) | Gemeinsame Basis aller Angriffe (Strategy Pattern).
 AreaTargetAttackStrategy | Angriff auf Fläche | Trifft alle Monster in einem Kasten um das Ziel.
 ChainAttackStrategy | Angriff in Kette | Springt vom Ziel zu den nächsten Monstern, jeder Treffer schwächer.
 SingleTargetAttackStrategy | Angriff auf eines | Trifft nur das Ziel.
-TowerPanel | Fenster eines Turms | Fenster zu einem Turm, mit Knopf zum Abreißen.
+TowerPanel | Fenster eines Turms (im Bau) | Fenster zu einem Turm. Ausbilden, Ausbauen und Verkaufen sind dort geplant, der Umbau läuft.
+TowerClassCard | Klassen-Karte (im Bau) | Geplant: eine Karte je Klasse im TowerPanel. Bisher nur das Gerüst.
 SendPanel | Fenster zum Senden | Zeigt je Monstertyp eine Karte und schickt den Kauf an den Host.
 SendMonsterCardUI | eine Karte | Eine Karte im SendPanel: Preis, Vorrat und Bild eines Monstertyps.
 SendStockBoard | Vorrat je Typ | Hält je Spieler und Monstertyp, wie viele noch gesendet werden können.
@@ -217,10 +219,11 @@ V PathConnectivity._distanceField=29, 28, 27 …
 == tuerme | tuerme | Einen Turm stellen
 . Die Figur läuft hin, der Host prüft, auf jedem PC stellt der TowerSpawner den Turm hin.
 PC: BuildModeController BuildOrderQueue TowerPanel TowerSpawner TowerBase Rig BuildGrid WorldLabelView
-HOST: TowerNetMessenger TowerCatalog TowerDefinition PathConnectivity ResourceBoard StatsBoard
+HOST: TowerNetMessenger TowerCatalog TowerDefinition TowerLevelData PathConnectivity ResourceBoard StatsBoard
 F TowerNetMessenger: _refundPercent=Erstattung
 F TowerCatalog: _towerDefinitions=Steckbriefe
-F TowerDefinition: _goldCost=Preis; _displayName=Name
+F TowerDefinition: _levelTable=Stufentabelle; _displayName=Name
+F TowerLevelData: _goldCost=Preis
 F ResourceBoard: Gold=Gold
 F Rig: _spawnedTowers=Türme je Zelle
 F BuildGrid: _grid=Zelle
@@ -228,37 +231,61 @@ L auf: BuildModeController a BuildOrderQueue EnqueueOrder()
 L rpc: BuildOrderQueue a TowerNetMessenger RequestPlaceTowerRpc()
 L weg: TowerNetMessenger l PathConnectivity IsPathValid()
 L kat: TowerNetMessenger l TowerCatalog GetVillager()
-L preis: TowerNetMessenger l TowerDefinition GoldCost
+L preis: TowerNetMessenger l TowerDefinition GetFirstLevelData(), GetTotalCost()
+L gold: TowerNetMessenger l TowerLevelData GoldCost
 L geld: TowerNetMessenger a ResourceBoard TryPayGold(), AddGold()
 L stat: TowerNetMessenger a StatsBoard AddTowerBuilt()
 L stell: TowerNetMessenger a TowerSpawner PlaceTower(), RemoveTower()
-L typ: TowerSpawner l TowerCatalog GetDefinition()
+L typ: TowerSpawner l TowerCatalog TryGetDefinition()
 L init: TowerSpawner a TowerBase Initialize()
 L name: TowerBase a WorldLabelView Show()
 L merk: TowerSpawner a Rig RegisterTower(), UnregisterTower()
 L grid: TowerSpawner a BuildGrid SetContent()
-L wo: TowerNetMessenger l Rig GetTower()
+L wo: TowerNetMessenger l Rig TryGetTower()
 L mark: BuildModeController a TowerBase SetDemolishMark()
 L ab: BuildModeController a TowerNetMessenger RequestRemoveTowerRpc()
 L open: BuildModeController a TowerPanel OpenForTower()
 L ab2: TowerPanel a TowerNetMessenger RequestRemoveTowerRpc()
 S Auftrag | Klick auf eine freie Zelle. Die Figur läuft hin und fragt an. | auf=1 rpc=2
-S Host prüft | Ist der Weg gültig? Reicht das Gold? Gebaut wird immer zuerst der Villager, er kostet 50. | weg=1 kat=2 preis=3 geld=4@0 stat=5
-V TowerDefinition._goldCost=50; ResourceBoard.Gold=1000 → 950
+S Host prüft | Ist der Weg gültig? Reicht das Gold? Gebaut wird immer zuerst der Villager, er kostet 50. | weg=1 kat=2 preis=3@0 gold=3 geld=4@0 stat=5
+V TowerLevelData._goldCost=50; ResourceBoard.Gold=1000 → 950
 S Alle stellen | AnnouncePlaceTowerRpc() läuft auf jedem PC. Der TowerSpawner stellt den Turm hin, das Rig merkt ihn sich. | stell=1@0 typ=2 init=3 name=4 merk=5@0 grid=6
 V Rig._spawnedTowers=+1; BuildGrid._grid=Empty → Tower; TowerDefinition._displayName=Villager
-S Werkzeug Abriss | Der Turm unter der Maus wird gefärbt. Ein Klick reißt ihn ab, 70 Prozent seines Preises kommen zurück. | mark=1 ab=2 wo=3 geld=4@1 stell=5@1 merk=6@1 grid=7
+S Werkzeug Abriss | Der Turm unter der Maus wird gefärbt. Ein Klick reißt ihn ab, 70 Prozent von allem Bezahlten kommen zurück. | mark=1 ab=2 wo=3 preis=4@1 geld=4@1 stell=5@1 merk=6@1 grid=7
 V TowerNetMessenger._refundPercent=0,7; ResourceBoard.Gold=950 → 985; Rig._spawnedTowers=−1; BuildGrid._grid=Tower → Empty
-S Fenster | Oder: Turm anklicken und im Fenster abreißen. | open=1 ab2=2 wo=3 geld=4@1 stell=5@1 merk=6@1 grid=7
+S Fenster | Oder im Fenster des Turms verkaufen. Das Fenster wird gerade umgebaut (im Bau). | open=1 ab2=2 wo=3 preis=4@1 geld=4@1 stell=5@1 merk=6@1 grid=7
 V TowerNetMessenger._refundPercent=0,7; ResourceBoard.Gold=950 → 985; Rig._spawnedTowers=−1; BuildGrid._grid=Tower → Empty
+
+== tuerme-ausbau | tuerme | Ausbilden und ausbauen
+. Der Host prüft und bucht. Die Knöpfe dafür im TowerPanel sind noch im Bau.
+PC: TowerSpawner TowerBase TowerPanel Rig
+HOST: TowerNetMessenger TowerCatalog TowerDefinition TowerLevelData ResourceBoard
+F TowerBase: _currentLevel=Stufe
+F TowerDefinition: _levelTable=Stufentabelle
+F TowerLevelData: _goldCost=Preis
+F ResourceBoard: Gold=Gold
+L wo: TowerNetMessenger l Rig TryGetTower()
+L kat: TowerNetMessenger l TowerCatalog GetVillager(), TryGetDefinition()
+L tab: TowerNetMessenger l TowerDefinition GetFirstLevelData(), TryGetLevelData()
+L gold: TowerNetMessenger l TowerLevelData GoldCost
+L geld: TowerNetMessenger a ResourceBoard TryPayGold()
+L tausch: TowerNetMessenger a TowerSpawner TrainTower(), UpgradeTower()
+L stufe: TowerSpawner a TowerBase SetLevel(), Initialize()
+L lies: TowerBase l TowerDefinition TryGetLevelData()
+L ev: TowerSpawner e TowerPanel TowerChanged
+S Ausbilden | Aus dem Villager wird eine der vier Klassen. Der Host prüft und bucht, der TowerSpawner tauscht den Turm. | wo=1 kat=2 tab=3@0 gold=4 geld=5 tausch=6@0 stufe=7@1
+V TowerBase._currentLevel=1
+S Ausbauen | Der Turm steigt um eine Stufe, bis 5. Jede Stufe ist eine Zeile der Stufentabelle. | wo=1 tab=2@1 gold=3 geld=4 tausch=5@1 stufe=6@0 lies=7
+V TowerBase._currentLevel=1 → 2
+S Melden | TowerSpawner meldet die Änderung. Das TowerPanel hört zu, sein Umbau ist im Bau. | ev=1
 
 == tuerme-angriff | tuerme | Ein Turm schießt
 . Der Turm wählt das Ziel. Wie er trifft, sagt seine Strategie (Strategy Pattern).
-HOST: TowerDefinition TowerBase Monster TowerAttackStrategy SingleTargetAttackStrategy AreaTargetAttackStrategy ChainAttackStrategy
+HOST: TowerLevelData TowerBase Monster TowerAttackStrategy SingleTargetAttackStrategy AreaTargetAttackStrategy ChainAttackStrategy
 F TowerBase: _focusedTarget=Ziel; _cooldownLeft=Zeit bis Schuss
-F TowerDefinition: _range=Reichweite; _damage=Schaden; _fireInterval=Takt
+F TowerLevelData: _range=Reichweite; _damage=Schaden; _fireInterval=Takt
 F Monster: _currentHealth=Leben
-L werte: TowerBase l TowerDefinition Range, FireInterval
+L werte: TowerBase l TowerLevelData Range, FireInterval
 L ziel: TowerBase l Monster NextWaypointIndex
 L schuss: TowerBase a TowerAttackStrategy Attack()
 L treff: TowerBase a Monster TakeDamage(), ApplyStatusEffect()
@@ -269,9 +296,9 @@ L v1: SingleTargetAttackStrategy v TowerAttackStrategy erbt
 L v2: AreaTargetAttackStrategy v TowerAttackStrategy erbt
 L v3: ChainAttackStrategy v TowerAttackStrategy erbt
 S Ziel wählen | Das Monster, das auf dem Weg am weitesten ist, wird zum Ziel. | werte=1 ziel=2
-V TowerDefinition._range=10; TowerDefinition._fireInterval=1; TowerBase._focusedTarget=null → Monster
+V TowerLevelData._range=10; TowerLevelData._fireInterval=1; TowerBase._focusedTarget=null → Monster
 S Schießen | Der Turm fragt seine Strategie. Die ruft DealHit() zurück. Beispiel: 1 Schaden je Sekunde. | schuss=1 ein=2 treff=3 v1
-V TowerDefinition._damage=1; TowerBase._cooldownLeft=0 → 1; Monster._currentHealth=30 → 29
+V TowerLevelData._damage=1; TowerBase._cooldownLeft=0 → 1; Monster._currentHealth=30 → 29
 S Andere Angriffe | Neue Art zu treffen? Eine neue Klasse, die von TowerAttackStrategy erbt. | fl ke v2 v3
 
 == senden | senden | Ein Monster senden
@@ -505,7 +532,7 @@ F PlayerMotor: _agent=NavMeshAgent
 F StrategyCamera: _ownFigure=eigene Figur
 F BuildOrderQueue: _orders=Aufträge
 F Rig: _spawnPoint=Startpunkt; _figure=Figur
-L id: PlayerSpawner l PlayerSeatBoard GetRigId(), GetRig()
+L id: PlayerSpawner l PlayerSeatBoard GetRigId(), TryGetRig()
 L ort: PlayerSpawner a Rig GetPlayerSpawnPoint(), SetPlayerFigure()
 L warp: PlayerSpawner a PlayerMotor WarpToSpawnRpc()
 L zu1: ClickCommandInput l IngameMenuPanelUI IsOpen

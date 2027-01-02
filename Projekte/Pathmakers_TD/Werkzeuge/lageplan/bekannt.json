@@ -34,6 +34,7 @@
   "BuildModeController>Rig",
   "BuildModeController>TowerCatalog",
   "BuildModeController>TowerDefinition",
+  "BuildModeController>TowerLevelData",
   "BuildOrderQueue>BuildGrid",
   "BuildOrderQueue>Rig",
   "BuildOrderQueue>TowerCatalog",
@@ -41,17 +42,41 @@
   "PathConnectivity>BuildGrid",
   "ResourceBoard>StatsBoard",
   "TowerBase>TowerDefinition",
+  "TowerBase>TowerLevelData",
+  "TowerDefinition>TowerLevelData",
   "TowerNetMessenger>BuildGrid",
   "TowerNetMessenger>TowerBase",
+  "TowerPanel>ResourceBoard",
+  "TowerPanel>Rig",
+  "TowerPanel>TowerBase",
+  "TowerPanel>TowerCatalog",
+  "TowerPanel>TowerDefinition",
+  "TowerPanel>TowerLevelData",
+  "TowerPanel>TowerSpawner",
+  "TowerSpawner>TowerDefinition"
+ ],
+ "tuerme-ausbau": [
+  "TowerBase>TowerLevelData",
+  "TowerDefinition>TowerLevelData",
+  "TowerNetMessenger>TowerBase",
+  "TowerPanel>ResourceBoard",
+  "TowerPanel>Rig",
+  "TowerPanel>TowerBase",
+  "TowerPanel>TowerCatalog",
+  "TowerPanel>TowerDefinition",
+  "TowerPanel>TowerLevelData",
+  "TowerPanel>TowerNetMessenger",
+  "TowerSpawner>Rig",
+  "TowerSpawner>TowerCatalog",
   "TowerSpawner>TowerDefinition"
  ],
  "tuerme-angriff": [
   "AreaTargetAttackStrategy>Monster",
-  "AreaTargetAttackStrategy>TowerDefinition",
+  "AreaTargetAttackStrategy>TowerLevelData",
   "ChainAttackStrategy>Monster",
-  "ChainAttackStrategy>TowerDefinition",
+  "ChainAttackStrategy>TowerLevelData",
   "SingleTargetAttackStrategy>Monster",
-  "SingleTargetAttackStrategy>TowerDefinition"
+  "SingleTargetAttackStrategy>TowerLevelData"
  ],
  "senden": [
   "SendStockBoard>MonsterSpawner"

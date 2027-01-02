@@ -2339,3 +2339,17 @@ nachgezogen, Wiederholungsfall"
 **Stand:** offen — die Zusage steht seit heute im Verzeichnis; die
 Prüfung dazu steht in `ROADMAP.md` (Kern), „Pflege-Fälligkeiten als
 Hinweis in `pruefen.py`".
+
+### 2027-01-02 — TODOs als Aufzählung und wechselnde Empfehlung, Wiederholungsfall
+
+**Was:** Beim Bau der Stufen zählte Claude alle TODOs auf einmal auf;
+Isor: „Bring mir nicht wieder eine komplette Aufzählung." Kurz darauf
+wechselte Claude bei `GetRig` mehrmals die Meinung und behauptete, der
+Aufruf sei immer abgesichert. Das stimmte an drei Stellen nicht.
+**Ursache:** Die Ein-Stelle-Regel nur aufs Review bezogen, nicht aufs
+Tippen; die Behauptung ohne Suche über die Aufrufer aufgestellt.
+**Regel:** Vorhanden (Step für Step), nicht gegriffen.
+**Wiederholung:** 2027-01-02 — „Mehrere Schritte auf einmal in der
+Sprachsitzung, Wiederholungsfall"
+**Stand:** offen — Urteilsfrage für das Harness-Update im März 2027. Der
+Code ist auf `TryGetRig` umgestellt; seither kommt ein TODO je Nachricht.

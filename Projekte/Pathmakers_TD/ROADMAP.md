@@ -1022,10 +1022,15 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   **Schritt 2, die Türme, läuft.** Gebaut am 2027-01-02 und im Solo
   bestätigt: Katalog, fünf Steckbriefe, `TowerSpawner`, Verzeichnis im
   `Rig`, Messenger-Umbau, Namen über den Türmen (DECISIONS 2027-01-02).
-  **Als Nächstes:** Ausbilden am Host · Stufen 1 bis 5 und Sell vom
-  gesamten Wert · Turm-Panel mit den Ansichten Villager und Klasse ·
-  danach die Monster samt Boss-Skills (Merkposten unten).
-  Vor den Stufen klären: Ein schwächerer Slow verdrängt heute einen
+  Ebenso gebaut und im Solo bestätigt: Ausbilden am Host, Stufen 1 bis
+  5 als Tabelle (Testwerte) und Sell mit 70 % vom gesamten Wert.
+  **Im Bau:** Turm-Panel mit den Ansichten Villager und Klasse, 13
+  TODOs in `TowerClassCard.cs` und `TowerPanel.cs`, danach das Werkzeug
+  „Build Tower Panel (One-Shot)". Ist es fertig, im Code-Lageplan die
+  Linien des Panels zeichnen und seine Paare aus `bekannt.json` nehmen;
+  sie stehen dort nur, solange es ein Gerüst ist · dann die Monster samt Boss-Skills
+  (Merkposten unten).
+  Noch klären, seit den Stufen wichtig: Ein schwächerer Slow verdrängt heute einen
   stärkeren (Gutachten A2). Mitnehmen: Turm-Vorschau prüft den Weg nicht
   (M7) · Zielwahl kann ein totes Monster treffen (L5) · Turm ohne Ziel
   sucht jeden Frame (L6) · Kommentar zur Turm-Höhe (N9).
@@ -1056,11 +1061,8 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   Zuruf):** Da sind Bauen, Abreißen mit 70 %, Zielwahl, Feuertakt und
   das Verhalten aller vier Klassen: Krieger `SingleTarget`, Magier
   `AreaTarget`, Druide `SingleTarget` mit `SlowEffect`, Archer `Chain`.
-  Katalog und Steckbriefe sind seit dem 2027-01-02 gebaut. Es fehlen:
-  Ausbilden am Host ·
-  Stufen 1 bis 5 (auch für Fläche, Verlangsamung und Kette, deren Werte
-  heute in gemeinsamen Assets liegen) · Sell vom gesamten Turmwert statt
-  vom Kaufpreis · das Panel mit beiden Ansichten (`TowerPanel` kann nur
+  Katalog, Steckbriefe, Ausbilden, Stufen und Sell sind seit dem
+  2027-01-02 gebaut. Es fehlt: das Panel mit beiden Ansichten (`TowerPanel` kann nur
   abreißen). Neue Schätzung 7 bis 9 h statt 10 bis 12 h, geeicht an den
   Käufen und am Panel der Mine.
   **Monster ausarbeiten (Merkposten Isor, 2027-01-01):** Alle 16

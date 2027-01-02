@@ -982,3 +982,22 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   Einmal-Werkzeuge liegen ab heute im IsorBackup; im Projekt bleibt das
   Testfenster und jeweils das letzte (Isor).
   Gemessene Zeit (Grindstone, 12:47 bis 15:11): 2 h 24.
+- 2027-01-02 — Türme: Ausbilden, Stufen und Verkaufen gebaut (P-A1,
+  Schritt 2; V 0.0047, Verkaufen noch nicht committet). Der Host bildet
+  einen Villager in eine der vier Klassen aus, jede Klasse hat fünf
+  Stufen als Tabelle im Steckbrief (Testwerte), Verkaufen gibt 70 %
+  vom ganzen Turmwert. `GetRig` heißt jetzt überall `TryGetRig`, dazu
+  `TryGetTower`, `TryGetLevelData` und `TryGetDefinition` (Isor).
+  Getippt von Isor: die Anfragen an den Host, `TowerLevelData`,
+  `SetLevel`, `GetTotalCost`; Claude: Gerüste, Werte, die Umstellung auf
+  TryGet und die Test-Knöpfe. Im Solo von Isor bestätigt und im GameLog
+  belegt: alle vier Klassen, Stufe 2 bis 5, Ablehnung nach Stufe 5,
+  fünf Verkäufe mit richtigem Betrag. Mit Gast ungeprüft.
+  Gemessene Zeit (Grindstone, 15:13 bis 17:35): 2 h 22; am Tag bisher
+  4 h 46 in zwei Slices.
+- 2027-01-02 — Turm-Panel begonnen: Claude hat das Gerüst geschrieben
+  (`TowerPanel`, `TowerClassCard`, Event `TowerChanged`, `GetRefund`)
+  und ein Werkzeug, das das Panel ins HUD baut. 13 TODOs für Isor sind
+  offen. Es kompiliert; das Werkzeug ist nicht gelaufen, im Spiel ist
+  nichts davon geprüft, und bis dahin öffnet der Klick auf einen Turm
+  kein brauchbares Panel.
