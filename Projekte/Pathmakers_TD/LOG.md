@@ -1001,3 +1001,16 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   offen. Es kompiliert; das Werkzeug ist nicht gelaufen, im Spiel ist
   nichts davon geprüft, und bis dahin öffnet der Klick auf einen Turm
   kein brauchbares Panel.
+- 2027-01-02 — Turm-Panel fertig und der Turm-Teil abgeschlossen (P-A1,
+  Schritt 2; V 0.0048). Villager-Ansicht mit vier Klassen-Karten und
+  Train, Klassen-Ansicht mit Upgrade, drei Skill-Slots und Vorschau der
+  nächsten Stufe, Sell in beiden. Dazu die Turm-Befunde A2, M7, L5 und
+  L6 aus dem Gutachten, die Zielwahl vor jedem Schuss und der
+  Rechtsklick zum Weglegen. N9 war durch den Umbau schon weg.
+  Getippt von Isor: `TowerClassCard`, die Panel-Methoden, der Slow-Text,
+  `GetSkills`, die Prüfungen in Vorschau und Zielsuche; Claude: Gerüste,
+  das Bau-Werkzeug, Anzeige, Skill-Anzeige im Panel, Stapelregel,
+  Zielwahl. Von Isor im Solo bestätigt, GameLog ohne Warnung. Mit Gast
+  ungeprüft. Bilder von Türmen und Skills fehlen.
+  Gemessene Zeit (Grindstone, ab 18:07): 2 h 04; am Tag 6 h 50 in drei
+  Slices.

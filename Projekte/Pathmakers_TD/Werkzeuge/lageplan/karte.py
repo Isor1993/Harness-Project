@@ -9,7 +9,7 @@ BILDER    was auf welchem Bild steht (Kurzschrift, siehe README.md)
 SYSTEME = '''
 geld    | Geld                 | ResourceBoard IncomeClock ResourcePanel
 bauen   | Bauen                | BuildModeController BuildOrderQueue BuildGhost BuildGridNetMessenger BuildGrid TileView DefaultPathBuilder PathConnectivity RoutePlanner TilePanel BuildBarUI BuildOrderKind BuildTool CellContent
-tuerme  | Türme                | TowerNetMessenger TowerSpawner TowerCatalog TowerBase TowerDefinition TowerLevelData TowerAttackStrategy AreaTargetAttackStrategy ChainAttackStrategy SingleTargetAttackStrategy TowerPanel TowerClassCard
+tuerme  | Türme                | TowerNetMessenger TowerSpawner TowerCatalog TowerBase TowerDefinition TowerLevelData TowerAttackStrategy AreaTargetAttackStrategy ChainAttackStrategy SingleTargetAttackStrategy TowerPanel TowerClassCard PriceButton TowerSkillSlot SkillDefinition
 senden  | Senden               | SendPanel SendMonsterCardUI SendStockBoard SendBuilding
 mine    | Mine                 | MineBoard MineBuilding MineClock MineDefinition MineNetMessenger MinerSpawner MinerView MinePanel MineCard
 welle   | Welle                | GameClock MonsterSpawner Monster WaveBoard WavePanel MonsterDefinition MonsterSkill MonsterStatusEffect SlowEffect SlowEffectDefinition StatusEffectDefinition MonsterState RoundPhase
@@ -42,15 +42,18 @@ CellContent | enum | Inhalt einer Zelle: Empty, Tile oder Tower.
 TowerNetMessenger | prüft Turm-Anfragen | Nimmt Anfragen für Türme an, prüft und bucht sie und sagt es allen PCs an.
 TowerSpawner | stellt Türme hin | Stellt Türme auf jedem PC hin, tauscht sie und nimmt sie weg.
 TowerCatalog | Liste der Turmtypen (Asset) | Alle Turm-Steckbriefe in fester Reihenfolge. Übers Netz geht nur die Nummer.
-TowerBase | ein stehender Turm | Sucht ein Ziel in Reichweite und schießt im Takt.
+TowerBase | ein stehender Turm | Wählt vor jedem Schuss das vorderste Monster in Reichweite und schießt im Takt.
 TowerDefinition | Steckbrief (Asset) | Name, Bild, Prefab und Stufentabelle eines Turmtyps.
 TowerLevelData | Werte einer Stufe | Eine Zeile der Stufentabelle: Preis, Reichweite, Schaden, Takt und Angriff.
 TowerAttackStrategy | Angriff (abstrakt) | Gemeinsame Basis aller Angriffe (Strategy Pattern).
 AreaTargetAttackStrategy | Angriff auf Fläche | Trifft alle Monster in einem Kasten um das Ziel.
 ChainAttackStrategy | Angriff in Kette | Springt vom Ziel zu den nächsten Monstern, jeder Treffer schwächer.
 SingleTargetAttackStrategy | Angriff auf eines | Trifft nur das Ziel.
-TowerPanel | Fenster eines Turms (im Bau) | Fenster zu einem Turm. Ausbilden, Ausbauen und Verkaufen sind dort geplant, der Umbau läuft.
-TowerClassCard | Klassen-Karte (im Bau) | Geplant: eine Karte je Klasse im TowerPanel. Bisher nur das Gerüst.
+TowerPanel | Fenster eines Turms | Fenster zu einem Turm: ausbilden, ausbauen, verkaufen, Werte und Skills. Es zeigt und fragt, der Host entscheidet.
+TowerClassCard | Klassen-Karte | Eine Karte je Klasse im TowerPanel: Name, Bild und Preis. Ein Klick wählt die Klasse nur aus.
+PriceButton | Knopf mit Preis | Knopf mit Preis und Münze. Reicht das Gold nicht, ist er gesperrt und nennt den Fehlbetrag.
+TowerSkillSlot | ein Skill-Slot | Zeigt das Bild eines Skills und meldet die Maus an das TowerPanel.
+SkillDefinition | Skill (abstrakt) | Gemeinsame Basis von Angriff und Effekt: Bild, Name, Beschreibung und GetValueText().
 SendPanel | Fenster zum Senden | Zeigt je Monstertyp eine Karte und schickt den Kauf an den Host.
 SendMonsterCardUI | eine Karte | Eine Karte im SendPanel: Preis, Vorrat und Bild eines Monstertyps.
 SendStockBoard | Vorrat je Typ | Hält je Spieler und Monstertyp, wie viele noch gesendet werden können.
@@ -91,7 +94,7 @@ Rig | ein Spielfeld | Hält alles, was zu einem Feld gehört: Raster, Weg, Monst
 SeatState | enum | Zustand eines Sitzes: Empty, Active oder Eliminated.
 PlayerMotor | bewegt die Figur | Bewegt die Figur mit dem NavMeshAgent.
 PlayerSpawner | stellt die Figuren auf | Stellt beim Start jedem Spieler seine Figur auf sein Feld.
-ClickCommandInput | Rechtsklick | Macht aus einem Rechtsklick einen Laufbefehl.
+ClickCommandInput | Rechtsklick | Rechtsklick: legt zuerst ein Werkzeug weg, sonst wird daraus ein Laufbefehl.
 ClickMarker | Ring am Klick | Kurzer Ring an der Stelle, auf die geklickt wurde.
 StrategyCamera | Kamera | Schwenken, Zoomen und zur eigenen Figur springen.
 MainMenuController | Hauptmenü | Verbindet die Knöpfe des Hauptmenüs mit Session und Ladebildschirm.
@@ -113,7 +116,7 @@ SelectionGuard | UI-Helfer | Stellt die Auswahl wieder her, wenn ein Klick ins L
 ActiveUiMode | ein Modus zur Zeit | Merkt sich, welches Fenster oder Werkzeug gerade dran ist.
 IUiMode | Interface | Vertrag: Wer dran ist, kann sich mit ExitMode() beenden.
 PanelBase | Basis der Fenster | Öffnen und Schließen für alle Fenster mit Logik.
-PanelBlockerUI | Fläche hinter Fenstern | Ein Klick neben das Fenster schließt es.
+PanelBlockerUI | Fläche hinter Fenstern | Ein Klick oder Rechtsklick neben das Fenster schließt es.
 IngameMenuPanelUI | Menü mit Escape | Escape schließt erst das offene Fenster, dann öffnet es das Menü.
 CardGrid | Bereich der Karten | Meldet, wenn die Maus den Bereich der Karten verlässt.
 WorldLabelView | Name über dem Turm | Zeigt einen Text über einem Objekt in der Welt und dreht ihn zur Kamera.
@@ -218,8 +221,8 @@ V PathConnectivity._distanceField=29, 28, 27 …
 
 == tuerme | tuerme | Einen Turm stellen
 . Die Figur läuft hin, der Host prüft, auf jedem PC stellt der TowerSpawner den Turm hin.
-PC: BuildModeController BuildOrderQueue TowerPanel TowerSpawner TowerBase Rig BuildGrid WorldLabelView
-HOST: TowerNetMessenger TowerCatalog TowerDefinition TowerLevelData PathConnectivity ResourceBoard StatsBoard
+PC: BuildModeController BuildOrderQueue TowerPanel TowerSpawner TowerBase Rig BuildGrid WorldLabelView PathConnectivity
+HOST: TowerNetMessenger TowerCatalog TowerDefinition TowerLevelData ResourceBoard StatsBoard
 F TowerNetMessenger: _refundPercent=Erstattung
 F TowerCatalog: _towerDefinitions=Steckbriefe
 F TowerDefinition: _levelTable=Stufentabelle; _displayName=Name
@@ -230,6 +233,7 @@ F BuildGrid: _grid=Zelle
 L auf: BuildModeController a BuildOrderQueue EnqueueOrder()
 L rpc: BuildOrderQueue a TowerNetMessenger RequestPlaceTowerRpc()
 L weg: TowerNetMessenger l PathConnectivity IsPathValid()
+L vor: BuildModeController l PathConnectivity IsPathValid()
 L kat: TowerNetMessenger l TowerCatalog GetVillager()
 L preis: TowerNetMessenger l TowerDefinition GetFirstLevelData(), GetTotalCost()
 L gold: TowerNetMessenger l TowerLevelData GoldCost
@@ -246,24 +250,25 @@ L mark: BuildModeController a TowerBase SetDemolishMark()
 L ab: BuildModeController a TowerNetMessenger RequestRemoveTowerRpc()
 L open: BuildModeController a TowerPanel OpenForTower()
 L ab2: TowerPanel a TowerNetMessenger RequestRemoveTowerRpc()
-S Auftrag | Klick auf eine freie Zelle. Die Figur läuft hin und fragt an. | auf=1 rpc=2
+S Auftrag | Die Vorschau ist nur gültig, wenn auch der Weg gültig ist. Nach dem Klick läuft die Figur hin und fragt an. | vor=1 auf=2 rpc=3
 S Host prüft | Ist der Weg gültig? Reicht das Gold? Gebaut wird immer zuerst der Villager, er kostet 50. | weg=1 kat=2 preis=3@0 gold=3 geld=4@0 stat=5
 V TowerLevelData._goldCost=50; ResourceBoard.Gold=1000 → 950
 S Alle stellen | AnnouncePlaceTowerRpc() läuft auf jedem PC. Der TowerSpawner stellt den Turm hin, das Rig merkt ihn sich. | stell=1@0 typ=2 init=3 name=4 merk=5@0 grid=6
 V Rig._spawnedTowers=+1; BuildGrid._grid=Empty → Tower; TowerDefinition._displayName=Villager
 S Werkzeug Abriss | Der Turm unter der Maus wird gefärbt. Ein Klick reißt ihn ab, 70 Prozent von allem Bezahlten kommen zurück. | mark=1 ab=2 wo=3 preis=4@1 geld=4@1 stell=5@1 merk=6@1 grid=7
 V TowerNetMessenger._refundPercent=0,7; ResourceBoard.Gold=950 → 985; Rig._spawnedTowers=−1; BuildGrid._grid=Tower → Empty
-S Fenster | Oder im Fenster des Turms verkaufen. Das Fenster wird gerade umgebaut (im Bau). | open=1 ab2=2 wo=3 preis=4@1 geld=4@1 stell=5@1 merk=6@1 grid=7
+S Fenster | Oder im Fenster des Turms verkaufen. | open=1 ab2=2 wo=3 preis=4@1 geld=4@1 stell=5@1 merk=6@1 grid=7
 V TowerNetMessenger._refundPercent=0,7; ResourceBoard.Gold=950 → 985; Rig._spawnedTowers=−1; BuildGrid._grid=Tower → Empty
 
 == tuerme-ausbau | tuerme | Ausbilden und ausbauen
-. Der Host prüft und bucht. Die Knöpfe dafür im TowerPanel sind noch im Bau.
+. Das TowerPanel fragt an, der Host prüft und bucht.
 PC: TowerSpawner TowerBase TowerPanel Rig
 HOST: TowerNetMessenger TowerCatalog TowerDefinition TowerLevelData ResourceBoard
 F TowerBase: _currentLevel=Stufe
 F TowerDefinition: _levelTable=Stufentabelle
 F TowerLevelData: _goldCost=Preis
 F ResourceBoard: Gold=Gold
+L rpc: TowerPanel a TowerNetMessenger RequestTrainTowerRpc(), RequestUpgradeTowerRpc()
 L wo: TowerNetMessenger l Rig TryGetTower()
 L kat: TowerNetMessenger l TowerCatalog GetVillager(), TryGetDefinition()
 L tab: TowerNetMessenger l TowerDefinition GetFirstLevelData(), TryGetLevelData()
@@ -273,20 +278,65 @@ L tausch: TowerNetMessenger a TowerSpawner TrainTower(), UpgradeTower()
 L stufe: TowerSpawner a TowerBase SetLevel(), Initialize()
 L lies: TowerBase l TowerDefinition TryGetLevelData()
 L ev: TowerSpawner e TowerPanel TowerChanged
-S Ausbilden | Aus dem Villager wird eine der vier Klassen. Der Host prüft und bucht, der TowerSpawner tauscht den Turm. | wo=1 kat=2 tab=3@0 gold=4 geld=5 tausch=6@0 stufe=7@1
+S Ausbilden | Aus dem Villager wird eine der vier Klassen. Der Host prüft und bucht, der TowerSpawner tauscht den Turm. | rpc=1@0 wo=2 kat=3 tab=4@0 gold=5 geld=6 tausch=7@0 stufe=8@1
 V TowerBase._currentLevel=1
-S Ausbauen | Der Turm steigt um eine Stufe, bis 5. Jede Stufe ist eine Zeile der Stufentabelle. | wo=1 tab=2@1 gold=3 geld=4 tausch=5@1 stufe=6@0 lies=7
+S Ausbauen | Der Turm steigt um eine Stufe, bis 5. Jede Stufe ist eine Zeile der Stufentabelle. | rpc=1@1 wo=2 tab=3@1 gold=4 geld=5 tausch=6@1 stufe=7@0 lies=8
 V TowerBase._currentLevel=1 → 2
-S Melden | TowerSpawner meldet die Änderung. Das TowerPanel hört zu, sein Umbau ist im Bau. | ev=1
+S Melden | TowerSpawner meldet die Änderung. Das TowerPanel hört zu und zeigt den neuen Stand. | ev=1
+
+== tuerme-panel | tuerme | Das Turm-Fenster
+. Der Villager zeigt die vier Klassen, eine Klasse ihren Ausbau. Verkaufen geht in beiden.
+PC: BuildModeController TowerPanel TowerSpawner Rig TowerBase TowerCatalog TowerDefinition
+HOST: TowerNetMessenger ResourceBoard
+F TowerPanel: _cellPos=Zelle; _selectedTypeId=gewählte Klasse
+F ResourceBoard: Gold=Gold
+L open: BuildModeController a TowerPanel OpenForTower()
+L turm: TowerPanel l Rig TryGetTower()
+L wert: TowerPanel l TowerBase Definition, LevelData, CurrentLevel
+L kat: TowerPanel l TowerCatalog GetVillager(), TryGetDefinition()
+L stufe: TowerPanel l TowerDefinition TryGetLevelData(), GetFirstLevelData()
+L gold: TowerPanel l ResourceBoard GetRow()
+L ref: TowerPanel l TowerNetMessenger GetRefund()
+L rpc: TowerPanel a TowerNetMessenger RequestTrainTowerRpc(), RequestUpgradeTowerRpc(), RequestRemoveTowerRpc()
+L ev1: ResourceBoard e TowerPanel RowChanged
+L ev2: TowerSpawner e TowerPanel TowerChanged
+S Öffnen | Klick auf einen eigenen Turm. Das Panel merkt sich die Zelle und liest Turm, Preis und Erstattung. | open=1 turm=2 wert=3 kat=4 stufe=5 gold=6 ref=7
+V TowerPanel._selectedTypeId=keine
+S Anfragen | Ausbilden, Ausbauen und Verkaufen gehen als Anfrage an den Host. | rpc=1
+V ResourceBoard.Gold=950
+S Nachziehen | Ändert sich das Gold oder der Turm, melden sich Board und TowerSpawner. Das Panel zeichnet neu. | ev1=1 ev2=1 gold=2 wert=2@2
+
+== tuerme-panel-teile | tuerme | Karten, Knöpfe, Skills
+. Die Teile des Turm-Fensters. Gerechnet und entschieden wird nicht in ihnen.
+PC: TowerPanel TowerClassCard PriceButton TowerSkillSlot DetailsView CardGrid TowerLevelData SkillDefinition TowerAttackStrategy StatusEffectDefinition
+F TowerPanel: _selectedTypeId=gewählte Klasse
+L karte: TowerPanel a TowerClassCard Setup(), RefreshDisplay()
+L klick: TowerClassCard a TowerPanel SelectClass(), ShowClassInfo()
+L knopf: TowerPanel a PriceButton ShowPrice(), ShowLocked()
+L skills: TowerPanel l TowerLevelData GetSkills()
+L preis: TowerClassCard l TowerLevelData GoldCost
+L icon: TowerSkillSlot l SkillDefinition Icon
+L slot: TowerPanel a TowerSkillSlot ShowSkill(), ShowEmpty()
+L maus: TowerSkillSlot a TowerPanel ShowSkillInfo(), ShowTowerInfo()
+L text: TowerPanel l SkillDefinition GetValueText()
+L bild: TowerPanel a DetailsView Show()
+L raus: CardGrid e TowerPanel MouseLeft
+L v1: TowerAttackStrategy v SkillDefinition erbt
+L v2: StatusEffectDefinition v SkillDefinition erbt
+S Karten | Je Klasse entsteht eine Karte. Ein Klick wählt nur aus, erst der Knopf Train bildet aus. | karte=1 preis=2 klick=3
+V TowerPanel._selectedTypeId=keine → Klasse
+S Preis | Der PriceButton zeigt den Preis mit Münze oder nennt das fehlende Gold. | knopf=1
+S Vorschau | Maus auf eine Karte zeigt die Werte der Klasse, Maus weg zeigt wieder den Turm. | klick=1@1 bild=2 raus=3
+S Skills | Erst der Angriff, dann die Effekte beim Treffer. Maus auf einen Slot zeigt Text und Zahlen. | skills=1 slot=2 icon=3 maus=4 text=5 bild=6 v1 v2
 
 == tuerme-angriff | tuerme | Ein Turm schießt
-. Der Turm wählt das Ziel. Wie er trifft, sagt seine Strategie (Strategy Pattern).
+. Vor jedem Schuss wählt der Turm neu. Wie er trifft, sagt seine Strategie (Strategy Pattern).
 HOST: TowerLevelData TowerBase Monster TowerAttackStrategy SingleTargetAttackStrategy AreaTargetAttackStrategy ChainAttackStrategy
 F TowerBase: _focusedTarget=Ziel; _cooldownLeft=Zeit bis Schuss
 F TowerLevelData: _range=Reichweite; _damage=Schaden; _fireInterval=Takt
 F Monster: _currentHealth=Leben
 L werte: TowerBase l TowerLevelData Range, FireInterval
-L ziel: TowerBase l Monster NextWaypointIndex
+L ziel: TowerBase l Monster IsAlive, NextWaypointIndex, DistanceToNextWaypoint
 L schuss: TowerBase a TowerAttackStrategy Attack()
 L treff: TowerBase a Monster TakeDamage(), ApplyStatusEffect()
 L ein: SingleTargetAttackStrategy a TowerBase DealHit()
@@ -295,7 +345,7 @@ L ke: ChainAttackStrategy a TowerBase DealHit()
 L v1: SingleTargetAttackStrategy v TowerAttackStrategy erbt
 L v2: AreaTargetAttackStrategy v TowerAttackStrategy erbt
 L v3: ChainAttackStrategy v TowerAttackStrategy erbt
-S Ziel wählen | Das Monster, das auf dem Weg am weitesten ist, wird zum Ziel. | werte=1 ziel=2
+S Ziel wählen | Vor jedem Schuss neu: das vorderste Monster. Ohne Ziel sucht der Turm nur alle 0,1 s. | werte=1 ziel=2
 V TowerLevelData._range=10; TowerLevelData._fireInterval=1; TowerBase._focusedTarget=null → Monster
 S Schießen | Der Turm fragt seine Strategie. Die ruft DealHit() zurück. Beispiel: 1 Schaden je Sekunde. | schuss=1 ein=2 treff=3 v1
 V TowerLevelData._damage=1; TowerBase._cooldownLeft=0 → 1; Monster._currentHealth=30 → 29
@@ -421,7 +471,7 @@ HOST: MonsterSpawner MonsterDefinition MonsterSkill Monster TowerBase StatusEffe
 F MonsterDefinition: _maxHealth=Leben; _moveSpeed=Tempo; _bounty=Beute
 F Monster: _currentHealth=Leben; _moveSpeed=Tempo; _monsterStatusEffects=Effekte
 F SlowEffectDefinition: _speedMultiplier=Bremse
-F StatusEffectDefinition: _duration=Dauer; _maxStacks=Höchstzahl
+F StatusEffectDefinition: _duration=Dauer; _stackable=stapelbar
 L typ: Monster l MonsterSpawner GetDefinition()
 L leben: MonsterSpawner l MonsterDefinition MaxHealth
 L werte: Monster l MonsterDefinition MoveSpeed, MaxHealth
@@ -435,8 +485,8 @@ L v1: SlowEffectDefinition v StatusEffectDefinition erbt
 L v2: SlowEffect v MonsterStatusEffect erbt
 S Steckbrief | Der Host kopiert die Werte beim Erscheinen. Beispiel: SO_Monster_01. | leben=1 werte=2 skill=3 typ=4
 V MonsterDefinition._maxHealth=30; MonsterDefinition._moveSpeed=2; MonsterDefinition._bounty=20; Monster._currentHealth=30; Monster._moveSpeed=2
-S Effekt auflegen | Ein Treffer bringt einen Steckbrief mit. Der baut den laufenden Effekt. | auf=1 bau=2 neu=3 v1
-V SlowEffectDefinition._speedMultiplier=0,5; StatusEffectDefinition._duration=2 s; StatusEffectDefinition._maxStacks=2; Monster._monsterStatusEffects=0 → 1
+S Effekt auflegen | Der Steckbrief baut den Effekt. Ist die Höchstzahl erreicht, fliegt der schwächste, ein schwächerer neuer ändert nichts. Der Slow stapelt nicht. | auf=1 bau=2 neu=3 v1
+V SlowEffectDefinition._speedMultiplier=0,5; StatusEffectDefinition._duration=2 s; StatusEffectDefinition._stackable=aus; Monster._monsterStatusEffects=0 → 1
 S Bremsen | In jedem Bild fragt das Monster seine Effekte. Beispiel: Tempo 2 mal 0,5 ergibt 1. | tick=1 mal=2 v2
 V Monster._moveSpeed=2 · 0,5 = 1; Monster._monsterStatusEffects=1
 
@@ -526,7 +576,7 @@ V PlayerSeatBoard._seatStates=Active → Eliminated; Rig._monsters=5 → 0
 
 == figur | figur | Laufen und Schauen
 . Jeder PC steuert nur die eigene Figur und die eigene Kamera.
-PC: IngameMenuPanelUI ClickCommandInput ClickMarker StrategyCamera PlayerMotor BuildOrderQueue
+PC: IngameMenuPanelUI ClickCommandInput ActiveUiMode ClickMarker StrategyCamera PlayerMotor BuildOrderQueue
 HOST: PlayerSpawner PlayerSeatBoard Rig
 F PlayerMotor: _agent=NavMeshAgent
 F StrategyCamera: _ownFigure=eigene Figur
@@ -536,6 +586,7 @@ L id: PlayerSpawner l PlayerSeatBoard GetRigId(), TryGetRig()
 L ort: PlayerSpawner a Rig GetPlayerSpawnPoint(), SetPlayerFigure()
 L warp: PlayerSpawner a PlayerMotor WarpToSpawnRpc()
 L zu1: ClickCommandInput l IngameMenuPanelUI IsOpen
+L weg: ClickCommandInput a ActiveUiMode CloseCurrent()
 L stop: ClickCommandInput a BuildOrderQueue CancelAllOrders()
 L geh: ClickCommandInput a PlayerMotor MoveTo()
 L ring: ClickCommandInput a ClickMarker Instantiate()
@@ -544,6 +595,7 @@ L zu2: StrategyCamera l IngameMenuPanelUI IsOpen
 L folg: StrategyCamera l PlayerMotor IsOwner, transform
 S Aufstellen | Der Host stellt jedem Spieler seine Figur auf sein Feld. | id=1 ort=2 warp=3
 V Rig._figure=null → Figur
+S Erst weglegen | Liegt ein Werkzeug in der Hand, legt der erste Rechtsklick es nur weg. Erst der nächste läuft. | zu1=1 weg=2
 S Rechtsklick | Ein Laufbefehl löscht alle Bau-Aufträge. Beispiel: 3 Aufträge. | zu1=1 stop=2 geh=3 ring=4
 V BuildOrderQueue._orders=3 → 0
 S Bau-Auftrag | Ohne Rechtsklick führt die Bauliste die Figur. | bau=1
@@ -601,13 +653,14 @@ V LobbyPlayer._playerName=Isor
 
 == fenster | fenster | Nur ein Fenster zur Zeit
 . ActiveUiMode merkt sich, wer dran ist. Wer neu kommt, schließt den Alten.
-PC: BuildModeController PanelBase IngameMenuPanelUI PanelBlockerUI ActiveUiMode IUiMode TilePanel TowerPanel SendPanel MinePanel
+PC: BuildModeController ClickCommandInput PanelBase IngameMenuPanelUI PanelBlockerUI ActiveUiMode IUiMode TilePanel TowerPanel SendPanel MinePanel
 F ActiveUiMode: _currentMode=wer dran ist
 F PanelBase: _panelRoot=das Fenster
 L claim: PanelBase a ActiveUiMode Claim(), Release()
 L werk: BuildModeController a ActiveUiMode Claim(), Release()
 L esc: IngameMenuPanelUI a ActiveUiMode CloseCurrent(), Claim()
 L neben: PanelBlockerUI a ActiveUiMode CloseCurrent()
+L rechts: ClickCommandInput a ActiveUiMode CloseCurrent()
 L exit: ActiveUiMode a IUiMode ExitMode()
 L v1: PanelBase v IUiMode erbt
 L v2: BuildModeController v IUiMode erbt
@@ -620,7 +673,7 @@ S Fenster öffnen | Beispiel: MinePanel geht auf, während das Werkzeug aktiv is
 V ActiveUiMode._currentMode=Werkzeug → MinePanel
 S Werkzeug nehmen | Auch ein Werkzeug ist ein Modus. Es schließt ein offenes Fenster. | werk=1@0 exit=2
 V ActiveUiMode._currentMode=MinePanel → Werkzeug
-S Schließen | Escape oder ein Klick neben das Fenster. Ist nichts offen, öffnet Escape das Menü. | esc=1@0 neben=1 exit=2
+S Schließen | Escape, Klick oder Rechtsklick neben das Fenster. Auch ein Werkzeug legt der Rechtsklick weg. | esc=1@0 neben=1 rechts=1 exit=2
 V ActiveUiMode._currentMode=MinePanel → null
 S Wer erbt? | Ein neues Fenster erbt von PanelBase. Öffnen und Schließen bringt es dann schon mit. | p1 p2 p3 p4 v1
 S Der Vertrag | Wer IUiMode erfüllt, kann beendet werden. | v1 v2 v3

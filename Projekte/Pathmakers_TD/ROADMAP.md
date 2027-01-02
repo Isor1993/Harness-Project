@@ -571,9 +571,8 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   entscheiden); Nummern auf den Queue-Geistern (DECISIONS nennt
   nummerierte Geisterbilder, V1 läuft ohne); Abriss-Modus als drittes
   Werkzeug (viele Kacheln schnell wegreißen, Zuschnitt offen);
-  Rechtsklick im Bau-Modus legt das Werkzeug weg, statt nur zu laufen —
-  heute storniert er dabei auch die Shift-Reihe, weil der Laufbefehl
-  immer gilt; Linksklick im Bau-Modus auf ein liegendes Objekt verlässt
+  Rechtsklick im Bau-Modus legt das Werkzeug weg (gebaut am
+  2027-01-02); Linksklick im Bau-Modus auf ein liegendes Objekt verlässt
   den Modus und öffnet dessen Panel (drei Spielgefühl-Merkposten aus
   der Abbau-Runde, 2026-10-29); UI-Ausgestaltung als eigene große
   Design-Runde nach der Kernmechanik (Upgrades, Panel-Inhalte mit Bild
@@ -1024,16 +1023,12 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   `Rig`, Messenger-Umbau, Namen über den Türmen (DECISIONS 2027-01-02).
   Ebenso gebaut und im Solo bestätigt: Ausbilden am Host, Stufen 1 bis
   5 als Tabelle (Testwerte) und Sell mit 70 % vom gesamten Wert.
-  **Im Bau:** Turm-Panel mit den Ansichten Villager und Klasse, 13
-  TODOs in `TowerClassCard.cs` und `TowerPanel.cs`, danach das Werkzeug
-  „Build Tower Panel (One-Shot)". Ist es fertig, im Code-Lageplan die
-  Linien des Panels zeichnen und seine Paare aus `bekannt.json` nehmen;
-  sie stehen dort nur, solange es ein Gerüst ist · dann die Monster samt Boss-Skills
-  (Merkposten unten).
-  Noch klären, seit den Stufen wichtig: Ein schwächerer Slow verdrängt heute einen
-  stärkeren (Gutachten A2). Mitnehmen: Turm-Vorschau prüft den Weg nicht
-  (M7) · Zielwahl kann ein totes Monster treffen (L5) · Turm ohne Ziel
-  sucht jeden Frame (L6) · Kommentar zur Turm-Höhe (N9).
+  Ebenso das Turm-Panel mit beiden Ansichten und Skill-Slots sowie die
+  Turm-Befunde A2, M7, L5, L6 und N9 (V 0.0048). **Damit ist Schritt 2
+  gebaut.** Offen an den Türmen: echte Werte (Monster-Runde), Bilder von
+  Türmen und Skills, der Test mit Gast.
+  **Als Nächstes die Monster** samt Boss-Skills (Merkposten unten);
+  offene Frage an Isor: Wodurch unterscheiden sie sich?
   **Ablauf bis zum Test (Isor, 2027-01-02):** erst alles fertig bauen,
   dann Probe-Build, Fehler suchen, beheben und refactoren, polieren
   wenn Zeit ist, dann Test übers Internet mit einem Freund am
@@ -1062,8 +1057,8 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   das Verhalten aller vier Klassen: Krieger `SingleTarget`, Magier
   `AreaTarget`, Druide `SingleTarget` mit `SlowEffect`, Archer `Chain`.
   Katalog, Steckbriefe, Ausbilden, Stufen und Sell sind seit dem
-  2027-01-02 gebaut. Es fehlt: das Panel mit beiden Ansichten (`TowerPanel` kann nur
-  abreißen). Neue Schätzung 7 bis 9 h statt 10 bis 12 h, geeicht an den
+  2027-01-02 gebaut. Das Panel ebenso (V 0.0048). Die
+  Schätzung dazu war 7 bis 9 h statt 10 bis 12 h, geeicht an den
   Käufen und am Panel der Mine.
   **Monster ausarbeiten (Merkposten Isor, 2027-01-01):** Alle 16
   Steckbriefe sind da und sendbar, mit Leben, Preis, Einkommen und
@@ -1127,8 +1122,12 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   **Gemessen (Grindstone, Isors Angabe am 2026-12-30):** 137,5 h
   gesamt, der 30.12. allein 11:00 h in sechs Slices. Am 31.12.
   kamen 8 h 26 dazu, zusammen rund 146 h; mit dem 01.01. bis
-  20:11 (5 h 52) rund 152 h. Das GDD plant bis einschließlich Alpha 200 h ohne Reserve.
-  **Fragebogen-Merkposten:** Sell sofort gefunden · Sterne statt
+  20:11 (5 h 52) rund 152 h; mit dem 02.01. bis 20:11 (6 h 50)
+  rund 159 h. Das GDD plant bis einschließlich Alpha 200 h ohne Reserve.
+  **Fragebogen-Merkposten:** Soll das Turm-Panel nach dem
+  Ausbilden offen bleiben und gleich die neue Klasse zeigen, oder
+  zugehen? (Isor, 2027-01-02; heute bleibt es offen, entschieden wird
+  nach den Antworten, Ende Alpha oder Beta) · Sell sofort gefunden · Sterne statt
   „Level" · Auswählen und Train richtig oder lieber ein Klick · fehlt
   an den Diamanten eine Füllung bis zur nächsten Lieferung, wie beim
   Income (in der Alpha weggelassen, Isor 2027-01-01) · Balancing (Klassen zu
@@ -1231,6 +1230,11 @@ lebt oben auf der Status-Tafel.
   Fragen aus den P2-Prüf-Merkposten; die Antworten steuern die
   Feel-Justierung (DECISIONS → „2026-12-10 — Ferien-Pensum").
   Paket wie M3.
+  **Feature, spätestens hier (Isor, 2027-01-02):** Mit Shift mehrere
+  Türme vom gleichen Typ auswählen; das Turm-Panel gilt dann für alle
+  ausgewählten, damit man sie zusammen hochstufen kann. Zu klären, wenn
+  es gebaut wird: verschiedene Stufen in einer Auswahl, zu wenig Gold
+  für alle.
 - [ ] **M5 · Goldmaster** — fertig **Do 05.02.**, Abgabe Fr 12.02.,
   Präsentation Do 18.02. Nichts Neues mehr: Balancing-Messrunden
   (zwölf Stufen-Wertesätze, Preise, Startvorräte, Einkommen; dazu die

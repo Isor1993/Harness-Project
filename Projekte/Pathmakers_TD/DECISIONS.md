@@ -4375,3 +4375,44 @@ Verworfen: Formel mit Faktor je Stufe, seit dem 2026-11-18 der Kandidat
 („Turm-Stufen: Anzahl offen, Formel-Skalierung als Kandidat") · `Get…` mit Null-Prüfung beim
 Aufrufer.
 Entschieden von Isor; das TryGet-Muster ist sein Vorschlag.
+
+## 2027-01-02 — Türme: vorderstes Ziel vor jedem Schuss, Slow nur einmal
+
+Was: Jeder Turm wählt vor jedem Schuss neu, und zwar das Monster, das
+auf seiner Route am weitesten ist. Gehalten wird nichts mehr. Das gilt
+für alle Klassen, auch für den Druiden. Löst das Dranbleiben aus
+„2026-11-15 — Schützen-Entwurf" ab.
+Der Slow ist nicht mehr stapelbar: Haken aus in allen drei Assets.
+Haken und Höchstzahl im Effekt-Steckbrief bleiben für andere Effekte.
+Ist die Grenze erreicht, weicht jetzt der schwächste Effekt derselben
+Art statt des ältesten; ist der neue schwächer als alle laufenden,
+ändert sich nichts. Schärft „2026-12-27 — Stapelgrenze".
+Warum: Die größte Bedrohung wird immer zuerst beschossen, und ein
+gebremstes Monster wird überholt, sodass der Druide von selbst weiter
+wechselt (Isor). Seit den Stufen sind Slows verschieden stark; ein
+schwacher verdrängte einen starken, und das Monster wurde durch einen
+Treffer schneller (Gutachten A2).
+Verworfen: Druide nimmt zuerst ein Monster ohne Slow · Dranbleiben für
+die Schadenstürme · Untergrenze fürs Tempo je Monster (Isors Idee; ohne
+Stapeln nicht nötig, für Bosse weiter denkbar) · zwei Slows zugleich.
+Bekannter Nachteil: Überholen sich Monster oft, verteilt ein Turm
+seinen Schaden. Zu beurteilen, wenn sie verschieden schnell laufen.
+Entschieden von Isor.
+
+## 2027-01-02 — Turm-Panel: Skill-Slots, Rechtsklick, Texte im Inspektor
+
+Was: Die Skill-Slots füllen sich der Reihe nach: erst die Attack
+Strategy, dann die On-Hit-Effekte. Beide erben von `SkillDefinition`
+(Icon, Name, Beschreibung, eigene Zahlen als Text). Die Maus auf einem
+Slot zeigt oben nur den Skill, ohne Schaden und Reichweite; danach
+steht wieder der Turm da.
+Ein Rechtsklick legt zuerst das Bauwerkzeug weg oder schließt das
+offene Panel, erst der nächste ist ein Laufbefehl. Bestellte
+Bauplätze bleiben dabei stehen.
+Texte, die der Spieler liest, stehen nicht fest im Code, sondern in
+Feldern im Inspektor oder im Asset.
+Warum: Der Slot muss nicht wissen, ob er einen Angriff oder einen
+Effekt zeigt. Das Geisterbild ließ sich per Rechtsklick nicht weglegen.
+Verworfen: eine feste Skill-Zeile unter den Werten (Vorschlag von
+Claude).
+Entschieden von Isor; die gemeinsame Basisklasse kommt von Claude.

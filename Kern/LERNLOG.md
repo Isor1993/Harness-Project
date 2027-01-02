@@ -4428,3 +4428,17 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   Index der letzten Zeile gestartet · obere Grenze · `!` vor TryGet
   vergessen · Antwort von `TryPayGold` nicht abgefragt · Feld vor der
   Prüfung überschrieben.
+- 2027-01-02 · Pathmakers TD, Turm-Panel und Turm-Befunde —
+  **Selbst:** Karte und Panel-Methoden nach Vorbild weitgehend auf
+  Anhieb richtig, samt Wächter für „nichts ausgewählt" · bei TODO 9 und
+  12 selbst gemerkt, dass etwas nicht stimmt · Skill-Slots als
+  Kombination aus Angriff und Effekt entworfen · Text in ein
+  Inspektor-Feld gelegt und das gegen Claude verteidigt · erkannt, dass
+  das vorderste Ziel den Slow von selbst verteilt · Testrunden mit
+  klaren Befunden. **Hilfe:** Bool direkt zuweisen statt `if` · die
+  nächste Stufe über `CurrentLevel + 1` · Prozent aus dem Multiplikator.
+  **Fehlerbild:** `1 - x` und `x - 1` verwechselt, drei Anläufe · `!` vor
+  TryGet noch zweimal vergessen, auf Nachfrage sofort erkannt ·
+  `ToString` auf das Objekt statt auf die Zahl · Ergebnis gebaut, aber
+  nicht zurückgegeben · angeklickte Karte mit dem stehenden Turm
+  verwechselt. Die letzten Stellen gab Isor müde an Claude ab.

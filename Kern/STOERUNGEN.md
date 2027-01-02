@@ -2353,3 +2353,29 @@ Tippen; die Behauptung ohne Suche über die Aufrufer aufgestellt.
 Sprachsitzung, Wiederholungsfall"
 **Stand:** offen — Urteilsfrage für das Harness-Update im März 2027. Der
 Code ist auf `TryGetRig` umgestellt; seither kommt ein TODO je Nachricht.
+
+### 2027-01-02 — In den Code geschrieben, während Isor testete
+
+**Was:** Claude änderte Dateien, während Isor das Panel im Spiel
+testete. Unity hätte neu kompiliert, Isor brach den Test ab.
+**Ursache:** Ein gemeldeter Befund wurde sofort behoben, statt auf das
+Ende der Testrunde zu warten.
+**Regel:** Fehlte. Seither gilt: Beim Testen nur sammeln, ändern erst,
+wenn Isor „fertig" sagt.
+**Wiederholung:** keine bekannt.
+**Stand:** behoben — die Regel steht im Gedächtnis der Sitzungen.
+
+### 2027-01-02 — Bestehenden Beschluss ausgebaut, Wiederholungsfall
+
+**Was:** Nach Isors Satz, jeder Effekt dürfe nur einmal auf ein Monster,
+baute Claude Haken und Höchstzahl der Stapelgrenze ganz aus. Beides war
+am 27.12. beschlossen, und Claude hatte den Eintrag kurz davor gelesen.
+Isor: „Der soll ja drin bleiben." Ebenso entfernte Claude beim Aufräumen
+ein Inspektor-Feld, das Isor mit Absicht angelegt hatte.
+**Ursache:** Aus einem Satz zum Slow eine Regel für alle Effekte gemacht
+und nicht nachgefragt.
+**Regel:** Vorhanden (keine ungefragten Umbauten), nicht gegriffen.
+**Wiederholung:** 2026-12-28 — Empfehlung gegen einen bestehenden
+Beschluss.
+**Stand:** offen — Urteilsfrage für das Harness-Update im März 2027. Der
+Code ist zurückgebaut.

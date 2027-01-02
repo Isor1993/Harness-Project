@@ -65,11 +65,30 @@
   "TowerPanel>TowerCatalog",
   "TowerPanel>TowerDefinition",
   "TowerPanel>TowerLevelData",
-  "TowerPanel>TowerNetMessenger",
   "TowerSpawner>Rig",
   "TowerSpawner>TowerCatalog",
   "TowerSpawner>TowerDefinition"
  ],
+ "tuerme-panel": [
+  "BuildModeController>ResourceBoard",
+  "BuildModeController>Rig",
+  "BuildModeController>TowerBase",
+  "BuildModeController>TowerCatalog",
+  "BuildModeController>TowerDefinition",
+  "BuildModeController>TowerNetMessenger",
+  "TowerBase>TowerDefinition",
+  "TowerNetMessenger>ResourceBoard",
+  "TowerNetMessenger>Rig",
+  "TowerNetMessenger>TowerBase",
+  "TowerNetMessenger>TowerCatalog",
+  "TowerNetMessenger>TowerDefinition",
+  "TowerNetMessenger>TowerSpawner",
+  "TowerSpawner>Rig",
+  "TowerSpawner>TowerBase",
+  "TowerSpawner>TowerCatalog",
+  "TowerSpawner>TowerDefinition"
+ ],
+ "tuerme-panel-teile": [],
  "tuerme-angriff": [
   "AreaTargetAttackStrategy>Monster",
   "AreaTargetAttackStrategy>TowerLevelData",
@@ -141,7 +160,8 @@
  ],
  "figur": [
   "BuildOrderQueue>PlayerSeatBoard",
-  "BuildOrderQueue>Rig"
+  "BuildOrderQueue>Rig",
+  "IngameMenuPanelUI>ActiveUiMode"
  ],
  "menue": [
   "MainMenuController>RelaySessionService"
@@ -150,7 +170,8 @@
  "fenster": [
   "BuildModeController>IngameMenuPanelUI",
   "BuildModeController>TilePanel",
-  "BuildModeController>TowerPanel"
+  "BuildModeController>TowerPanel",
+  "ClickCommandInput>IngameMenuPanelUI"
  ],
  "fenster-teile": [],
  "muster": [

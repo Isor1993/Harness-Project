@@ -22,15 +22,15 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2027-01-02, abends — Pathmakers TD: Ausbilden, Stufen
-und Verkaufen der Türme gebaut, V 0.0047; Turm-Panel im Bau.)*
+*(überschrieben 2027-01-02, abends — Pathmakers TD: Türme samt
+Panel fertig, V 0.0048.)*
 
 **Typ Development · Lernmodus, Isor tippt · Modell Opus · Aufwand
 hoch.** Pathmakers TD, P-A1: **erst die Türme, dann die Monster fertig
-machen, danach neu schauen** (Isor). Anfang: Turm-Panel, TODO 1 in
-`TowerClassCard.cs`, je Nachricht ein TODO. Stand und Reste:
-`Projekte/Pathmakers_TD/ROADMAP.md` → P-A1; Entwurf: DECISIONS →
-„2026-12-30 — Turm-Panel".
+machen, danach neu schauen** (Isor). Anfang: Monster-Design,
+Frage an Isor: Wodurch unterscheiden sie sich? Je Nachricht ein
+Schritt. Stand und Reste: `Projekte/Pathmakers_TD/ROADMAP.md` → P-A1,
+„Monster ausarbeiten"; vor Boss-Skills M6 im Gutachten.
 
 ---
 
@@ -43,15 +43,14 @@ Reihenfolge von Isor, Tage als Orientierung. Termine:
 `Projekte/Pathmakers_TD/ROADMAP.md` → M3.
 
 - [ ] Türme und Monster fertig, in dieser Reihenfolge (Isor,
-      2027-01-01). Turm-Umbau am 02.01. gebaut und im Solo bestätigt;
-      Ausbilden, Stufen und Sell ebenso; offen: Turm-Panel, danach
-      die Monster.
+      2027-01-01). Türme samt Panel am 02.01. gebaut und im Solo
+      bestätigt; offen: die Monster.
 - [ ] Sieg und Niederlage (~27./28.12.).
 - [ ] Mine mit pendelnden Arbeitern — gebaut am 31.12./01.01. und im
       Solo bestätigt; offen ist der Test zu zweit.
 - [ ] UI, dann Assets und Audio nach und nach (ab ~02.01.) — HUD
-      gebaut am 01.01. und im Solo bestätigt; offen sind Turm-Panel
-      und Kamera. Audio in der Alpha nur als Code-Anschluss.
+      gebaut am 01.01. und im Solo bestätigt; Turm-Panel am
+      02.01.; offen ist die Kamera. Audio in der Alpha nur als Code-Anschluss.
 - [ ] Mehrspieler-Test und Build — Test übers Internet mit einem
       Freund am **So 03.01. mittags**, bis dahin alles fertig (Isor,
       2027-01-02). Ablauf: fertig bauen, Probe-Build, Fehler beheben,

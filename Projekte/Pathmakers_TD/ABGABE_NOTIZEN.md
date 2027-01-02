@@ -438,3 +438,24 @@ READ_MEs. Abgabe eingereicht am 27.11.
 - Abgabetest fand die fehlende Beenden-Option erst am Schluss — ein
   „Kann man das Spiel verlassen?"-Check gehört künftig in jede
   Build-Abnahme.
+
+## P-A1 · Türme für die Alpha (2027-01-02)
+
+**Zeiten** (Grindstone): 2:24 · 2:21 · 2:04, zusammen **6:50**. Schätzung
+vom 01.01.: 7 bis 9 h.
+
+**Gebautes:** Turm-Katalog mit fünf Typen · Verteilung auf Messenger,
+Spawner und Rig · Ausbilden vom Villager zu vier Klassen · fünf Stufen
+je Klasse als Tabelle · Verkaufen mit 70 % vom gesamten Wert ·
+Turm-Panel mit zwei Ansichten, Vergleichswerten und Skill-Slots ·
+Zielwahl vor jedem Schuss · Slow-Regel. Im Solo geprüft, mit Gast noch
+nicht. Werte sind Testwerte.
+
+**Erkenntnisse:**
+- Verschieden starke Stufen machten eine alte Regel falsch: Ein
+  schwacher Slow verdrängte den starken. Neue Werte gehören gegen
+  bestehende Regeln geprüft.
+- Erst der Blick ins laufende Panel zeigte, dass die Vergleichswerte
+  unlesbar waren und die Vorschau nach dem Klick stehen blieb.
+- Eine gemeinsame Basisklasse für Angriff und Effekt machte die
+  Skill-Slots einfach: Der Slot fragt nicht, was er zeigt.
