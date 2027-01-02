@@ -1,0 +1,127 @@
+{
+ "geld": [
+  "BuildGridNetMessenger>StatsBoard",
+  "BuildGridNetMessenger>TowerNetMessenger",
+  "Monster>MonsterSpawner",
+  "Monster>StatsBoard",
+  "MonsterSpawner>Monster",
+  "MonsterSpawner>StatsBoard",
+  "TowerNetMessenger>StatsBoard"
+ ],
+ "bauen": [
+  "BuildModeController>BuildGrid",
+  "BuildModeController>BuildGridNetMessenger",
+  "BuildModeController>ResourceBoard",
+  "BuildModeController>WaveBoard",
+  "BuildOrderQueue>BuildGhost",
+  "BuildOrderQueue>BuildGrid",
+  "ResourceBoard>StatsBoard",
+  "TileView>BuildGrid"
+ ],
+ "bauen-weg": [
+  "BuildGridNetMessenger>BuildGrid",
+  "GameClock>MonsterSpawner",
+  "MonsterSpawner>GameClock",
+  "MonsterSpawner>ResourceBoard",
+  "TileView>BuildGrid",
+  "TowerNetMessenger>BuildGrid",
+  "TowerNetMessenger>PathConnectivity",
+  "TowerNetMessenger>ResourceBoard"
+ ],
+ "tuerme": [
+  "BuildModeController>BuildGrid",
+  "BuildModeController>ResourceBoard",
+  "BuildModeController>TowerDefinition",
+  "BuildOrderQueue>BuildGrid",
+  "BuildOrderQueue>TowerDefinition",
+  "PathConnectivity>BuildGrid",
+  "ResourceBoard>StatsBoard",
+  "TowerBase>TowerDefinition"
+ ],
+ "tuerme-angriff": [
+  "AreaTargetAttackStrategy>Monster",
+  "AreaTargetAttackStrategy>TowerDefinition",
+  "ChainAttackStrategy>Monster",
+  "ChainAttackStrategy>TowerDefinition",
+  "SingleTargetAttackStrategy>Monster",
+  "SingleTargetAttackStrategy>TowerDefinition"
+ ],
+ "senden": [
+  "SendStockBoard>MonsterSpawner"
+ ],
+ "mine": [
+  "MineBoard>MineDefinition",
+  "MinePanel>MineDefinition"
+ ],
+ "mine-miner": [
+  "MineBoard>MineDefinition"
+ ],
+ "welle": [
+  "BuildGridNetMessenger>ResourceBoard",
+  "BuildGridNetMessenger>WaveBoard",
+  "MatchReferee>BuildGridNetMessenger",
+  "MatchReferee>GameClock",
+  "MatchReferee>MonsterSpawner",
+  "Monster>MonsterSpawner",
+  "MonsterSpawner>ResourceBoard",
+  "SendPanel>ResourceBoard"
+ ],
+ "welle-monster": [
+  "MonsterSpawner>Monster"
+ ],
+ "leben": [
+  "BuildGridNetMessenger>PlayerSeatBoard",
+  "BuildGridNetMessenger>Rig",
+  "BuildGridNetMessenger>TowerNetMessenger",
+  "GameClock>BuildGridNetMessenger",
+  "GameClock>MonsterSpawner",
+  "Monster>GameClock",
+  "Monster>MonsterSpawner",
+  "Monster>Rig",
+  "MonsterSpawner>GameClock",
+  "MonsterSpawner>Monster",
+  "MonsterSpawner>PlayerSeatBoard",
+  "MonsterSpawner>Rig",
+  "PlayerPanel>PlayerSeatBoard",
+  "Rig>Monster",
+  "TowerNetMessenger>PlayerSeatBoard",
+  "TowerNetMessenger>Rig"
+ ],
+ "leben-ende": [
+  "DefeatPanel>ActiveUiMode",
+  "DefeatPanel>MatchReferee",
+  "EndSceneController>MatchReferee",
+  "IngameMenuPanelUI>ActiveUiMode",
+  "MatchReferee>GameClock",
+  "MatchReferee>LivesBoard",
+  "ResourceBoard>StatsBoard"
+ ],
+ "sitze": [
+  "BuildGridNetMessenger>Rig",
+  "BuildGridNetMessenger>TowerNetMessenger",
+  "DefeatPanel>MatchReferee",
+  "MatchReferee>BuildGridNetMessenger",
+  "MatchReferee>MonsterSpawner",
+  "MatchReferee>TowerNetMessenger",
+  "Monster>MonsterSpawner",
+  "MonsterSpawner>Monster",
+  "TowerNetMessenger>Rig"
+ ],
+ "figur": [
+  "BuildOrderQueue>PlayerSeatBoard",
+  "BuildOrderQueue>Rig"
+ ],
+ "menue": [
+  "MainMenuController>RelaySessionService"
+ ],
+ "menue-lobby": [],
+ "fenster": [
+  "BuildModeController>IngameMenuPanelUI",
+  "BuildModeController>TilePanel",
+  "BuildModeController>TowerPanel"
+ ],
+ "fenster-teile": [],
+ "muster": [
+  "MinePanel>MineBoard"
+ ]
+}

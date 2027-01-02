@@ -1065,6 +1065,12 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   die Alpha entscheiden · die vier Boss-Skills (`MonsterSkill` ist nur
   die Naht, keine Umsetzung). Zuerst das Design mit Isor, dann Werte
   eintragen, dann die Skills.
+  **Spielwerte gehören in diese Runde (Isor, 2027-01-01):** Alles, was
+  heute eingetragen ist, sind Testwerte, auch der Archer-Schaden 1,
+  3 Start-Leben und 1000 Start-Gold. Echte Werte gibt es noch nicht.
+  Der Turm-Schritt baut deshalb mit Testwerten.
+  **Gutachten vom 2027-01-01:** `_HARNESS_Pathmakers_Gutachten_2027-01-01.md`,
+  noch nicht mit Isor durchgegangen. Vor dem ersten Boss-Skill M6 lesen.
   **Idee (Isor):** Kacheln mit Shift im Fünferblock kaufen; die Anfrage
   bekäme dann eine Anzahl, die der Host prüfen muss.
   **Für den Animations-Schritt:** Tempo und Abstand der Mine

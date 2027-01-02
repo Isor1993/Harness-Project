@@ -419,7 +419,17 @@ Seite ←  📍 Status · Pathmakers TD (Fußzeile, seit 2026-11-04)
 ### ⚙️ System · Code-Lageplan
 ```
 URL      https://claude.ai/artifact/PnkSwSQjVTAWKasSZtB493
-Stand    2026-12-31 — Umbau zur Systemkarte nach Isors Rückmeldung
+Stand    2027-01-02 — Neubau als echtes Diagramm (Isors Rückmeldung vom
+         31.12. damit umgesetzt): „Das Ganze" mit 11 Systemen als Kästen,
+         verbunden mit Methoden am Pfeil. Ein Tipp öffnet das System von
+         innen (18 Bilder): Klassen mit ihren Feldern, Zonen JEDER PC und
+         HOST, Schritte mit Nummern und Beispielzahlen. Dazu Suche über
+         alle 95 Skripte, „Wer ruft das auf?" mit Datei und Zeile und das
+         Bild „Wohin gehört mein neues Skript?". Entfallen: Befunde B1–B9,
+         Zahlen-Tafeln, KI-Tabelle mit JSON-Block. Code-Stand V 0.0045
+         (479cc62). Die Reihenfolge der Schritte und die Beispielzahlen
+         prüft kein Skript. Vorher
+         2026-12-31 — Umbau zur Systemkarte nach Isors Rückmeldung
          (die Fassung vom Vortag war ihm zu trocken und zu voll).
          Systeme heißen jetzt wie die Ordner unter Assets/Scripts, nur
          echte Namen aus dem Code. Tafel 1 Systemkarte: zwölf Systeme
@@ -479,9 +489,13 @@ Stand    2026-12-31 — Umbau zur Systemkarte nach Isors Rückmeldung
          Alle Skripte dafür frisch gelesen (Stand nach P-B6b).
 Quelle   der Code selbst (Repo Pathmakers-TD, Assets/Scripts);
          Beschlüsse: Projekte/Pathmakers_TD/DECISIONS.md
-Skripte  alle 85 unter Assets/Scripts und Assets/Editor (Stand
-         2026-12-30) — die Seite veraltet mit jedem neuen, umbenannten
-         oder verschobenen Skript und mit jeder neuen Abhängigkeit.
+Bauen    Projekte/Pathmakers_TD/Werkzeuge/lageplan/bauen.py (Anleitung in
+         README.md daneben). Bricht ab, wenn ein Skript fehlt oder eine
+         gezeichnete Linie nicht mehr im Code steht. Gepflegt wird nur
+         karte.py
+Skripte  alle 95 unter Assets/Scripts (Stand 2027-01-02). Die Seite
+         veraltet mit jedem neuen oder umbenannten Skript und mit jeder
+         neuen Abhängigkeit. Zählung vom 2026-12-30 (85 mit Editor):
          Ordner: Building 9, Diagnostic 1, Editor 5, Enums 7,
          GameFlow 6, GameState 7, HUD 11, Interfaces 2, Monsters 8,
          Networking 5, Player 4, Rig 1, Sending 2, Tools 1, Towers 7,
@@ -490,9 +504,7 @@ Skripte  alle 85 unter Assets/Scripts und Assets/Editor (Stand
          → BuildGrid, PathTileView → TileView, WanderRouter →
          RoutePlanner, TileGhost → BuildGhost, VillageArcher →
          TowerBase samt TowerAttackStrategy-Familie
-Seite →  📍 Status · Pathmakers TD (Fußzeile) · ⚙️ System ·
-         Pathmakers-Projektübersicht (Fußzeile) · ⚙️ System ·
-         Pathmakers-Karte (Fußzeile)
+Seite →  📍 Status · Pathmakers TD (Fußzeile)
 Seite ←  📍 Status · Pathmakers TD (Fußzeile, seit 2026-11-17)
 ```
 
@@ -506,6 +518,17 @@ sie nur, damit keine URL unerklärt bleibt. Abweichend vom übrigen
 Bestand: Jedes Zeugnis behält seine eigene URL und wird **nie
 nachgezogen** — der alte Stand ist der halbe Zweck. Beim Review-Gate
 sind diese Seiten deshalb zu überspringen.
+
+### 🎓 Dein Weg · Semester 1 bis 3
+```
+URL      https://claude.ai/artifact/MPFvgcTrhGzFTZn363v8ke
+Datum    2027-01-01 — Überblick auf Isors Zuruf, kein volles Zeugnis nach
+         ASSESSMENT_RULES; wird nie nachgezogen
+Quelle   keine eigene .md — Abgaben Semester 1, Kern/Zeugnisse/,
+         Kern/LERNLOG.md, Gutachten vom 2027-01-01
+Seite →  keine
+Seite ←  keine
+```
 
 ### 🎓 Zeugnis · 2026-10-09, Model-Viewer-Abgabe
 ```

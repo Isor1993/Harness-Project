@@ -155,6 +155,7 @@ muss (`Kern/DOC_RULES.md`, Abschnitt 8).
 |---|---|
 | `_HARNESS_Pathmakers_Architektur_Pruefung.md` | Nur die Befunde der unabhängigen Architektur-Prüfung vom 2026-12-30 über Code, Szenen und Prefabs von Pathmakers TD. |
 | `_HARNESS_Pathmakers_Gutachten.md` | Nur die Befunde des neutralen Gutachtens vom 2026-12-27 über den Code von Pathmakers TD — temporäre Befundliste, bis jeder Punkt entschieden ist und als Aufgabe in `Projekte/Pathmakers_TD/ROADMAP.md` steht oder verworfen wurde. |
+| `_HARNESS_Pathmakers_Gutachten_2027-01-01.md` | Nur die Befunde des zweiten neutralen Gutachtens vom 2027-01-01 über den Code von Pathmakers TD — temporäre Befundliste, bis jeder Punkt entschieden ist. |
 | `_HARNESS_Streamwerk_Gutachten.md` | Nur die Befunde des neutralen Gutachtens vom 2026-12-23 über den Streamwerk-Code — temporäre Befundliste, bis jeder Punkt entschieden ist und als Aufgabe in `Projekte/Streamwerk/ROADMAP.md` steht oder verworfen wurde. |
 
 ## Werkzeuge — erzeugen und pflegen die Dateien oben
