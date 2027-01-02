@@ -1036,15 +1036,30 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   bestätigt): Werte, Texte, Prefabs, Katalog und Messenger (DECISIONS
   2027-01-02). Offen: Bilder (der Pumpkin zeigt ein Häkchen), Boss-Skills
   für später, der Test mit Gast.
-  **Kommentar-Durchsicht läuft (Isor, 2027-01-02, abends):** Alle 105
-  Skripte werden geprüft: Stimmen die Kommentare noch, und welche
-  Zwischenkommentare können weg? Sie lesen sich wie von einer KI, bleiben
-  soll nur, was man wirklich braucht; Summaries bleiben, werden aber
-  geprüft. Vier Agenten lesen und legen ihre Vorschläge als
-  `comments_A.json` bis `comments_D.json` in Claudes Session-Ordner ab.
-  Geändert ist noch nichts. Danach: am Code gegenprüfen, einbauen,
-  nachweisen, dass sich nur Kommentare geändert haben, kompilieren,
-  kurzer Solo-Test, Commit. Fehlen die Dateien, neu prüfen lassen.
+  **Kommentar-Durchsicht erledigt (2027-01-02, V 0.0051):** siehe LOG.
+  Nebenfunde der Agenten, nur gelesen, nicht gespielt und noch nicht
+  entschieden. Nächste Session: zusammen mit dem Gutachten nacheinander
+  durchgehen, das meiste soll weg.
+  - `LoadingCanvas`: Jede Rückkehr ins Menü legt wohl einen zweiten an
+    (`ALPHA_PRUEFLISTE.md`, 4c).
+  - `MatchExit` verlässt die Online-Sitzung nicht (Gutachten M4).
+  - `ChainAttackStrategy`: Ein Sprung prüft nicht, ob das Monster noch
+    lebt, und kann an einem gerade besiegten verpuffen.
+  - `MinerSpawner`: Findet er das Rig nicht, versucht er es jeden Frame
+    neu und schreibt jedes Mal eine Fehlerzeile.
+  - `TileView`: Je Kachel entsteht eine Material-Kopie, die beim
+    Entfernen liegen bleibt.
+  - `IngameMenuPanelUI`: schaltet seine Eingabe an, aber nie ab.
+  - `TowerPanel.FormatValue`: dunkles Grün und Rot; Dreieck und
+    Vorzeichen tragen die Bedeutung mit.
+  - `ClickCommandInput.IsValidDestination` gibt immer true zurück; der
+    Gebiets-Check beim Laufen fehlt noch.
+  - Aufräumen: `StartGame` im `MainMenuController` ruft niemand, der
+    Test-Haken „Add 500 Diamonds" in `MineNetMessenger`, unbenutzte
+    `using` in `TowerClassCard` und `WaveBoard`, fehlende Summaries an
+    mehreren Methoden.
+  - Lageplan: Die Fußzeile (`vorlage.html`) nennt noch Testpreise, die
+    Turm-Bilder rechnen noch mit 1000 Gold.
   **Vor dem Build für So 03.01., offen aus dem Gutachten vom
   2027-01-01 (Claudes Reihenfolge, von Isor noch nicht bestätigt):**
   Probe-Build · K1 „Play Alone" nach Online-Match · K2 Host geht, Gast

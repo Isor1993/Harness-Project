@@ -1025,4 +1025,13 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   Netzwerk-Kennungen; beim Nachprüfen der Dateien gefunden und behoben,
   bevor damit gespielt wurde.
   Von Isor im Solo bestätigt, GameLog ohne Warnung. Im Kampf gesehen
-  wurden nur wenige Typen. Mit Gast ungeprüft. Zeit nicht gemeldet.
+  wurden nur wenige Typen. Mit Gast ungeprüft.
+  Gemessene Zeit (Grindstone, ab 20:12, mit der Kommentar-Durchsicht):
+  1 h 52; am Tag 8 h 43 in vier Blöcken.
+- 2027-01-02 — Kommentar-Durchsicht über alle 105 Skripte (V 0.0051,
+  Auftrag Isor: Kommentare stimmen nach den Umbauten nicht mehr, und
+  zwischen den Zeilen stehen zu viele). Vier Agenten lasen, Claude prüfte
+  die Vorschläge und baute sie ein: 314 Änderungen in 76 Dateien, 69
+  davon falsche oder fehlende Angaben. Zwischenkommentare von 352 auf
+  129 Zeilen. Dazu falsche Tooltips. Keine Codezeile geändert, kompiliert
+  fehlerfrei. Im Spiel nicht geprüft.

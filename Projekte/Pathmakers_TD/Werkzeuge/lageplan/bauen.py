@@ -386,7 +386,7 @@ GANZ_LINIEN = [
     ('g4', 'mine', 'geld', 'MineClock>ResourceBoard', ['AddDiamonds()']),
     ('g5', 'welle', 'bauen', 'GameClock>BuildGridNetMessenger', ['EnforceValidPaths()']),
     ('g6', 'tuerme', 'welle', 'TowerBase>Monster', ['TakeDamage()']),
-    ('g7', 'senden', 'welle', 'SendPanel>MonsterSpawner', ['RequestSendMonsterRpc()']),
+    ('g7', 'senden', 'welle', 'MonsterNetMessenger>MonsterSpawner', ['AddToSendPool()']),
     ('g8', 'welle', 'leben', 'Monster>LivesBoard', ['DeductLives()']),
     ('g9', 'leben', 'welle', 'MatchReferee>MonsterSpawner', ['ClearSendPool()']),
     ('g10', 'bauen', 'tuerme', 'BuildOrderQueue>TowerNetMessenger', ['RequestPlaceTowerRpc()']),

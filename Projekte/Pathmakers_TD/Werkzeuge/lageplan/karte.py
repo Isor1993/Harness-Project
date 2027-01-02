@@ -10,9 +10,9 @@ SYSTEME = '''
 geld    | Geld                 | ResourceBoard IncomeClock ResourcePanel
 bauen   | Bauen                | BuildModeController BuildOrderQueue BuildGhost BuildGridNetMessenger BuildGrid TileView DefaultPathBuilder PathConnectivity RoutePlanner TilePanel BuildBarUI BuildOrderKind BuildTool CellContent
 tuerme  | Türme                | TowerNetMessenger TowerSpawner TowerCatalog TowerBase TowerDefinition TowerLevelData TowerAttackStrategy AreaTargetAttackStrategy ChainAttackStrategy SingleTargetAttackStrategy TowerPanel TowerClassCard PriceButton TowerSkillSlot SkillDefinition
-senden  | Senden               | SendPanel SendMonsterCardUI SendStockBoard SendBuilding
+senden  | Senden               | SendPanel SendMonsterCardUI SendStockBoard SendBuilding MonsterNetMessenger
 mine    | Mine                 | MineBoard MineBuilding MineClock MineDefinition MineNetMessenger MinerSpawner MinerView MinePanel MineCard
-welle   | Welle                | GameClock MonsterSpawner Monster WaveBoard WavePanel MonsterDefinition MonsterSkill MonsterStatusEffect SlowEffect SlowEffectDefinition StatusEffectDefinition MonsterState RoundPhase
+welle   | Welle                | GameClock MonsterSpawner Monster WaveBoard WavePanel MonsterDefinition MonsterCatalog MonsterSkill MonsterStatusEffect SlowEffect SlowEffectDefinition StatusEffectDefinition MonsterState RoundPhase
 leben   | Leben und Match-Ende | LivesBoard MatchReferee StatsBoard MatchSnapshot MatchExit EndSceneController DefeatPanel PlayerPanel MatchState
 sitze   | Sitze und Felder     | PlayerSeatBoard Rig SeatState
 figur   | Figur und Kamera     | PlayerMotor PlayerSpawner ClickCommandInput ClickMarker StrategyCamera
@@ -56,6 +56,7 @@ TowerSkillSlot | ein Skill-Slot | Zeigt das Bild eines Skills und meldet die Mau
 SkillDefinition | Skill (abstrakt) | Gemeinsame Basis von Angriff und Effekt: Bild, Name, Beschreibung und GetValueText().
 SendPanel | Fenster zum Senden | Zeigt je Monstertyp eine Karte und schickt den Kauf an den Host.
 SendMonsterCardUI | eine Karte | Eine Karte im SendPanel: Preis, Vorrat und Bild eines Monstertyps.
+MonsterNetMessenger | prüft Sende-Anfragen | Nimmt Anfragen zum Senden an, prüft Sitz, Vorrat und Gold und bucht sie auf dem Host.
 SendStockBoard | Vorrat je Typ | Hält je Spieler und Monstertyp, wie viele noch gesendet werden können.
 SendBuilding | Gebäude in der Welt | Marker am Sendegebäude. Weiß, zu welchem Rig es gehört.
 MineBoard | Zahlen der Mine | Hält je Spieler die Miner, ihre Traglast und wie viele im Bau sind.
@@ -68,11 +69,12 @@ MinerView | eine Miner-Figur | Bewegt eine Miner-Figur zwischen Mine und Sendege
 MinePanel | Fenster der Mine | Fenster der Mine: Miner, Traglast und Kacheln kaufen.
 MineCard | eine Karte | Eine Karte im MinePanel mit Preis und Beschreibung.
 GameClock | Ablauf der Runde | Wechselt zwischen Bauzeit und Welle und zählt die Runden.
-MonsterSpawner | lässt Monster los | Nimmt gekaufte Monster an und lässt sie als Welle loslaufen.
-Monster | ein laufendes Monster | Läuft die Wegpunkte ab, nimmt Schaden und meldet sich ab.
+MonsterSpawner | lässt Monster los | Hält die gekauften Monster, lässt sie als Welle los und stellt sie aufs Feld.
+Monster | ein laufendes Monster | Läuft die Wegpunkte ab, nimmt Schaden und meldet sich ab. Zeigt seinen Namen.
 WaveBoard | Zahlen der Welle | Hält je Spieler, wie viel Leben die Welle auf seinem Feld noch hat.
 WavePanel | Anzeige oben Mitte | Zeigt Phase, Zeit, Runde und das Leben der Welle.
-MonsterDefinition | Steckbrief (Asset) | Leben, Tempo, Preis und Beute eines Monstertyps.
+MonsterDefinition | Steckbrief (Asset) | Name, Prefab, Leben, Tempo, Preis, Einkommen und Beute eines Monstertyps.
+MonsterCatalog | Liste der Monstertypen (Asset) | Alle 16 Monster-Steckbriefe in fester Reihenfolge. Übers Netz geht nur die Nummer.
 MonsterSkill | Fähigkeit (abstrakt) | Platz für eine Sonderfähigkeit. Heute gibt es noch keine.
 MonsterStatusEffect | laufender Effekt | Basis für einen Effekt, der gerade auf einem Monster liegt.
 SlowEffect | bremst das Monster | Der laufende Brems-Effekt auf einem Monster.
@@ -136,12 +138,12 @@ BILDER = '''
 == geld | geld | Gold, Diamanten, Kacheln
 . Ein Board hält alles Geld. Andere Systeme zahlen ein oder aus.
 PC: ResourcePanel HudValueView
-HOST: ResourceBoard IncomeClock StatsBoard BuildGridNetMessenger TowerNetMessenger MonsterSpawner MineNetMessenger Monster MineClock
+HOST: ResourceBoard IncomeClock StatsBoard BuildGridNetMessenger TowerNetMessenger MonsterNetMessenger MineNetMessenger Monster MineClock
 F ResourceBoard: Gold=Gold; Diamonds=Diamanten; Tiles=Kacheln; Income=Einkommen
 F IncomeClock: _nextIncomeTime=nächste Zahlung
 L bau: BuildGridNetMessenger a ResourceBoard TryPayTiles(), AddTiles()
 L turm: TowerNetMessenger a ResourceBoard TryPayGold(), AddGold()
-L send: MonsterSpawner a ResourceBoard TryPayGold(), AddIncome()
+L send: MonsterNetMessenger a ResourceBoard TryPayGold(), AddIncome()
 L mine: MineNetMessenger a ResourceBoard TryPayDiamonds(), AddTiles()
 L beute: Monster a ResourceBoard AddGold()
 L miner: MineClock a ResourceBoard AddDiamonds()
@@ -151,14 +153,14 @@ L ev: ResourceBoard e ResourcePanel RowChanged
 L les: ResourcePanel l ResourceBoard GetRow()
 L fort: ResourcePanel l IncomeClock GetProgress()
 L zeig: ResourcePanel a HudValueView ShowValue()
-S Ausgeben | Vier Stellen nehmen Geld. Beispiel: ein Turm für 50 und ein Goblin für 25 Gold, dazu eine Kachel. | bau@0 turm@0 send mine@0
-V ResourceBoard.Gold=1000 → 925; ResourceBoard.Tiles=5 → 4; ResourceBoard.Income=0 → 5
+S Ausgeben | Vier Stellen nehmen Geld. Beispiel: ein Turm für 50 und ein Slime für 25 Gold, dazu eine Kachel. | bau@0 turm@0 send mine@0
+V ResourceBoard.Gold=300 → 225; ResourceBoard.Tiles=5 → 4; ResourceBoard.Income=0 → 4
 S Einnehmen | Ein totes Monster bringt Gold. Ein Miner bringt Diamanten. | beute miner
-V ResourceBoard.Gold=925 → 945; ResourceBoard.Diamonds=0 → 10
+V ResourceBoard.Gold=225 → 230; ResourceBoard.Diamonds=0 → 10
 S Auszahlung | Alle 30 Sekunden kommt das Einkommen dazu. | takt=1 stat=2
-V ResourceBoard.Gold=945 → 950; ResourceBoard.Income=5; IncomeClock._nextIncomeTime=+30 s
+V ResourceBoard.Gold=230 → 234; ResourceBoard.Income=4; IncomeClock._nextIncomeTime=+30 s
 S Anzeige | Das Board meldet eine Änderung. Erst dann liest das Panel nach. | ev=1 les=2 zeig=3 fort
-V ResourceBoard.Gold=950; ResourceBoard.Diamonds=10; ResourceBoard.Tiles=4; ResourceBoard.Income=5
+V ResourceBoard.Gold=234; ResourceBoard.Diamonds=10; ResourceBoard.Tiles=4; ResourceBoard.Income=4
 
 == bauen | bauen | Eine Kachel legen
 . Vom Klick bis zur Kachel, die alle sehen.
@@ -346,37 +348,44 @@ L v1: SingleTargetAttackStrategy v TowerAttackStrategy erbt
 L v2: AreaTargetAttackStrategy v TowerAttackStrategy erbt
 L v3: ChainAttackStrategy v TowerAttackStrategy erbt
 S Ziel wählen | Vor jedem Schuss neu: das vorderste Monster. Ohne Ziel sucht der Turm nur alle 0,1 s. | werte=1 ziel=2
-V TowerLevelData._range=10; TowerLevelData._fireInterval=1; TowerBase._focusedTarget=null → Monster
-S Schießen | Der Turm fragt seine Strategie. Die ruft DealHit() zurück. Beispiel: 1 Schaden je Sekunde. | schuss=1 ein=2 treff=3 v1
-V TowerLevelData._damage=1; TowerBase._cooldownLeft=0 → 1; Monster._currentHealth=30 → 29
+V TowerLevelData._range=8; TowerLevelData._fireInterval=1; TowerBase._focusedTarget=null → Monster
+S Schießen | Der Turm fragt seine Strategie. Die ruft DealHit() zurück. Beispiel: der Villager, 5 Schaden je Sekunde. | schuss=1 ein=2 treff=3 v1
+V TowerLevelData._damage=5; TowerBase._cooldownLeft=0 → 1; Monster._currentHealth=65 → 60
 S Andere Angriffe | Neue Art zu treffen? Eine neue Klasse, die von TowerAttackStrategy erbt. | fl ke v2 v3
 
 == senden | senden | Ein Monster senden
-. Kaufen kostet Gold, bringt Einkommen und schickt ein Monster in die nächste Welle.
+. Das SendPanel fragt an, der Host prüft und bucht. Das Monster kommt mit der nächsten Welle.
 PC: BuildBarUI BuildingSelector SendBuilding SendPanel SendMonsterCardUI DetailsView CardGrid
-HOST: MonsterSpawner ResourceBoard SendStockBoard
-F MonsterSpawner: _sendPools=gekauft
+HOST: MonsterNetMessenger MonsterCatalog ResourceBoard SendStockBoard MonsterSpawner
+F MonsterCatalog: _monsterDefinitions=Steckbriefe
 F ResourceBoard: Gold=Gold; Income=Einkommen
 F SendStockBoard: _stock=Vorrat; _nextRefillTimes=nächstes Auffüllen
+F MonsterSpawner: _sendPools=gekauft
 L leiste: BuildBarUI a SendPanel ToggleForBuilding()
 L wer: BuildingSelector l SendBuilding Rig
 L klick: BuildingSelector a SendPanel OpenForBuilding()
+L typen: SendPanel l MonsterCatalog GetDefinitionCount(), TryGetDefinition()
 L karte: SendMonsterCardUI a SendPanel RequestSendMonster(), ShowMonsterInfo()
 L bild: SendPanel a DetailsView Show()
 L raus: CardGrid e SendPanel MouseLeft
-L rpc: SendPanel a MonsterSpawner RequestSendMonsterRpc()
-L geld: MonsterSpawner a ResourceBoard TryPayGold(), AddIncome()
-L vor: MonsterSpawner a SendStockBoard TryTakeFromStock()
+L rpc: SendPanel a MonsterNetMessenger RequestSendMonsterRpc()
+L kat: MonsterNetMessenger l MonsterCatalog TryGetDefinition()
+L vor: MonsterNetMessenger a SendStockBoard GetStock(), TryTakeFromStock()
+L geld: MonsterNetMessenger a ResourceBoard TryPayGold(), AddIncome()
+L pool: MonsterNetMessenger a MonsterSpawner AddToSendPool()
 L ev1: ResourceBoard e SendPanel RowChanged
 L ev2: SendStockBoard e SendPanel StockChanged
 L les: SendPanel l SendStockBoard GetStock()
 L neu: SendPanel a SendMonsterCardUI RefreshDisplay(), Setup()
+S Karten bauen | Beim Start baut das Panel je Typ im Katalog eine Karte, heute 16. | typen=1 neu=2@1
 S Öffnen | Zwei Wege: der Slot in der Leiste oder ein Klick auf das eigene Gebäude. | leiste wer=1 klick=2
 S Ansehen | Maus auf eine Karte: Die Werte erscheinen. Maus weg: der Standardtext. | karte=1@1 bild=2 raus=3
-S Kaufen | Der Host prüft Vorrat und Gold. Beispiel: ein Goblin für 25 Gold, Einkommen plus 5. | karte=1@0 rpc=2 geld=3 vor=4
-V ResourceBoard.Gold=1000 → 975; ResourceBoard.Income=0 → 5; SendStockBoard._stock=10 → 9; MonsterSpawner._sendPools=0 → 1; SendStockBoard._nextRefillTimes=+3 s
-S Karten neu | Beide Boards melden sich. Das Panel zeichnet die Karten neu. | ev1=1 ev2=1 les=2 neu=3
-V ResourceBoard.Gold=975; SendStockBoard._stock=9
+S Host prüft | Gibt es den Typ, ist ein Stück im Vorrat, reicht das Gold? Beispiel: ein Slime für 25 Gold. | karte=1@0 rpc=2 kat=3 vor=4@0 geld=5@0
+V ResourceBoard.Gold=300 → 275
+S Buchen | Ein Stück geht aus dem Vorrat, das Einkommen steigt um 4, der Slime wartet auf die nächste Welle. | vor=1@1 geld=2@1 pool=3
+V SendStockBoard._stock=10 → 9; ResourceBoard.Income=0 → 4; MonsterSpawner._sendPools=0 → 1; SendStockBoard._nextRefillTimes=+3 s
+S Karten neu | Beide Boards melden sich. Das Panel zeichnet die Karten neu. | ev1=1 ev2=1 les=2 neu=3@0
+V ResourceBoard.Gold=275; SendStockBoard._stock=9
 
 == mine | mine | In der Mine kaufen
 . Miner, Traglast und Kacheln kosten Diamanten.
@@ -433,13 +442,14 @@ V MineDefinition._walkSeconds=5,5; MineDefinition._digSeconds=1; MineBoard.Carry
 == welle | welle | Ablauf einer Welle
 . Von der Bauzeit bis das letzte Monster weg ist.
 PC: WavePanel SendPanel PlayerPanel
-HOST: GameClock MonsterSpawner WaveBoard LivesBoard Monster BuildGridNetMessenger TowerBase ResourceBoard MatchReferee
+HOST: GameClock MonsterNetMessenger MonsterSpawner WaveBoard LivesBoard Monster BuildGridNetMessenger TowerBase ResourceBoard MatchReferee
 F GameClock: _phase=Phase; _roundNumber=Runde; _phaseEndTime=Ende Bauzeit; _livingMonsters=noch übrig
-F MonsterSpawner: _sendPools=gekauft; _monsterDefinitions=Typen
+F MonsterSpawner: _sendPools=gekauft
 F WaveBoard: StartHealth=Anfang; HealthLeft=übrig
 F LivesBoard: _playerLives=Leben
 F Monster: _currentHealth=sein Leben; _state=lebt oder weg; _waypoints=sein Weg; _monsterStatusEffects=Effekte
-L send: SendPanel a MonsterSpawner RequestSendMonsterRpc()
+L send: SendPanel a MonsterNetMessenger RequestSendMonsterRpc()
+L pool: MonsterNetMessenger a MonsterSpawner AddToSendPool()
 L valid: GameClock a BuildGridNetMessenger EnforceValidPaths()
 L release: GameClock a MonsterSpawner ReleaseWave()
 L report: MonsterSpawner a GameClock ReportMonstersReleased()
@@ -454,28 +464,33 @@ L evref: LivesBoard e MatchReferee LivesChanged
 L evpan: LivesBoard e PlayerPanel LivesChanged
 L rclock: WavePanel l GameClock GetPhase(), GetRoundNumber()
 L rwave: WavePanel l WaveBoard GetRow(), IsCleared()
-S Start | Die Bauzeit ist um. GameClock startet die Welle, MonsterSpawner lässt sie los. Beispiel: 3 Monster mit je 30 Leben. | send=1 valid=2 release=3 report=4 start=5
-V GameClock._phase=CombatPhase; GameClock._roundNumber=1; GameClock._livingMonsters=3; MonsterSpawner._sendPools=3 → 0; WaveBoard.StartHealth=90; WaveBoard.HealthLeft=90
-S Laufen | Alle 0,5 Sekunden kommt ein Monster. Türme treffen es. Beispiel: 5 Treffer mit je 1 Schaden. | init=1 hit=2 health=3
-V Monster._currentHealth=30 → 25; Monster._state=Alive; WaveBoard.StartHealth=90; WaveBoard.HealthLeft=90 → 85
-S Getötet | Nach 25 weiteren Treffern hat das Monster kein Leben mehr. Es meldet sich ab und bringt 20 Gold. | hit=1 health=2 gone=3 gold=4
-V Monster._currentHealth=0; Monster._state=Gone; WaveBoard.StartHealth=90; WaveBoard.HealthLeft=85 → 60; GameClock._livingMonsters=3 → 2
+S Start | Die Bauzeit ist um. GameClock startet die Welle, MonsterSpawner lässt sie los. Beispiel: 3 Slimes mit je 65 Leben. | send=1 pool=2 valid=3 release=4 report=5 start=6
+V GameClock._phase=CombatPhase; GameClock._roundNumber=1; GameClock._livingMonsters=3; MonsterSpawner._sendPools=3 → 0; WaveBoard.StartHealth=195; WaveBoard.HealthLeft=195
+S Laufen | Alle 0,5 Sekunden kommt ein Monster. Türme treffen es. Beispiel: ein Treffer eines Villagers mit 5 Schaden. | init=1 hit=2 health=3
+V Monster._currentHealth=65 → 60; Monster._state=Alive; WaveBoard.StartHealth=195; WaveBoard.HealthLeft=195 → 190
+S Getötet | Nach 12 weiteren Treffern hat das Monster kein Leben mehr. Es meldet sich ab und bringt 5 Gold. | hit=1 health=2 gone=3 gold=4
+V Monster._currentHealth=0; Monster._state=Gone; WaveBoard.StartHealth=195; WaveBoard.HealthLeft=190 → 130; GameClock._livingMonsters=3 → 2
 S Durchgekommen | Das zweite Monster erreicht das Ziel und kostet 1 Leben. Steht _livingMonsters auf 0, beginnt wieder die Bauzeit. | gone=1 health=2 lives=3 evref=4 evpan=4
-V Monster._currentHealth=30; Monster._state=Gone; WaveBoard.StartHealth=90; WaveBoard.HealthLeft=60 → 30; GameClock._livingMonsters=2 → 1; LivesBoard._playerLives=3 → 2
-S Anzeige | WavePanel fragt in jedem Bild nach und ändert nichts. Beispiel: Es zeigt „30 / 90“ und „Round 1“. | rclock=1 rwave=2
-V GameClock._phase=CombatPhase; GameClock._roundNumber=1; WaveBoard.StartHealth=90; WaveBoard.HealthLeft=30
+V Monster._currentHealth=65; Monster._state=Gone; WaveBoard.StartHealth=195; WaveBoard.HealthLeft=130 → 65; GameClock._livingMonsters=2 → 1; LivesBoard._playerLives=20 → 19
+S Anzeige | WavePanel fragt in jedem Bild nach und ändert nichts. Beispiel: Es zeigt „65 / 195“ und „Round 1“. | rclock=1 rwave=2
+V GameClock._phase=CombatPhase; GameClock._roundNumber=1; WaveBoard.StartHealth=195; WaveBoard.HealthLeft=65
 
 == welle-monster | welle | Monster und Effekte
 . Ein Monster bekommt seine Werte aus dem Steckbrief. Türme können Effekte auflegen.
-HOST: MonsterSpawner MonsterDefinition MonsterSkill Monster TowerBase StatusEffectDefinition SlowEffectDefinition MonsterStatusEffect SlowEffect
-F MonsterDefinition: _maxHealth=Leben; _moveSpeed=Tempo; _bounty=Beute
+PC: WorldLabelView
+HOST: MonsterSpawner MonsterCatalog MonsterDefinition MonsterSkill Monster TowerBase StatusEffectDefinition SlowEffectDefinition MonsterStatusEffect SlowEffect
+F MonsterCatalog: _monsterDefinitions=Steckbriefe
+F MonsterDefinition: _maxHealth=Leben; _moveSpeed=Tempo; _bounty=Beute; _displayName=Name
 F Monster: _currentHealth=Leben; _moveSpeed=Tempo; _monsterStatusEffects=Effekte
 F SlowEffectDefinition: _speedMultiplier=Bremse
 F StatusEffectDefinition: _duration=Dauer; _stackable=stapelbar
-L typ: Monster l MonsterSpawner GetDefinition()
-L leben: MonsterSpawner l MonsterDefinition MaxHealth
+L kat: MonsterSpawner l MonsterCatalog TryGetDefinition()
+L leben: MonsterSpawner l MonsterDefinition MaxHealth, MonsterPrefab
+L init: MonsterSpawner a Monster InitializeMonster()
 L werte: Monster l MonsterDefinition MoveSpeed, MaxHealth
 L skill: Monster a MonsterSkill OnSpawn()
+L typ: Monster l MonsterCatalog TryGetDefinition()
+L name: Monster a WorldLabelView Show()
 L auf: TowerBase a Monster ApplyStatusEffect()
 L bau: Monster a StatusEffectDefinition BuildEffect()
 L neu: SlowEffectDefinition a SlowEffect new SlowEffect()
@@ -483,12 +498,14 @@ L tick: Monster a MonsterStatusEffect Tick()
 L mal: Monster l MonsterStatusEffect GetSpeedMultiplier()
 L v1: SlowEffectDefinition v StatusEffectDefinition erbt
 L v2: SlowEffect v MonsterStatusEffect erbt
-S Steckbrief | Der Host kopiert die Werte beim Erscheinen. Beispiel: SO_Monster_01. | leben=1 werte=2 skill=3 typ=4
-V MonsterDefinition._maxHealth=30; MonsterDefinition._moveSpeed=2; MonsterDefinition._bounty=20; Monster._currentHealth=30; Monster._moveSpeed=2
+S Steckbrief | Der Host holt den Steckbrief aus dem Katalog. Beim Erscheinen kopiert das Monster die Werte. Beispiel: der Slime. | kat=1 leben=2 init=3 werte=4 skill=5
+V MonsterDefinition._maxHealth=65; MonsterDefinition._moveSpeed=1,5; MonsterDefinition._bounty=5; Monster._currentHealth=65; Monster._moveSpeed=1,5
+S Name zeigen | Auf jedem PC schlägt das Monster seinen Typ im Katalog nach und zeigt Namen und Farbe. | typ=1 name=2
+V MonsterDefinition._displayName=Slime
 S Effekt auflegen | Der Steckbrief baut den Effekt. Ist die Höchstzahl erreicht, fliegt der schwächste, ein schwächerer neuer ändert nichts. Der Slow stapelt nicht. | auf=1 bau=2 neu=3 v1
 V SlowEffectDefinition._speedMultiplier=0,5; StatusEffectDefinition._duration=2 s; StatusEffectDefinition._stackable=aus; Monster._monsterStatusEffects=0 → 1
-S Bremsen | In jedem Bild fragt das Monster seine Effekte. Beispiel: Tempo 2 mal 0,5 ergibt 1. | tick=1 mal=2 v2
-V Monster._moveSpeed=2 · 0,5 = 1; Monster._monsterStatusEffects=1
+S Bremsen | In jedem Bild fragt das Monster seine Effekte. Beispiel: Tempo 1,5 mal 0,5 ergibt 0,75. | tick=1 mal=2 v2
+V Monster._moveSpeed=1,5 · 0,5 = 0,75; Monster._monsterStatusEffects=1
 
 == leben | leben | Ein Spieler scheidet aus
 . MatchReferee hört auf die Leben und räumt bei 0 das Feld.
@@ -550,13 +567,14 @@ V MatchSnapshot.Results=2 Spieler; MatchSnapshot.FinalRound=4
 == sitze | sitze | Wer sitzt wo, und was gehört dazu
 . PlayerSeatBoard kennt die Spieler. Rig kennt das Feld.
 PC: DefeatPanel
-HOST: BuildGridNetMessenger TowerNetMessenger MineNetMessenger MonsterSpawner PlayerSpawner PlayerSeatBoard Rig MatchReferee Monster
+HOST: BuildGridNetMessenger TowerNetMessenger MineNetMessenger MonsterNetMessenger MonsterSpawner PlayerSpawner PlayerSeatBoard Rig MatchReferee Monster
 F PlayerSeatBoard: _assignedClients=Spieler je Feld; _seatStates=Zustand; _rigs=die Felder
 F Rig: _grid=BuildGrid; _view=TileView; _connectivity=PathConnectivity; _router=RoutePlanner; _monsters=Monster hier; _figure=Figur
 L w1: BuildGridNetMessenger l PlayerSeatBoard TryGetActiveRigId()
 L w2: TowerNetMessenger l PlayerSeatBoard TryGetActiveRigId()
 L w3: MineNetMessenger l PlayerSeatBoard TryGetActiveRigId()
-L w4: MonsterSpawner l PlayerSeatBoard TryGetActiveRigId(), GetSendTarget()
+L w4: MonsterNetMessenger l PlayerSeatBoard TryGetActiveRigId()
+L ziel: MonsterSpawner l PlayerSeatBoard GetSendTarget()
 L id: PlayerSpawner l PlayerSeatBoard GetRigId()
 L fig: PlayerSpawner a Rig SetPlayerFigure()
 L an: MonsterSpawner a Rig RegisterMonster()
@@ -569,7 +587,7 @@ S Wer fragt? | Jede Anfrage beginnt gleich: Welches Feld gehört dir, und spiels
 V PlayerSeatBoard._assignedClients=Client 0 → Feld 1; PlayerSeatBoard._seatStates=Active
 S Figur aufstellen | Beim Start bekommt jedes Feld seine Figur. | id=1 fig=2
 V Rig._figure=null → Figur
-S Monster zählen | Jedes Monster meldet sich auf seinem Feld an und wieder ab. | an=1 ab=2
+S Monster zählen | Das Board nennt das Sendeziel. Jedes Monster meldet sich dort an und wieder ab. | ziel=1 an=2 ab=3
 V Rig._monsters=0 → 1 → 0
 S Feld räumen | Scheidet ein Spieler aus, nimmt das Rig alle Monster weg. | raus=1 leer=2 weg=3 ev
 V PlayerSeatBoard._seatStates=Active → Eliminated; Rig._monsters=5 → 0

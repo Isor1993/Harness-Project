@@ -462,7 +462,8 @@ nicht. Werte sind Testwerte.
 
 ## P-A1 · Monster für die Alpha (2027-01-02)
 
-**Zeiten** (Grindstone): noch nicht gemeldet, Abend ab etwa 20:18.
+**Zeiten** (Grindstone): **1:52**, samt der Kommentar-Durchsicht über
+alle Skripte am selben Abend. Keine eigene Schätzung für die Monster.
 
 **Gebautes:** 16 Monster mit Namen, Beschreibung und eigenen Werten ·
 Rangliste mit steigendem Einkommen je Gold · schnelle und zähe Typen ·

@@ -22,15 +22,14 @@ Steht **oben**, weil es das Erste ist, was zählt. Wird bei jedem
 ist ein gültiger Inhalt. Höchstens fünf Zeilen; Ausführliches steht in
 der Datei, auf die hier verwiesen wird.
 
-*(überschrieben 2027-01-02, abends — Pathmakers TD: Türme samt
-Panel fertig, V 0.0048.)*
+*(überschrieben 2027-01-02, 22 Uhr — Pathmakers TD: Monster umgebaut,
+Kommentare durchgesehen, V 0.0051.)*
 
-**Typ Development · Lernmodus, Isor tippt · Modell Opus · Aufwand
-hoch.** Pathmakers TD, P-A1: **erst die Türme, dann die Monster fertig
-machen, danach neu schauen** (Isor). Anfang: Monster-Design,
-Frage an Isor: Wodurch unterscheiden sie sich? Je Nachricht ein
-Schritt. Stand und Reste: `Projekte/Pathmakers_TD/ROADMAP.md` → P-A1,
-„Monster ausarbeiten"; vor Boss-Skills M6 im Gutachten.
+**Typ Development · Lernmodus, wer schreibt zuerst fragen · Modell Opus ·
+Aufwand hoch.** Pathmakers TD: Befunde aus Gutachten und Kommentar-
+Durchsicht einzeln durchgehen, zuerst die für den Internet-Test **So
+03.01. mittags** (K1, K2, M3, M1), dazu früh ein Probe-Build. Liste:
+`Projekte/Pathmakers_TD/ROADMAP.md` → P-A1. Je Nachricht ein Schritt.
 
 ---
 
@@ -42,9 +41,10 @@ Reihenfolge von Isor, Tage als Orientierung. Termine:
 `Uni/Semester_3/STUNDENPLAN.md`, Zuschnitt:
 `Projekte/Pathmakers_TD/ROADMAP.md` → M3.
 
-- [ ] Türme und Monster fertig, in dieser Reihenfolge (Isor,
-      2027-01-01). Türme samt Panel am 02.01. gebaut und im Solo
-      bestätigt; offen: die Monster.
+- [x] Türme und Monster fertig, in dieser Reihenfolge (Isor,
+      2027-01-01) — beide am 02.01. gebaut und im Solo bestätigt. Der
+      Test mit Gast läuft im Mehrspieler-Test mit; Bilder und Boss-Skills
+      später.
 - [ ] Sieg und Niederlage (~27./28.12.).
 - [ ] Mine mit pendelnden Arbeitern — gebaut am 31.12./01.01. und im
       Solo bestätigt; offen ist der Test zu zweit.

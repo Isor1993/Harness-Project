@@ -2,10 +2,7 @@
  "geld": [
   "BuildGridNetMessenger>StatsBoard",
   "BuildGridNetMessenger>TowerNetMessenger",
-  "Monster>MonsterSpawner",
   "Monster>StatsBoard",
-  "MonsterSpawner>Monster",
-  "MonsterSpawner>StatsBoard",
   "TowerNetMessenger>StatsBoard"
  ],
  "bauen": [
@@ -22,7 +19,6 @@
   "BuildGridNetMessenger>BuildGrid",
   "GameClock>MonsterSpawner",
   "MonsterSpawner>GameClock",
-  "MonsterSpawner>ResourceBoard",
   "TileView>BuildGrid",
   "TowerNetMessenger>BuildGrid",
   "TowerNetMessenger>PathConnectivity",
@@ -98,7 +94,8 @@
   "SingleTargetAttackStrategy>TowerLevelData"
  ],
  "senden": [
-  "SendStockBoard>MonsterSpawner"
+  "MonsterSpawner>MonsterCatalog",
+  "SendStockBoard>MonsterCatalog"
  ],
  "mine": [
   "MineBoard>MineDefinition",
@@ -113,12 +110,11 @@
   "MatchReferee>BuildGridNetMessenger",
   "MatchReferee>GameClock",
   "MatchReferee>MonsterSpawner",
-  "Monster>MonsterSpawner",
-  "MonsterSpawner>ResourceBoard",
+  "MonsterNetMessenger>ResourceBoard",
   "SendPanel>ResourceBoard"
  ],
  "welle-monster": [
-  "MonsterSpawner>Monster"
+  "TowerBase>WorldLabelView"
  ],
  "leben": [
   "BuildGridNetMessenger>PlayerSeatBoard",
@@ -127,7 +123,6 @@
   "GameClock>BuildGridNetMessenger",
   "GameClock>MonsterSpawner",
   "Monster>GameClock",
-  "Monster>MonsterSpawner",
   "Monster>Rig",
   "MonsterSpawner>GameClock",
   "MonsterSpawner>Monster",
@@ -154,7 +149,7 @@
   "MatchReferee>BuildGridNetMessenger",
   "MatchReferee>MonsterSpawner",
   "MatchReferee>TowerNetMessenger",
-  "Monster>MonsterSpawner",
+  "MonsterNetMessenger>MonsterSpawner",
   "MonsterSpawner>Monster",
   "TowerNetMessenger>Rig"
  ],

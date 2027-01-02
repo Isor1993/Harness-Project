@@ -207,7 +207,11 @@ Seite ←  die B1-Stand-Zeile der Its-DOT-ROADMAP nennt die URL
 ### 📍 Status · Pathmakers TD
 ```
 URL      https://claude.ai/artifact/5JZCpkKe2MVnCC9R2ScuvJ
-Stand    2027-01-02 — Sichern-Nachzug: Turm-Karte (Katalog und Umbau
+Stand    2027-01-02 (spätabends) — Sichern-Nachzug: Monster als gebaut
+         (eigene Karte, Alpha-Karte, Richtungs-Karte, Besitz-Kette),
+         nächste Schritte, Entschieden-Zeile zur Rangliste. Stunden
+         nicht angefasst. Vorher
+         2027-01-02 — Sichern-Nachzug: Turm-Karte (Katalog und Umbau
          gebaut), Ablauf bis zum Test mit einem Freund, Alpha-Karte,
          Tage- und Stunden-Kennzahl, eine Entschieden-Zeile. Nicht
          angefasst: der Rest der Seite. Vorher
@@ -423,7 +427,11 @@ Seite ←  📍 Status · Pathmakers TD (Fußzeile, seit 2026-11-04)
 ### ⚙️ System · Code-Lageplan
 ```
 URL      https://claude.ai/artifact/PnkSwSQjVTAWKasSZtB493
-Stand    2027-01-02 (nachmittags) — Sichern-Nachzug auf V 0.0046
+Stand    2027-01-02 (spätabends) — Sichern-Nachzug auf V 0.0051
+         (49dea7e): Bilder zu Geld, Senden, Welle, Monster, Turm-Schuss
+         und Sitze nach dem Monster-Umbau, heutige Beispielzahlen,
+         105 Skripte. Geprüft mit `pruefe_seite.py`: 0 Funde. Vorher
+         2027-01-02 (nachmittags) — Sichern-Nachzug auf V 0.0046
          (cdae44d): Bild „Einen Turm stellen" nach dem Turm-Umbau neu,
          98 Skripte, Zeile „Catalog" in der Muster-Tabelle. Geprüft mit
          `pruefe_seite.py`: 0 Funde. **Wird bei jedem Sichern und beim
@@ -504,7 +512,7 @@ Bauen    Projekte/Pathmakers_TD/Werkzeuge/lageplan/bauen.py (Anleitung in
          README.md daneben). Bricht ab, wenn ein Skript fehlt oder eine
          gezeichnete Linie nicht mehr im Code steht. Gepflegt wird nur
          karte.py
-Skripte  alle 95 unter Assets/Scripts (Stand 2027-01-02). Die Seite
+Skripte  alle 105 unter Assets/Scripts (Stand 2027-01-02). Die Seite
          veraltet mit jedem neuen oder umbenannten Skript und mit jeder
          neuen Abhängigkeit. Zählung vom 2026-12-30 (85 mit Editor):
          Ordner: Building 9, Diagnostic 1, Editor 5, Enums 7,
