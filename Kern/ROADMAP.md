@@ -300,6 +300,15 @@ er benutzt statt gebaut — die Testphase läuft (`PLAN.md`).
   kommt eine Prüfung in `pruefen.py`, die in den Projekt-Skripten
   TODO-Kommentare meldet, die eine Log-Zeile verlangen. Dritter Beleg
   am 2027-01-01, vierter am 2027-01-02.
+- [ ] **Sichern mit weniger Kontext** — Isors Zuruf vom 2027-01-02,
+  nachdem die halbe Session wieder voll war. Gemessen an diesem Tag,
+  Pathmakers-Session, Grenze 500.000: direkt nach dem Zusammenfassen
+  154.000, Doku-Pflicht samt Status-Seite rund 45.000, Code-Lageplan
+  samt Vorbereitung des nächsten Schritts rund 50.000. Ab sofort ohne
+  Umbau: Lageplan und Status-Seite zieht ein Agent nach, gelesen wird
+  nur, was fortgeschrieben wird. Fürs Harness-Update im März: was beim
+  Start immer geladen wird, und ob der Lageplan bei jedem Sichern oder
+  nur beim Ende dran ist (Urteil Isor).
 - [ ] **Beschluss-Suche als fester Schritt vor einem DECISIONS-Eintrag**
   — Wiederholungsfall (`STOERUNGEN.md`, 2026-12-28 nach 2026-09-01): Eine
   Empfehlung widersprach einem bestehenden Beschluss, den Claude nicht

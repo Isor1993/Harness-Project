@@ -9,7 +9,7 @@ BILDER    was auf welchem Bild steht (Kurzschrift, siehe README.md)
 SYSTEME = '''
 geld    | Geld                 | ResourceBoard IncomeClock ResourcePanel
 bauen   | Bauen                | BuildModeController BuildOrderQueue BuildGhost BuildGridNetMessenger BuildGrid TileView DefaultPathBuilder PathConnectivity RoutePlanner TilePanel BuildBarUI BuildOrderKind BuildTool CellContent
-tuerme  | Türme                | TowerNetMessenger TowerBase TowerDefinition TowerAttackStrategy AreaTargetAttackStrategy ChainAttackStrategy SingleTargetAttackStrategy TowerPanel
+tuerme  | Türme                | TowerNetMessenger TowerSpawner TowerCatalog TowerBase TowerDefinition TowerAttackStrategy AreaTargetAttackStrategy ChainAttackStrategy SingleTargetAttackStrategy TowerPanel
 senden  | Senden               | SendPanel SendMonsterCardUI SendStockBoard SendBuilding
 mine    | Mine                 | MineBoard MineBuilding MineClock MineDefinition MineNetMessenger MinerSpawner MinerView MinePanel MineCard
 welle   | Welle                | GameClock MonsterSpawner Monster WaveBoard WavePanel MonsterDefinition MonsterSkill MonsterStatusEffect SlowEffect SlowEffectDefinition StatusEffectDefinition MonsterState RoundPhase
@@ -17,7 +17,7 @@ leben   | Leben und Match-Ende | LivesBoard MatchReferee StatsBoard MatchSnapsho
 sitze   | Sitze und Felder     | PlayerSeatBoard Rig SeatState
 figur   | Figur und Kamera     | PlayerMotor PlayerSpawner ClickCommandInput ClickMarker StrategyCamera
 menue   | Menü und Lobby       | MainMenuController LoadingScreenController SceneLoader SceneBootstrap ISessionService RelaySessionService LobbyPlayer LobbyPlayerSpawner LobbyPanel LobbyPlayerRow LobbyChat HostOptionsPanel GameSettings PanelFirstSelected SelectOnHover SelectionGuard
-fenster | Fenster-Technik      | ActiveUiMode IUiMode PanelBase PanelBlockerUI IngameMenuPanelUI CardGrid DetailsView HudValueView BuildingSelector GameLog Tool_MapLayout
+fenster | Fenster-Technik      | ActiveUiMode IUiMode PanelBase PanelBlockerUI IngameMenuPanelUI CardGrid DetailsView HudValueView WorldLabelView BuildingSelector GameLog Tool_MapLayout
 '''
 
 # Skript | Rolle im Kasten (kurz) | ein Satz
@@ -39,7 +39,9 @@ BuildBarUI | Leiste unten | Die fünf Slots unten: Kachel, Turm, Abriss, Mine, S
 BuildOrderKind | enum | Sagt, ob ein Bau-Auftrag eine Kachel oder ein Turm ist.
 BuildTool | enum | Die Werkzeuge: None, Tile, Demolish, Tower.
 CellContent | enum | Inhalt einer Zelle: Empty, Tile oder Tower.
-TowerNetMessenger | prüft Turm-Anfragen | Nimmt Anfragen für Türme an, prüft sie und lässt alle PCs den Turm stellen.
+TowerNetMessenger | prüft Turm-Anfragen | Nimmt Anfragen für Türme an, prüft und bucht sie und sagt es allen PCs an.
+TowerSpawner | stellt Türme hin | Stellt Türme auf jedem PC hin, tauscht sie und nimmt sie weg.
+TowerCatalog | Liste der Turmtypen (Asset) | Alle Turm-Steckbriefe in fester Reihenfolge. Übers Netz geht nur die Nummer.
 TowerBase | ein stehender Turm | Sucht ein Ziel in Reichweite und schießt im Takt.
 TowerDefinition | Steckbrief (Asset) | Kosten, Reichweite, Schaden und Takt eines Turmtyps.
 TowerAttackStrategy | Angriff (abstrakt) | Gemeinsame Basis aller Angriffe (Strategy Pattern).
@@ -83,7 +85,7 @@ DefeatPanel | Fenster: verloren | Erscheint, wenn der eigene Spieler ausgeschied
 PlayerPanel | Anzeige oben links | Zeigt Name und Leben des eigenen Spielers.
 MatchState | enum | Running oder Finished.
 PlayerSeatBoard | wer sitzt wo | Ordnet jedem Spieler ein Feld zu und weiß, wer noch im Match ist.
-Rig | ein Spielfeld | Hält alles, was zu einem Feld gehört: Raster, Weg, Monster und Figur.
+Rig | ein Spielfeld | Hält alles, was zu einem Feld gehört: Raster, Weg, Monster, Türme und Figur.
 SeatState | enum | Zustand eines Sitzes: Empty, Active oder Eliminated.
 PlayerMotor | bewegt die Figur | Bewegt die Figur mit dem NavMeshAgent.
 PlayerSpawner | stellt die Figuren auf | Stellt beim Start jedem Spieler seine Figur auf sein Feld.
@@ -112,6 +114,7 @@ PanelBase | Basis der Fenster | Öffnen und Schließen für alle Fenster mit Log
 PanelBlockerUI | Fläche hinter Fenstern | Ein Klick neben das Fenster schließt es.
 IngameMenuPanelUI | Menü mit Escape | Escape schließt erst das offene Fenster, dann öffnet es das Menü.
 CardGrid | Bereich der Karten | Meldet, wenn die Maus den Bereich der Karten verlässt.
+WorldLabelView | Name über dem Turm | Zeigt einen Text über einem Objekt in der Welt und dreht ihn zur Kamera.
 DetailsView | Bild, Name, Text | Zeigt Bild, Name und Beschreibung im Fenster.
 HudValueView | ein Wert mit Symbol | Zeigt einen Wert an und kennt kein Board.
 BuildingSelector | Klick auf Gebäude | Öffnet das passende Fenster, wenn man ein eigenes Gebäude anklickt.
@@ -212,34 +215,42 @@ S Route | Für jedes Monster entsteht eine Liste von Wegpunkten. | route=1 dist=
 V PathConnectivity._distanceField=29, 28, 27 …
 
 == tuerme | tuerme | Einen Turm stellen
-. Wie bei der Kachel: Die Figur läuft hin, der Host prüft, alle stellen.
-PC: BuildModeController BuildOrderQueue TowerPanel TowerBase BuildGrid
-HOST: TowerNetMessenger TowerDefinition PathConnectivity ResourceBoard StatsBoard
-F TowerNetMessenger: _spawnedTowers=Türme je Feld; _refundPercent=Erstattung
-F TowerDefinition: _goldCost=Preis
+. Die Figur läuft hin, der Host prüft, auf jedem PC stellt der TowerSpawner den Turm hin.
+PC: BuildModeController BuildOrderQueue TowerPanel TowerSpawner TowerBase Rig BuildGrid WorldLabelView
+HOST: TowerNetMessenger TowerCatalog TowerDefinition PathConnectivity ResourceBoard StatsBoard
+F TowerNetMessenger: _refundPercent=Erstattung
+F TowerCatalog: _towerDefinitions=Steckbriefe
+F TowerDefinition: _goldCost=Preis; _displayName=Name
 F ResourceBoard: Gold=Gold
+F Rig: _spawnedTowers=Türme je Zelle
 F BuildGrid: _grid=Zelle
 L auf: BuildModeController a BuildOrderQueue EnqueueOrder()
 L rpc: BuildOrderQueue a TowerNetMessenger RequestPlaceTowerRpc()
 L weg: TowerNetMessenger l PathConnectivity IsPathValid()
+L kat: TowerNetMessenger l TowerCatalog GetVillager()
 L preis: TowerNetMessenger l TowerDefinition GoldCost
 L geld: TowerNetMessenger a ResourceBoard TryPayGold(), AddGold()
 L stat: TowerNetMessenger a StatsBoard AddTowerBuilt()
-L grid: TowerNetMessenger a BuildGrid SetContent()
-L init: TowerNetMessenger a TowerBase Initialize()
+L stell: TowerNetMessenger a TowerSpawner PlaceTower(), RemoveTower()
+L typ: TowerSpawner l TowerCatalog GetDefinition()
+L init: TowerSpawner a TowerBase Initialize()
+L name: TowerBase a WorldLabelView Show()
+L merk: TowerSpawner a Rig RegisterTower(), UnregisterTower()
+L grid: TowerSpawner a BuildGrid SetContent()
+L wo: TowerNetMessenger l Rig GetTower()
 L mark: BuildModeController a TowerBase SetDemolishMark()
 L ab: BuildModeController a TowerNetMessenger RequestRemoveTowerRpc()
 L open: BuildModeController a TowerPanel OpenForTower()
 L ab2: TowerPanel a TowerNetMessenger RequestRemoveTowerRpc()
 S Auftrag | Klick auf eine freie Zelle. Die Figur läuft hin und fragt an. | auf=1 rpc=2
-S Host prüft | Ist der Weg gültig? Reicht das Gold? Beispiel: Der Turm kostet 50. | weg=1 preis=2 geld=3@0 stat=4
+S Host prüft | Ist der Weg gültig? Reicht das Gold? Gebaut wird immer zuerst der Villager, er kostet 50. | weg=1 kat=2 preis=3 geld=4@0 stat=5
 V TowerDefinition._goldCost=50; ResourceBoard.Gold=1000 → 950
-S Alle stellen | AnnouncePlaceTowerRpc() läuft auf jedem PC. Jeder stellt seinen eigenen Turm hin. | grid=1 init=2
-V BuildGrid._grid=Empty → Tower; TowerNetMessenger._spawnedTowers=+1
-S Werkzeug Abriss | Der Turm unter der Maus wird gefärbt. Ein Klick reißt ihn ab, 70 Prozent kommen zurück. | mark=1 ab=2 geld=3@1 grid=4
-V TowerNetMessenger._refundPercent=0,7; ResourceBoard.Gold=950 → 985; BuildGrid._grid=Tower → Empty
-S Fenster | Oder: Turm anklicken und im Fenster abreißen. | open=1 ab2=2 geld=3@1 grid=4
-V TowerNetMessenger._refundPercent=0,7; ResourceBoard.Gold=950 → 985; BuildGrid._grid=Tower → Empty
+S Alle stellen | AnnouncePlaceTowerRpc() läuft auf jedem PC. Der TowerSpawner stellt den Turm hin, das Rig merkt ihn sich. | stell=1@0 typ=2 init=3 name=4 merk=5@0 grid=6
+V Rig._spawnedTowers=+1; BuildGrid._grid=Empty → Tower; TowerDefinition._displayName=Villager
+S Werkzeug Abriss | Der Turm unter der Maus wird gefärbt. Ein Klick reißt ihn ab, 70 Prozent seines Preises kommen zurück. | mark=1 ab=2 wo=3 geld=4@1 stell=5@1 merk=6@1 grid=7
+V TowerNetMessenger._refundPercent=0,7; ResourceBoard.Gold=950 → 985; Rig._spawnedTowers=−1; BuildGrid._grid=Tower → Empty
+S Fenster | Oder: Turm anklicken und im Fenster abreißen. | open=1 ab2=2 wo=3 geld=4@1 stell=5@1 merk=6@1 grid=7
+V TowerNetMessenger._refundPercent=0,7; ResourceBoard.Gold=950 → 985; Rig._spawnedTowers=−1; BuildGrid._grid=Tower → Empty
 
 == tuerme-angriff | tuerme | Ein Turm schießt
 . Der Turm wählt das Ziel. Wie er trifft, sagt seine Strategie (Strategy Pattern).
@@ -425,7 +436,7 @@ S Leben verlieren | Ein Monster kommt durch. Das Board meldet es an zwei Zuhöre
 V LivesBoard._playerLives=1 → 0
 S Ausscheiden | Bei 0 Leben ist der Sitz raus. Platz und Runde werden notiert. Beispiel: zwei Spieler, Runde 4. | raus=1 runde=2
 V PlayerSeatBoard._seatStates=Active → Eliminated; GameClock._roundNumber=4; MatchReferee._seatResults=Platz 2, Runde 4
-S Feld räumen | Alles auf dem Feld verschwindet, in dieser Reihenfolge. | pool=1 mon=2 turm=3 kach=4
+S Feld räumen | Alles auf dem Feld verschwindet, in dieser Reihenfolge. Die Türme mit einer einzigen Nachricht. | pool=1 mon=2 turm=3 kach=4
 S Fenster | Nur wenn das Match weiterläuft, erscheint das DefeatPanel. | ev3=1 frag=2
 V PlayerSeatBoard._seatStates=Eliminated; MatchReferee._matchState=Running
 
@@ -630,6 +641,7 @@ Anfragen an den Host | NetMessenger | Ordner des Systems | MineNetMessenger | Pr
 Zahlen je Spieler | Board | GameState oder Ordner des Systems | MineBoard | Hält Werte. Nur der Host schreibt. Meldet mit einem Event.
 Etwas mit Zeit | Clock | wie das Board | MineClock | Schaut auf die Uhr und ruft das Board.
 Nur Anzeige | View | HUD | HudValueView | Zeigt, was es bekommt. Kennt kein Board.
+Liste aller Typen | Catalog | Ordner des Systems | TowerCatalog | Asset mit allen Steckbriefen. Der Platz in der Liste ist die Nummer fürs Netz.
 Feste Werte eines Typs | Definition | Ordner des Systems | MineDefinition | Asset (ScriptableObject). Ändert sich im Match nie.
 Figuren erzeugen | Spawner | Ordner des Systems | MinerSpawner | Stellt Objekte in die Welt.
 '''

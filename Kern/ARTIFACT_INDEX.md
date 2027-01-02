@@ -423,7 +423,14 @@ Seite ←  📍 Status · Pathmakers TD (Fußzeile, seit 2026-11-04)
 ### ⚙️ System · Code-Lageplan
 ```
 URL      https://claude.ai/artifact/PnkSwSQjVTAWKasSZtB493
-Stand    2027-01-02 — Neubau als echtes Diagramm (Isors Rückmeldung vom
+Stand    2027-01-02 (nachmittags) — Sichern-Nachzug auf V 0.0046
+         (cdae44d): Bild „Einen Turm stellen" nach dem Turm-Umbau neu,
+         98 Skripte, Zeile „Catalog" in der Muster-Tabelle. Geprüft mit
+         `pruefe_seite.py`: 0 Funde. **Wird bei jedem Sichern und beim
+         Ende der Schicht nachgezogen** (Isors Zuruf vom 2027-01-02):
+         `bauen.py` in `Projekte/Pathmakers_TD/Werkzeuge/lageplan`.
+         Vorher
+         2027-01-02 — Neubau als echtes Diagramm (Isors Rückmeldung vom
          31.12. damit umgesetzt): „Das Ganze" mit 11 Systemen als Kästen,
          verbunden mit Methoden am Pfeil. Ein Tipp öffnet das System von
          innen (18 Bilder): Klassen mit ihren Feldern, Zonen JEDER PC und

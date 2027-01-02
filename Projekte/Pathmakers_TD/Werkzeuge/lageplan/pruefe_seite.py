@@ -2,6 +2,7 @@
 
     python pruefe_seite.py            Klicks und Messung bei 1400, 720 und 390 px
     python pruefe_seite.py --bilder   dazu Bildschirmfotos nach _bilder/
+    python pruefe_seite.py --breite=720   nur eine Breite; drei Laeufe koennen gleichzeitig laufen
 """
 import base64
 import json
@@ -133,15 +134,18 @@ return{aus:[...new Set(aus)],klein}})()'''
 def main():
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     fotos = '--bilder' in sys.argv
+    nur = [int(a.split('=')[1]) for a in sys.argv if a.startswith('--breite=')]
+    breiten = nur or [1400, 720, 390]
+    port = PORT + (nur[0] if nur else 0)
     prof = tempfile.mkdtemp(prefix='_profil', dir=HIER)
     seite = 'file:///' + os.path.join(HIER, 'index.html').replace('\\', '/').replace(' ', '%20')
-    pr = subprocess.Popen([EDGE, '--headless=new', '--no-first-run', '--disable-extensions', '--disable-background-networking', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-features=CalculateNativeWinOcclusion', f'--remote-debugging-port={PORT}', f'--user-data-dir={prof}', 'about:blank'],
+    pr = subprocess.Popen([EDGE, '--headless=new', '--no-first-run', '--disable-extensions', '--disable-background-networking', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-features=CalculateNativeWinOcclusion', f'--remote-debugging-port={port}', f'--user-data-dir={prof}', 'about:blank'],
                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     funde, klicks, wenigste = [], 0, {}
     try:
         for _ in range(60):
             try:
-                l = json.load(urllib.request.urlopen(f'http://127.0.0.1:{PORT}/json'))
+                l = json.load(urllib.request.urlopen(f'http://127.0.0.1:{port}/json'))
                 ziel = [q for q in l if q['type'] == 'page']
                 if ziel:
                     break
@@ -151,7 +155,7 @@ def main():
         t = Tab(ziel[0]['webSocketDebuggerUrl'])
         for d in ('Page', 'Runtime', 'Log'):
             t.ruf(d + '.enable')
-        for w in (1400, 720, 390):
+        for w in breiten:
             t.breite(w)
             t.ruf('Page.navigate', url='about:blank')
             t.ruf('Page.navigate', url=seite)
@@ -218,7 +222,7 @@ def main():
             soll('mine', 'Direktlink')
         # ohne Skript
         t.ruf('Emulation.setScriptExecutionDisabled', value=True)
-        for w in (1400, 720, 390):
+        for w in breiten:
             t.breite(w)
             t.ruf('Page.navigate', url='about:blank')
             t.ruf('Page.navigate', url=seite)

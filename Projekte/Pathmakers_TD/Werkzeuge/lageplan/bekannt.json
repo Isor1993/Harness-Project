@@ -31,12 +31,19 @@
  "tuerme": [
   "BuildModeController>BuildGrid",
   "BuildModeController>ResourceBoard",
+  "BuildModeController>Rig",
+  "BuildModeController>TowerCatalog",
   "BuildModeController>TowerDefinition",
   "BuildOrderQueue>BuildGrid",
+  "BuildOrderQueue>Rig",
+  "BuildOrderQueue>TowerCatalog",
   "BuildOrderQueue>TowerDefinition",
   "PathConnectivity>BuildGrid",
   "ResourceBoard>StatsBoard",
-  "TowerBase>TowerDefinition"
+  "TowerBase>TowerDefinition",
+  "TowerNetMessenger>BuildGrid",
+  "TowerNetMessenger>TowerBase",
+  "TowerSpawner>TowerDefinition"
  ],
  "tuerme-angriff": [
   "AreaTargetAttackStrategy>Monster",

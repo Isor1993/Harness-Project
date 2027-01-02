@@ -2325,3 +2325,17 @@ vor der Ansage nicht die Datei auf der Platte gelesen.
 Sprachsitzung, Wiederholungsfall"
 **Stand:** offen — Urteilsfrage für das Harness-Update im März 2027, wie
 am 2026-12-30. Ab dem Messenger-Umbau kam eine Stelle je Nachricht.
+
+### 2027-01-02 — Code-Lageplan beim Sichern nicht nachgezogen, Wiederholungsfall
+
+**Was:** Beim Sichern zog Claude nur die Status-Seite nach. Isor fiel
+auf, dass der Code-Lageplan fehlte; er zeigte noch den Stand vor dem
+Turm-Umbau. Danach am selben Nachmittag nachgezogen.
+**Ursache:** Der Lageplan trug im `ARTIFACT_INDEX.md` keine Zusage „bei
+jedem Sichern", also deckte ihn der Tafel-Nachzug nicht ab.
+**Regel:** Tafel-Nachzug vorhanden, deckte diese Seite nicht ab.
+**Wiederholung:** 2027-01-01 — „Status-Seiten beim Sichern nur halb
+nachgezogen, Wiederholungsfall"
+**Stand:** offen — die Zusage steht seit heute im Verzeichnis; die
+Prüfung dazu steht in `ROADMAP.md` (Kern), „Pflege-Fälligkeiten als
+Hinweis in `pruefen.py`".
