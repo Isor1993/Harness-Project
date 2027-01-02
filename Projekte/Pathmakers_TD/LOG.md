@@ -1014,3 +1014,15 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   ungeprüft. Bilder von Türmen und Skills fehlen.
   Gemessene Zeit (Grindstone, ab 18:07): 2 h 04; am Tag 6 h 50 in drei
   Slices.
+- 2027-01-02 — Monster-Umbau fertig (P-A1; V 0.0049 und V 0.0050). 16
+  Monster mit Namen, Beschreibung, eigenen Werten und eigenem Prefab,
+  Name über dem Monster, `MonsterCatalog` und `MonsterNetMessenger`,
+  Startwerte 20 Leben und 300 Gold, Datenblätter nach Art in Ordner
+  sortiert. Getippt von Isor: Prefab-Feld und Spawner-Umstellung, 14 von
+  15 TODOs des Umbaus; Claude: Werte, Texte, Gerüste, Prefabs per
+  Werkzeug, Korrekturen nach der Durchsicht, Testfenster.
+  Der erste Lauf des Prefab-Werkzeugs gab allen 16 Prefabs nur zwei
+  Netzwerk-Kennungen; beim Nachprüfen der Dateien gefunden und behoben,
+  bevor damit gespielt wurde.
+  Von Isor im Solo bestätigt, GameLog ohne Warnung. Im Kampf gesehen
+  wurden nur wenige Typen. Mit Gast ungeprüft. Zeit nicht gemeldet.

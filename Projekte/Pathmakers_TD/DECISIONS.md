@@ -4416,3 +4416,60 @@ Effekt zeigt. Das Geisterbild ließ sich per Rechtsklick nicht weglegen.
 Verworfen: eine feste Skill-Zeile unter den Werten (Vorschlag von
 Claude).
 Entschieden von Isor; die gemeinsame Basisklasse kommt von Claude.
+
+## 2027-01-02 — Monster: Rangliste von 1 bis 16 und die Werte dazu
+
+Was: Die 16 Monster stehen in einer festen Rangliste vom schwächsten zum
+stärksten: Slime, Goblin, Mushroom, Pumpkin, Stone Golem, Dryad, Ghost,
+Eyeball, Yeti, Spider, Mimic, Orc, dann die Bosse Slime King, Frost
+Goblin, Lich Lord, Orc Warlord. Preis, Stärke und Einkommen richten sich
+nach der Rangliste, alle Bosse liegen also über dem Orc.
+Fürs gleiche Gold bringt jede Stufe etwas mehr Einkommen als die vorige
+(16 % vom Preis beim Slime bis 23 % beim Orc Warlord). Goblin, Ghost und
+Spider sind schnell (Tempo 3), Slime, Stone Golem, Yeti und Orc Warlord
+zäh und dafür langsam (Tempo 1,5), die übrigen laufen mit 2. Stärke
+heißt Leben mal Tempo, denn ein schnelles Monster steht kürzer in der
+Reichweite. Kopfgeld ist ein Fünftel vom Preis. Ein Boss kostet am
+Kristall 2 Leben. Startwerte: 20 Leben, 300 Gold.
+Löst das Einheitstempo und die Formel-Werte aus „2026-11-22 —
+Monster-Platzhalter" ab, ebenso „Werte aus der KI-Spielwiese" (2026-12-30)
+für die Monster: Dort machen die Türme viel weniger Schaden.
+Warum: Der Spieler soll immer motiviert sein, das teurere Monster zu
+kaufen (Isor). Bei gleichem Tempo waren alle zwölf dasselbe Monster in
+zwölf Größen. Bei 80 bis 100 % Kopfgeld bekam der Gegner fast alles
+zurück, das GDD nennt ein Fünftel.
+Verworfen: Bosse nach altem Preis zwischen den normalen · mehr Leben ohne
+langsameres Tempo (fürs gleiche Gold einfach besser) · 5 und 10 Leben
+Abzug beim Boss.
+Offen: Namen und Arten hängen an den Assets, die es am Ende gibt · wie
+lange eine Partie damit dauert, zeigt erst der Test · normale Monster
+dürfen einen Skill haben, müssen aber nicht; Boss-Skills kommen später.
+Rangliste, Einkommens-Regel, wer schnell und wer zäh ist, und der
+Boss-Abzug sind von Isor; die Zahlen, das langsame Tempo und das
+Kopfgeld hat Claude vorgeschlagen. Die Werte trug Claude ein, das
+Kopfgeld hat Isor nicht einzeln bestätigt.
+
+## 2027-01-02 — Monster: Katalog, Messenger und je Typ ein Prefab
+
+Was: Die Monster sind jetzt verteilt wie die Türme. `MonsterCatalog`
+(ScriptableObject) kennt die 16 Typen in der Reihenfolge der Rangliste.
+`MonsterNetMessenger` nimmt die Sende-Anfrage an, prüft Sitz, Vorrat und
+Gold und bucht. `MonsterSpawner` behält die Sende-Pools, lässt die Welle
+los und stellt die Monster aufs Feld; `AddToSendPool` ist die Tür dafür.
+Jeder Typ hat ein eigenes Prefab als Variante von `P_MonsterBase`, das
+Datenblatt zeigt darauf. Über jedem Monster steht sein Name, wie bei den
+Türmen (Platzhalter bis zu den echten Figuren).
+Jede Art von Datenblatt bekommt ihren eigenen Ordner unter `SO_Settings`,
+verschiedene Arten werden nicht gemischt; der Katalog liegt eine Ebene
+über seinen Datenblättern.
+Warum: Der Spawner trug drei Aufgaben. Mit eigenen Prefabs lassen sich
+die Figuren später einzeln tauschen; was für alle gilt, steht einmal in
+der Basis.
+Verworfen: 16 unabhängige Prefabs (jede gemeinsame Änderung sechzehnmal).
+Fallstrick: Eine Variante mit `NetworkObject` darf nie in der offenen
+Szene gebaut werden. Netcode markiert sie dort als von Hand platziert,
+und alle teilen sich dieselbe Netzwerk-Kennung. Im Solo fällt das nicht
+auf. Gebaut wird in einer Preview-Szene, geprüft wird die Kennung in der
+Datei.
+Je Typ ein Prefab und je Art ein Ordner sind Isors Vorschläge, die
+Varianten kommen von Claude, von Isor bestätigt.

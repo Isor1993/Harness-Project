@@ -459,3 +459,20 @@ nicht. Werte sind Testwerte.
   unlesbar waren und die Vorschau nach dem Klick stehen blieb.
 - Eine gemeinsame Basisklasse für Angriff und Effekt machte die
   Skill-Slots einfach: Der Slot fragt nicht, was er zeigt.
+
+## P-A1 · Monster für die Alpha (2027-01-02)
+
+**Zeiten** (Grindstone): noch nicht gemeldet, Abend ab etwa 20:18.
+
+**Gebautes:** 16 Monster mit Namen, Beschreibung und eigenen Werten ·
+Rangliste mit steigendem Einkommen je Gold · schnelle und zähe Typen ·
+je Typ ein Prefab als Variante einer Basis · Katalog und Messenger wie
+bei den Türmen · Name über dem Monster · Startwerte 20 Leben, 300 Gold.
+Im Solo geprüft, mit Gast noch nicht. Bilder und Boss-Skills fehlen.
+
+**Erkenntnisse:**
+- Leben allein sagt nichts über die Stärke: Ein schnelles Monster steht
+  kürzer in der Reichweite. Verglichen wird Leben mal Tempo.
+- Die „fertig"-Meldung eines Werkzeugs reicht nicht. Die Prefabs sahen
+  richtig aus und teilten sich trotzdem zwei Netzwerk-Kennungen; erst
+  der Blick in die Dateien zeigte es.

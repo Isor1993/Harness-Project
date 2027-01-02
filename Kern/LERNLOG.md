@@ -4442,3 +4442,17 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   `ToString` auf das Objekt statt auf die Zahl · Ergebnis gebaut, aber
   nicht zurückgegeben · angeklickte Karte mit dem stehenden Turm
   verwechselt. Die letzten Stellen gab Isor müde an Claude ab.
+- 2027-01-02 · Pathmakers TD, Monster-Werte, Prefabs, Katalog und
+  Messenger — **Selbst:** Regel fürs Einkommen hergeleitet (fürs gleiche
+  Gold bringt jede Stufe etwas mehr) · je Monster ein Prefab und je
+  Datenblatt-Art ein Ordner vorgeschlagen · gemerkt, dass der Umbau wie
+  bei den Türmen noch fehlt · Prefab aus dem Datenblatt geholt, alle
+  vier TODOs richtig · 14 von 15 TODOs des Umbaus am Stück, Umzug der
+  Anfrage in den `MonsterNetMessenger` auf Anhieb richtig · fehlende
+  Ausrufezeichen und das fehlende Katalog-Feld im `Monster` selbst
+  benannt. **Hilfe:** Prefab Variants (neu) · wozu `AddToSendPool` da
+  ist · TODO 15 und die Korrekturen schrieb Claude auf Zuruf.
+  **Fehlerbild:** Grenzen in `TryGetDefinition` umgedreht und mit „oder"
+  verbunden · Platz in der Liste statt der Typ-Nummer übergeben · `!`
+  vor TryGet dreimal vergessen · `return` in der Schleife statt
+  `continue`.

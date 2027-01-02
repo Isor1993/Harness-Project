@@ -696,6 +696,11 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   markiert); Referenzen WMW und Legion TD; Monster-Route bewusst
   nicht. Design-Frage für die Alpha. Dazu offen: konkrete
   MonsterSkill-Verhalten, echte Monster-Namen, Send-UI für 16 Typen.
+  **Idee für später, genauer (Isor, 2027-01-02):** Der Ghost, oder
+  Monster dieser Art, ist vielleicht unsichtbar. Ein spezieller Turm,
+  ein Turm-Upgrade oder eine Kachel macht solche Monster in ihrer
+  Reichweite automatisch sichtbar, und zwar für alle. Nicht für die
+  Alpha eingeplant.
   **Stand 2026-12-10:** Block 6 (Türme) noch nicht gestartet; er
   läuft als Solo-Experiment — Isor baut, Claude plant visuell und
   hilft gestuft auf Zuruf (DECISIONS → „2026-12-07 — Block 6 im
@@ -1027,8 +1032,26 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   Turm-Befunde A2, M7, L5, L6 und N9 (V 0.0048). **Damit ist Schritt 2
   gebaut.** Offen an den Türmen: echte Werte (Monster-Runde), Bilder von
   Türmen und Skills, der Test mit Gast.
-  **Als Nächstes die Monster** samt Boss-Skills (Merkposten unten);
-  offene Frage an Isor: Wodurch unterscheiden sie sich?
+  **Die Monster sind umgebaut** (2027-01-02, V 0.0050, im Solo
+  bestätigt): Werte, Texte, Prefabs, Katalog und Messenger (DECISIONS
+  2027-01-02). Offen: Bilder (der Pumpkin zeigt ein Häkchen), Boss-Skills
+  für später, der Test mit Gast.
+  **Kommentar-Durchsicht läuft (Isor, 2027-01-02, abends):** Alle 105
+  Skripte werden geprüft: Stimmen die Kommentare noch, und welche
+  Zwischenkommentare können weg? Sie lesen sich wie von einer KI, bleiben
+  soll nur, was man wirklich braucht; Summaries bleiben, werden aber
+  geprüft. Vier Agenten lesen und legen ihre Vorschläge als
+  `comments_A.json` bis `comments_D.json` in Claudes Session-Ordner ab.
+  Geändert ist noch nichts. Danach: am Code gegenprüfen, einbauen,
+  nachweisen, dass sich nur Kommentare geändert haben, kompilieren,
+  kurzer Solo-Test, Commit. Fehlen die Dateien, neu prüfen lassen.
+  **Vor dem Build für So 03.01., offen aus dem Gutachten vom
+  2027-01-01 (Claudes Reihenfolge, von Isor noch nicht bestätigt):**
+  Probe-Build · K1 „Play Alone" nach Online-Match · K2 Host geht, Gast
+  hängt · M3 Nachzügler sperren · M1 erste Bauphase länger · L1 Fehler
+  ins GameLog · L10 Maus-Regler ausblenden · Vorrat füllt alle 3 statt
+  5 s nach (Testwert) · Einmal-Werkzeug aus `Assets/Editor` nehmen.
+  Der letzte Build ist V0.0.005 vom 27.11.2026.
   **Ablauf bis zum Test (Isor, 2027-01-02):** erst alles fertig bauen,
   dann Probe-Build, Fehler suchen, beheben und refactoren, polieren
   wenn Zeit ist, dann Test übers Internet mit einem Freund am
@@ -1060,7 +1083,8 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   2027-01-02 gebaut. Das Panel ebenso (V 0.0048). Die
   Schätzung dazu war 7 bis 9 h statt 10 bis 12 h, geeicht an den
   Käufen und am Panel der Mine.
-  **Monster ausarbeiten (Merkposten Isor, 2027-01-01):** Alle 16
+  **Monster ausarbeiten (Merkposten Isor, 2027-01-01; bis auf Bilder
+  und Boss-Skills erledigt am 2027-01-02):** Alle 16
   Steckbriefe sind da und sendbar, mit Leben, Preis, Einkommen und
   Kopfgeld nach Formel. Es fehlen: Namen und Beschreibungen (vier Namen,
   nur Testtexte) · Bilder (eines da) · die Unterschiede, denn alle
@@ -1131,14 +1155,17 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   „Level" · Auswählen und Train richtig oder lieber ein Klick · fehlt
   an den Diamanten eine Füllung bis zur nächsten Lieferung, wie beim
   Income (in der Alpha weggelassen, Isor 2027-01-01) · Balancing (Klassen zu
-  stark oder zu schwach, Preise).
+  stark oder zu schwach, Preise) · Reihenfolge der 16 Monster:
+  Alle auflisten, die Tester geben jedem eine Nummer, vom niedrigsten
+  bis zum höchsten (Isor, 2027-01-02).
   **GDD-Update-Merkposten:** Sell beim Villager · Train-Knopf · Leben
   nach links · Wellen-Balken statt Phasen-Feld samt neuem Wert
   Wellen-Leben · Einkommen mit Ladebalken · sechs Slots statt fünf ·
   Arbeiter-Anzeige · Tab-Statistik (gegebenenfalls zu den
   Erweiterungen) · HUD-Abbildung neu · Audio in der Alpha nur als
   Code-Anschluss · „Plan gegen Wirklichkeit" mit den gemessenen
-  Stunden.
+  Stunden · ein Boss kostet am Kristall 2 Leben (Isor, 2027-01-02;
+  das GDD nennt für jedes Monster eins).
   **Vorarbeit Assets:** die KI-Spielwiese nach ihren geladenen
   Assets fragen (Name, Quelle, Lizenz, Ablageort), Einträge in
   `ASSETS.md`.

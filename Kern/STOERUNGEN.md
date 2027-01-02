@@ -2379,3 +2379,28 @@ und nicht nachgefragt.
 Beschluss.
 **Stand:** offen — Urteilsfrage für das Harness-Update im März 2027. Der
 Code ist zurückgebaut.
+
+### 2027-01-02 — Mehrere Schritte auf einmal in der Sprachsitzung, Wiederholungsfall
+
+**Was:** Für die Monster-Prefabs kamen vier TODOs, der Folgeklick und der
+Plan danach in einer Nachricht. Isor: „Nein, nein, wir haben gesagt Step
+für Step. Hör auf, wieder viele zu machen." Später wollte er alle 15
+TODOs des Umbaus auf einmal, das war sein eigener Zuruf.
+**Ursache:** Die Nachricht sollte Zeit sparen und lief an der Regel
+vorbei.
+**Regel:** Vorhanden (Step für Step), nicht gegriffen.
+**Wiederholung:** 2027-01-02 — „Mehrere Schritte auf einmal in der
+Sprachsitzung".
+**Stand:** offen — als Prüfung, Hook oder fester Befehls-Schritt lässt
+es sich nicht fassen; Urteilsfrage für das Harness-Update im März 2027.
+
+### 2027-01-02 — Fertig gemeldet, obwohl ein beschlossener Umbau fehlte
+
+**Was:** Claude nannte das Monstersystem nach Werten und Prefabs fertig.
+Der `MonsterCatalog` nach dem Muster der Türme war am selben Tag
+beschlossen und fehlte noch. Isor merkte es.
+**Ursache:** Der Beschluss stand im Eintrag zu den Türmen. Gesucht hatte
+Claude nur nach Überschriften mit „Monster".
+**Regel:** Fehlte.
+**Wiederholung:** keine gefunden.
+**Stand:** offen — Umbau am selben Abend nachgeholt.
