@@ -4399,3 +4399,19 @@ wurde, was die Chroniken ohnehin trugen. Ab hier wird laufend geführt.*
   Reihenfolge der Stellen. **Fehlerbild:** Antwort von `IsCleared`
   abgefragt, aber nicht zurückgegeben (`return false` blieb stehen), wie
   am selben Tag bei `return 0f`.
+- 2027-01-02 · Pathmakers TD, Turm-Katalog, Spawner und Messenger —
+  **Selbst:** den `TowerSpawner` als eigene Klasse vorgeschlagen und
+  dass Türme aufs Rig des Spielers gehören · „Picture" statt „Icon" als
+  treffenderen Namen gewählt · `GetDefinition` mit Katalog-Grenzen
+  geschrieben · vier von fünf Messenger-Stellen auf Anhieb richtig,
+  darunter die Rückerstattung über Rig, Turm und Steckbrief · beim
+  letzten TODO selbst gespürt, dass etwas nicht stimmt · fehlende
+  Klammer selbst bemerkt · Namen über den Türmen als Platzhalter
+  vorgeschlagen und den Weg über den Steckbrief gleich mitgedacht.
+  **Hilfe:** Parent beim `Instantiate` (neu, erst am eigenen Code
+  verstanden) · wie man über den Katalog an den Villager kommt · dass
+  ein Announce-Rpc schon auf jedem PC läuft und nur noch den Spawner
+  ruft. **Fehlerbild:** Grenze `<= 0` schloss Nummer 0 aus, obere Grenze
+  fehlte · Dictionary ohne `new` · `Destroy` auf die Komponente statt
+  aufs `gameObject` · Null-Prüfung und Grid-Zelle vergessen · aus einer
+  Nachricht an alle heraus wieder Nachrichten verschickt.

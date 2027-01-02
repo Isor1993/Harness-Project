@@ -963,3 +963,22 @@ Format: `- JJJJ-MM-TT — Ereignis.` Ein bis drei Zeilen je Eintrag.
   lehnt dann ab.
   Gemessene Zeit seit 18:30 (Grindstone, bis 20:11, oben links, oben
   Mitte und Kachel-Sperre): 1 h 40; am Tag bisher 5 h 52 in drei Slices.
+- 2027-01-02 — Turm-Umbau fertig (P-A1, Schritt 2, erster Teil; noch
+  nicht committet). Neu: `TowerCatalog` mit fünf Steckbriefen,
+  `TowerSpawner`, das Turm-Verzeichnis im `Rig` und `WorldLabelView`
+  (Name über dem Turm, Platzhalter bis zu den echten Figuren, Isors
+  Idee). Der `TowerNetMessenger` prüft, bucht und sagt nur noch an;
+  ein ausgeschiedenes Feld räumt er mit einer Nachricht. Getippt von
+  Isor: Katalog, Felder der Steckbriefe, `TowerSpawner`,
+  `Rig`-Verzeichnis, Umbau des Messengers, Label-Zeilen. Claude:
+  Gerüste, Umstellung von `BuildModeController` und `BuildOrderQueue`
+  auf den Katalog, Prefabs und Testwerte der fünf Typen, drei
+  Einmal-Werkzeuge.
+  Im Solo von Isor bestätigt: Bauen, Abreißen mit Geld zurück, auf
+  derselben Zelle neu bauen, Namen lesbar. Das GameLog zeigt keine
+  Warnung, hat für gelungenes Bauen und Abreißen aber auch keine Zeile.
+  Nicht geprüft: mit Gast, das Räumen eines ausgeschiedenen Feldes, und
+  die vier Klassen, denn bauen lässt sich bisher nur der Villager.
+  Einmal-Werkzeuge liegen ab heute im IsorBackup; im Projekt bleibt das
+  Testfenster und jeweils das letzte (Isor).
+  Gemessene Zeit (Grindstone, 12:47 bis 15:11): 2 h 24.

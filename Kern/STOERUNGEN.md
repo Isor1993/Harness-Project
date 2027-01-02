@@ -2283,3 +2283,45 @@ ausgefallen"
 **Stand:** offen — beide Seiten am selben Abend nachgezogen; das
 Gegenmittel steht als Prüfung in `ROADMAP.md` (Kern), „Pflege-Fälligkeiten
 als Hinweis in `pruefen.py`".
+
+### 2027-01-02 — Typ und Modus nicht erfragt, Wiederholungsfall
+
+**Was:** Isor startete per Sprach-Anruf mit „Wir starten den Harness".
+Claude stieg gleich in die Türme ein. Typ, Modus, Regler und
+Session-Titel fehlten, bis Isor bremste: „Halt, halt, halt, du hast
+nicht den Harness gestartet." Danach nachgeholt und bestätigt.
+**Ursache:** Wie zuvor: Die Frage hängt an keinem Schritt, der sie
+erzwingt.
+**Regel:** Vorhanden (`Kern/WORKFLOW.md` → „Typ, Modus und Regler"),
+übergangen.
+**Wiederholung:** 2026-12-30 — „Typ und Modus nicht erfragt,
+Wiederholungsfall"
+**Stand:** offen — dieselben Punkte in `Kern/ROADMAP.md` wie am
+2026-12-17.
+
+### 2027-01-02 — Log-Zeile wieder als Aufgabe an Isor gegeben, Wiederholungsfall
+
+**Was:** Beim Turm-Katalog verlangte Claude von Isor eine Log-Zeile.
+Isor: „Alle Gamelog Sachen sind deine Sachen."
+**Ursache:** Wie am 2027-01-01: Die Regel stand im
+Sitzungs-Gedächtnis und wurde beim Schreiben der Aufgabe nicht geprüft.
+**Regel:** Vorhanden, nicht gegriffen.
+**Wiederholung:** 2027-01-01 — „Log-Zeile wieder als Aufgabe an Isor
+gegeben, Wiederholungsfall"
+**Stand:** offen — Gegenmittel steht als Prüfung in `ROADMAP.md`
+(Kern), beim Punkt vom 2026-12-28; vierter Beleg.
+
+### 2027-01-02 — Mehrere Schritte auf einmal in der Sprachsitzung, Wiederholungsfall
+
+**Was:** Beim Review des `TowerSpawner` nannte Claude mehrere Fehler in
+einer Nachricht und verlangte dazu einen Schritt, den Isor schon getan
+hatte („Habe ich doch schon gemacht. Du guckst dir doch an."). Isor
+legte den Ablauf danach fest: nur die Anzahl nennen, dann eine Stelle,
+dann auf sein „fertig" warten.
+**Ursache:** Mehrere Korrekturen in einer Nachricht geschrieben, und
+vor der Ansage nicht die Datei auf der Platte gelesen.
+**Regel:** Vorhanden (Step für Step), nicht gegriffen.
+**Wiederholung:** 2026-12-31 — „Mehrere Schritte auf einmal in der
+Sprachsitzung, Wiederholungsfall"
+**Stand:** offen — Urteilsfrage für das Harness-Update im März 2027, wie
+am 2026-12-30. Ab dem Messenger-Umbau kam eine Stelle je Nachricht.

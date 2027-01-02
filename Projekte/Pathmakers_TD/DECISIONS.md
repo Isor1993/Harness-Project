@@ -4327,3 +4327,31 @@ Hand nehmen (reißt mitten aus dem Bauen).
 Offen: Isor findet die Anzeige noch nicht schön und ersetzt sie, wenn
 eine bessere Idee kommt.
 Entschieden von Isor.
+
+## 2027-01-02 — Türme: Katalog, Messenger, Spawner und Rig
+
+Was: Das Turm-System wird auf vier Rollen verteilt. `TowerCatalog` (neu,
+ScriptableObject) kennt die Turm-Typen in fester Reihenfolge; übers Netz
+geht nur die Nummer. `TowerNetMessenger` nimmt Anfragen an, prüft, bucht
+Gold und sagt es allen an. `TowerSpawner` (neu) stellt Türme auf jedem
+Rechner hin, tauscht sie beim Ausbilden und nimmt sie weg. Das `Rig`
+merkt sich, welcher Turm auf welcher Zelle steht, und trägt ein leeres
+Objekt `Towers`, unter dem die Türme hängen.
+Scheidet ein Spieler aus, schickt der Host eine einzige Nachricht zum
+Räumen statt einer je Turm; geräumt wird über das Dictionary im `Rig`,
+damit auch die Zellen im Grid frei werden. Zahlen (Gold, Leben,
+Statistik) bleiben in den Boards.
+Die Monster bekommen in ihrer Runde einen `MonsterCatalog` nach
+demselben Muster, heute liegt die Liste im `MonsterSpawner`.
+Warum: Der `TowerNetMessenger` trug bis heute alle vier Aufgaben, und
+das Archer-Datenblatt war an zwei Stellen eingetragen. Vorschau, Panel,
+Messenger und Spawner brauchen dieselbe Liste. Was auf dem Feld eines
+Spielers steht, gehört auf sein Rig (Isor; Rollenregel vom 2026-12-31).
+Isor will die Systeme jetzt so bauen, dass er sie bis zum Goldmaster
+nicht noch einmal anfassen muss.
+Verworfen: die Typen-Liste im `TowerSpawner` wie bei den Monstern (Panel
+und Vorschau müssten den Spawner nach Preisen fragen) · beim Räumen nur
+das Objekt `Towers` leeren (das Grid hielte die Zellen für belegt).
+Entschieden von Isor. Der `TowerSpawner`, Türme aufs Rig zu stellen und
+der `MonsterCatalog` sind seine Vorschläge; das Katalog-Asset, das
+Dictionary im `Rig` und das Räumen mit einer Nachricht kommen von Claude.

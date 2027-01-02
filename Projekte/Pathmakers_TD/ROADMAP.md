@@ -1019,14 +1019,21 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   bestätigt). Entwürfe: DECISIONS, Einträge vom 2027-01-01.
   **Damit ist Schritt 3 gebaut.** Dazu die Kachel-Sperre während der
   Welle (V 0.0045, im Spiel bestätigt; DECISIONS 2027-01-01).
-  **Als Nächstes:** Schritt 2, die Türme, dann die Monster (Merkposten
-  unten), danach neu schauen (Isor, 2027-01-01). Kamera-Fahrt und
-  Audio-Anschluss erst nach dem Tester-Build ist Claudes Vorschlag,
-  nicht entschieden. Reihenfolge an den Türmen, Vorschlag Claude, von
-  Isor noch nicht bestätigt: Katalog und fünf Steckbriefe · Ausbilden am
-  Host · Stufen und Sell vom gesamten Wert · Turm-Panel. Offene erste
-  Frage an Isor: Wo liegt die Liste der Turm-Steckbriefe (bei den
-  Monstern liegt sie im `MonsterSpawner`)?
+  **Schritt 2, die Türme, läuft.** Gebaut am 2027-01-02 und im Solo
+  bestätigt: Katalog, fünf Steckbriefe, `TowerSpawner`, Verzeichnis im
+  `Rig`, Messenger-Umbau, Namen über den Türmen (DECISIONS 2027-01-02).
+  **Als Nächstes:** Ausbilden am Host · Stufen 1 bis 5 und Sell vom
+  gesamten Wert · Turm-Panel mit den Ansichten Villager und Klasse ·
+  danach die Monster samt Boss-Skills (Merkposten unten).
+  Vor den Stufen klären: Ein schwächerer Slow verdrängt heute einen
+  stärkeren (Gutachten A2). Mitnehmen: Turm-Vorschau prüft den Weg nicht
+  (M7) · Zielwahl kann ein totes Monster treffen (L5) · Turm ohne Ziel
+  sucht jeden Frame (L6) · Kommentar zur Turm-Höhe (N9).
+  **Ablauf bis zum Test (Isor, 2027-01-02):** erst alles fertig bauen,
+  dann Probe-Build, Fehler suchen, beheben und refactoren, polieren
+  wenn Zeit ist, dann Test übers Internet mit einem Freund am
+  So 03.01. mittags. Kamera-Fahrt und Audio-Anschluss erst nach dem
+  Tester-Build ist Claudes Vorschlag, nicht entschieden.
   Offen am HUD: echte Symbole und Look · Match-Ende mit dem neuen HUD
   prüfen · mit Gast prüfen: Kaufen, Abbrechen, Income, Name, Leben,
   Warten ohne Timer, Balken auf dem richtigen Feld, Kachel-Sperre je
@@ -1049,9 +1056,8 @@ Multiplayer-Aufschlag; P-B1 bis P-B7 füllen das Bau-Budget bis zum
   Zuruf):** Da sind Bauen, Abreißen mit 70 %, Zielwahl, Feuertakt und
   das Verhalten aller vier Klassen: Krieger `SingleTarget`, Magier
   `AreaTarget`, Druide `SingleTarget` mit `SlowEffect`, Archer `Chain`.
-  Es fehlen: Turm-Katalog (`TowerNetMessenger`, `BuildModeController`
-  und `BuildOrderQueue` kennen nur die eine `_archerDefinition`) ·
-  Steckbriefe der vier Klassen und des Villagers · Ausbilden am Host ·
+  Katalog und Steckbriefe sind seit dem 2027-01-02 gebaut. Es fehlen:
+  Ausbilden am Host ·
   Stufen 1 bis 5 (auch für Fläche, Verlangsamung und Kette, deren Werte
   heute in gemeinsamen Assets liegen) · Sell vom gesamten Turmwert statt
   vom Kaufpreis · das Panel mit beiden Ansichten (`TowerPanel` kann nur

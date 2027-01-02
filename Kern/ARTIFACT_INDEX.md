@@ -207,7 +207,11 @@ Seite ←  die B1-Stand-Zeile der Its-DOT-ROADMAP nennt die URL
 ### 📍 Status · Pathmakers TD
 ```
 URL      https://claude.ai/artifact/5JZCpkKe2MVnCC9R2ScuvJ
-Stand    2027-01-01 (abends) — auf Isors Zuruf ganz durchgesehen:
+Stand    2027-01-02 — Sichern-Nachzug: Turm-Karte (Katalog und Umbau
+         gebaut), Ablauf bis zum Test mit einem Freund, Alpha-Karte,
+         Tage- und Stunden-Kennzahl, eine Entschieden-Zeile. Nicht
+         angefasst: der Rest der Seite. Vorher
+         2027-01-01 (abends) — auf Isors Zuruf ganz durchgesehen:
          Block „Gerade in Arbeit" heißt jetzt „der Alpha-Bau" und
          beginnt mit den Türmen, der Rückblick zeigt die Tage vom
          27.12. bis 01.01. (vorher die Woche bis zum 15.11.),
